@@ -766,8 +766,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',14,246523,10100);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',3,35914,1721);
-INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',3,44450,428);
-INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',1,11894,514);
+INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',5,90484,2862);
+INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -896,10 +896,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',27,54,386341,98998,8402,5.18754099999999884e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',11,22,101836,205471,46395,1.29606159999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',28,56,401780,102286,8865,5.38083999999999895e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',12,24,116008,218602,48366,1.36971679999999973e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',11,22,26048,46456,1094,0.1994128);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',12,48,105445,38711,6289,1.19459499999999985e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',13,52,114398,41642,6587,1.27710799999999988e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21632,6 +21632,13 @@ INSERT INTO "articles" VALUES(2324,'2026-12-30T09:47:19','actus','23 مليون 
 ووفق الموقع، فإن اللاعب سعيد بوجوده في النادي، فمكانه في التشكيلة الأساسية لا نقاش فيه، وراتبه سيرتفع، والملكي يبني مشروعًا قادرًا على الفوز ويدوم طويلًا. كما يشعر ابن الـ23 عامًا بأنه قائد ويريد أن يكون كذلك.
 
 وأراد النادي حسم التمديد قبل أن يقترب عقده من نهايته. وترى الإدارة أن ما يدرّه من أموال، مع مستواه الممتاز في الملعب، يبرران تمامًا راتبًا سيجعله من أعلى اللاعبين أجرًا في أوروبا.','Luis Alberto López','لويس ألبرتو لوبيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/cifras-acuerdo-renovacion-bellingham-con-madrid-hasta-2032-23-millones-netos-ano-bonus-por-balon-oro-the-best_348782_102.html','Las cifras del acuerdo para la renovación de Bellingham con el Madrid hasta 2032: 23 millones netos al año y bonus por el Balón de Oro y el The Best','info','["bellingham"]','','','','بيلينغهام سيتقاضى نحو 23 مليون يورو صافية سنويًا في عقده حتى 2032','[{"valeur": "23 م€", "libelle": "الراتب السنوي الصافي تقريبًا"}, {"valeur": "2-3 م€", "libelle": "مكافأة الكرة الذهبية أو «ذا بيست»"}, {"valeur": "2032", "libelle": "نهاية العقد الجديد"}]','{"fr": "23 millions d''euros nets par an et un bonus Ballon d''Or pour Bellingham", "en": "Bellingham''s new deal: €23m net a year plus a Ballon d''Or bonus", "resume_fr": "Selon Defensa Central, Jude Bellingham touchera environ 23 millions d''euros nets par an au Real Madrid jusqu''en 2032. Il aurait aussi un bonus de 2 à 3 millions en cas de Ballon d''Or ou de prix The Best, ainsi qu''un statut de star dans l''équipe.", "resume_en": "According to Defensa Central, Jude Bellingham will earn around €23m net a year at Real Madrid until 2032. The deal would also include a €2-3m bonus if he wins the Ballon d''Or or The Best, plus star status in the team."}','https://defensacentral.com/uploads/s1/52/33/99/7/jude-bellingham-realmadrid-partido.jpeg','[]');
+INSERT INTO "articles" VALUES(2325,'2026-12-30T10:25:05','mercato','بايرن يستعجل تجديد أوليسيه براتب يقترب من كين','اسم الفرنسي يتردد على قائمة رغبات ريال مدريد، والنادي البافاري لا يريد المخاطرة بخسارة نجمه.','يجهّز بايرن ميونخ عرضًا لتجديد عقد مهاجمه الفرنسي مايكل أوليسيه، براتب يقترب مما يتقاضاه هاري كين، أعلى لاعبي الفريق أجرًا، بحسب «غلوبو إسبورتي» البرازيلية.
+
+ويمتد عقد أوليسيه الحالي حتى نهاية 2029، لكن النادي الألماني يدرك تحركات السوق ويريد الإسراع في التجديد، خصوصًا أن اسم اللاعب البالغ 25 عامًا يتكرر على قائمة رغبات ريال مدريد.
+
+ويتقاضى الفرنسي حاليًا نحو 14 مليون يورو في الموسم، مقابل 29 مليونًا لكين الذي جدّد عقده مؤخرًا. ويتفاوض وكلاء أوليسيه مع بايرن، ويرغبون في إضافة بنود ترتبط بإنجازات اللاعب وجوائزه الفردية.
+
+وكان أوليسيه قد اختير أفضل لاعب في «البوندسليغا» الموسم الماضي، الذي أنهاه بـ22 هدفًا و31 تمريرة حاسمة. وضمّه بايرن من كريستال بالاس عام 2024 مقابل 53 مليون يورو.','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml','Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores','info','[]','','','','بايرن ميونخ يجهّز لأوليسيه عقدًا جديدًا براتب يقترب من راتب كين','[{"valeur": "14 م€", "libelle": "راتب أوليسيه الحالي في الموسم"}, {"valeur": "29 م€", "libelle": "راتب هاري كين في الموسم"}, {"valeur": "31", "libelle": "تمريرة حاسمة الموسم الماضي"}]','{"fr": "Le Bayern veut vite prolonger Olise avec un salaire proche de celui de Kane", "en": "Bayern rush to extend Olise on a salary close to Kane''s", "resume_fr": "Selon ge.globo, le Bayern Munich prépare une offre de prolongation pour Michael Olise, cité parmi les cibles du Real Madrid, avec un salaire proche de celui de Harry Kane. L''ailier français toucherait environ 14 M€ par saison, contre 29 M€ pour Kane. Son contrat actuel court jusqu''à fin 2029.", "resume_en": "According to ge.globo, Bayern Munich are preparing a new deal for Michael Olise, often linked with Real Madrid, with a salary close to Harry Kane''s. The French forward currently earns about €14m a season, compared with Kane''s €29m. His current contract runs until the end of 2029."}','https://s2-ge.glbimg.com/nzfbXIOA7_Fiujp3BbQHKewzVAI=/4966x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2026/F/I/yDF1ytRZugUe1MBeNE8A/afp-20260910-c7y6446-v2-highres-topshotfbleurc1bayernmunichbodoglimt.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25533,6 +25540,7 @@ INSERT INTO "decisions" VALUES(3667,'2026-12-30T09:50:49','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3668,'2026-12-30T10:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-comete-32-faltas-menos-barcelona-ha-recibido-10-amarillas-dos-rojas-mas-en-liga_348781_102.html','Defensa Central','El Madrid comete 32 faltas menos que el Barcelona y ha recibido 10 amarillas y dos rojas más en la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'arbitrage en liga','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3669,'2026-12-30T10:01:04','WEEK_MODE','https://www.vi.nl/pro/de-tactische-verandering-onder-xavi-is-dumfries-nog-wel-heilig','Voetbal International','De tactische verandering onder Xavi: is Dumfries nog wel heilig?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3670,'2026-12-30T10:05:38','WEEK_MODE','https://www.defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Defensa Central','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3671,'2026-12-30T10:35:37','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml','ge.globo','Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27980,6 +27988,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b34ccfcee76f8b08e661aea','https://twitter.
 INSERT INTO "liens_x" VALUES('13101796','https://x.com/ElMadridistAlaa/status/2138205977619075446','2026-12-30T09:30:06.055Z');
 INSERT INTO "liens_x" VALUES('buffer:6b34d40dea7c68aecb0f1e02','https://twitter.com/ElMadridistAlaa/status/2138211279785312642','2026-12-30T09:51:10');
 INSERT INTO "liens_x" VALUES('13102574','https://x.com/ElMadridistAlaa/status/2138217288142909860','2026-12-30T10:15:02.868Z');
+INSERT INTO "liens_x" VALUES('buffer:6b34de92f825697b22b71c40','https://twitter.com/ElMadridistAlaa/status/2138222584495743483','2026-12-30T10:36:05');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29529,6 +29538,7 @@ INSERT INTO "page_facebook" VALUES(2321,'2026-12-30T09:01:38','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2322,'2026-12-30T09:01:41','1443899325477551_122128158813544862');
 INSERT INTO "page_facebook" VALUES(2323,'2026-12-30T09:21:02','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2324,'2026-12-30T09:51:12','1443899325477551_122128169841544862');
+INSERT INTO "page_facebook" VALUES(2325,'2026-12-30T10:36:12','1443899325477551_122128184145544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67184,13 +67194,14 @@ INSERT INTO "posts" VALUES(2324,'🔄 ميركاتو | ديفينسا سنترا
 ويرى النادي أن ما يدرّه من أموال، مع مستواه الممتاز، يبرران تمامًا راتبًا سيجعله من أعلى اللاعبين أجرًا في أوروبا.
 
 #بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-30T09:51:04','buffer:6b34d40dea7c68aecb0f1e02','2026-12-30T09:51:10');
+INSERT INTO "posts" VALUES(2325,'🔄 ميركاتو | غلوبو إسبورتي البرازيلية | بايرن يريد رفع راتب أوليسيه قرب راتب كين
+
+النادي البافاري يستعجل تجديد عقد الفرنسي، الذي يتردد اسمه على قائمة رغبات ريال مدريد.
+
+يتقاضى أوليسيه نحو 14 مليون يورو في الموسم، مقابل 29 مليونًا لكين. وعقده ممتد حتى نهاية 2029، ويريد وكلاؤه إضافة بنود ترتبط بالإنجازات والجوائز الفردية.
+
+#أوليسيه #ريال_مدريد',NULL,'immédiat','2026-12-30T10:35:53','buffer:6b34de92f825697b22b71c40','2026-12-30T10:36:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T10:20:41',0.01,1797432600,0.56,1797688800,0.0358099);
-INSERT INTO "quota_claude" VALUES('2026-12-16T10:21:03',0.01,1797432600,0.56,1797688800,0.0676877);
-INSERT INTO "quota_claude" VALUES('2026-12-16T10:25:32',0.01,1797432600,0.56,1797688800,0.0360439);
-INSERT INTO "quota_claude" VALUES('2026-12-16T10:25:37',0.02,1797432600,0.56,1797688800,0.0405477);
-INSERT INTO "quota_claude" VALUES('2026-12-16T10:30:57',0.02,1797432600,0.56,1797688800,0.0367599);
-INSERT INTO "quota_claude" VALUES('2026-12-16T10:31:27',0.02,1797432600,0.56,1797688800,0.0787317);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:02:32',0.03,1797432600,0.56,1797688800,0.2013957);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:06:05',0.05,1797432600,0.56,1797688800,3.58719000000000051e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:10:39',0.05,1797432600,0.56,1797688800,0.0356479);
@@ -69312,6 +69323,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T10:01:02',0.0,1798642200,0.37,1798
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:01:04',0.01,1798642200,0.37,1798898400,0.0174528);
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:05:38',0.01,1798642200,0.37,1798898400,0.0153919);
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:10:48',0.01,1798642200,0.37,1798898400,0.00093015);
+INSERT INTO "quota_claude" VALUES('2026-12-30T10:35:37',0.01,1798642200,0.37,1798898400,0.0193299);
+INSERT INTO "quota_claude" VALUES('2026-12-30T10:35:53',0.01,1798642200,0.37,1798898400,0.0736552);
+INSERT INTO "quota_claude" VALUES('2026-12-30T10:35:59',0.01,1798642200,0.37,1798898400,8.2513000000000009e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75399,4 +75413,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cifras
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-comete-32-faltas-menos-barcelona-ha-recibido-10-amarillas-dos-rojas-mas-en-liga_348781_102.html','El Madrid comete 32 faltas menos que el Barcelona y ha recibido 10 amarillas y dos rojas más en la Liga','2026-12-30T10:01:04');
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/de-tactische-verandering-onder-xavi-is-dumfries-nog-wel-heilig','De tactische verandering onder Xavi: is Dumfries nog wel heilig?','2026-12-30T10:01:04');
 INSERT INTO "vus" VALUES('https://www.defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"','2026-12-30T10:05:38');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/30/bayern-prepara-aumento-e-quer-aproximar-salario-de-olise-ao-de-kane-veja-valores.ghtml','Bayern prepara aumento e quer aproximar salário de Olise ao de Kane; veja valores','2026-12-30T10:35:53');
 COMMIT;
