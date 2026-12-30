@@ -766,7 +766,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',14,246523,10100);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',3,35914,1721);
-INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',2,25748,348);
+INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',3,44450,428);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -895,7 +895,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',26,52,370902,95737,8322,5.0336219999999987e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',27,54,386341,98998,8402,5.18754099999999884e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',11,22,101836,205471,46395,1.29606159999999981e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',11,22,26048,46456,1094,0.1994128);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',11,44,96470,35796,5775,0.0110158);
@@ -25531,6 +25531,7 @@ INSERT INTO "decisions" VALUES(3666,'2026-12-30T09:40:48','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3667,'2026-12-30T09:50:49','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cifras-acuerdo-renovacion-bellingham-con-madrid-hasta-2032-23-millones-netos-ano-bonus-por-balon-oro-the-best_348782_102.html','Defensa Central','Las cifras del acuerdo para la renovación de Bellingham con el Madrid hasta 2032: 23 millones netos al año y bonus por el Balón de Oro y el The Best','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3668,'2026-12-30T10:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-comete-32-faltas-menos-barcelona-ha-recibido-10-amarillas-dos-rojas-mas-en-liga_348781_102.html','Defensa Central','El Madrid comete 32 faltas menos que el Barcelona y ha recibido 10 amarillas y dos rojas más en la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'arbitrage en liga','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3669,'2026-12-30T10:01:04','WEEK_MODE','https://www.vi.nl/pro/de-tactische-verandering-onder-xavi-is-dumfries-nog-wel-heilig','Voetbal International','De tactische verandering onder Xavi: is Dumfries nog wel heilig?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3670,'2026-12-30T10:05:38','WEEK_MODE','https://www.defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Defensa Central','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69307,6 +69308,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T09:51:04',0.0,1798642200,0.37,1798
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:51:08',0.0,1798642200,0.37,1798898400,0.00096226);
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:01:02',0.0,1798642200,0.37,1798898400,1.80818999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T10:01:04',0.01,1798642200,0.37,1798898400,0.0174528);
+INSERT INTO "quota_claude" VALUES('2026-12-30T10:05:38',0.01,1798642200,0.37,1798898400,0.0153919);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75393,4 +75395,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/real-madrid-desaf
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cifras-acuerdo-renovacion-bellingham-con-madrid-hasta-2032-23-millones-netos-ano-bonus-por-balon-oro-the-best_348782_102.html','Las cifras del acuerdo para la renovación de Bellingham con el Madrid hasta 2032: 23 millones netos al año y bonus por el Balón de Oro y el The Best','2026-12-30T09:51:04');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-comete-32-faltas-menos-barcelona-ha-recibido-10-amarillas-dos-rojas-mas-en-liga_348781_102.html','El Madrid comete 32 faltas menos que el Barcelona y ha recibido 10 amarillas y dos rojas más en la Liga','2026-12-30T10:01:04');
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/de-tactische-verandering-onder-xavi-is-dumfries-nog-wel-heilig','De tactische verandering onder Xavi: is Dumfries nog wel heilig?','2026-12-30T10:01:04');
+INSERT INTO "vus" VALUES('https://www.defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"','2026-12-30T10:05:38');
 COMMIT;
