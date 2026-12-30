@@ -786,6 +786,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T19','haiku',4,48178,3474);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','sonnet',7,163924,12174);
 INSERT INTO "appels_claude" VALUES('2026-12-30T20','haiku',3,35672,1362);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',1,20886,155);
+INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',1,11856,498);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -917,7 +918,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627
 INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',71,142,1065657,288015,20671,1.46561969999999952e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',35,70,414936,600990,127662,3.72221359999999901e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',21,42,45168,109714,2330,4.66756799999999971e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',33,132,291192,103374,17232,3.22159199999999951e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',34,136,300148,106270,17730,3.31340799999999963e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -26546,6 +26547,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-30T18:25:44');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T19:11:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T20:01:52');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T20:45:45');
+INSERT INTO "heures_opinions" VALUES('2026-12-30T21:30:51');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -67951,7 +67953,7 @@ INSERT INTO "posts" VALUES(2353,'🗞️ مقال مترجم | ألبرتو فر
 
 أما في النادي فالهدوء سائد، والموقف الذي ينقله مع مورينيو لم يتغير: إندريك لن يرحل.
 
-المدرب البرتغالي سبق أن نبّه إلى أنه يريد السوق مغلقة. صحيح أن بيتارش فتح باب الخروج، لكن حالة البرازيلي مختلفة شكلًا ومضمونًا، والنادي لا ينوي التخلي عنه. ويبقى أن نرى أين سينقطع الحبل.',NULL,'a_envoyer','2026-12-30T20:01:52',NULL,NULL);
+المدرب البرتغالي سبق أن نبّه إلى أنه يريد السوق مغلقة. صحيح أن بيتارش فتح باب الخروج، لكن حالة البرازيلي مختلفة شكلًا ومضمونًا، والنادي لا ينوي التخلي عنه. ويبقى أن نرى أين سينقطع الحبل.',NULL,'file','2026-12-30T20:01:52','13116168','2026-12-30T21:31:01');
 INSERT INTO "posts" VALUES(2354,'🔄 ميركاتو | فابريزيو رومانو | مانشستر يونايتد يسأل عن ميليتاو وروديغر
 
 النادي الإنجليزي أجرى محادثات بشأن الثنائي، لكن مورينيو يريد بقاءهما معًا في البرنابيو.
@@ -70098,6 +70100,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:51',0.01,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:35:54',0.01,1798678800,0.38,1798898400,0.0701032);
 INSERT INTO "quota_claude" VALUES('2026-12-30T20:45:49',0.02,1798678800,0.38,1798898400,9.34989999999999909e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-30T21:25:42',0.02,1798678800,0.38,1798898400,0.0248779);
+INSERT INTO "quota_claude" VALUES('2026-12-30T21:30:56',0.02,1798678800,0.38,1798898400,0.00091816);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
