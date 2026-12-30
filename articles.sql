@@ -772,7 +772,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',9,191584,6848);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
-INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',8,160584,8075);
+INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',10,208946,8814);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -901,8 +901,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',45,90,664243,165912,12606,8.56312299999999915e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',19,38,201698,335282,74659,2.10796379999999938e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',46,92,679682,169911,13025,8.78046199999999888e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',20,40,215870,350030,74979,2.1715769999999992e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',13,26,27364,61362,1377,0.2620064);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',18,72,159214,56367,8533,0.01713924);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -25630,6 +25630,8 @@ INSERT INTO "decisions" VALUES(3690,'2026-12-30T13:31:02','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3691,'2026-12-30T13:31:02','WEEK_MODE','https://turkish-football.com/real-madrid-star-arda-guler-claims-double-crown-at-globe-soccer-awards/','Turkish Football','Real Madrid Star Arda Güler Claims Double Crown at Globe Soccer Awards','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : doublon : prix de Güler aux Globe Soccer Awards déjà publiés','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3692,'2026-12-30T13:40:47','WEEK_MODE','https://as.com/futbol/thiago-pitarch-salir-cedido-era-lo-mejor-para-el-real-madrid-y-para-mi-f202612-n/','AS','Thiago Pitarch: “Salir cedido era lo mejor para el Real Madrid y para mi”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3693,'2026-12-30T13:40:47','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/30/6b34c8e9e85ece1d6f8b458d.html','El Mundo','Muere Diógenes Vinicius da Silva, portero del Santos, junto a su madre, su hijo de 11 meses y la niñera del pequeño tras un accidente de lanchas en Brasil',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3694,'2026-12-30T13:55:51','WEEK_MODE','https://as.com/futbol/el-getafe-no-estara-solo-en-el-bernabeu-f202612-n/','AS','El Getafe no estará solo en el Bernabéu','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : خبر يخص خيتافي وجماهيره، نفاد تذاكرهم، لا ريال مدريد','garde',2,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3695,'2026-12-30T13:55:51','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/thiago-pitarch-presentado-creo-que-salir-del-real-madrid-era-lo-mejor-para-el-club-y-para-mi-cadena-ser/','Cadena SER','Thiago Pitarch, presentado: "Creo que salir del Real Madrid era lo mejor para el club y para mí"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69579,6 +69581,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T13:26:01',0.05,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:31:02',0.05,1798642200,0.37,1798898400,2.81959000000000029e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:31:41',0.05,1798642200,0.37,1798898400,0.0951872);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:40:47',0.06,1798642200,0.37,1798898400,2.03719000000000018e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:55:51',0.06,1798642200,0.37,1798898400,0.0217339);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:55:56',0.06,1798642200,0.37,1798898400,6.36132000000000086e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75691,4 +75695,6 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/racing-santander/2026/12/
 INSERT INTO "vus" VALUES('https://turkish-football.com/real-madrid-star-arda-guler-claims-double-crown-at-globe-soccer-awards/','Real Madrid Star Arda Güler Claims Double Crown at Globe Soccer Awards','2026-12-30T13:31:42');
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-salir-cedido-era-lo-mejor-para-el-real-madrid-y-para-mi-f202612-n/','Thiago Pitarch: “Salir cedido era lo mejor para el Real Madrid y para mi”','2026-12-30T13:40:47');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/30/6b34c8e9e85ece1d6f8b458d.html','Muere Diógenes Vinicius da Silva, portero del Santos, junto a su madre, su hijo de 11 meses y la niñera del pequeño tras un accidente de lanchas en Brasil','2026-12-30T13:40:47');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/thiago-pitarch-presentado-creo-que-salir-del-real-madrid-era-lo-mejor-para-el-club-y-para-mi-cadena-ser/','Thiago Pitarch, presentado: "Creo que salir del Real Madrid era lo mejor para el club y para mí"','2026-12-30T13:55:51');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-getafe-no-estara-solo-en-el-bernabeu-f202612-n/','El Getafe no estará solo en el Bernabéu','2026-12-30T13:55:56');
 COMMIT;
