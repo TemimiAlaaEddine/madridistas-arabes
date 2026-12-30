@@ -772,7 +772,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',9,191584,6848);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
-INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',2,26537,560);
+INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',3,45923,733);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -901,7 +901,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',41,82,602487,149972,10875,7.69050699999999865e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',42,84,617926,153917,11048,7.88108599999999825e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',17,34,186868,293773,68875,1.88259679999999951e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',13,26,27364,61362,1377,0.2620064);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',18,72,159214,56367,8533,0.01713924);
@@ -25603,6 +25603,8 @@ INSERT INTO "decisions" VALUES(3682,'2026-12-30T12:45:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3683,'2026-12-30T12:50:38','WEEK_MODE','https://www.managingmadrid.com/117140/milan-endric-rumors-reports-2026','Managing Madrid','“Milan still interested in Endrick,” says his agent',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3684,'2026-12-30T13:01:05','WEEK_MODE','https://defensacentral.com/actualidad/carlos-espi-convierte-en-gol-308-sus-disparos-en-liga-supera-cifras-morata-joselu-chicharito_348780_102.html','Defensa Central','Carlos Espí convierte en gol el 30,8% de sus disparos en Liga: supera las cifras de Morata, Joselu y Chicharito','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport d''espí','11211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3685,'2026-12-30T13:01:05','WEEK_MODE','https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-real-madrid-olise-man-city-star-january-future-confirmed','FootballTransfers','Fabrizio Romano Transfer News: Real Madrid eye Olise as Man City star January future confirmed',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3686,'2026-12-30T13:05:35','WEEK_MODE','https://trivela.com.br/inglaterra/chelsea-xabi-alonso-ganha-queda-braco-fofana-controle-vestiario-real-madrid/','Trivela','Alonso ganha queda de braço no Chelsea e mostra controle de vestiário que faltou no Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3687,'2026-12-30T13:05:35','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/drama-en-brasil-el-portero-del-santos-fc-diogenes-vinicius-su-madre-su-hijo-y-la-ninera-del-nino-mueren-en-un-accidente-nautico-cadena-ser/','Cadena SER','Drama en Brasil: El portero del Santos FC Diógenes Vinicius, su madre, su hijo y la niñera del niño mueren en un accidente náutico',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69526,6 +69528,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T12:45:49',0.04,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:50:38',0.04,1798642200,0.37,1798898400,0.0188279);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:01:01',0.04,1798642200,0.37,1798898400,0.0202519);
 INSERT INTO "quota_claude" VALUES('2026-12-30T13:01:05',0.04,1798642200,0.37,1798898400,0.0287098);
+INSERT INTO "quota_claude" VALUES('2026-12-30T13:05:35',0.04,1798642200,0.37,1798898400,0.0190579);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75630,4 +75633,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a3514322579482733709-la-po
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117140/milan-endric-rumors-reports-2026','“Milan still interested in Endrick,” says his agent','2026-12-30T12:50:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carlos-espi-convierte-en-gol-308-sus-disparos-en-liga-supera-cifras-morata-joselu-chicharito_348780_102.html','Carlos Espí convierte en gol el 30,8% de sus disparos en Liga: supera las cifras de Morata, Joselu y Chicharito','2026-12-30T13:01:05');
 INSERT INTO "vus" VALUES('https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/fabrizio-romano-transfer-news-real-madrid-olise-man-city-star-january-future-confirmed','Fabrizio Romano Transfer News: Real Madrid eye Olise as Man City star January future confirmed','2026-12-30T13:01:05');
+INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/chelsea-xabi-alonso-ganha-queda-braco-fofana-controle-vestiario-real-madrid/','Alonso ganha queda de braço no Chelsea e mostra controle de vestiário que faltou no Real Madrid','2026-12-30T13:05:35');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/drama-en-brasil-el-portero-del-santos-fc-diogenes-vinicius-su-madre-su-hijo-y-la-ninera-del-nino-mueren-en-un-accidente-nautico-cadena-ser/','Drama en Brasil: El portero del Santos FC Diógenes Vinicius, su madre, su hijo y la niñera del niño mueren en un accidente náutico','2026-12-30T13:05:35');
 COMMIT;
