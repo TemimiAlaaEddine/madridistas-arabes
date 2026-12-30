@@ -770,7 +770,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
-INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',2,47262,3226);
+INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',4,95314,6275);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -899,8 +899,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',34,68,494414,123332,9753,0.6404354);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',16,32,172696,279045,66051,1.7940235999999996e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',35,70,509853,127041,9978,0.6590693);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',17,34,186868,293773,68875,1.88259679999999951e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',17,68,150263,53476,7825,0.01611713);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21678,6 +21678,13 @@ INSERT INTO "articles" VALUES(2331,'2026-12-30T12:00:00','actus','ماك ألي�
 ولا يزال الملكي يبحث عن لاعب وسط، فبرناردو سيلفا بلغ 32 عامًا، وتحوّل فالفيردي إلى مركز الظهير. وتبلغ القيمة السوقية لماك أليستر 70 مليون يورو، ويأمل النادي في ضمه بأقل من ذلك مستفيدًا من وضعه التعاقدي.
 
 وخاض ابن الـ28 عامًا 25 مباراة هذا الموسم، سجل فيها 6 أهداف وصنع هدفين.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','info','["bernardo", "valverde", "tchouameni", "mourinho"]','','','','ماك أليستر يترك باب الرحيل عن ليفربول مفتوحًا وريال مدريد يتابع وضعه','[]','{"fr": "Mac Allister n''exclut pas de quitter Liverpool, le Real Madrid reste attentif", "en": "Mac Allister leaves the door open to a Liverpool exit as Real Madrid watch", "source": "Cómo Te Va", "resume_fr": "Alexis Mac Allister, sous contrat avec Liverpool jusqu''en 2028 et pas encore prolongé, n''exclut pas un départ si le club ne le renouvelle pas. Selon Defensa Central, le Real Madrid suit sa situation pour renforcer son milieu.", "resume_en": "Alexis Mac Allister, under contract with Liverpool until 2028 and yet to renew, has not ruled out leaving if the club does not extend him. According to Defensa Central, Real Madrid are watching him as a midfield option."}','https://defensacentral.com/uploads/s1/52/34/13/5/mac-allister-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2332,'2026-12-30T12:08:45','actus','مدرب حراس ريال مدريد السابق: «كورتوا يسبق الجميع بسنوات ضوئية»','بعد أشهر من مغادرته فالديبيباس، يخرج لويس يوبيس عن صمته. يحكي عن مقاطع فيديو كان الحارس البلجيكي يرد عليها في الثانية فجرًا، وعن تهديد طريف للونين.','أشاد لويس يوبيس، مدرب حراس ريال مدريد السابق، بتيبو كورتوا قائلًا إنه «يسبق الجميع بسنوات ضوئية»، في مقابلة مع صحيفة «آس».
+
+وكشف المدرب أنه كان يرسل إلى الحارس البلجيكي مقاطع فيديو بعد المباريات لتطوير بعض الجوانب، وكان كورتوا يرد عليه في الثانية فجرًا. واستعاد أيضًا موقفًا طريفًا من ركلات الترجيح أمام مانشستر سيتي، حين قال للونين مازحًا: «إن تحركت قتلتك».
+
+وغادر يوبيس منصبه الصيف الماضي، وتعامل مع الأمر بهدوء، إذ يرى أن من الطبيعي أن يأتي المدرب بطاقمه. ولا يحمل للنادي سوى الامتنان بعد 11 عامًا توّج خلالها بخمسة ألقاب في دوري أبطال أوروبا.
+
+كما خص كارلو أنشيلوتي بالمديح، ووصف العمل معه بأنه «الأفضل»، وأكد المدرب المولود عام 1964 أنه يريد مواصلة العمل.','Luis Llopis','لويس يوبيس','AS','es','https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','“Courtois está a años luz de todos”','info','["courtois", "lunin"]','آس','Marco Ruiz,Javier Sillés,Sergio López,Carlos Forjanes','','كورتوا يسبق الجميع بسنوات ضوئية، بحسب مدرب حراس ريال مدريد السابق','[]','{"fr": "L''ex-entraîneur des gardiens du Real Madrid : « Courtois est à des années-lumière de tous »", "en": "Former Real Madrid goalkeeping coach: \"Courtois is light years ahead of everyone\"", "resume_fr": "Luis Llopis, ancien entraîneur des gardiens du Real Madrid, encense Courtois et raconte que le Belge répondait à ses vidéos à 2 h du matin. Parti cet été après 11 ans et cinq Ligues des champions, il dit ne garder que de la gratitude pour le club et veut continuer à travailler.", "resume_en": "Luis Llopis, Real Madrid''s former goalkeeping coach, praises Courtois and recalls the Belgian replying to his videos at 2 a.m. Having left this summer after 11 years and five Champions League titles, he says he is only grateful to the club and wants to keep working."}','https://img.asmedia.epimg.net/resizer/v2/LYR3CTZW6JG4FJLJXLIDZEFEQU.JPG?auth=d6d5459ed7022e669356cc42bfacbff8830828ff26c7c3731f242436024211ae&width=1472&height=828&focal=2312%2C803','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25585,6 +25592,7 @@ INSERT INTO "decisions" VALUES(3674,'2026-12-30T11:10:47','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3675,'2026-12-30T11:16:04','WEEK_MODE','https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','Public','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3676,'2026-12-30T11:30:46','WEEK_MODE','https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','AS','Thiago Pitarch tendrá ficha del filial','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3677,'2026-12-30T12:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Defensa Central','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3678,'2026-12-30T12:15:48','WEEK_MODE','https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','AS','“Courtois está a años luz de todos”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29590,6 +29598,7 @@ INSERT INTO "page_facebook" VALUES(2325,'2026-12-30T10:36:12','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2326,'2026-12-30T10:41:07','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2330,'2026-12-30T11:31:03','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2331,'2026-12-30T12:01:22','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2332,'2026-12-30T12:16:11','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67361,9 +67370,16 @@ INSERT INTO "posts" VALUES(2331,'🔄 ميركاتو | كومو تي فا الأ
 ويرى الملكي فيه خيارًا لوسط الملعب، وتبلغ قيمته السوقية 70 مليون يورو، مع أمل في ضمه بمبلغ أقل.
 
 #ماك_أليستر #ريال_مدريد',NULL,'regroupé','2026-12-30T12:01:21','regroupé','2026-12-30T12:01:22');
+INSERT INTO "posts" VALUES(2332,'🎤 مقابلة | آس | لويس يوبيس: «كورتوا يسبق الجميع بسنوات ضوئية»
+
+مدرب حراس ريال مدريد السابق يخرج عن صمته بعد أشهر من الرحيل. كان يرسل إلى الحارس البلجيكي مقاطع فيديو بعد المباريات، فيأتيه الرد في الثانية فجرًا.
+
+ويستعيد موقفًا طريفًا من ركلات الترجيح أمام مانشستر سيتي، حين قال للونين: «إن تحركت قتلتك».
+
+أما رحيله هذا الصيف فيراه أمرًا مفهومًا لأن كل مدرب يأتي بطاقمه، ولا يحمل للنادي إلا الامتنان بعد 11 عامًا وخمسة ألقاب في دوري الأبطال.
+
+#كورتوا #ريال_مدريد',NULL,'regroupé','2026-12-30T12:16:11','regroupé','2026-12-30T12:16:11');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T12:05:31',0.07,1797432600,0.56,1797688800,0.0366299);
-INSERT INTO "quota_claude" VALUES('2026-12-16T12:05:34',0.07,1797432600,0.56,1797688800,0.0369277);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:30:50',0.08,1797432600,0.56,1797688800,0.0382379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:30:57',0.08,1797432600,0.56,1797688800,0.0430937);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:35:36',0.08,1797432600,0.56,1797688800,0.0379099);
@@ -69491,6 +69507,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T11:31:03',0.02,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:45:55',0.03,1798642200,0.37,1798898400,0.00078812);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:01:01',0.03,1798642200,0.37,1798898400,0.0180699);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:01:21',0.03,1798642200,0.37,1798898400,0.0877472);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:15:48',0.03,1798642200,0.37,1798898400,1.86339000000000018e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:16:11',0.03,1798642200,0.37,1798898400,0.0885732);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -69503,7 +69521,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/la-renovacion-de-rodrygo-no-corre-prisa-f202612-n/','2026-12-23T11:40:41',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Vinicius-junior-sur-la-question-du-racisme-ce-que-j-ai-endure-sur-le-terrain-est-insignifiant-compare-a-ce-que-vivent-les-gens-en-dehors/1752881#at_medium=RSS_feeds','2026-12-23T13:31:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-detalle-de-diomande-que-explica-a-la-perfeccion-el-gran-jugador-de-equipo-que-es-f202612-v/','2026-12-23T13:55:40',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-aparicion-de-mourinho-en-el-mensaje-de-navidad-del-real-madrid-con-una-promesa-que-encantara-al-madridismo-f202612-v/','2026-12-23T17:01:07',1);
@@ -69561,6 +69578,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/opinion/bellingham-es-el-mvp-d
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','2026-12-30T09:20:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','2026-12-30T10:40:50',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','2026-12-30T11:30:47',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','2026-12-30T12:15:49',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -75587,4 +75605,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-2026-pr
 INSERT INTO "vus" VALUES('https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes','2026-12-30T11:16:04');
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','Thiago Pitarch tendrá ficha del filial','2026-12-30T11:31:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','2026-12-30T12:01:21');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','“Courtois está a años luz de todos”','2026-12-30T12:16:11');
 COMMIT;
