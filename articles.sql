@@ -777,7 +777,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T14','sonnet',5,86601,10595);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','haiku',2,24115,916);
 INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',6,115167,3000);
 INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',5,97469,4681);
-INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',2,53020,11960);
+INSERT INTO "appels_claude" VALUES('2026-12-30T17','sonnet',4,101391,12446);
 INSERT INTO "appels_claude" VALUES('2026-12-30T17','haiku',1,11902,250);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -907,8 +907,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',56,112,834072,213166,15820,1.09449519999999966e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',24,48,259044,432889,101826,2.77581639999999874e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',57,114,849511,217835,16101,1.1175290999999996e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',25,50,273216,446976,102031,2.83563559999999892e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',16,32,33518,79547,1962,3.41223799999999966e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',21,84,183342,68244,9699,0.02034012);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',4,8,5254,13495,126,5.57814000000000087e-02);
@@ -25699,6 +25699,7 @@ INSERT INTO "decisions" VALUES(3708,'2026-12-30T16:01:12','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3709,'2026-12-30T16:10:41','WEEK_MODE','https://trivela.com.br/brasil/diogenes-heroi-copinha-titular-santos-perfil/','Trivela','Diógenes: De herói da Copinha a titular do Santos, goleiro vivia merecida ascensão na carreira',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3710,'2026-12-30T16:50:46','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026','Real Madrid CF (site officiel)','El equipo se está entrenando','info',1,1,1,2,1,1,'PUBLISH','site du club','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3711,'2026-12-30T17:01:03','WEEK_MODE','https://www.managingmadrid.com/117143/bellingham-real-madrid-contract-extesion-news-2026-rumors','Managing Madrid','Bellingham’s contract extension with Real Madrid is imminent -report',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3712,'2026-12-30T17:25:40','WEEK_MODE','https://as.com/futbol/videos/la-masterclass-del-racing-sobre-por-que-no-puede-fichar-a-endrick-f202612-v/','AS','La masterclass del Racing sobre por qué no puede fichar a Endrick','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : texte vide : la raison avancée par le directeur sportif du Racing n''y figure pas','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67722,10 +67723,6 @@ INSERT INTO "posts" VALUES(2344,'🗞️ مقال مترجم | كارلوس إي
 
 وفي الثامنة والعشرين، وقّع عقدًا يضعه بين أصحاب أفضل الرواتب ويبقيه حتى 2031، ولا يستبعد إيغيراس تجديدًا آخر بعده.',NULL,'a_envoyer','2026-12-30T17:02:09',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T17:03:31',0.14,1797450600,0.58,1797688800,0.2773837);
-INSERT INTO "quota_claude" VALUES('2026-12-16T17:10:39',0.17,1797450600,0.58,1797688800,0.0412179);
-INSERT INTO "quota_claude" VALUES('2026-12-16T17:15:50',0.18,1797450600,0.58,1797688800,0.0422179);
-INSERT INTO "quota_claude" VALUES('2026-12-16T17:25:38',0.18,1797450600,0.58,1797688800,0.0412099);
 INSERT INTO "quota_claude" VALUES('2026-12-16T17:55:33',0.18,1797450600,0.58,1797688800,0.0417039);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:01:38',0.19,1797450600,0.58,1797688800,0.0494979);
 INSERT INTO "quota_claude" VALUES('2026-12-16T18:02:29',0.19,1797450600,0.58,1797688800,1.66761800000000015e-01);
@@ -69848,6 +69845,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T16:50:46',0.02,1798660800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:01:03',0.02,1798660800,0.38,1798898400,0.0213039);
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:02:09',0.02,1798660800,0.38,1798898400,1.9488519999999998e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-30T17:02:13',0.04,1798660800,0.38,1798898400,0.00108152);
+INSERT INTO "quota_claude" VALUES('2026-12-30T17:25:40',0.04,1798660800,0.38,1798898400,2.30339000000000029e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T17:25:43',0.04,1798660800,0.38,1798898400,0.0598192);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75977,4 +75976,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/ha-entendido-el-real-madr
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-real-madrid-son-excepcion-premier-league-acapara-9-10-fichajes-mas-caros-2026_348801_102.html','Diomande y el Real Madrid son la excepción: la Premier League acapara 9 de los 10 fichajes más caros de 2026','2026-12-30T16:01:29');
 INSERT INTO "vus" VALUES('https://trivela.com.br/brasil/diogenes-heroi-copinha-titular-santos-perfil/','Diógenes: De herói da Copinha a titular do Santos, goleiro vivia merecida ascensão na carreira','2026-12-30T16:10:41');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117143/bellingham-real-madrid-contract-extesion-news-2026-rumors','Bellingham’s contract extension with Real Madrid is imminent -report','2026-12-30T17:01:03');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-masterclass-del-racing-sobre-por-que-no-puede-fichar-a-endrick-f202612-v/','La masterclass del Racing sobre por qué no puede fichar a Endrick','2026-12-30T17:25:43');
 COMMIT;
