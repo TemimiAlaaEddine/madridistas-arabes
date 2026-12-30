@@ -764,7 +764,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T07','sonnet',7,101282,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','haiku',1,11816,527);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',6,81408,5217);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',7,99894,5307);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',1,11952,456);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -894,7 +894,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',19,38,262829,73668,6957,0.3906009);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',20,40,278268,76713,7047,4.05228799999999944e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',9,18,73492,180038,42576,1.1532972);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',10,20,23300,42280,1047,0.18196);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',9,36,78433,29879,4510,9.0187299999999991e-03);
@@ -25509,6 +25509,7 @@ INSERT INTO "decisions" VALUES(3656,'2026-12-30T09:01:04','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3657,'2026-12-30T09:01:04','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-no-se-opone-salida-vinicius-siempre-sea-en-julio-no-en-enero_348774_102.html','Defensa Central','Mourinho no se opone a la salida de Vinicius siempre que sea en julio y no en enero','info',2,2,3,1,0,3,'REVIEW','rumeur importante d''une source peu sûre','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3658,'2026-12-30T09:05:42','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-goles-de-diciembre-28-12-2026','Real Madrid CF (site officiel)','Los goles de diciembre',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3659,'2026-12-30T09:05:42','WEEK_MODE','https://www.footmercato.net/a4661049602879037840-la-presse-espagnole-annonce-une-grande-nouvelle-pour-bellingham-le-doute-sinstalle-chez-rayan-cherki','Foot Mercato','La presse espagnole annonce une grande nouvelle pour Bellingham, le doute s’installe chez Rayan Cherki',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3660,'2026-12-30T09:10:51','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-devrait-bientot-annoncer-la-prolongation-de-jude-bellingham-jusqu-en-2032/1753813#at_medium=RSS_feeds','L''Equipe','Le Real Madrid devrait bientôt annoncer la prolongation de Jude Bellingham jusqu''en 2032',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67137,7 +67138,6 @@ INSERT INTO "posts" VALUES(2322,'🔄 ميركاتو | ديفينسا سنترا
 
 #فينيسيوس #ريال_مدريد',NULL,'immédiat','2026-12-30T09:01:28','buffer:6b34c86fee76f8b08e640c51','2026-12-30T09:01:38');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T09:10:37',0.26,1797414000,0.56,1797688800,0.0342179);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:10:58',0.26,1797414000,0.56,1797688800,0.0656157);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:30:50',0.27,1797414000,0.56,1797688800,3.45939000000000038e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:31:18',0.27,1797414000,0.56,1797688800,7.44056999999999913e-02);
@@ -69258,6 +69258,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T09:01:30',0.06,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:01:31',0.06,1798624200,0.37,1798898400,0.0098589);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:01:35',0.06,1798624200,0.37,1798898400,0.00090724);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:05:42',0.06,1798624200,0.37,1798898400,0.0157979);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:10:51',0.06,1798624200,0.37,1798898400,0.0146279);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75334,4 +75335,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-cas
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-no-se-opone-salida-vinicius-siempre-sea-en-julio-no-en-enero_348774_102.html','Mourinho no se opone a la salida de Vinicius siempre que sea en julio y no en enero','2026-12-30T09:01:28');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/los-goles-de-diciembre-28-12-2026','Los goles de diciembre','2026-12-30T09:05:42');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4661049602879037840-la-presse-espagnole-annonce-une-grande-nouvelle-pour-bellingham-le-doute-sinstalle-chez-rayan-cherki','La presse espagnole annonce une grande nouvelle pour Bellingham, le doute s’installe chez Rayan Cherki','2026-12-30T09:05:42');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-devrait-bientot-annoncer-la-prolongation-de-jude-bellingham-jusqu-en-2032/1753813#at_medium=RSS_feeds','Le Real Madrid devrait bientôt annoncer la prolongation de Jude Bellingham jusqu''en 2032','2026-12-30T09:10:51');
 COMMIT;
