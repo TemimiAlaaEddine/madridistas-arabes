@@ -764,8 +764,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T07','sonnet',7,101282,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','haiku',1,11816,527);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',12,200826,7556);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',2,23938,1160);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',14,246523,10100);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',3,35914,1721);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -894,10 +894,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',24,48,340024,89255,7763,4.68748399999999898e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',10,20,87664,192490,44109,1.21985639999999984e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',25,50,355463,92356,8021,4.85280299999999886e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',11,22,101836,205471,46395,1.29606159999999981e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',10,20,23300,42280,1047,0.18196);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',10,40,87454,32840,5214,0.01005354);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',11,44,96470,35796,5775,0.0110158);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21623,6 +21623,13 @@ INSERT INTO "articles" VALUES(2322,'2026-12-30T09:00:00','actus','مورينيو
 INSERT INTO "articles" VALUES(2323,'2026-12-30T09:19:38','actus','غولر وميندي يخطفان الأضواء في تحدٍّ شبه مستحيل','فيديو نشره ريال مدريد للاعبيه، لكن لقطة ثنائي منهم تدعو إلى إعادة المشاهدة.','خاض لاعبو ريال مدريد تحديًا يكاد يكون مستحيلًا بالتعاون بين النادي و«بي إم دبليو»، وظهرت ردود أفعالهم في فيديو نشره الملكي.
 
 لكن أردا غولر وميندي قدّما لقطة فريدة، تقول «آس» إنها تدفع إلى الضحك مرة بعد أخرى.','','','AS','es','https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','info','["guler", "mendy"]','','','','أردا غولر وميندي يقدّمان لقطة فريدة في تحدٍّ يكاد يكون مستحيلًا','[]','{"fr": "Güler et Mendy font le spectacle lors d''un défi presque impossible", "en": "Güler and Mendy steal the show in a near-impossible challenge", "resume_fr": "Les joueurs du Real Madrid ont tenté un défi presque impossible organisé avec BMW et le club. Dans la vidéo, Arda Güler et Ferland Mendy offrent une séquence unique, à regarder en boucle pour en rire selon AS.", "resume_en": "Real Madrid players took on a near-impossible challenge with BMW and the club. In the video, Arda Güler and Ferland Mendy deliver a one-of-a-kind sequence that AS says is funny to watch again and again."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fdiarioas%2Fimagenes%2F202612%2F30%2F1798622217_still.jpg?auth=5733542a2a1037a93e3da2f64c3f5651e79f9207001cab2698c12394428995f6&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2324,'2026-12-30T09:47:19','actus','23 مليون يورو صافية ومكافأة للكرة الذهبية في عقد بيلينغهام','تفاصيل مالية جديدة عن تمديد النجم الإنجليزي حتى 2032، ومعها مكانة أكبر داخل الفريق وفي الحملات التجارية.','سيتقاضى جود بيلينغهام نحو 23 مليون يورو صافية سنويًا في عقده الجديد مع ريال مدريد حتى 2032، بحسب ما ذكرت «ديفينسا سنترال»، التي أكدت ما كشفته «آس» عن تجديده. ويتضمن الاتفاق مكافأة خاصة تتراوح بين مليونين وثلاثة ملايين يورو إذا توّج بالكرة الذهبية أو بجائزة «ذا بيست».
+
+ولا يقتصر الأمر على المال، إذ سيحظى الإنجليزي بوضع النجم داخل الفريق، وسيتصدر حملات «أديداس» بوتيرة أكبر بفضل جاذبيته التجارية.
+
+ووفق الموقع، فإن اللاعب سعيد بوجوده في النادي، فمكانه في التشكيلة الأساسية لا نقاش فيه، وراتبه سيرتفع، والملكي يبني مشروعًا قادرًا على الفوز ويدوم طويلًا. كما يشعر ابن الـ23 عامًا بأنه قائد ويريد أن يكون كذلك.
+
+وأراد النادي حسم التمديد قبل أن يقترب عقده من نهايته. وترى الإدارة أن ما يدرّه من أموال، مع مستواه الممتاز في الملعب، يبرران تمامًا راتبًا سيجعله من أعلى اللاعبين أجرًا في أوروبا.','Luis Alberto López','لويس ألبرتو لوبيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/cifras-acuerdo-renovacion-bellingham-con-madrid-hasta-2032-23-millones-netos-ano-bonus-por-balon-oro-the-best_348782_102.html','Las cifras del acuerdo para la renovación de Bellingham con el Madrid hasta 2032: 23 millones netos al año y bonus por el Balón de Oro y el The Best','info','["bellingham"]','','','','بيلينغهام سيتقاضى نحو 23 مليون يورو صافية سنويًا في عقده حتى 2032','[{"valeur": "23 م€", "libelle": "الراتب السنوي الصافي تقريبًا"}, {"valeur": "2-3 م€", "libelle": "مكافأة الكرة الذهبية أو «ذا بيست»"}, {"valeur": "2032", "libelle": "نهاية العقد الجديد"}]','{"fr": "23 millions d''euros nets par an et un bonus Ballon d''Or pour Bellingham", "en": "Bellingham''s new deal: €23m net a year plus a Ballon d''Or bonus", "resume_fr": "Selon Defensa Central, Jude Bellingham touchera environ 23 millions d''euros nets par an au Real Madrid jusqu''en 2032. Il aurait aussi un bonus de 2 à 3 millions en cas de Ballon d''Or ou de prix The Best, ainsi qu''un statut de star dans l''équipe.", "resume_en": "According to Defensa Central, Jude Bellingham will earn around €23m net a year at Real Madrid until 2032. The deal would also include a €2-3m bonus if he wins the Ballon d''Or or The Best, plus star status in the team."}','https://defensacentral.com/uploads/s1/52/33/99/7/jude-bellingham-realmadrid-partido.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25519,6 +25526,7 @@ INSERT INTO "decisions" VALUES(3663,'2026-12-30T09:20:44','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3664,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','AS','Real Madrid, Barça... y Kike Salas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3665,'2026-12-30T09:25:42','WEEK_MODE','https://as.com/futbol/internacional/drama-en-brasil-el-portero-de-santos-desaparece-en-el-mar-f202612-n/','AS','Drama en Brasil: el portero de Santos desaparece en el mar',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3666,'2026-12-30T09:40:48','WEEK_MODE','https://trivela.com.br/sem-categoria/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Trivela','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3667,'2026-12-30T09:50:49','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cifras-acuerdo-renovacion-bellingham-con-madrid-hasta-2032-23-millones-netos-ano-bonus-por-balon-oro-the-best_348782_102.html','Defensa Central','Las cifras del acuerdo para la renovación de Bellingham con el Madrid hasta 2032: 23 millones netos al año y bonus por el Balón de Oro y el The Best','info',2,2,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27963,6 +27971,7 @@ INSERT INTO "liens_x" VALUES('13101155','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b34c86fee76f8b08e640c51','https://twitter.com/ElMadridistAlaa/status/2138198810442502361','2026-12-30T09:01:38');
 INSERT INTO "liens_x" VALUES('buffer:6b34ccfcee76f8b08e661aea','https://twitter.com/ElMadridistAlaa/status/2138203694030110806','2026-12-30T09:21:02');
 INSERT INTO "liens_x" VALUES('13101796','https://x.com/ElMadridistAlaa/status/2138205977619075446','2026-12-30T09:30:06.055Z');
+INSERT INTO "liens_x" VALUES('buffer:6b34d40dea7c68aecb0f1e02','https://twitter.com/ElMadridistAlaa/status/2138211279785312642','2026-12-30T09:51:10');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29511,6 +29520,7 @@ INSERT INTO "page_facebook" VALUES(2320,'2026-12-30T08:31:01','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2321,'2026-12-30T09:01:38','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2322,'2026-12-30T09:01:41','1443899325477551_122128158813544862');
 INSERT INTO "page_facebook" VALUES(2323,'2026-12-30T09:21:02','sans : hors du terrain');
+INSERT INTO "page_facebook" VALUES(2324,'2026-12-30T09:51:12','1443899325477551_122128169841544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67157,8 +67167,16 @@ INSERT INTO "posts" VALUES(2323,'📸 خارج الملعب | آس | غولر و
 لكلٍّ ردة فعله، لكن ما خرج به غولر وميندي كان مشهدًا من نوع خاص، يدعو إلى الضحك مع كل إعادة.
 
 #أردا_غولر #ريال_مدريد',NULL,'immédiat','2026-12-30T09:20:58','buffer:6b34ccfcee76f8b08e661aea','2026-12-30T09:21:02');
+INSERT INTO "posts" VALUES(2324,'🔄 ميركاتو | ديفينسا سنترال | 23 مليون يورو صافية سنويًا لبيلينغهام
+
+العقد الجديد حتى 2032 يتضمن أيضًا مكافأة بين مليونين وثلاثة ملايين يورو إذا فاز بالكرة الذهبية أو جائزة «ذا بيست».
+
+وإلى جانب المال، سيحظى الإنجليزي بوضع النجم في الفريق، وسيتصدر حملات «أديداس» بوتيرة أكبر بفضل جاذبيته التجارية.
+
+ويرى النادي أن ما يدرّه من أموال، مع مستواه الممتاز، يبرران تمامًا راتبًا سيجعله من أعلى اللاعبين أجرًا في أوروبا.
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-30T09:51:04','buffer:6b34d40dea7c68aecb0f1e02','2026-12-30T09:51:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T09:50:37',0.0,1797432600,0.56,1797688800,0.0348379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:10:37',0.0,1797432600,0.56,1797688800,0.0401379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:20:41',0.01,1797432600,0.56,1797688800,0.0358099);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:21:03',0.01,1797432600,0.56,1797688800,0.0676877);
@@ -69280,6 +69298,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:58',0.06,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:25:42',0.07,1798624200,0.37,1798898400,0.0142899);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:25:48',0.07,1798624200,0.37,1798898400,0.00103481);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:40:48',0.07,1798624200,0.37,1798898400,0.0151899);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:50:49',0.0,1798642200,0.37,1798898400,1.65319000000000021e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:51:04',0.0,1798642200,0.37,1798898400,0.0762052);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:51:08',0.0,1798642200,0.37,1798898400,0.00096226);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75363,4 +75384,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/real-madrid-barca-y-kike
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','2026-12-30T09:20:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/drama-en-brasil-el-portero-de-santos-desaparece-en-el-mar-f202612-n/','Drama en Brasil: el portero de Santos desaparece en el mar','2026-12-30T09:25:42');
 INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027','2026-12-30T09:40:48');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/cifras-acuerdo-renovacion-bellingham-con-madrid-hasta-2032-23-millones-netos-ano-bonus-por-balon-oro-the-best_348782_102.html','Las cifras del acuerdo para la renovación de Bellingham con el Madrid hasta 2032: 23 millones netos al año y bonus por el Balón de Oro y el The Best','2026-12-30T09:51:04');
 COMMIT;
