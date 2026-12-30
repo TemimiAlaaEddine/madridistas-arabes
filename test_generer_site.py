@@ -1015,6 +1015,36 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len(cartes_t()) == 1 and len(tirages()) == 1  # une fois par tirage
     finally:
         _cartes.image_tirage = lambda *a, **k: None
+    # alerte (29 déc.) : la ligne 1 seule, puis le tweet entier, à part, avec la même image ; détails repris s'ils échouent
+    _ligne = "🚨 عاجل | ماتيو موريتو | بيتارش إلى راسينغ دون خيار شراء"
+    _alerte = _ligne + "\n\nالناديان توصلا إلى اتفاق كامل.\n\n#بيتارش #ريال_مدريد"
+    assert t.alerte_courte(_ligne + "\n\n#بيتارش") is None and t.alerte_courte("📰 خبر | آس | خبر\n\nنص") is None
+    _maint, _con_u, _env, _panne = t.maintenant().isoformat(timespec="seconds"), sqlite3.connect(":memory:"), [], [True]
+    _con_u.row_factory = sqlite3.Row
+    _con_u.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, titre TEXT, titre_original TEXT, chapeau TEXT, lien TEXT, sujet TEXT, image TEXT, galerie TEXT)")
+    _con_u.execute("INSERT INTO articles VALUES (7, 'T', 'Pitarch', '', 'https://as.com/p', '', 'https://as.com/p.jpg', '')")
+    t.connexion_posts(_con_u)
+    assert t.alerte_courte(_alerte) == _ligne
+    _con_u.execute("INSERT INTO posts VALUES (7, ?, NULL, 'immédiat', ?, 'buffer:1', ?)", (_alerte, _maint, _maint))
+    _vrais_u = t.typefully_api, t.medias_thread
+    def _faux_typefully(chemin, corps):
+        if _panne:
+            raise ValueError(_panne.pop() and "refus")
+        _env.append((corps["platforms"]["x"]["posts"], corps["publish_at"]))
+        return {"id": 2}
+    try:
+        t.typefully_api, t.medias_thread = _faux_typefully, t.images_thread
+        _il_y_a = lambda mn: _con_u.execute("UPDATE posts SET envoye = ?", ((t.maintenant() - t.timedelta(minutes=mn)).isoformat(timespec="seconds"),))
+        _il_y_a(19)
+        t.details_urgents(_con_u)
+        assert _panne and not _env, "sortiraient plus de 20 min après l'alerte : abandonnés"
+        _il_y_a(17)
+        for _ in range(3):  # échec, reprise, puis plus rien
+            t.details_urgents(_con_u)
+    finally:
+        t.typefully_api, t.medias_thread = _vrais_u
+    assert [p for p, _ in _env] == [[{"text": _alerte, "media_ids": ["https://as.com/p.jpg"]}]], _env
+    assert t.timedelta(seconds=110) < t.datetime.fromisoformat(_env[0][1]) - t.datetime.now(t.timezone.utc) <= t.DELAI_DETAILS
     # tableau jusqu'à la finale : 3e post, Ligue des champions seulement (pas pour ce tirage de la Coupe du Roi)
     tableau_t = Path(tmp) / "tableau-x.png"
     tableau_t.write_bytes(b"png")

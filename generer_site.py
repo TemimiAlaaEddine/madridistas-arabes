@@ -368,7 +368,7 @@ Pour une info, ajoute "bascule" : true si elle fait bouger un dossier majeur du 
 Pour une info, ajoute "leger" : true si son sujet est la vie hors du terrain d'un joueur ou d'un membre du staff actuel du Real Madrid (couple, famille, amis, vacances, voyage, sortie, photo de paparazzi, mode, voiture, publicité, réseaux sociaux) ou une scène drôle ou touchante autour de l'équipe, même si c'est un proche ou un magazine qui la publie. False si l'article parle surtout de jeu, de contrat, de blessure ou d'une polémique sportive (ex. un joueur contesté qui part « huyendo de la polémica »), ou d'une affaire de justice.
 
 Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true, "tirage": false, "bascule": false, "leger": false, "etape": 4, "journaliste": null, "domaine": false}}]""".replace("DEFINITION_DOUBLON", DOUBLON).replace(
-    "LISTE_STADES", ", ".join(f"{i} {nom} ({sens})" for i, (nom, (_, sens)) in enumerate(STADES.items()))).replace(
+    "LISTE_STADES", ", ".join(f"{i} {nom} ({sens})" for i, (nom, sens) in enumerate(STADES.items()))).replace(
     "LISTE_JOURNALISTES", "\n".join([f"- {nom} : {domaine}" for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom, domaine in noms.items()]
                                     + [f"- {nom} : aucun domaine" for nom in CONFIG.get("journalistes", {}).get("peu_fiables", [])]))
 

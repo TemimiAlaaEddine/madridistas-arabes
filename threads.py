@@ -24,7 +24,7 @@ from difflib import SequenceMatcher
 import calendrier
 import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, DOUBLON, STADES, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -57,7 +57,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 - « 🗞️ مقال مترجم | [auteur] - [média] | » : tout autre article de « Type : opinion », quel que soit son sujet (jeu, mercato, stade, finances), et seulement ceux-là. Section debats : une vraie question en accroche, et le tweet finit, seul sur sa ligne avant les hashtags, par « ما رأيكم؟ 👇 ».
 - « 📸 خارج الملعب | [média] | » : seulement un article de « Type : info légère » (vie d'un joueur ou du staff hors du terrain). Deux ou trois phrases : la scène, le détail qui fait sourire ou rêver, puis stop. Le ton est léger parce que la scène l'est : montre le prestige du joueur par ce qu'il fait, sans adjectif ni commentaire. Une rumeur est dite telle dès l'accroche.
 - « ✅ رسميًا | ريال مدريد | » : décision du club lue sur son site officiel (prolongation, transfert, nomination, organisation) ; jamais pour un compte rendu.
-- « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section. Seulement si le texte annonce un transfert ou une prolongation en cours (pas une analyse, un bilan ni une opération déjà conclue), ajoute juste après le détail, seul sur sa ligne, son stade d'après le texte : LISTE_STADES.
+- « 🔄 ميركاتو | » : section mercato, et toute information de transfert ou de prolongation quelle que soit la section.
 - « 📄 بيان رسمي | ريال مدريد | » : communiqué lu sur le site officiel du club où il prend la parole sans rien décider (félicitations, condoléances, santé d'un dirigeant, réaction, mise au point).
 - Décision ou communiqué du club lu dans un média : l'étiquette de son sujet, et ce média en source.
 - « 📝 القائمة | » : tout article sur la liste des convoqués pour un match (forme en 5).
@@ -91,7 +91,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 
 8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte.
 
-9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("LISTE_STADES", ", ".join(f"« {mention} » {nom} ({sens})" for nom, (mention, sens) in STADES.items())).replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NATIONALITE", NATIONALITE)
+9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NATIONALITE", NATIONALITE)
 
 PROMPT = """Tu prépares des tweets X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
 
@@ -1418,6 +1418,8 @@ def vers_typefully(con, dossier):
 
             import notes
             tableau = None if motifs else notes.image(con, t["article_id"], dossier)  # notes des joueurs seulement
+            if quand == "now" and not motifs:  # posts.tweet reste entier : details_urgents, anti-doublon et audit le relisent
+                textes[0] = alerte_courte(tweet) or textes[0]
 
             def par_typefully():
                 # liste et onze : avec leur carte maison (sans carte : texte seul, celle du onze suit, carte_onze) ; tirage : texte seul, sa carte suit (carte_tirage)
@@ -1463,6 +1465,7 @@ def vers_typefully(con, dossier):
             con.execute("INSERT INTO heures_opinions VALUES (?)", (sortie.isoformat(timespec="seconds"),))
         con.commit()
         n += 1
+    details_urgents(con)
     carte_onze(con, dossier)
     if plafond:
         print(f"  ! Typefully : plafond de {CONFIG.get('max_publications_heure', 8)} publications immédiates par heure atteint,"
@@ -1470,6 +1473,43 @@ def vers_typefully(con, dossier):
     if n or echec:  # panne seulement si rien n'est passé : un tweet refusé seul ne l'est pas
         noter(con, "Typefully", None if n else echec)
     return n
+
+
+def alerte_courte(tweet):
+    """Ligne 1 d'un « 🚨 عاجل » qui a des détails, sinon None. L'alerte part en deux tweets autonomes (choix du 29 déc.) : cette ligne,
+    puis le tweet entier (details_urgents). Pas de fil : X refuse les réponses par l'API."""
+    ligne, _, reste = tweet.strip().partition("\n")
+    if not ligne.startswith("🚨") or not any(l.strip() and not LIGNE_TAGS.fullmatch(l.strip()) for l in reste.split("\n")):
+        return None
+    return ligne.strip()
+
+
+DELAI_DETAILS = timedelta(minutes=2)  # entre l'alerte et ses détails (choix du 29 déc.)
+ABANDON_DETAILS = timedelta(minutes=20)  # jamais publiés plus tard que ça après l'alerte
+
+
+def details_urgents(con):
+    """2e tweet d'une alerte partie seule en ligne 1 : le tweet entier, avec les mêmes images, programmé dans
+    Typefully (les passages sont trop espacés pour ce délai), une fois (table visuels_tirage), repris en cas d'échec jusqu'à ABANDON_DETAILS."""
+    con.execute("CREATE TABLE IF NOT EXISTS visuels_tirage (tweet_id TEXT PRIMARY KEY, typefully TEXT, envoye TEXT)")
+    depuis = (maintenant() - ABANDON_DETAILS + DELAI_DETAILS).isoformat(timespec="seconds")
+    for r in con.execute("SELECT p.article_id, p.tweet, a.* FROM posts p JOIN articles a ON a.id = p.article_id"
+                         " WHERE p.statut = 'immédiat' AND p.envoye >= ? AND p.tweet LIKE '🚨%'"
+                         " AND 'details-' || p.article_id NOT IN (SELECT tweet_id FROM visuels_tirage) ORDER BY p.envoye",
+                         (depuis,)).fetchall():
+        if not alerte_courte(r["tweet"]):
+            continue
+        try:
+            medias = [] if est_tirage(r, r["tweet"]) else medias_thread(r)  # tirage : texte seul, comme son alerte, sa carte suit
+            ident = str(typefully_api("drafts", {
+                "draft_title": f"🚨 {r['titre']}"[:500], "publish_at": (datetime.now(timezone.utc) + DELAI_DETAILS).isoformat(timespec="seconds"),
+                "platforms": {"x": {"enabled": True, "posts": [{"text": r["tweet"], **({"media_ids": medias} if medias else {})}]}}})["id"])
+        except (OSError, KeyError, ValueError) as err:
+            print(f"  ! détails de l'alerte {r['article_id']} non envoyés ({err}) {detail(err)}, repris au prochain passage")
+            noter(con, "Détails d'une alerte 🚨", f"{err} {detail(err)}")
+            continue
+        con.execute("INSERT INTO visuels_tirage VALUES (?, ?, ?)", (f"details-{r['article_id']}", ident, maintenant().isoformat(timespec="seconds")))
+        noter(con, "Détails d'une alerte 🚨")
 
 
 def carte_onze(con, dossier):
@@ -1746,7 +1786,15 @@ def retirer(con, article_id):
     else:
         lignes.append("Facebook : aucun post connu pour cet article (publié avant l'enregistrement des numéros, ou jamais publié)")
     connexion_posts(con)
+    suite = con.execute("SELECT typefully FROM visuels_tirage WHERE tweet_id = ?", (f"details-{article_id}",)).fetchone() if con.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'visuels_tirage'").fetchone() else None
     th = con.execute("SELECT typefully FROM posts WHERE article_id = ?", (article_id,)).fetchone()
+    return lignes + adresse_x(con, th) + (adresse_x(con, suite) if suite else [])
+
+
+def adresse_x(con, th):
+    """Ligne à afficher pour un tweet à supprimer à la main ; th : (identifiant,) ou None."""
+    lignes = []
     if th and th[0] and th[0].startswith("buffer:"):  # publié par Buffer : adresse notée à la publication
         url = con.execute("SELECT url FROM liens_x WHERE typefully = ?", (th[0],)).fetchone() if con.execute(
             "SELECT 1 FROM sqlite_master WHERE name = 'liens_x'").fetchone() else None

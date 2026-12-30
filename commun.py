@@ -314,13 +314,13 @@ NIVEAU_1 = [nom for nom, niveau in JOURNALISTES.items() if niveau == 1]
 DOUBLON = ("Un doublon redonne le même fait ou les mêmes propos. Sur un transfert ou un contrat, qui l'annonce fait partie de la nouvelle : "
            f"l'annonce d'un journaliste de niveau 1 ({', '.join(NIVEAU_1)}) n'est un doublon que de sa propre annonce, au même stade "
            "du dossier, quel que soit le média qui la reprend.")
-# seule définition des stades d'un transfert ou d'un contrat, du moins au plus solide : {stade: (mention du tweet, définition)}, pour le tri
-# (generer_site) et la rédaction (threads.REGLES). 28 déc. : « accord ou opération avancée » mettait « 🟢 اتفاق » sur des dossiers non conclus
+# seule définition des stades d'un transfert ou d'un contrat, du moins au plus solide : {stade: définition}, pour le tri
+# (generer_site) ; plus affiché dans les tweets (29 déc. : du bruit). 28 déc. : « accord ou opération avancée » mettait « 🟢 اتفاق » sur des dossiers non conclus
 STADES = {
-    "pronostic": ("🔴 شائعة", "quelqu'un prédit ou parie, sans rien révéler"),
-    "intérêt": ("⚪ اهتمام", "un club suit un joueur, se renseigne ou prend un simple contact, un joueur connaît cet intérêt"),
-    "négociation": ("🟡 مفاوضات", "offre faite, discussions engagées sur un transfert ou un contrat, même tout près d'aboutir"),
-    "accord": ("🟢 اتفاق", "accord déjà trouvé entre les parties, décision prise"),
+    "pronostic": "quelqu'un prédit ou parie, sans rien révéler",
+    "intérêt": "un club suit un joueur, se renseigne ou prend un simple contact, un joueur connaît cet intérêt",
+    "négociation": "offre faite, discussions engagées sur un transfert ou un contrat, même tout près d'aboutir",
+    "accord": "accord déjà trouvé entre les parties, décision prise",
 }
 # shortcut: reconnus au nom de famille (« Di Marzio, periodista… ») ; un homonyme passe aussi, le tri le juge
 CITE_JOURNALISTE = re.compile("|".join(re.escape(nom.split(" ", 1)[1]) for nom in JOURNALISTES) or r"(?!)")

@@ -202,8 +202,9 @@ s.noter(_con, [_b("relais", bascule=False, **_r("José Félix Díaz", "accord"))
 assert [s.jugement(_con, x)[0] for x in ("relais", "relais sans nom", "relais intérêt", "relais prix", "relais konur", "sans canal")] == [True, True, False, False, False, False]
 _p = lambda nom: g.construire_prompt([{"source": "Fabrizio Romano", "auteur": "", "titre": "T", "texte": "x", "type": "info", "_tri": _r(nom, "accord")}])
 assert "Journaliste : José Félix Díaz\n" in _p("José Félix Díaz") and "Journaliste :" not in _p(None)
-# 28 déc. : une seule définition des stades, dans le tri et dans la rédaction
-assert "LISTE_STADES" not in g.PROMPT_TRI + g.CONSIGNE and all(sens in g.PROMPT_TRI and f"« {mention} » {nom} ({sens})" in g.CONSIGNE for nom, (mention, sens) in commun.STADES.items())
+# 28 déc. : une seule définition des stades, dans le tri ; plus dans les tweets (29 déc. : du bruit)
+assert "LISTE_STADES" not in g.PROMPT_TRI + g.CONSIGNE and all(f"{i} {nom} ({sens})" in g.PROMPT_TRI for i, (nom, sens) in enumerate(commun.STADES.items()))
+assert not any(x in g.CONSIGNE for x in ("🟢", "🟡", "⚪", "🔴"))
 assert "- Matteo Moretto : clubs espagnols" in g.PROMPT_TRI.format() and "LISTE_JOURNALISTES" not in g.PROMPT_TRI
 _p = g.construire_prompt([{"source": "Marca - Radio", "auteur": "", "titre": "T", "texte": "x", "type": "info", "_tri": _j("Matteo Moretto", "intérêt")}])
 assert "Journaliste : Matteo Moretto\n" in _p
