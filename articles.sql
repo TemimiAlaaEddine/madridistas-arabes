@@ -764,7 +764,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T07','sonnet',7,101282,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','haiku',1,11816,527);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',11,182222,7457);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',12,200826,7556);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',2,23938,1160);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -894,7 +894,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',23,46,324585,86092,7664,4.5355849999999992e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',24,48,340024,89255,7763,4.68748399999999898e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',10,20,87664,192490,44109,1.21985639999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',10,20,23300,42280,1047,0.18196);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',10,40,87454,32840,5214,0.01005354);
@@ -25518,6 +25518,7 @@ INSERT INTO "decisions" VALUES(3662,'2026-12-30T09:16:00','WEEK_MODE','https://s
 INSERT INTO "decisions" VALUES(3663,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','AS','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3664,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','AS','Real Madrid, Barça... y Kike Salas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3665,'2026-12-30T09:25:42','WEEK_MODE','https://as.com/futbol/internacional/drama-en-brasil-el-portero-de-santos-desaparece-en-el-mar-f202612-n/','AS','Drama en Brasil: el portero de Santos desaparece en el mar',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3666,'2026-12-30T09:40:48','WEEK_MODE','https://trivela.com.br/sem-categoria/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Trivela','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67157,10 +67158,6 @@ INSERT INTO "posts" VALUES(2323,'📸 خارج الملعب | آس | غولر و
 
 #أردا_غولر #ريال_مدريد',NULL,'immédiat','2026-12-30T09:20:58','buffer:6b34ccfcee76f8b08e661aea','2026-12-30T09:21:02');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T09:30:50',0.27,1797414000,0.56,1797688800,3.45939000000000038e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T09:31:18',0.27,1797414000,0.56,1797688800,7.44056999999999913e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T09:35:35',0.27,1797414000,0.56,1797688800,0.0347919);
-INSERT INTO "quota_claude" VALUES('2026-12-16T09:35:41',0.28,1797414000,0.56,1797688800,0.0372677);
 INSERT INTO "quota_claude" VALUES('2026-12-16T09:50:37',0.0,1797432600,0.56,1797688800,0.0348379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:10:37',0.0,1797432600,0.56,1797688800,0.0401379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T10:20:41',0.01,1797432600,0.56,1797688800,0.0358099);
@@ -69282,6 +69279,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:44',0.06,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:58',0.06,1798624200,0.37,1798898400,0.0665592);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:25:42',0.07,1798624200,0.37,1798898400,0.0142899);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:25:48',0.07,1798624200,0.37,1798898400,0.00103481);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:40:48',0.07,1798624200,0.37,1798898400,0.0151899);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75364,4 +75362,5 @@ INSERT INTO "vus" VALUES('https://spotmedia.ro/stiri/sport/jude-bellingham-semne
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','Real Madrid, Barça... y Kike Salas','2026-12-30T09:20:44');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','2026-12-30T09:20:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/drama-en-brasil-el-portero-de-santos-desaparece-en-el-mar-f202612-n/','Drama en Brasil: el portero de Santos desaparece en el mar','2026-12-30T09:25:42');
+INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/real-madrid-desafio-mourinho-elenco-estrelas-2027/','Real Madrid: O desafio de Mourinho com o elenco de estrelas em 2027','2026-12-30T09:40:48');
 COMMIT;
