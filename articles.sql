@@ -768,7 +768,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',14,246523,10100);
 INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',3,35914,1721);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
-INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',4,79273,10513);
+INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',5,98298,10550);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',3,35807,1011);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -898,7 +898,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',31,62,448097,112529,9235,0.5873997);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',32,64,463536,116113,9272,0.6036536);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',14,28,144352,251065,60800,1.62675119999999973e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',16,64,141281,50554,7598,1.53290099999999988e-02);
@@ -25567,6 +25567,7 @@ INSERT INTO "decisions" VALUES(3671,'2026-12-30T10:35:37','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(3672,'2026-12-30T10:40:48','WEEK_MODE','https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','AS','Robbie Keane: “Bellingham ya es una superestrella”','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3673,'2026-12-30T11:01:07','WEEK_MODE','https://defensacentral.com/baloncesto/madrid-solo-gano-liga-acb-en-cinco-temporadas-anteriores-en-empezo-con-14-victorias-consecutivas_348783_102.html','Defensa Central','El Madrid solo ganó la Liga ACB en una de las cinco temporadas anteriores en las que empezó con 14 victorias consecutivas',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3674,'2026-12-30T11:10:47','WEEK_MODE','https://trivela.com.br/espanha/vinicius-junior-2026-protagonista-real-madrid-saida-possivel-2027/','Trivela','Vinicius Júnior em 2026: de protagonista do Real Madrid a uma saída possível em 2027?','opinion',2,1,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de vinicius','22122',0,0,NULL);
+INSERT INTO "decisions" VALUES(3675,'2026-12-30T11:16:04','WEEK_MODE','https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','Public','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67322,7 +67323,6 @@ INSERT INTO "posts" VALUES(2329,'🗞️ مقال مترجم | إل إسباني
 
 ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-30T11:02:07',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T11:15:51',0.05,1797432600,0.56,1797688800,3.57119000000000047e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:20:51',0.05,1797432600,0.56,1797688800,0.0399739);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:25:31',0.06,1797432600,0.56,1797688800,0.0373559);
 INSERT INTO "quota_claude" VALUES('2026-12-16T11:35:49',0.06,1797432600,0.56,1797688800,0.0369499);
@@ -69452,6 +69452,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T11:02:18',0.02,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:02:21',0.02,1798642200,0.37,1798898400,0.00081021);
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:10:45',0.02,1798642200,0.37,1798898400,1.77979000000000019e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:10:47',0.02,1798642200,0.37,1798898400,0.0338838);
+INSERT INTO "quota_claude" VALUES('2026-12-30T11:16:04',0.02,1798642200,0.37,1798898400,1.62538999999999982e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75544,4 +75545,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','Robbie Keane: “Bellingham ya es una superestrella”','2026-12-30T10:41:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-solo-gano-liga-acb-en-cinco-temporadas-anteriores-en-empezo-con-14-victorias-consecutivas_348783_102.html','El Madrid solo ganó la Liga ACB en una de las cinco temporadas anteriores en las que empezó con 14 victorias consecutivas','2026-12-30T11:01:07');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-2026-protagonista-real-madrid-saida-possivel-2027/','Vinicius Júnior em 2026: de protagonista do Real Madrid a uma saída possível em 2027?','2026-12-30T11:10:47');
+INSERT INTO "vus" VALUES('https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes','2026-12-30T11:16:04');
 COMMIT;
