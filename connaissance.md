@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est contrôlé ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 254
+Dernier fait relu : 256
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, sont contrôlés et rangés ici chaque nuit par `faits.py`, qui met ce numéro à jour.)
 
 ## Effectif et staff
