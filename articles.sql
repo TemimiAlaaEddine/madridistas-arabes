@@ -770,6 +770,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
+INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',2,47262,3226);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -898,8 +899,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',33,66,478975,119719,9546,0.6223655);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',15,30,158524,265011,63032,1.70627639999999969e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',34,68,494414,123332,9753,0.6404354);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',16,32,172696,279045,66051,1.7940235999999996e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',17,68,150263,53476,7825,0.01611713);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
@@ -21670,6 +21671,13 @@ INSERT INTO "articles" VALUES(2330,'2026-12-30T11:29:41','actus','بيتارش �
 وتمنح هذه الصيغة المدير الرياضي تشيما أراغون هامشًا أكبر في الميركاتو، إذ يبقى لديه مكانان شاغران في قائمة الفريق الأول، وقد يصبحان ثلاثة إذا شُطب قيد المصاب مانتيا. ويبحث النادي على الأقل عن ظهير أيمن ومهاجم.
 
 وسبق لراسينغ أن لجأ إلى الحل ذاته الموسم الماضي مع مانيكس لوثانو، الذي حمل الرقم 27 أيضًا.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','Thiago Pitarch tendrá ficha del filial','info','["pitarch"]','','','','بيتارش يلعب مع الفريق الأول لراسينغ بقيد الفريق الرديف وبالرقم 27','[]','{"fr": "Pitarch jouera avec l''équipe première du Racing, mais avec une licence de la réserve", "en": "Pitarch to play for Racing''s first team on a reserve-team registration", "resume_fr": "Prêté par le Real Madrid au Racing Santander, Thiago Pitarch portera le numéro 27 et sera inscrit avec la réserve, le Rayo Cantabria, tout en jouant avec l''équipe première. Cette formule laisse au Racing plus de marge pour recruter.", "resume_en": "On loan from Real Madrid to Racing Santander, Thiago Pitarch will wear number 27 and be registered with the reserve side, Rayo Cantabria, while playing for the first team. The move gives Racing more room to sign players."}','https://img.asmedia.epimg.net/resizer/v2/4Z5MLMMFPRDX5B3VC5PTEGGHAI.jpg?auth=c8ce150d758e1a389c346779c2ad81d6bf7382a1a0ff845cac18ce594c027355&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2331,'2026-12-30T12:00:00','actus','ماك أليستر لا يغلق باب الرحيل وريال مدريد يترقب','لاعب وسط ليفربول لم يجدد عقده بعد، وكلامه الأخير يفتح الاحتمالات. والملكي يتابع الملف عن قرب.','ترك الأرجنتيني أليكسيس ماك أليستر باب الخروج من ليفربول مفتوحًا إذا لم يجدد النادي عقده، في تصريحات لبرنامج «كومو تي فا»، نقلتها «ديفينسا سنترال». وقال إن التجديد سيكون «أمرًا جميلًا جدًا»، وإلا فسيشكر النادي ويواصل «المنافسة والفوز».
+
+يمتد عقد اللاعب حتى 2028، ولم يوقّع أي تمديد حتى الآن. وبحسب الموقع، يتابع ريال مدريد وضعه باهتمام، ويرى فيه خيارًا لوسط الملعب بفضل خبرته وقدرته على تقديم مردود فوري.
+
+ولا يزال الملكي يبحث عن لاعب وسط، فبرناردو سيلفا بلغ 32 عامًا، وتحوّل فالفيردي إلى مركز الظهير. وتبلغ القيمة السوقية لماك أليستر 70 مليون يورو، ويأمل النادي في ضمه بأقل من ذلك مستفيدًا من وضعه التعاقدي.
+
+وخاض ابن الـ28 عامًا 25 مباراة هذا الموسم، سجل فيها 6 أهداف وصنع هدفين.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','info','["bernardo", "valverde", "tchouameni", "mourinho"]','','','','ماك أليستر يترك باب الرحيل عن ليفربول مفتوحًا وريال مدريد يتابع وضعه','[]','{"fr": "Mac Allister n''exclut pas de quitter Liverpool, le Real Madrid reste attentif", "en": "Mac Allister leaves the door open to a Liverpool exit as Real Madrid watch", "source": "Cómo Te Va", "resume_fr": "Alexis Mac Allister, sous contrat avec Liverpool jusqu''en 2028 et pas encore prolongé, n''exclut pas un départ si le club ne le renouvelle pas. Selon Defensa Central, le Real Madrid suit sa situation pour renforcer son milieu.", "resume_en": "Alexis Mac Allister, under contract with Liverpool until 2028 and yet to renew, has not ruled out leaving if the club does not extend him. According to Defensa Central, Real Madrid are watching him as a midfield option."}','https://defensacentral.com/uploads/s1/52/34/13/5/mac-allister-real-madrid.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25576,6 +25584,7 @@ INSERT INTO "decisions" VALUES(3673,'2026-12-30T11:01:07','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3674,'2026-12-30T11:10:47','WEEK_MODE','https://trivela.com.br/espanha/vinicius-junior-2026-protagonista-real-madrid-saida-possivel-2027/','Trivela','Vinicius Júnior em 2026: de protagonista do Real Madrid a uma saída possível em 2027?','opinion',2,1,2,0,1,3,'PUBLISH','opinion notée 9/10','garde',9,'apport de vinicius','22122',0,0,NULL);
 INSERT INTO "decisions" VALUES(3675,'2026-12-30T11:16:04','WEEK_MODE','https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','Public','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3676,'2026-12-30T11:30:46','WEEK_MODE','https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','AS','Thiago Pitarch tendrá ficha del filial','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3677,'2026-12-30T12:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Defensa Central','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29580,6 +29589,7 @@ INSERT INTO "page_facebook" VALUES(2324,'2026-12-30T09:51:12','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2325,'2026-12-30T10:36:12','1443899325477551_122128184145544862');
 INSERT INTO "page_facebook" VALUES(2326,'2026-12-30T10:41:07','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2330,'2026-12-30T11:31:03','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2331,'2026-12-30T12:01:22','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -67342,10 +67352,16 @@ INSERT INTO "posts" VALUES(2330,'📰 خبر | آس | بيتارش في فريق
 بهذه الصيغة يحتفظ راسينغ بمكانين شاغرين في قائمته، وقد يصبحان ثلاثة إذا شُطب قيد المصاب مانتيا، بينما يبحث على الأقل عن ظهير أيمن ومهاجم.
 
 #بيتارش #ريال_مدريد',NULL,'regroupé','2026-12-30T11:31:03','regroupé','2026-12-30T11:31:03');
+INSERT INTO "posts" VALUES(2331,'🔄 ميركاتو | كومو تي فا الأرجنتيني | ماك أليستر لا يغلق باب الرحيل عن ليفربول
+
+عقده ينتهي في 2028 ولم يجدده بعد، وريال مدريد يتابع وضعه باهتمام بحسب ديفينسا سنترال.
+
+قال الأرجنتيني: «إذا قرر ليفربول التجديد لي فسيكون أمرًا جميلًا جدًا، وإذا رأوا أنه لا داعي لذلك فسأشكرهم على الوقت الذي قضيناه معًا، وسأسعى إلى مواصلة المنافسة والفوز».
+
+ويرى الملكي فيه خيارًا لوسط الملعب، وتبلغ قيمته السوقية 70 مليون يورو، مع أمل في ضمه بمبلغ أقل.
+
+#ماك_أليستر #ريال_مدريد',NULL,'regroupé','2026-12-30T12:01:21','regroupé','2026-12-30T12:01:22');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T11:50:39',0.06,1797432600,0.56,1797688800,3.63979000000000038e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T11:55:59',0.06,1797432600,0.56,1797688800,0.0738577);
-INSERT INTO "quota_claude" VALUES('2026-12-16T12:01:17',0.07,1797432600,0.56,1797688800,4.02279000000000039e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:05:31',0.07,1797432600,0.56,1797688800,0.0366299);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:05:34',0.07,1797432600,0.56,1797688800,0.0369277);
 INSERT INTO "quota_claude" VALUES('2026-12-16T12:30:50',0.08,1797432600,0.56,1797688800,0.0382379);
@@ -69473,6 +69489,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T11:16:04',0.02,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:30:46',0.02,1798642200,0.37,1798898400,0.0187119);
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:31:03',0.02,1798642200,0.37,1798898400,0.0795252);
 INSERT INTO "quota_claude" VALUES('2026-12-30T11:45:55',0.03,1798642200,0.37,1798898400,0.00078812);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:01:01',0.03,1798642200,0.37,1798898400,0.0180699);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:01:21',0.03,1798642200,0.37,1798898400,0.0877472);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75568,4 +75586,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/madrid-solo-gano
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/vinicius-junior-2026-protagonista-real-madrid-saida-possivel-2027/','Vinicius Júnior em 2026: de protagonista do Real Madrid a uma saída possível em 2027?','2026-12-30T11:10:47');
 INSERT INTO "vus" VALUES('https://www.public.fr/de-la-matiere-a-conneries-les-inconnus-de-retour-apres-30-ans-face-aux-critiques-virulentes-pascal-legitimus-sort-les-griffes','"De la matière à conneries" : Les Inconnus de retour après 30 ans, face aux critiques virulentes, Pascal Légitimus sort les griffes','2026-12-30T11:16:04');
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','Thiago Pitarch tendrá ficha del filial','2026-12-30T11:31:03');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','2026-12-30T12:01:21');
 COMMIT;
