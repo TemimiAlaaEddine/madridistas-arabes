@@ -776,7 +776,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',10,208946,8814);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','sonnet',5,86601,10595);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','haiku',2,24115,916);
 INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',6,115167,3000);
-INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',3,57837,4306);
+INSERT INTO "appels_claude" VALUES('2026-12-30T16','sonnet',4,77695,4392);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -905,7 +905,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',53,106,787755,200042,15219,1.0313454999999998e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',54,108,803194,204459,15305,1.05142139999999972e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',23,46,244872,413858,90092,2.58093119999999887e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',16,32,33518,79547,1962,3.41223799999999966e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',20,80,175850,63838,9449,0.0192586);
@@ -25678,6 +25678,7 @@ INSERT INTO "decisions" VALUES(3705,'2026-12-30T16:01:12','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3706,'2026-12-30T16:01:12','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/cambio-posicion-valverde-con-mourinho-coincide-con-caida-54-en-su-porcentaje-disparos-puerta_348803_102.html','Defensa Central','El cambio de posición de Valverde con Mourinho coincide con una caída del 54% en su porcentaje de disparos a puerta','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'discipline de valverde','11211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3707,'2026-12-30T16:01:12','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-ha-dado-rudiger-mismos-minutos-huijsen-en-va-champions_348802_102.html','Defensa Central','Mourinho le ha dado a Rudiger los mismos minutos que a Huijsen en lo que va de Champions','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'succession de rüdiger','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3708,'2026-12-30T16:01:12','WEEK_MODE','https://defensacentral.com/baloncesto/agujero-defensivo-real-madrid-es-problema-en-euroliga-seis-equipos-han-hecho-mas-100-puntos_348798_102.html','Defensa Central','El agujero defensivo del Real Madrid es un problema en la Euroliga: seis equipos le han hecho más de 100 puntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3709,'2026-12-30T16:10:41','WEEK_MODE','https://trivela.com.br/brasil/diogenes-heroi-copinha-titular-santos-perfil/','Trivela','Diógenes: De herói da Copinha a titular do Santos, goleiro vivia merecida ascensão na carreira',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -67597,8 +67598,6 @@ INSERT INTO "posts" VALUES(2340,'🔄 ميركاتو | ديفينسا سنترا
 
 #ديوماندي #ريال_مدريد',NULL,'regroupé','2026-12-30T16:01:29','regroupé','2026-12-30T16:01:30');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T16:05:43',0.09,1797450600,0.58,1797688800,4.00959000000000037e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-16T16:05:53',0.1,1797450600,0.58,1797688800,0.0428737);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:36:05',0.1,1797450600,0.58,1797688800,0.0800477);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:45:44',0.11,1797450600,0.58,1797688800,0.0397379);
 INSERT INTO "quota_claude" VALUES('2026-12-16T16:50:48',0.11,1797450600,0.58,1797688800,0.0408899);
@@ -69727,6 +69726,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T15:50:43',0.01,1798660800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T16:01:07',0.01,1798660800,0.38,1798898400,0.0310939);
 INSERT INTO "quota_claude" VALUES('2026-12-30T16:01:12',0.01,1798660800,0.38,1798898400,0.0298608);
 INSERT INTO "quota_claude" VALUES('2026-12-30T16:01:29',0.02,1798660800,0.38,1798898400,8.72411999999999909e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-30T16:10:41',0.02,1798660800,0.38,1798898400,0.0200759);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75854,4 +75854,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourin
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/agujero-defensivo-real-madrid-es-problema-en-euroliga-seis-equipos-han-hecho-mas-100-puntos_348798_102.html','El agujero defensivo del Real Madrid es un problema en la Euroliga: seis equipos le han hecho más de 100 puntos','2026-12-30T16:01:12');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/ha-entendido-el-real-madrid-mejor-que-muchos-tremenda-reflexion-de-pitarch-sobre-su-falta-de-minutos-f202612-v/','Ha entendido el Real Madrid mejor que muchos: tremenda reflexión de Pitarch sobre su falta de minutos','2026-12-30T16:01:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-real-madrid-son-excepcion-premier-league-acapara-9-10-fichajes-mas-caros-2026_348801_102.html','Diomande y el Real Madrid son la excepción: la Premier League acapara 9 de los 10 fichajes más caros de 2026','2026-12-30T16:01:29');
+INSERT INTO "vus" VALUES('https://trivela.com.br/brasil/diogenes-heroi-copinha-titular-santos-perfil/','Diógenes: De herói da Copinha a titular do Santos, goleiro vivia merecida ascensão na carreira','2026-12-30T16:10:41');
 COMMIT;
