@@ -753,6 +753,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-29T23','sonnet',12,234202,14007);
 INSERT INTO "appels_claude" VALUES('2026-12-29T23','haiku',1,12152,597);
 INSERT INTO "appels_claude" VALUES('2026-12-30T00','sonnet',2,44170,2493);
 INSERT INTO "appels_claude" VALUES('2026-12-30T01','sonnet',2,23220,190);
+INSERT INTO "appels_claude" VALUES('2026-12-30T02','sonnet',1,17262,97);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -881,7 +882,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',2,4,15907,18461,372,7.91626999999999886e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',3,6,31156,20472,469,0.0897056);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',1,2,658,26324,2264,0.1280058);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',1,2,658,5374,47,0.0220358);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -25361,6 +25362,7 @@ INSERT INTO "decisions" VALUES(3623,'2026-12-29T23:25:48','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3624,'2026-12-29T23:40:49','WEEK_MODE','https://defensacentral.com/baloncesto/clasificacion-euroliga-derrota-madrid-dubai-en-jornada-20_348771_102.html','Defensa Central','Clasificación de la Euroliga tras la derrota del Madrid ante el Dubai en la jornada 20',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3625,'2026-12-30T00:40:49','WEEK_MODE','https://www.abc.es/deportes/real-madrid/reventa-entrenamiento-real-madrid-entradas-gratis-llegan-20261230010950-nt.html','ABC','Reventa para el entrenamiento del Real Madrid: entradas gratis por las que se llegan a pedir 90 euros','info',0,2,2,1,1,2,'PUBLISH','information (importance 0, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3626,'2026-12-30T01:10:54','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/antonio-romero-marca-el-camino-a-vinicius-para-resurgir-en-el-real-madrid-decepcionarse-menos-y-rebelarse-mas-cadena-ser/','Cadena SER','Antonio Romero marca el camino a Vinícius para resurgir en el Real Madrid: "Decepcionarse menos y rebelarse más"','opinion',1,1,2,0,1,2,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'apport de vinicius','01110',0,0,NULL);
+INSERT INTO "decisions" VALUES(3627,'2026-12-30T02:10:53','WEEK_MODE','https://www.msn.com/es-mx/deportes/futbol/no-se-mueve-jude-bellingham-acuerda-renovar-a-largo-plazo-con-el-real-madrid/ar-AA2kzIVb','Mediotiempo on MSN','¡No se mueve! Jude Bellingham acuerda renovar a largo plazo con el Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68762,6 +68764,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T00:40:49',0.03,1798606200,0.36,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T00:51:10',0.04,1798606200,0.36,1798898400,0.1280058);
 INSERT INTO "quota_claude" VALUES('2026-12-30T01:10:52',0.04,1798606200,0.36,1798898400,0.0106989);
 INSERT INTO "quota_claude" VALUES('2026-12-30T01:10:54',0.04,1798606200,0.36,1798898400,0.0220358);
+INSERT INTO "quota_claude" VALUES('2026-12-30T02:10:53',0.06,1798606200,0.36,1798898400,1.05429000000000008e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74802,4 +74805,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/29/la-asociacio
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/clasificacion-euroliga-derrota-madrid-dubai-en-jornada-20_348771_102.html','Clasificación de la Euroliga tras la derrota del Madrid ante el Dubai en la jornada 20','2026-12-29T23:40:49');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/reventa-entrenamiento-real-madrid-entradas-gratis-llegan-20261230010950-nt.html','Reventa para el entrenamiento del Real Madrid: entradas gratis por las que se llegan a pedir 90 euros','2026-12-30T00:51:10');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/antonio-romero-marca-el-camino-a-vinicius-para-resurgir-en-el-real-madrid-decepcionarse-menos-y-rebelarse-mas-cadena-ser/','Antonio Romero marca el camino a Vinícius para resurgir en el Real Madrid: "Decepcionarse menos y rebelarse más"','2026-12-30T01:10:54');
+INSERT INTO "vus" VALUES('https://www.msn.com/es-mx/deportes/futbol/no-se-mueve-jude-bellingham-acuerda-renovar-a-largo-plazo-con-el-real-madrid/ar-AA2kzIVb','¡No se mueve! Jude Bellingham acuerda renovar a largo plazo con el Real Madrid','2026-12-30T02:10:53');
 COMMIT;
