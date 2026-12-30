@@ -764,8 +764,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T07','sonnet',7,101282,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','haiku',1,11816,527);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',7,129078,20224);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',4,48588,2080);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',10,163693,7418);
-INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',1,11952,456);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','sonnet',11,182222,7457);
+INSERT INTO "appels_claude" VALUES('2026-12-30T09','haiku',2,23938,1160);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -894,10 +894,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',22,44,309146,83004,7625,4.39268599999999898e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',23,46,324585,86092,7664,4.5355849999999992e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',10,20,87664,192490,44109,1.21985639999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',10,20,23300,42280,1047,0.18196);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',9,36,78433,29879,4510,9.0187299999999991e-03);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',10,40,87454,32840,5214,0.01005354);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',3,6,4596,9949,117,4.14376000000000049e-02);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -25517,6 +25517,7 @@ INSERT INTO "decisions" VALUES(3661,'2026-12-30T09:16:00','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3662,'2026-12-30T09:16:00','WEEK_MODE','https://spotmedia.ro/stiri/sport/jude-bellingham-semneaza-anuntul-facut-de-fabrizio-romano','spotmedia.ro','Jude Bellingham semnează: Anunțul făcut de Fabrizio Romano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3663,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','AS','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3664,'2026-12-30T09:20:44','WEEK_MODE','https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','AS','Real Madrid, Barça... y Kike Salas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3665,'2026-12-30T09:25:42','WEEK_MODE','https://as.com/futbol/internacional/drama-en-brasil-el-portero-de-santos-desaparece-en-el-mar-f202612-n/','AS','Drama en Brasil: el portero de Santos desaparece en el mar',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26253,6 +26254,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-30T05:45:41');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T06:30:46');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T08:02:46');
 INSERT INTO "heures_opinions" VALUES('2026-12-30T08:45:40');
+INSERT INTO "heures_opinions" VALUES('2026-12-30T09:25:43');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -67069,7 +67071,7 @@ INSERT INTO "posts" VALUES(2316,'🗞️ مقال مترجم | أليكسيس ر
 
 وفي إيطاليا يحصد ما كان يصعب أن يجده في البرنابيو حينها: الاستمرارية في المستوى الأول ودقائق دوري الأبطال.
 
-ويملك النادي خيار إعادة شرائه في 2027. وإذا لزم اتخاذ قرارات في قلب الدفاع صيفًا، يمكنه تقييم مدافع يعرفه مسبقًا وأمضى موسمين يتطور في إيطاليا.',NULL,'a_envoyer','2026-12-30T08:02:32',NULL,NULL);
+ويملك النادي خيار إعادة شرائه في 2027. وإذا لزم اتخاذ قرارات في قلب الدفاع صيفًا، يمكنه تقييم مدافع يعرفه مسبقًا وأمضى موسمين يتطور في إيطاليا.',NULL,'file','2026-12-30T08:02:32','13101796','2026-12-30T09:25:53');
 INSERT INTO "posts" VALUES(2317,'🗞️ مقال مترجم | دييغو مينغوال - ديفينسا سنترال | كامافينغا: 325 دقيقة أكثر مع مورينيو
 
 كان على باب الخروج من النادي.
@@ -69277,6 +69279,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T09:10:51',0.06,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:16:00',0.06,1798624200,0.37,1798898400,0.0159079);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:44',0.06,1798624200,0.37,1798898400,0.0181319);
 INSERT INTO "quota_claude" VALUES('2026-12-30T09:20:58',0.06,1798624200,0.37,1798898400,0.0665592);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:25:42',0.07,1798624200,0.37,1798898400,0.0142899);
+INSERT INTO "quota_claude" VALUES('2026-12-30T09:25:48',0.07,1798624200,0.37,1798898400,0.00103481);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75358,4 +75362,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4537627344740442688-real-
 INSERT INTO "vus" VALUES('https://spotmedia.ro/stiri/sport/jude-bellingham-semneaza-anuntul-facut-de-fabrizio-romano','Jude Bellingham semnează: Anunțul făcut de Fabrizio Romano','2026-12-30T09:16:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/real-madrid-barca-y-kike-salas-f202612-n/','Real Madrid, Barça... y Kike Salas','2026-12-30T09:20:44');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-arda-guler-mendy-ya-es-hipnotico-el-video-del-madrid-es-para-partirse-de-risa-una-y-otra-vez-f202612-v/','El momentazo Arda Güler-Mendy ya es hipnótico: el vídeo del Madrid es para partirse de risa una y otra vez','2026-12-30T09:20:58');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/drama-en-brasil-el-portero-de-santos-desaparece-en-el-mar-f202612-n/','Drama en Brasil: el portero de Santos desaparece en el mar','2026-12-30T09:25:42');
 COMMIT;
