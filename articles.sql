@@ -762,7 +762,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T06','sonnet',5,93836,5034);
 INSERT INTO "appels_claude" VALUES('2026-12-30T06','haiku',1,11948,579);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','sonnet',7,101282,5571);
 INSERT INTO "appels_claude" VALUES('2026-12-30T07','haiku',1,11816,527);
-INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',3,58226,17612);
+INSERT INTO "appels_claude" VALUES('2026-12-30T08','sonnet',4,76484,17769);
 INSERT INTO "appels_claude" VALUES('2026-12-30T08','haiku',3,36670,1598);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -892,7 +892,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',15,30,201073,61612,5384,0.3204553);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',16,32,216512,64429,5541,0.3348412);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',7,14,45148,153507,36923,9.87800799999999923e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',8,16,17804,32955,552,0.1391524);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',7,28,60442,24008,3572,7.19481999999999934e-03);
@@ -25480,6 +25480,7 @@ INSERT INTO "decisions" VALUES(3648,'2026-12-30T07:05:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3649,'2026-12-30T07:40:51','WEEK_MODE','https://cadenaser.com/nacional/2026/12/30/el-dilema-millonario-del-real-madrid-tras-sentar-a-vinicius-en-el-banquillo-es-inviable-que-sea-suplente-cadena-ser/','Cadena SER','El dilema millonario del Real Madrid tras sentar a Vinicius en el banquillo: "Es inviable que sea suplente"','opinion',2,1,3,0,1,2,'PUBLISH','opinion notée 5/10','garde',5,'apport de vinicius','11120',0,0,NULL);
 INSERT INTO "decisions" VALUES(3650,'2026-12-30T08:00:56','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/madrid-quiere-hacerle-homenaje-cristiano-ronaldo-en-bernabeu_348775_102.html','Defensa Central','El Madrid quiere hacerle un homenaje a Cristiano Ronaldo en el Bernabéu','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3651,'2026-12-30T08:00:56','WEEK_MODE','https://defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Defensa Central','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"','info',2,2,3,1,0,2,'PUBLISH','information (importance 2, intérêt 3) · Fabrizio Romano (intérêt)','garde',6,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3652,'2026-12-30T08:10:44','WEEK_MODE','https://as.com/futbol/videos/la-peticion-de-mijatovic-al-madridista-por-vinicius-ha-estado-dentro-del-vestuario-y-deja-una-reflexion-interesante-f202612-v/','AS','La petición de Mijatovic al madridista por Vinicius: ha estado dentro del vestuario y deja una reflexión interesante',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69183,6 +69184,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T08:02:36',0.05,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T08:02:42',0.05,1798624200,0.37,1798898400,0.00084661);
 INSERT INTO "quota_claude" VALUES('2026-12-30T08:02:46',0.05,1798624200,0.37,1798898400,0.0207798);
 INSERT INTO "quota_claude" VALUES('2026-12-30T08:02:50',0.05,1798624200,0.37,1798898400,0.00111601);
+INSERT INTO "quota_claude" VALUES('2026-12-30T08:10:44',0.05,1798624200,0.37,1798898400,0.0143859);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75251,4 +75253,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a5699073834356307944-le-fo
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/30/el-dilema-millonario-del-real-madrid-tras-sentar-a-vinicius-en-el-banquillo-es-inviable-que-sea-suplente-cadena-ser/','El dilema millonario del Real Madrid tras sentar a Vinicius en el banquillo: "Es inviable que sea suplente"','2026-12-30T07:40:51');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/madrid-quiere-hacerle-homenaje-cristiano-ronaldo-en-bernabeu_348775_102.html','El Madrid quiere hacerle un homenaje a Cristiano Ronaldo en el Bernabéu','2026-12-30T08:02:32');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fabrizio-romano-si-olise-no-renueva-antes-verano-madrid-se-prepara-entrar-en-pugna-ficharle_348772_102.html','Fabrizio Romano: "Si Olise no renueva antes del verano, el Madrid se prepara para entrar en la pugna para ficharle"','2026-12-30T08:02:32');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/la-peticion-de-mijatovic-al-madridista-por-vinicius-ha-estado-dentro-del-vestuario-y-deja-una-reflexion-interesante-f202612-v/','La petición de Mijatovic al madridista por Vinicius: ha estado dentro del vestuario y deja una reflexión interesante','2026-12-30T08:10:44');
 COMMIT;
