@@ -770,7 +770,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T10','sonnet',7,137584,5200);
 INSERT INTO "appels_claude" VALUES('2026-12-30T10','haiku',2,23782,812);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','sonnet',7,145465,13056);
 INSERT INTO "appels_claude" VALUES('2026-12-30T11','haiku',4,47715,1238);
-INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',5,114607,6330);
+INSERT INTO "appels_claude" VALUES('2026-12-30T12','sonnet',6,133843,6502);
 INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -900,7 +900,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',36,72,525292,130893,10033,6.76575199999999932e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',37,74,540731,134688,10205,6.95023099999999893e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',17,34,186868,293773,68875,1.88259679999999951e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',12,24,26706,54792,1141,0.2332966);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',18,72,159214,56367,8533,0.01713924);
@@ -25595,6 +25595,7 @@ INSERT INTO "decisions" VALUES(3676,'2026-12-30T11:30:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3677,'2026-12-30T12:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Defensa Central','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','info',1,1,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3678,'2026-12-30T12:15:48','WEEK_MODE','https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','AS','“Courtois está a años luz de todos”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3679,'2026-12-30T12:20:46','WEEK_MODE','https://www.vi.nl/pro/toen-zlatan-met-thijs-slegers-sprak-over-ajax-kritiek-hallo-heet-ik-maradona','Voetbal International','Toen Zlatan met Thijs Slegers sprak over Ajax-kritiek: ''Hallo? Heet ik Maradona?''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3680,'2026-12-30T12:35:39','WEEK_MODE','https://www.footmercato.net/a5879771317503484088-face-au-psg-et-au-real-madrid-le-bayern-munich-sort-le-grand-jeu-pour-michael-olise','Foot Mercato','Face au PSG et au Real Madrid, le Bayern Munich sort le grand jeu pour Michael Olise',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28048,6 +28049,7 @@ INSERT INTO "liens_x" VALUES('13102574','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b34de92f825697b22b71c40','https://twitter.com/ElMadridistAlaa/status/2138222584495743483','2026-12-30T10:36:05');
 INSERT INTO "liens_x" VALUES('13103436','https://x.com/ElMadridistAlaa/status/2138229864503377956','2026-12-30T11:05:01.044Z');
 INSERT INTO "liens_x" VALUES('13104401','https://x.com/ElMadridistAlaa/status/2138241193175826847','2026-12-30T11:50:02.136Z');
+INSERT INTO "liens_x" VALUES('13105324','https://x.com/ElMadridistAlaa/status/2138252518228668640','2026-12-30T12:35:02.189Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -67383,7 +67385,6 @@ INSERT INTO "posts" VALUES(2332,'🎤 مقابلة | آس | لويس يوبيس:
 
 #كورتوا #ريال_مدريد',NULL,'regroupé','2026-12-30T12:16:11','regroupé','2026-12-30T12:16:11');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T12:35:36',0.08,1797432600,0.56,1797688800,0.0379099);
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:10:42',0.09,1797432600,0.56,1797688800,0.0375059);
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:15:40',0.09,1797432600,0.56,1797688800,3.80538999999999946e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T13:31:18',0.09,1797432600,0.56,1797688800,7.80337000000000113e-02);
@@ -69512,6 +69513,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T12:15:48',0.03,1798642200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:16:11',0.03,1798642200,0.37,1798898400,0.0885732);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:20:46',0.04,1798642200,0.37,1798898400,1.75058999999999978e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-30T12:31:12',0.04,1798642200,0.37,1798898400,1.02211000000000011e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-30T12:35:39',0.04,1798642200,0.37,1798898400,0.0184479);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75610,4 +75612,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mac-allister-contempla-salida-liverpool-mientras-real-madrid-sigue-pendiente-su-renovacion_348786_102.html','Mac Allister contempla una salida del Liverpool mientras el Real Madrid sigue pendiente de su renovación','2026-12-30T12:01:21');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','“Courtois está a años luz de todos”','2026-12-30T12:16:11');
 INSERT INTO "vus" VALUES('https://www.vi.nl/pro/toen-zlatan-met-thijs-slegers-sprak-over-ajax-kritiek-hallo-heet-ik-maradona','Toen Zlatan met Thijs Slegers sprak over Ajax-kritiek: ''Hallo? Heet ik Maradona?''','2026-12-30T12:20:46');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5879771317503484088-face-au-psg-et-au-real-madrid-le-bayern-munich-sort-le-grand-jeu-pour-michael-olise','Face au PSG et au Real Madrid, le Bayern Munich sort le grand jeu pour Michael Olise','2026-12-30T12:35:39');
 COMMIT;
