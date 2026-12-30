@@ -775,7 +775,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T12','haiku',1,11846,708);
 INSERT INTO "appels_claude" VALUES('2026-12-30T13','sonnet',10,208946,8814);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','sonnet',5,86601,10595);
 INSERT INTO "appels_claude" VALUES('2026-12-30T14','haiku',2,24115,916);
-INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',5,95479,2968);
+INSERT INTO "appels_claude" VALUES('2026-12-30T15','sonnet',6,115167,3000);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -904,7 +904,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',51,102,756877,191181,14078,9.81395699999999871e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',52,104,772316,195428,14110,1.0002516);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',22,44,230700,399418,87286,2.49368999999999907e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',15,30,30770,73129,1571,3.11362999999999945e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',20,80,175850,63838,9449,0.0192586);
@@ -25662,6 +25662,7 @@ INSERT INTO "decisions" VALUES(3699,'2026-12-30T15:01:29','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3700,'2026-12-30T15:01:29','WEEK_MODE','https://trivela.com.br/sem-categoria/algoz-endrick-real-madrid-reserva-rodrigo-muniz-queda-gonzalo-garcia/','Trivela','De algoz de Endrick no Real Madrid a reserva de Rodrigo Muniz: A queda de Gonzalo García',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3701,'2026-12-30T15:30:50','WEEK_MODE','https://www.diezminutos.es/famosos-corazon/famosos-extranjeros/a74817291/diogenes-vinicius-portero-santos-fallece-accidente-nautico-madre-hijo/','Diez Minutos','El futbolista Diógenes Vinicius, portero del Santos, fallece junto a su hijo de 11 meses, su madre y la niñera en un accidente náutico',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3702,'2026-12-30T15:40:51','WEEK_MODE','https://www.footmercato.net/a8151830621698335600-le-mans-fc-eyoum-brahimi-ces-joueurs-qui-devraient-partir-cet-hiver','Foot Mercato','Le Mans FC : Eyoum, Brahimi… ces joueurs qui devraient partir cet hiver',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3703,'2026-12-30T15:50:43','WEEK_MODE','https://defensacentral.com/baloncesto/pedro-martinez-esta-dos-victorias-firmar-segundo-mejor-arranque-liguero-historia-real-madrid-en-acb_348800_102.html','Defensa Central','Pedro Martínez está a dos victorias de firmar el segundo mejor arranque liguero de la historia del Real Madrid en la ACB',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69698,6 +69699,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T15:01:29',0.0,1798660800,0.38,1798
 INSERT INTO "quota_claude" VALUES('2026-12-30T15:01:56',0.0,1798660800,0.38,1798898400,0.1343858);
 INSERT INTO "quota_claude" VALUES('2026-12-30T15:30:50',0.01,1798660800,0.38,1798898400,0.0199879);
 INSERT INTO "quota_claude" VALUES('2026-12-30T15:40:51',0.01,1798660800,0.38,1798898400,0.0190339);
+INSERT INTO "quota_claude" VALUES('2026-12-30T15:50:43',0.01,1798660800,0.38,1798898400,0.0188559);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -75819,4 +75821,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/algoz-endrick-rea
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/en-italia-situan-rudiger-entre-candidatos-inter-milan-reforzar-su-defensa-en-enero_348784_102.html','En Italia sitúan a Rudiger entre los candidatos del Inter de Milán para reforzar su defensa en enero','2026-12-30T15:01:56');
 INSERT INTO "vus" VALUES('https://www.diezminutos.es/famosos-corazon/famosos-extranjeros/a74817291/diogenes-vinicius-portero-santos-fallece-accidente-nautico-madre-hijo/','El futbolista Diógenes Vinicius, portero del Santos, fallece junto a su hijo de 11 meses, su madre y la niñera en un accidente náutico','2026-12-30T15:30:50');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a8151830621698335600-le-mans-fc-eyoum-brahimi-ces-joueurs-qui-devraient-partir-cet-hiver','Le Mans FC : Eyoum, Brahimi… ces joueurs qui devraient partir cet hiver','2026-12-30T15:40:51');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/pedro-martinez-esta-dos-victorias-firmar-segundo-mejor-arranque-liguero-historia-real-madrid-en-acb_348800_102.html','Pedro Martínez está a dos victorias de firmar el segundo mejor arranque liguero de la historia del Real Madrid en la ACB','2026-12-30T15:50:43');
 COMMIT;
