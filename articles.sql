@@ -758,7 +758,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T03','sonnet',3,60405,1065);
 INSERT INTO "appels_claude" VALUES('2026-12-30T04','sonnet',2,23969,245);
 INSERT INTO "appels_claude" VALUES('2026-12-30T05','sonnet',6,95604,10561);
 INSERT INTO "appels_claude" VALUES('2026-12-30T05','haiku',2,24044,868);
-INSERT INTO "appels_claude" VALUES('2026-12-30T06','sonnet',3,49284,2899);
+INSERT INTO "appels_claude" VALUES('2026-12-30T06','sonnet',5,93836,5034);
 INSERT INTO "appels_claude" VALUES('2026-12-30T06','haiku',1,11948,579);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -888,8 +888,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-29','redaction',50,100,666504,72911
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.photo_convient',35,140,307570,107442,20711,0.0349336);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.meme_nouvelle',2,4,1316,7359,18,0.0297556);
 INSERT INTO "appels_prompts" VALUES('2026-12-29','threads.regroupement',2,4,2627,19093,4081,1.17452700000000007e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',10,20,123878,49588,3185,0.2426298);
-INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',4,8,2632,106558,14042,0.5669312);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','tri',11,22,139317,51737,3385,0.2547737);
+INSERT INTO "appels_prompts" VALUES('2026-12-30','redaction',5,10,16804,119346,15977,6.38854399999999933e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','opinions',5,10,9560,21660,323,9.084600000000001e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',3,12,25574,10406,1447,0.00306164);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -21543,6 +21543,11 @@ INSERT INTO "articles" VALUES(2310,'2026-12-30T06:00:00','actus','التعاقد
 وكان مورينيو قد طالب وسائل الإعلام قبل عطلة أعياد الميلاد، عقب الفوز على أوساسونا، بترك اللاعب يعمل بهدوء قائلًا: «حان الوقت لتركه بسلام».
 
 ويعود الفريق إلى التدريبات اليوم الأربعاء استعدادًا لمواجهة خيتافي يوم الأحد في البرنابيو، وسط رغبة المسؤولين والجهاز الفني في إبعاد اللاعبين عن أحاديث الانتقالات.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/futuro-vinicius-sera-determinante-gran-fichaje-florentino-proximo-verano_348763_102.html','El futuro de Vinicius será determinante para el gran fichaje de Florentino del próximo verano','info','["vinicius", "florentino", "mourinho", "diomande", "mbappe", "bellingham"]','','','','ضم أوليسي أو هالاند يتطلب أولًا رحيل أحد نجوم هجوم ريال مدريد','[]','{"fr": "Recruter Olise ou Haaland passerait par un départ de Vinicius", "en": "Signing Olise or Haaland would hinge on Vinicius leaving", "resume_fr": "Selon Defensa Central, le Real Madrid devrait d''abord céder un de ses attaquants avant d''envisager sérieusement Olise ou Haaland. Vinicius serait le seul candidat réaliste à un départ cet été, malgré sa prolongation jusqu''en 2032.", "resume_en": "According to Defensa Central, Real Madrid would need to let an attacker go before seriously considering Olise or Haaland. Vinicius is seen as the only realistic candidate to leave this summer, despite renewing until 2032."}','https://defensacentral.com/uploads/s1/52/33/59/9/vinicius-florentino-madrid-fichajes.jpeg','[]');
+INSERT INTO "articles" VALUES(2311,'2026-12-30T06:31:42','actus','فالفيردي عن طفولته: «كان سريري مجرد مرتبة على الأرض»','قبل أضواء البرنابيو، عرف نجم ريال مدريد بيتًا بثلاث قنوات تلفزيونية وأمًا تجرّ عربتها إلى الأسواق.','استعاد فيديريكو فالفيردي، لاعب ريال مدريد البالغ 28 عامًا، طفولته المتواضعة في شهادة نشرها عبر «ذا بلايرز تريبيون» الأمريكية، ونقلتها «إل إسبانيول»، وقال فيها: «كان سريري مجرد مرتبة على الأرض».
+
+كان والده يعمل حارس أمن في كازينو، أما والدته فعملت في محل ملابس، وكانت تبيع الملابس والألعاب أيضًا في أسواق الشارع، تحت الحر والمطر والبرد. وبلغت تضحيتها أنها كانت تحرم نفسها من الطعام أحيانًا ليأكل أبناؤها.
+
+واعترف الأوروغوياني بأنه كان يشعر بالخجل أحيانًا، ولم يكن يريد أن يزوره زملاؤه لأن تلفاز البيت لا يلتقط سوى ثلاث قنوات مجانية. ومع ذلك يرفض وصف أسرته بالفقيرة، ويفضّل القول إن والديه كانا كادحين.','','','El Español','es','https://www.elespanol.com/corazon/20261230/fede-valverde-anos-no-gusta-decir-pobres-padres-trabajadores-cama-colchon-suelo/1003744506796_0.html','Fede Valverde, 28 años: "No me gusta decir que éramos pobres, sino que mis padres eran trabajadores. Mi cama era un colchón en el suelo"','info','["valverde"]','','','','فالفيردي لا يحب وصف أسرته بالفقيرة، بل يقول إن والديه كانا كادحين','[]','{"fr": "Valverde sur son enfance : « Mon lit n''était qu''un matelas posé par terre »", "en": "Valverde on his childhood: \"My bed was just a mattress on the floor\"", "source": "The Players'' Tribune", "resume_fr": "Federico Valverde raconte une enfance modeste : un père agent de sécurité, une mère employée dans une boutique qui vendait aussi vêtements et jouets sur les foires de rue. Le milieu du Real Madrid préfère dire que ses parents étaient travailleurs plutôt que pauvres.", "resume_en": "Federico Valverde looks back on a modest childhood: his father was a security guard, and his mother worked in a clothes shop and also sold clothes and toys at street fairs. The Real Madrid midfielder prefers to say his parents were hard-working rather than poor."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11408361.jpg?p=f:jpeg/c:2300:1294:nowe:0:69/w:1706/h:960&h=m_5m19WE','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_canulars" VALUES('https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/','2026-12-28T19:25:58','{"cle": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "titre": "En vilo por Rodrygo y Militao", "resume": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "source": "AS - Real Madrid", "lien": "https://as.com/futbol/primera/en-vilo-por-rodrygo-y-militao-f202612-n/", "auteur": "Carlos Forjanes", "texte_flux": "Acaban contrato en 2028 y el club confía en ellos, pero por ahora no se negocia su renovación. La entidad quiere evaluar cómo han salido de sus graves lesiones.", "rubriques": ["Real Madrid", "Éder Militao", "Rodrygo Goes", "LaLiga EA Sports"], "image": "https://img.asmedia.epimg.net/resizer/v2/6TWEO5735NMSRFRLVXNBFPAEJQ.jpg?auth=9f3249502c1323f66875d3ba8b782096c3a40c56b0c843a2d6764a8be955b942", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-28T19:19:31", "type": "info", "_tri": {"id": 1, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "score": 6, "blessure": false, "tirage": false, "bascule": true, "leger": false, "etape": 3, "journaliste": null, "domaine": false}}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -25410,6 +25415,7 @@ INSERT INTO "decisions" VALUES(3636,'2026-12-30T05:40:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3637,'2026-12-30T06:01:06','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/brahim-da-asistencia-cada-28-minutos-en-champions-todavia-no-ha-dado-ninguna-en-liga_348765_102.html','Defensa Central','Brahim da una asistencia cada 28 minutos en Champions y todavía no ha dado ninguna en Liga','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'efficacité en champions','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3638,'2026-12-30T06:01:06','WEEK_MODE','https://defensacentral.com/actualidad/futuro-vinicius-sera-determinante-gran-fichaje-florentino-proximo-verano_348763_102.html','Defensa Central','El futuro de Vinicius será determinante para el gran fichaje de Florentino del próximo verano','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3639,'2026-12-30T06:01:06','WEEK_MODE','https://defensacentral.com/baloncesto/trent-frazier-es-opcion-se-valora-en-madrid-por-si-campazzo-no-renueva-su-contrato_348760_102.html','Defensa Central','Trent Frazier es una opción que se valora en el Madrid por si Campazzo no renueva su contrato',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3640,'2026-12-30T06:35:37','WEEK_MODE','https://www.elespanol.com/corazon/20261230/fede-valverde-anos-no-gusta-decir-pobres-padres-trabajadores-cama-colchon-suelo/1003744506796_0.html','El Español','Fede Valverde, 28 años: "No me gusta decir que éramos pobres, sino que mis padres eran trabajadores. Mi cama era un colchón en el suelo"','info',0,2,2,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27840,6 +27846,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b343cdc131484acae378486','https://twitter.
 INSERT INTO "liens_x" VALUES('13091974','https://x.com/ElMadridistAlaa/status/2138050196093403205','2026-12-29T23:11:04.793Z');
 INSERT INTO "liens_x" VALUES('13096935','https://x.com/ElMadridistAlaa/status/2138139271412465729','2026-12-30T05:05:02.062Z');
 INSERT INTO "liens_x" VALUES('13097712','https://x.com/ElMadridistAlaa/status/2138150595844612452','2026-12-30T05:50:02.158Z');
+INSERT INTO "liens_x" VALUES('buffer:6b34a652f825697b22a0864e','https://twitter.com/ElMadridistAlaa/status/2138162178343518558','2026-12-30T06:36:03');
+INSERT INTO "liens_x" VALUES('13098510','https://x.com/ElMadridistAlaa/status/2138161919869833539','2026-12-30T06:35:01.819Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -29378,6 +29386,7 @@ INSERT INTO "page_facebook" VALUES(2304,'2026-12-29T23:21:01','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2305,'2026-12-29T23:26:05','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2306,'2026-12-30T00:51:11','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2310,'2026-12-30T06:01:20','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2311,'2026-12-30T06:36:03','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -66823,6 +66832,11 @@ INSERT INTO "posts" VALUES(2310,'🔄 ميركاتو | ديفينسا سنترا
 ولأنه جدد حتى 2032، لم يعد رحيله مجانًا مصدر قلق، وقد يموّل عائد بيعه صفقة «غالاكتيكو» أو لاعبًا لخط الوسط.
 
 #فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-30T06:01:20','regroupé','2026-12-30T06:01:20');
+INSERT INTO "posts" VALUES(2311,'📸 خارج الملعب | ذا بلايرز تريبيون الأمريكية | فالفيردي: «كان سريري مجرد مرتبة على الأرض»
+
+نجم ريال مدريد يتذكر والدته وهي تجرّ عربتها لتبيع الملابس والألعاب في أسواق الشارع، وسعادتها حين تجتمع الأسرة على المائدة آخر النهار.
+
+#فالفيردي #ريال_مدريد',NULL,'immédiat','2026-12-30T06:36:01','buffer:6b34a652f825697b22a0864e','2026-12-30T06:36:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-16T07:00:58',0.05,1797414000,0.53,1797688800,4.14419000000000037e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-16T08:01:02',0.14,1797414000,0.54,1797688800,0.0378579);
@@ -68924,6 +68938,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T06:01:05',0.02,1798624200,0.37,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T06:01:06',0.02,1798624200,0.37,1798898400,0.0108368);
 INSERT INTO "quota_claude" VALUES('2026-12-30T06:01:20',0.02,1798624200,0.37,1798898400,1.2484980000000001e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-30T06:30:50',0.03,1798624200,0.37,1798898400,0.00096832);
+INSERT INTO "quota_claude" VALUES('2026-12-30T06:35:37',0.03,1798624200,0.37,1798898400,0.0121439);
+INSERT INTO "quota_claude" VALUES('2026-12-30T06:36:01',0.03,1798624200,0.37,1798898400,0.0719232);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -74978,4 +74994,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/117
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/brahim-da-asistencia-cada-28-minutos-en-champions-todavia-no-ha-dado-ninguna-en-liga_348765_102.html','Brahim da una asistencia cada 28 minutos en Champions y todavía no ha dado ninguna en Liga','2026-12-30T06:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/trent-frazier-es-opcion-se-valora-en-madrid-por-si-campazzo-no-renueva-su-contrato_348760_102.html','Trent Frazier es una opción que se valora en el Madrid por si Campazzo no renueva su contrato','2026-12-30T06:01:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/futuro-vinicius-sera-determinante-gran-fichaje-florentino-proximo-verano_348763_102.html','El futuro de Vinicius será determinante para el gran fichaje de Florentino del próximo verano','2026-12-30T06:01:20');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/corazon/20261230/fede-valverde-anos-no-gusta-decir-pobres-padres-trabajadores-cama-colchon-suelo/1003744506796_0.html','Fede Valverde, 28 años: "No me gusta decir que éramos pobres, sino que mis padres eran trabajadores. Mi cama era un colchón en el suelo"','2026-12-30T06:36:01');
 COMMIT;
