@@ -795,6 +795,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T05','sonnet',4,54917,5231);
 INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
+INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',2,44197,5415);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -930,8 +931,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',7,14,60962,55433,999,2.37846200000000035e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',3,6,15488,62588,9342,0.3453328);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',8,16,75709,57678,1451,0.2528249);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',4,8,29660,75617,14305,0.4485);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',3,12,25388,10182,1784,3.18348000000000025e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',2,4,3406,9520,387,0.0422986);
@@ -21896,6 +21897,18 @@ INSERT INTO "articles" VALUES(2362,'2026-12-31T06:10:06','club','15 مليون �
 وكان خوسيه أنخيل سانشيز، المدير التنفيذي للنادي، قد أبلغ الأعضاء في الجمعية العمومية الأخيرة أنه لم يعد هناك أي مانع قانوني، وأن أعمال التهيئة الصوتية انتهت. وشملت الحلول تكسيات تمتص الصوت وألواحًا متحركة صُممت خصيصًا للحفلات، دون تغيير في هيكل الملعب.
 
 لكن المنافسة قوية، إذ تُحجز الجولات قبل أشهر طويلة، وجدول الجولات الكبرى للصيف المقبل شبه مغلق. وذهبت حفلات كارول جي وهاري ستايلز وإستوبا إلى ملعب ميتروبوليتانو، فيما يستضيف مونتجويك فرقتي «يو تو» و«أواسيس» وبرونو مارس. لذلك قد يبدأ البرنابيو بفعاليات محدودة ليستعيد ثقة المنظمين.','Carlos Forjanes','كارلوس فورخانيس','AS','es','https://as.com/futbol/vuelven-los-conciertos-al-bernabeu-f202612-n/','Vuelven los conciertos al Bernabéu','info','[]','','','','ريال مدريد يضخ 15 مليون يورو في عزل الصوت لإعادة الحفلات إلى البرنابيو','[]','{"fr": "Les concerts feront leur retour au Bernabéu en 2027", "en": "Concerts are set to return to the Bernabéu in 2027", "resume_fr": "Le Real Madrid a investi 15 M€ de plus dans l''insonorisation du Bernabéu, avec des tests positifs, pour relancer les concerts en 2027. Selon AS, la voie légale est libre, mais le calendrier des grandes tournées de l''été prochain est presque complet : le retour pourrait être progressif.", "resume_en": "Real Madrid have invested a further €15m in soundproofing the Bernabéu, with positive tests, to bring concerts back in 2027. According to AS, the legal path is clear, but next summer''s major tour calendar is almost full, so the return could be gradual."}','https://img.asmedia.epimg.net/resizer/v2/MQNPIQN4LSH3YNOFS2VEYEMFAQ.jpg?auth=b5d6987634ba1f3ccefb5fb08b836fcd76fcd719942aab0e30951801f9152cf8&width=1472&height=828&focal=2481%2C981','[]');
+INSERT INTO "articles" VALUES(2363,'2026-12-31T07:00:00','actus','من 2.5 إلى 45 مليون يورو: قفزة إسبي في 2026','ديوماندي صار يساوي 120 مليونًا، ومدافع خرج من أكاديمية النادي تضاعفت قيمته أكثر من عشر مرات. أرقام تمنح ريال مدريد أسبابًا للتفاؤل بعام 2027.','ارتفعت القيمة السوقية لكارلوس إسبي من 2.5 مليون يورو في بداية 2026 إلى 45 مليونًا، بزيادة 1700%، وفق التحديث الأخير لموقع «ترانسفير ماركت». وتشير «ديفينسا سنترال» إلى أن إسبي ويان ديوماندي وخاكوبو رامون ضمن التشكيلة المثالية للاعبين الأكثر ارتفاعًا في القيمة خلال العام.
+
+ديوماندي قفز من 45 مليون يورو في يناير إلى 120 مليونًا، بزيادة 166%. أما إسبي فسجل 13 هدفًا في الدوري والكأس مع ليفانتي، ثم ضمه ريال مدريد في يوليو مقابل 25 مليون يورو، وهي قيمة الشرط الجزائي في عقده. وأحرز مع الملكي 6 أهداف في 203 دقائق فقط.
+
+ومن أبناء الأكاديمية، ارتفعت قيمة خاكوبو رامون، مدافع كومو منذ 2025، من 6 ملايين إلى 65 مليون يورو. ويرى النادي أن تجربته في الدوري الإيطالي ساعدته على التطور، ويستطيع استعادته الصيف المقبل مقابل 9 ملايين فقط.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/diomande-espi-jacobo-ramon-en-11-jugadores-cuyo-valor-mas-ha-subido-en-2026-transfermarkt_348822_102.html','Diomande, Espí y Jacobo Ramón, en el 11 de los jugadores cuyo valor más ha subido en el 2026 para Transfermarkt','info','["espi", "diomande"]','','','','قيمة إسبي السوقية ارتفعت من 2.5 مليون يورو إلى 45 مليونًا خلال 2026','[{"valeur": "1700%", "libelle": "ارتفاع قيمة إسبي في 2026"}, {"valeur": "120 م€", "libelle": "القيمة الحالية لديوماندي"}, {"valeur": "65 م€", "libelle": "القيمة الحالية لخاكوبو رامون"}]','{"fr": "De 2,5 à 45 millions d''euros : le bond de la valeur d''Espí en 2026", "en": "From €2.5m to €45m: Espí''s market value soars in 2026", "source": "Transfermarkt", "resume_fr": "Selon Transfermarkt, la valeur de Carlos Espí est passée de 2,5 à 45 millions d''euros en 2026, et celle de Yan Diomande de 45 à 120 millions. Jacobo Ramón, à Côme, est passé de 6 à 65 millions ; le Real Madrid peut le reprendre l''été prochain pour 9 millions.", "resume_en": "According to Transfermarkt, Carlos Espí''s value rose from €2.5m to €45m in 2026, and Yan Diomande''s from €45m to €120m. Jacobo Ramón, now at Como, went from €6m to €65m; Real Madrid can bring him back next summer for €9m."}','https://defensacentral.com/uploads/s1/52/34/98/5/yan-diomande-carlos-espii.jpeg','[]');
+INSERT INTO "articles" VALUES(2364,'2026-12-31T07:00:00','actus','خيتافي يزور البرنابيو دون أي هدف خارج ملعبه','ثماني رحلات في الليغا بنقطة واحدة وشباك استقبلت 16 هدفًا. لكن ضيف ريال مدريد الأول في 2027 سبق أن فاجأه على ملعبه.','يحل خيتافي ضيفًا على ريال مدريد في البرنابيو يوم الأحد 3 يناير، ضمن الجولة 18 من الليغا، دون أن يسجل أي هدف خارج ملعبه في الدوري هذا الموسم، بحسب «ديفينسا سنترال». وحصد فريق المدرب خوسيه بوردالاس نقطة واحدة من 24 ممكنة في ثماني مباريات خارج أرضه، واستقبل خلالها 16 هدفًا.
+
+ويملك خيتافي أضعف هجوم في الدرجة الأولى بتسعة أهداف في 17 مباراة، بينما سجل مبابي وحده 17 هدفًا في الليغا. ويتقدم الضيوف بثلاث نقاط على منطقة الهبوط بعد فوزهم على ليفانتي 1-0.
+
+في المقابل، لا يملك الملكي، المتأخر بثماني نقاط عن برشلونة، مجالًا للتعثر. كما أن خيتافي فاز في البرنابيو الموسم الماضي بهدف مارتن ساتريانو.
+
+وستشهد المباراة عودة داني كارفاخال إلى ملعبه القديم بقميص المنافس، بعدما انتقل إلى خيتافي في أكتوبر.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/getafe-llegara-bernabeu-sin-haber-marcado-solo-gol-fuera-casa-en-liga_348821_102.html','El Getafe llegará al Bernabéu sin haber marcado un solo gol fuera de casa en la Liga','info','["mbappe"]','','','','خيتافي يزور البرنابيو دون أن يسجل أي هدف خارج ملعبه في الليغا','[{"valeur": "0", "libelle": "أهداف خيتافي خارج ملعبه بالليغا"}, {"valeur": "1 من 24", "libelle": "نقاط خيتافي خارج أرضه"}, {"valeur": "17", "libelle": "هدفًا لمبابي في الليغا"}]','{"fr": "Getafe arrive au Bernabéu sans le moindre but à l''extérieur en Liga", "en": "Getafe head to the Bernabéu without a single away goal in LaLiga", "resume_fr": "Getafe, qui se déplace chez le Real Madrid le 3 janvier, n''a pris qu''un point sur 24 à l''extérieur en Liga, sans marquer et en encaissant 16 buts. Il avait toutefois gagné au Bernabéu la saison dernière, et Dani Carvajal y reviendra sous ses couleurs.", "resume_en": "Getafe, who visit Real Madrid on January 3, have taken just one point out of 24 away in LaLiga, scoring none and conceding 16. They did win at the Bernabéu last season, though, and Dani Carvajal will return there in their colours."}','https://defensacentral.com/uploads/s1/52/34/96/5/gol-getafe-levante-liga.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25870,6 +25883,10 @@ INSERT INTO "decisions" VALUES(3740,'2026-12-31T06:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3741,'2026-12-31T06:05:36','WEEK_MODE','https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','AS','Vinicius se prepara para todo','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3742,'2026-12-31T06:15:48','WEEK_MODE','https://as.com/futbol/vuelven-los-conciertos-al-bernabeu-f202612-n/','AS','Vuelven los conciertos al Bernabéu','info',2,2,1,0,1,2,'PUBLISH','information (importance 2, intérêt 1)','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3743,'2026-12-31T06:30:46','WEEK_MODE','https://www.hln.be/voetbal/ik-kon-hen-niet-meer-grijpen-ik-heb-gefaald-weduwe-van-overleden-ploegmaat-neymar-doet-verhaal-van-tragisch-ongeval-waarbij-ook-zoontje-omkwam~af4adb6d/','HLN','“Ik kon hen niet meer grijpen. Ik heb gefaald...”: weduwe van overleden ploegmaat Neymar doet verhaal van tragisch ongeval, waarbij ook zoontje omkwam',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3744,'2026-12-31T07:00:54','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/diomande-espi-jacobo-ramon-en-11-jugadores-cuyo-valor-mas-ha-subido-en-2026-transfermarkt_348822_102.html','Defensa Central','Diomande, Espí y Jacobo Ramón, en el 11 de los jugadores cuyo valor más ha subido en el 2026 para Transfermarkt','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3745,'2026-12-31T07:00:54','WEEK_MODE','https://defensacentral.com/actualidad/getafe-llegara-bernabeu-sin-haber-marcado-solo-gol-fuera-casa-en-liga_348821_102.html','Defensa Central','El Getafe llegará al Bernabéu sin haber marcado un solo gol fuera de casa en la Liga','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3746,'2026-12-31T07:00:54','WEEK_MODE','https://defensacentral.com/baloncesto/entrada-ndiaye-por-jantunen-mejora-real-madrid-con-diferencia-11-puntos_348819_102.html','Defensa Central','La entrada de Ndiaye por Jantunen mejora al Real Madrid con una diferencia de 11 puntos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3747,'2026-12-31T07:00:54','WEEK_MODE','https://defensacentral.com/baloncesto/kyle-guy-tj-bamba-pondran-prueba-defensa-real-madrid-en-primer-partido-2027_348823_102.html','Defensa Central','Kyle Guy y TJ Bamba pondrán a prueba la defensa del Real Madrid en el primer partido de 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29938,6 +29955,8 @@ INSERT INTO "page_facebook" VALUES(2357,'2026-12-30T22:46:02','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2358,'2026-12-30T22:50:56','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2361,'2026-12-31T06:05:51','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2362,'2026-12-31T06:16:15','1443899325477551_122128466961544862');
+INSERT INTO "page_facebook" VALUES(2363,'2026-12-31T07:01:25','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2364,'2026-12-31T07:01:25','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68150,11 +68169,27 @@ INSERT INTO "posts" VALUES(2362,'🏟️ برنابيو | آس | الحفلات 
 النادي يؤكد أنه لم يعد هناك مانع قانوني، لكن جدول الجولات الكبرى للصيف المقبل شبه مغلق، وقد تكون البداية بفعاليات محدودة لكسب ثقة المنظمين.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T06:16:02','buffer:6b35f32a0ddb17bb3e43ac45','2026-12-31T06:16:12');
+INSERT INTO "posts" VALUES(2363,'📊 رقم | ترانسفير ماركت الألمانية | إسبي من 2.5 إلى 45 مليون يورو
+
+قيمة مهاجم ريال مدريد السوقية ارتفعت 1700% خلال 2026.
+وقد سجل مع الملكي 6 أهداف في 203 دقائق فقط.
+
+ديوماندي بدوره قفز من 45 إلى 120 مليون يورو، وخاكوبو رامون مدافع كومو من 6 إلى 65 مليونًا.
+
+ويستطيع ريال مدريد استعادة رامون الصيف المقبل مقابل 9 ملايين يورو فقط.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-31T07:01:24','regroupé','2026-12-31T07:01:25');
+INSERT INTO "posts" VALUES(2364,'📊 رقم | ديفينسا سنترال | خيتافي يزور البرنابيو دون أي هدف خارج أرضه
+
+نقطة واحدة من 24 ممكنة، و16 هدفًا في شباكه خلال ثماني رحلات في الليغا.
+وهو ضيف ريال مدريد الأحد 3 يناير.
+
+رصيد الفريق كله 9 أهداف في 17 مباراة، بينما سجل مبابي وحده 17 هدفًا في الدوري.
+
+لكن خيتافي فاز في البرنابيو الموسم الماضي، ويعود إليه هذه المرة ومعه داني كارفاخال.
+
+#ريال_مدريد_خيتافي #الليغا',NULL,'regroupé','2026-12-31T07:01:24','regroupé','2026-12-31T07:01:25');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T06:40:40',0.11,1797498600,0.61,1797688800,6.00878000000000037e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T06:41:08',0.11,1797498600,0.61,1797688800,7.77896999999999894e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T06:50:39',0.13,1797498600,0.61,1797688800,0.0381518);
-INSERT INTO "quota_claude" VALUES('2026-12-17T07:00:58',0.16,1797498600,0.61,1797688800,0.0410118);
 INSERT INTO "quota_claude" VALUES('2026-12-17T07:02:05',0.16,1797498600,0.61,1797688800,1.43919699999999983e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-17T07:10:49',0.2,1797498600,0.62,1797688800,3.84117999999999959e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T07:45:42',0.23,1797498600,0.62,1797688800,0.0396178);
@@ -70293,6 +70328,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T06:15:48',0.0,1798715400,0.39,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:16:02',0.0,1798715400,0.39,1798898400,0.0700192);
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:16:09',0.0,1798715400,0.39,1798898400,1.15150000000000017e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:30:46',0.0,1798715400,0.39,1798898400,0.0106467);
+INSERT INTO "quota_claude" VALUES('2026-12-31T07:00:54',0.0,1798715400,0.39,1798898400,0.0149787);
+INSERT INTO "quota_claude" VALUES('2026-12-31T07:01:24',0.0,1798715400,0.39,1798898400,1.03167200000000014e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76459,4 +76496,8 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carreras-ha-perd
 INSERT INTO "vus" VALUES('https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','Vinicius se prepara para todo','2026-12-31T06:05:50');
 INSERT INTO "vus" VALUES('https://as.com/futbol/vuelven-los-conciertos-al-bernabeu-f202612-n/','Vuelven los conciertos al Bernabéu','2026-12-31T06:15:48');
 INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/ik-kon-hen-niet-meer-grijpen-ik-heb-gefaald-weduwe-van-overleden-ploegmaat-neymar-doet-verhaal-van-tragisch-ongeval-waarbij-ook-zoontje-omkwam~af4adb6d/','“Ik kon hen niet meer grijpen. Ik heb gefaald...”: weduwe van overleden ploegmaat Neymar doet verhaal van tragisch ongeval, waarbij ook zoontje omkwam','2026-12-31T06:30:46');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/entrada-ndiaye-por-jantunen-mejora-real-madrid-con-diferencia-11-puntos_348819_102.html','La entrada de Ndiaye por Jantunen mejora al Real Madrid con una diferencia de 11 puntos','2026-12-31T07:00:54');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/kyle-guy-tj-bamba-pondran-prueba-defensa-real-madrid-en-primer-partido-2027_348823_102.html','Kyle Guy y TJ Bamba pondrán a prueba la defensa del Real Madrid en el primer partido de 2027','2026-12-31T07:00:54');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/diomande-espi-jacobo-ramon-en-11-jugadores-cuyo-valor-mas-ha-subido-en-2026-transfermarkt_348822_102.html','Diomande, Espí y Jacobo Ramón, en el 11 de los jugadores cuyo valor más ha subido en el 2026 para Transfermarkt','2026-12-31T07:01:24');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/getafe-llegara-bernabeu-sin-haber-marcado-solo-gol-fuera-casa-en-liga_348821_102.html','El Getafe llegará al Bernabéu sin haber marcado un solo gol fuera de casa en la Liga','2026-12-31T07:01:24');
 COMMIT;
