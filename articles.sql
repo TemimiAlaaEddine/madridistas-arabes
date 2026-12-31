@@ -802,7 +802,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',3,64909,5394);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',5,109977,8258);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',1,11838,400);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -939,8 +939,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',30,60,400143,121326,7608,0.6015183);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',18,36,228068,259887,59513,1.65755680000000027e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',31,62,414890,125020,8071,6.22402999999999928e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',19,38,242240,272338,61914,1.73279200000000033e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',15,60,131213,46280,7429,0.01428863);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',6,12,8128,31905,730,0.1357568);
@@ -22029,6 +22029,12 @@ INSERT INTO "articles" VALUES(2382,'2026-12-31T11:00:00','club','«1902» على
 ويبقى توقيت التيفو لافتًا، إذ تحل ذكرى تأسيس النادي في السادس من مارس، أي بعد أكثر من شهرين على المباراة. غير أن الموقع يرى أن استحضار تاريخ النادي مناسب في أي وقت من العام.
 
 وتقام المباراة عند الساعة 16:15، وهي الأولى للفريق أمام جماهيره في 2027. ولم يتضمن ما نُشر أي إعلان من النادي أو من رابطة التشجيع بشأن التيفو.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/real-madrid-prepara-mosaico-en-bernabeu-getafe-conmemorar-sus-125-anos-historia_348836_102.html','El Real Madrid prepara un mosaico en el Bernabéu ante el Getafe para conmemorar sus 125 años de historia','info','[]','','','','جماهير ريال مدريد تحضّر تيفو لمواجهة خيتافي احتفاءً بـ125 عامًا من التاريخ','[]','{"fr": "Un tifo « 1902 » se prépare au Bernabéu pour la réception de Getafe", "en": "A \"1902\" tifo is being prepared at the Bernabéu for the Getafe game", "source": "Maribel de Jesús (YouTube)", "resume_fr": "Selon une vidéo de la chaîne YouTube de Maribel de Jesús, un tifo célébrant les 125 ans d''histoire du Real Madrid se prépare au Bernabéu pour le match contre Getafe, dimanche. L''anniversaire du club tombe pourtant le 6 mars.", "resume_en": "According to a video on Maribel de Jesús''s YouTube channel, a tifo marking 125 years of Real Madrid history is being prepared at the Bernabéu for Sunday''s game against Getafe, although the club''s anniversary falls on 6 March."}','https://defensacentral.com/uploads/s1/52/35/24/4/mosaico-santiago-bernabeu-realmadrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2383,'2026-12-31T11:07:09','actus','مبابي ينجو من الإقصاء بهدف أدهش فالديبيباس','تحدي تسديدات مع إبراهيم دياز كاد ينتهي بخروج الفرنسي، قبل أن يأتي رده.','كان مبابي على وشك الخروج من تحدي الأهداف أمام إبراهيم دياز، فرد بتسديدة رائعة أنهضت كثيرين من مقاعدهم في فالديبيباس، بحسب «آس».
+
+وجمع الدور نصف النهائي من التحدي بين الفرنسي وزميله في منافسة على أجمل الأهداف من على مشارف منطقة الجزاء، وحين بات صاحب القميص رقم 9 مهددًا بالإقصاء ابتكر لقطته التي تركت كثيرين مذهولين.','','','AS','es','https://as.com/futbol/videos/que-fantasia-el-golazo-de-mbappe-en-plena-guerra-de-goles-con-brahim-que-dejo-a-muchos-en-shock-en-valdebebas-f202612-v/','¡Qué fantasía! El golazo de Mbappé en plena guerra de goles con Brahim que dejó a muchos en shock en Valdebebas','info','["mbappe", "brahim"]','','','','مبابي كان على وشك الإقصاء فرد بهدف أنهض كثيرين من مقاعدهم','[]','{"fr": "Menacé d''élimination, Mbappé sort un but superbe à Valdebebas", "en": "Facing elimination, Mbappé produces a stunning goal at Valdebebas", "resume_fr": "Opposé à Brahim Díaz en demi-finale d''un concours de buts depuis l''entrée de la surface, Kylian Mbappé était au bord de l''élimination. Il a alors inventé un geste superbe qui a fait se lever de nombreux spectateurs à Valdebebas.", "resume_en": "Facing Brahim Díaz in the semi-final of a goal contest from the edge of the box, Kylian Mbappé was on the verge of elimination. He then came up with a superb strike that brought many to their feet at Valdebebas."}','','[]');
+INSERT INTO "articles" VALUES(2384,'2026-12-31T11:06:36','actus','«والآن أجب عن السؤال».. رودريغو وغولر يشعلان الضحك','ميكروفون النادي جمع البرازيلي والتركي في آخر تدريبات العام، فخرجت لقطة طريفة بالإسبانية.','تقاسم رودريغو وأردا غولر ميكروفون النادي خلال آخر حصة تدريبية لريال مدريد هذا العام، فخرجت لقطة مليئة بالضحك نقلتها «آس».
+
+وكانت اللغة الإسبانية حاضرة في المشهد بين البرازيلي والتركي، ومعها عبارة: «والآن، أجب عن السؤال».','Real Madrid TV','Real Madrid TV','AS','es','https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','info','["rodrygo", "guler"]','','','','رودريغو وأردا غولر يتقاسمان ميكروفون النادي في لقطة مليئة بالضحك','[]','{"fr": "Rodrygo et Arda Güler font rire au micro du club", "en": "Rodrygo and Arda Güler share a funny moment on the club microphone", "resume_fr": "Lors du dernier entraînement de l''année du Real Madrid, Rodrygo et Arda Güler ont partagé le micro du club. L''échange, en espagnol et marqué par la phrase « Maintenant, réponds à la question », a donné lieu à beaucoup de rires.", "resume_en": "At Real Madrid''s last training session of the year, Rodrygo and Arda Güler shared the club microphone. The exchange in Spanish, with the line \"Now answer the question\", brought plenty of laughs."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261231%2F1254483_110338_still.0000001.jpg?auth=343704c7421ddd70d4dd3ae947262b78c4476275bc42a9cc0055ad1ae35ce5fd&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26033,6 +26039,9 @@ INSERT INTO "decisions" VALUES(3772,'2026-12-31T10:56:12','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3773,'2026-12-31T10:56:12','WEEK_MODE','https://www.footmercato.net/a525392409279436398-real-madrid-alerte-pour-thibaut-courtois','Foot Mercato','Real Madrid : alerte pour Thibaut Courtois !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3774,'2026-12-31T11:01:25','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-prepara-mosaico-en-bernabeu-getafe-conmemorar-sus-125-anos-historia_348836_102.html','Defensa Central','El Real Madrid prepara un mosaico en el Bernabéu ante el Getafe para conmemorar sus 125 años de historia','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3775,'2026-12-31T11:05:42','WEEK_MODE','https://as.com/tikitakas/musica/nacho-nos-inspiro-es-la-metafora-de-cuando-una-chica-te-deja-en-el-banquillo-f202612-n/','AS','“Nacho nos inspiró, es la metáfora de cuando una chica te deja en el banquillo”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3776,'2026-12-31T11:10:46','WEEK_MODE','https://as.com/futbol/videos/que-fantasia-el-golazo-de-mbappe-en-plena-guerra-de-goles-con-brahim-que-dejo-a-muchos-en-shock-en-valdebebas-f202612-v/','AS','¡Qué fantasía! El golazo de Mbappé en plena guerra de goles con Brahim que dejó a muchos en shock en Valdebebas','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3777,'2026-12-31T11:10:46','WEEK_MODE','https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','AS','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','info',0,2,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3778,'2026-12-31T11:10:46','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/31/6b36305021efa07a4a8b4573.html','El Mundo','Las incógnitas del naufragio en el que murió el portero del Santos: el helicóptero de Neymar para buscarlo, el fuerte viento y el misterio del chaleco salvavidas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26062,6 +26071,7 @@ INSERT INTO "divers" VALUES('2026-12-29','buffer:6b343bc7816c717eb75a7a06');
 INSERT INTO "divers" VALUES('2026-12-30','buffer:6b358d49bb0f54f22d8e4ee3');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
+INSERT INTO "essais_photo" VALUES(2383,'2026-12-31T11:11:03');
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T08:26:03',0,5,981,1000,NULL);
 INSERT INTO "etat_buffer" VALUES('2026-12-03T14:26:07',0,24,978,1000,NULL);
@@ -30135,6 +30145,8 @@ INSERT INTO "page_facebook" VALUES(2378,'2026-12-31T10:11:09','bloqué : doublon
 INSERT INTO "page_facebook" VALUES(2379,'2026-12-31T10:35:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2380,'2026-12-31T10:41:04','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2382,'2026-12-31T11:02:06','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2383,'2026-12-31T11:11:03','sans : hors du terrain');
+INSERT INTO "page_facebook" VALUES(2384,'2026-12-31T11:11:03','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68625,8 +68637,17 @@ INSERT INTO "posts" VALUES(2382,'🏟️ برنابيو | ماريبيل دي خ
 اللافت أن ذكرى التأسيس لا تحل قبل السادس من مارس، وأن صور التحضيرات تسربت قبل أن يكتمل التيفو.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-31T11:01:57','regroupé','2026-12-31T11:01:57');
+INSERT INTO "posts" VALUES(2383,'📸 خارج الملعب | آس | مبابي على حافة الإقصاء.. فيرد بهدف مذهل
+
+في نصف نهائي تحدي الأهداف من على مشارف المنطقة، وأمام إبراهيم دياز، ابتكر الفرنسي لقطة أنهضت كثيرين من مقاعدهم في فالديبيباس.
+
+#مبابي #ريال_مدريد',NULL,'a_envoyer','2026-12-31T11:11:01',NULL,NULL);
+INSERT INTO "posts" VALUES(2384,'📸 خارج الملعب | آس | رودريغو وغولر أمام الميكروفون.. والضحك حاضر
+
+في آخر تدريبات ريال مدريد هذا العام، تقاسم البرازيلي والتركي ميكروفون النادي، وخرجت لقطة طريفة بالإسبانية عنوانها: «والآن، أجب عن السؤال».
+
+#رودريغو #ريال_مدريد',NULL,'regroupé','2026-12-31T11:11:01','regroupé','2026-12-31T11:11:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T11:10:41',0.08,1797516600,0.64,1797688800,0.0420378);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:31:15',0.08,1797516600,0.64,1797688800,4.44617999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:40:53',0.08,1797516600,0.64,1797688800,0.0463398);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:01:00',0.09,1797516600,0.64,1797688800,4.23037999999999955e-02);
@@ -70783,6 +70804,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:01:25',0.07,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:01:57',0.07,1798715400,0.39,1798898400,0.1105792);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:02:01',0.07,1798715400,0.39,1798898400,8.67270000000000063e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:05:42',0.07,1798715400,0.39,1798898400,0.0165207);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:10:46',0.0,1798733400,0.39,1798898400,0.0208847);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:11:01',0.0,1798733400,0.39,1798898400,0.0752352);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76969,4 +76992,7 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/homenaje-navideno-con-ru
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a525392409279436398-real-madrid-alerte-pour-thibaut-courtois','Real Madrid : alerte pour Thibaut Courtois !','2026-12-31T10:56:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-prepara-mosaico-en-bernabeu-getafe-conmemorar-sus-125-anos-historia_348836_102.html','El Real Madrid prepara un mosaico en el Bernabéu ante el Getafe para conmemorar sus 125 años de historia','2026-12-31T11:01:57');
 INSERT INTO "vus" VALUES('https://as.com/tikitakas/musica/nacho-nos-inspiro-es-la-metafora-de-cuando-una-chica-te-deja-en-el-banquillo-f202612-n/','“Nacho nos inspiró, es la metáfora de cuando una chica te deja en el banquillo”','2026-12-31T11:05:42');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/31/6b36305021efa07a4a8b4573.html','Las incógnitas del naufragio en el que murió el portero del Santos: el helicóptero de Neymar para buscarlo, el fuerte viento y el misterio del chaleco salvavidas','2026-12-31T11:10:46');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/que-fantasia-el-golazo-de-mbappe-en-plena-guerra-de-goles-con-brahim-que-dejo-a-muchos-en-shock-en-valdebebas-f202612-v/','¡Qué fantasía! El golazo de Mbappé en plena guerra de goles con Brahim que dejó a muchos en shock en Valdebebas','2026-12-31T11:11:01');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','2026-12-31T11:11:01');
 COMMIT;
