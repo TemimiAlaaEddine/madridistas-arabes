@@ -802,7 +802,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',5,109977,8258);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',6,128386,8441);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',1,11838,400);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -939,7 +939,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',31,62,414890,125020,8071,6.22402999999999928e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',32,64,429637,128680,8254,0.6403517);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',19,38,242240,272338,61914,1.73279200000000033e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',15,60,131213,46280,7429,0.01428863);
@@ -26042,6 +26042,8 @@ INSERT INTO "decisions" VALUES(3775,'2026-12-31T11:05:42','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3776,'2026-12-31T11:10:46','WEEK_MODE','https://as.com/futbol/videos/que-fantasia-el-golazo-de-mbappe-en-plena-guerra-de-goles-con-brahim-que-dejo-a-muchos-en-shock-en-valdebebas-f202612-v/','AS','¡Qué fantasía! El golazo de Mbappé en plena guerra de goles con Brahim que dejó a muchos en shock en Valdebebas','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3777,'2026-12-31T11:10:46','WEEK_MODE','https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','AS','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','info',0,2,1,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3778,'2026-12-31T11:10:46','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/31/6b36305021efa07a4a8b4573.html','El Mundo','Las incógnitas del naufragio en el que murió el portero del Santos: el helicóptero de Neymar para buscarlo, el fuerte viento y el misterio del chaleco salvavidas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3779,'2026-12-31T11:15:45','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Thibaut-courtois-touche-a-l-entrainement-du-real-madrid/1753988#at_medium=RSS_feeds','L''Equipe','Thibaut Courtois touché à l''entraînement du Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3780,'2026-12-31T11:15:45','WEEK_MODE','https://cadenaser.com/canarias/2026/12/31/mas-victorias-que-derrotas-el-cb-canarias-vuelve-a-cerrar-un-ano-muy-productivo-radio-club-tenerife/','Cadena SER','Más victorias que derrotas: El CB Canarias vuelve a cerrar un año muy productivo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70806,6 +70808,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:02:01',0.07,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:05:42',0.07,1798715400,0.39,1798898400,0.0165207);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:10:46',0.0,1798733400,0.39,1798898400,0.0208847);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:11:01',0.0,1798733400,0.39,1798898400,0.0752352);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:15:45',0.0,1798733400,0.39,1798898400,0.0179487);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76995,4 +76998,6 @@ INSERT INTO "vus" VALUES('https://as.com/tikitakas/musica/nacho-nos-inspiro-es-l
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/2026/12/31/6b36305021efa07a4a8b4573.html','Las incógnitas del naufragio en el que murió el portero del Santos: el helicóptero de Neymar para buscarlo, el fuerte viento y el misterio del chaleco salvavidas','2026-12-31T11:10:46');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/que-fantasia-el-golazo-de-mbappe-en-plena-guerra-de-goles-con-brahim-que-dejo-a-muchos-en-shock-en-valdebebas-f202612-v/','¡Qué fantasía! El golazo de Mbappé en plena guerra de goles con Brahim que dejó a muchos en shock en Valdebebas','2026-12-31T11:11:01');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','2026-12-31T11:11:01');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Thibaut-courtois-touche-a-l-entrainement-du-real-madrid/1753988#at_medium=RSS_feeds','Thibaut Courtois touché à l''entraînement du Real Madrid','2026-12-31T11:15:45');
+INSERT INTO "vus" VALUES('https://cadenaser.com/canarias/2026/12/31/mas-victorias-que-derrotas-el-cb-canarias-vuelve-a-cerrar-un-ano-muy-productivo-radio-club-tenerife/','Más victorias que derrotas: El CB Canarias vuelve a cerrar un año muy productivo','2026-12-31T11:15:45');
 COMMIT;
