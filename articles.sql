@@ -802,7 +802,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',9,202230,13615);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',11,247857,14506);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',2,23720,792);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -939,8 +939,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',33,66,444384,132280,8792,6.61610399999999931e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',21,42,270584,299485,66550,1.89058240000000021e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',34,68,459131,135992,9078,6.80797099999999932e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',22,44,284756,312477,67155,1.95002160000000013e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',16,64,140182,49189,7821,0.01515652);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',6,12,8128,31905,730,0.1357568);
@@ -26060,6 +26060,8 @@ INSERT INTO "decisions" VALUES(3779,'2026-12-31T11:15:45','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3780,'2026-12-31T11:15:45','WEEK_MODE','https://cadenaser.com/canarias/2026/12/31/mas-victorias-que-derrotas-el-cb-canarias-vuelve-a-cerrar-un-ano-muy-productivo-radio-club-tenerife/','Cadena SER','Más victorias que derrotas: El CB Canarias vuelve a cerrar un año muy productivo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3781,'2026-12-31T11:20:45','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/vinicius-2027-le-pido-titulos-madrid-importante.html','Marca','Vinicius: "A 2027 le pido títulos para el Madrid, que es lo más importante"','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : fusionné avec 2','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3782,'2026-12-31T11:20:45','WEEK_MODE','https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','AS','Fiesta en el Real Madrid: “Noto que me quieren”','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3783,'2026-12-31T11:30:53','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/cucurella-pedir-pocas-cosas-mejores-me-han-pasado-mundial-fichar-madrid.html','Marca','Cucurella: "Se pueden pedir pocas cosas mejores de las que me han pasado: Mundial y fichar por el Madrid"','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : doublon de « Fiesta en el Real Madrid » déjà publié (mêmes propos des joueurs à Di Stéfano)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3784,'2026-12-31T11:30:53','WEEK_MODE','https://as.com/futbol/fotorrelato/el-ultimo-entrenamiento-del-ano-del-real-madrid-a-puerta-abierta-f202612-f/','AS','El último entrenamiento del año del Real Madrid, a puerta abierta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70853,6 +70855,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:20:45',0.01,1798733400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:21:06',0.01,1798733400,0.39,1798898400,0.0864952);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:21:11',0.01,1798733400,0.39,1798898400,8.67890000000000067e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:25:57',0.01,1798733400,0.39,1798898400,0.0712952);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:30:53',0.01,1798733400,0.39,1798898400,0.0191867);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:30:58',0.01,1798733400,0.39,1798898400,0.0594392);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77048,4 +77052,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/canarias/2026/12/31/mas-victoria
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/vinicius-2027-le-pido-titulos-madrid-importante.html','Vinicius: "A 2027 le pido títulos para el Madrid, que es lo más importante"','2026-12-31T11:21:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','Fiesta en el Real Madrid: “Noto que me quieren”','2026-12-31T11:21:06');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-completo-un-entrenamiento-muy-especial-31-12-2026','Un entrenamiento muy especial para despedir el año','2026-12-31T11:25:57');
+INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/el-ultimo-entrenamiento-del-ano-del-real-madrid-a-puerta-abierta-f202612-f/','El último entrenamiento del año del Real Madrid, a puerta abierta','2026-12-31T11:30:53');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/cucurella-pedir-pocas-cosas-mejores-me-han-pasado-mundial-fichar-madrid.html','Cucurella: "Se pueden pedir pocas cosas mejores de las que me han pasado: Mundial y fichar por el Madrid"','2026-12-31T11:30:58');
 COMMIT;
