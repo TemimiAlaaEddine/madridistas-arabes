@@ -812,7 +812,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
-INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',9,206182,11349);
+INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',11,253916,12210);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',1,12047,732);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -949,8 +949,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',70,140,990023,295356,18851,1.4692162999999998e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',36,72,456136,541247,110750,3.3182456);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',71,142,1004770,300374,19195,1.49420699999999984e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',37,74,470308,555040,111267,3.3800088);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',28,112,244088,86418,14393,0.02693218);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -26235,6 +26235,7 @@ INSERT INTO "decisions" VALUES(3844,'2026-12-31T17:15:43','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3845,'2026-12-31T17:15:43','WEEK_MODE','https://www.footmercato.net/a6414913679390816623-le-real-madrid-annonce-larrivee-de-la-pepite-jj-gabriel','Foot Mercato','Le Real Madrid annonce l’arrivée de la pépite JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3846,'2026-12-31T17:20:45','WEEK_MODE','https://t.me/FabrizioRomanoTG/69960','Fabrizio Romano','🚨 ⚪️ OFFICIAL: Real Madrid have signed JJ Gabriel from Manchester United, as revealed today. The two clubs confirm the agreement as legal action has been avoided — all settled.',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3847,'2026-12-31T17:25:43','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/oficial-jj-gabriel-nuevo-jugador-del-real-madrid-cadena-ser/','Cadena SER','Oficial: JJ Gabriel, nuevo jugador del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3848,'2026-12-31T17:30:56','WEEK_MODE','https://as.com/futbol/videos/el-brutal-video-de-jj-gabriel-para-celebrar-su-fichaje-por-el-real-madrid-cumplo-un-sueno-f202612-v/','AS','El brutal vídeo de JJ Gabriel para celebrar su fichaje por el Real Madrid: “Cumplo un sueño”','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · écarté à la rédaction : doublon de la signature de JJ Gabriel déjà publiée, sans élément nouveau notable','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71339,6 +71340,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T17:15:43',0.02,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:15:47',0.02,1798752600,0.4,1798898400,0.0594212);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:20:45',0.03,1798752600,0.4,1798898400,2.30686999999999975e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:25:43',0.03,1798752600,0.4,1798898400,0.0236467);
+INSERT INTO "quota_claude" VALUES('2026-12-31T17:30:56',0.03,1798752600,0.4,1798898400,0.0249907);
+INSERT INTO "quota_claude" VALUES('2026-12-31T17:31:02',0.03,1798752600,0.4,1798898400,0.0617632);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77600,4 +77603,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6414913679390816623-le-re
 INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7815974/2026/12/31/real-madrid-manchester-united-jj-gabriel-transfer-future/','What are Real Madrid’s plans for JJ Gabriel after Manchester United exit?','2026-12-31T17:15:47');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69960','🚨 ⚪️ OFFICIAL: Real Madrid have signed JJ Gabriel from Manchester United, as revealed today. The two clubs confirm the agreement as legal action has been avoided — all settled.','2026-12-31T17:20:45');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/oficial-jj-gabriel-nuevo-jugador-del-real-madrid-cadena-ser/','Oficial: JJ Gabriel, nuevo jugador del Real Madrid','2026-12-31T17:25:43');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-brutal-video-de-jj-gabriel-para-celebrar-su-fichaje-por-el-real-madrid-cumplo-un-sueno-f202612-v/','El brutal vídeo de JJ Gabriel para celebrar su fichaje por el Real Madrid: “Cumplo un sueño”','2026-12-31T17:31:02');
 COMMIT;
