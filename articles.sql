@@ -802,8 +802,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',6,128386,8441);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',1,11838,400);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',8,175405,11688);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',2,23720,792);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -939,10 +939,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',32,64,429637,128680,8254,0.6403517);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',19,38,242240,272338,61914,1.73279200000000033e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',33,66,444384,132280,8792,6.61610399999999931e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',20,40,256412,286834,64623,1.81928720000000021e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',15,60,131213,46280,7429,0.01428863);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',16,64,140182,49189,7821,0.01515652);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',6,12,8128,31905,730,0.1357568);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22035,6 +22035,13 @@ INSERT INTO "articles" VALUES(2383,'2026-12-31T11:07:09','actus','مبابي ي�
 INSERT INTO "articles" VALUES(2384,'2026-12-31T11:06:36','actus','«والآن أجب عن السؤال».. رودريغو وغولر يشعلان الضحك','ميكروفون النادي جمع البرازيلي والتركي في آخر تدريبات العام، فخرجت لقطة طريفة بالإسبانية.','تقاسم رودريغو وأردا غولر ميكروفون النادي خلال آخر حصة تدريبية لريال مدريد هذا العام، فخرجت لقطة مليئة بالضحك نقلتها «آس».
 
 وكانت اللغة الإسبانية حاضرة في المشهد بين البرازيلي والتركي، ومعها عبارة: «والآن، أجب عن السؤال».','Real Madrid TV','Real Madrid TV','AS','es','https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','info','["rodrygo", "guler"]','','','','رودريغو وأردا غولر يتقاسمان ميكروفون النادي في لقطة مليئة بالضحك','[]','{"fr": "Rodrygo et Arda Güler font rire au micro du club", "en": "Rodrygo and Arda Güler share a funny moment on the club microphone", "resume_fr": "Lors du dernier entraînement de l''année du Real Madrid, Rodrygo et Arda Güler ont partagé le micro du club. L''échange, en espagnol et marqué par la phrase « Maintenant, réponds à la question », a donné lieu à beaucoup de rires.", "resume_en": "At Real Madrid''s last training session of the year, Rodrygo and Arda Güler shared the club microphone. The exchange in Spanish, with the line \"Now answer the question\", brought plenty of laughs."}','https://img.asmedia.epimg.net/resizer/v2/https%3A%2F%2Fvdmedia.as.com%2Fmcv%2Fdiarioas%2Fmultimedia%2F20261231%2F1254483_110338_still.0000001.jpg?auth=343704c7421ddd70d4dd3ae947262b78c4476275bc42a9cc0055ad1ae35ce5fd&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2385,'2026-12-31T11:16:37','actus','الألقاب أولًا.. هكذا استقبل لاعبو الملكي عام 2027','بيلينغهام يبادل الجماهير حبها، ورودريغو لا يطلب من العام الجديد إلا الابتعاد عن الإصابات.','ودّع لاعبو ريال مدريد عام 2026 بمران مفتوح في ملعب ألفريدو دي ستيفانو، وتصدّرت الألقاب أمنياتهم للعام الجديد، بحسب «آس». وامتلأت المدرجات بالأطفال، ونال مبابي وبيلينغهام وغولر وفينيسيوس نصيبًا كبيرًا من الهتافات.
+
+وقال فينيسيوس لقناة النادي: «نطلب ألقابًا لريال مدريد، وهذا هو الأهم». وتمنى مبابي للمدريديين الصحة والسعادة وكثيرًا من الألقاب، بينما قال بيلينغهام: «ألاحظ أنهم يحبونني، لكنني أحبهم أكثر».
+
+أما رودريغو، الذي عانى الإصابة في العام الأخير، فطلب «عامًا بلا إصابات». ورأى ميليتاو أن المباراة الأولى في العام الجديد بالبرنابيو ستكون مذهلة، ووعد كاريراس الجماهير بأن المكافأة ستأتي قريبًا.
+
+ولم يعكّر الأجواء سوى خروج كورتوا من المران متأثرًا بانزعاج بدني. وذكرت «ماركا» أن فينيسيوس اشتغل على لياقته خلال عطلة الميلاد، سعيًا إلى استعادة أفضل مستوياته ومكانه أساسيًا.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','Fiesta en el Real Madrid: “Noto que me quieren”','info','["vinicius", "bellingham", "mbappe", "rodrygo", "militao", "carreras", "courtois"]','','','','لاعبو ريال مدريد يودعون 2026 وسط جماهيرهم ويضعون الألقاب على رأس أمنياتهم','[]','{"fr": "Les joueurs du Real Madrid réclament avant tout des titres pour 2027", "en": "Real Madrid players put trophies at the top of their 2027 wishes", "resume_fr": "Lors du dernier entraînement de 2026, ouvert au public, les joueurs du Real Madrid ont formulé leurs vœux pour 2027, les titres en tête. Bellingham a dit aimer les supporters encore plus qu''eux ne l''aiment, et Rodrygo souhaite une année sans blessures.", "resume_en": "At the final training session of 2026, open to the public, Real Madrid players shared their wishes for 2027, with trophies first. Bellingham said he loves the fans even more than they love him, and Rodrygo wants an injury-free year."}','https://img.asmedia.epimg.net/resizer/v2/375A4BB2VVJYPJREULR3GLVKZM.jpg?auth=01dbdd9ffb1e0edbb420a0f385c2827bd16d8a8132ad3a5484ed69805aed2644&width=1472&height=828&focal=2888%2C741','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26044,6 +26051,8 @@ INSERT INTO "decisions" VALUES(3777,'2026-12-31T11:10:46','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3778,'2026-12-31T11:10:46','WEEK_MODE','https://www.elmundo.es/deportes/futbol/2026/12/31/6b36305021efa07a4a8b4573.html','El Mundo','Las incógnitas del naufragio en el que murió el portero del Santos: el helicóptero de Neymar para buscarlo, el fuerte viento y el misterio del chaleco salvavidas',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3779,'2026-12-31T11:15:45','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Thibaut-courtois-touche-a-l-entrainement-du-real-madrid/1753988#at_medium=RSS_feeds','L''Equipe','Thibaut Courtois touché à l''entraînement du Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3780,'2026-12-31T11:15:45','WEEK_MODE','https://cadenaser.com/canarias/2026/12/31/mas-victorias-que-derrotas-el-cb-canarias-vuelve-a-cerrar-un-ano-muy-productivo-radio-club-tenerife/','Cadena SER','Más victorias que derrotas: El CB Canarias vuelve a cerrar un año muy productivo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3781,'2026-12-31T11:20:45','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/vinicius-2027-le-pido-titulos-madrid-importante.html','Marca','Vinicius: "A 2027 le pido títulos para el Madrid, que es lo más importante"','info',1,1,2,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · écarté à la rédaction : fusionné avec 2','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3782,'2026-12-31T11:20:45','WEEK_MODE','https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','AS','Fiesta en el Real Madrid: “Noto que me quieren”','info',0,1,1,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28557,6 +28566,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3626bc5871fb99d5c941c0','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b362a3b1ce30ac4b7676606','https://twitter.com/ElMadridistAlaa/status/2138578696017440972','2026-12-31T10:11:09');
 INSERT INTO "liens_x" VALUES('13129100','https://x.com/ElMadridistAlaa/status/2138578415070629947','2026-12-31T10:10:02.030Z');
 INSERT INTO "liens_x" VALUES('13130087','https://x.com/ElMadridistAlaa/status/2138592256127049958','2026-12-31T11:05:02.001Z');
+INSERT INTO "liens_x" VALUES('buffer:6b363aa7897ea2906606c6f0','https://twitter.com/ElMadridistAlaa/status/2138596329404125231','2026-12-31T11:21:14');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30149,6 +30159,7 @@ INSERT INTO "page_facebook" VALUES(2380,'2026-12-31T10:41:04','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2382,'2026-12-31T11:02:06','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2383,'2026-12-31T11:11:03','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2384,'2026-12-31T11:11:03','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2385,'2026-12-31T11:21:18','1443899325477551_122128561707544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68649,6 +68660,17 @@ INSERT INTO "posts" VALUES(2384,'📸 خارج الملعب | آس | رودري�
 في آخر تدريبات ريال مدريد هذا العام، تقاسم البرازيلي والتركي ميكروفون النادي، وخرجت لقطة طريفة بالإسبانية عنوانها: «والآن، أجب عن السؤال».
 
 #رودريغو #ريال_مدريد',NULL,'regroupé','2026-12-31T11:11:01','regroupé','2026-12-31T11:11:03');
+INSERT INTO "posts" VALUES(2385,'🏋️ تدريبات | آس | بيلينغهام للجماهير: «أنا أحبهم أكثر»
+
+لاعبو ريال مدريد ودّعوا 2026 بمران مفتوح امتلأت مدرجاته بالأطفال.
+والألقاب تصدّرت أمنياتهم للعام الجديد.
+
+▪️ فينيسيوس: «نطلب ألقابًا لريال مدريد، وهذا هو الأهم»
+▪️ مبابي: تمنى للمدريديين الصحة والسعادة وكثيرًا من الألقاب
+▪️ رودريغو: «أطلب عامًا بلا إصابات»
+▪️ ميليتاو: المباراة الأولى في العام الجديد بالبرنابيو ستكون مذهلة
+
+#ريال_مدريد',NULL,'immédiat','2026-12-31T11:21:06','buffer:6b363aa7897ea2906606c6f0','2026-12-31T11:21:14');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:31:15',0.08,1797516600,0.64,1797688800,4.44617999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:40:53',0.08,1797516600,0.64,1797688800,0.0463398);
@@ -70809,6 +70831,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:05:42',0.07,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:10:46',0.0,1798733400,0.39,1798898400,0.0208847);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:11:01',0.0,1798733400,0.39,1798898400,0.0752352);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:15:45',0.0,1798733400,0.39,1798898400,0.0179487);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:20:45',0.01,1798733400,0.39,1798898400,0.0212587);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:21:06',0.01,1798733400,0.39,1798898400,0.0864952);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:21:11',0.01,1798733400,0.39,1798898400,8.67890000000000067e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70868,6 +70893,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/thiago-pitarch-tendra-f
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','2026-12-30T12:15:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','2026-12-31T10:01:01',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/','2026-12-31T10:56:08',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','2026-12-31T11:20:47',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77000,4 +77026,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/que-fantasia-el-golazo-de
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-momentazo-de-rodrygo-con-arda-guler-y-su-espanol-ahora-contesta-a-la-pregunta-f202612-v/','El momentazo de Rodrygo con Arda Güler y su español: “Ahora, contesta a la pregunta”','2026-12-31T11:11:01');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Thibaut-courtois-touche-a-l-entrainement-du-real-madrid/1753988#at_medium=RSS_feeds','Thibaut Courtois touché à l''entraînement du Real Madrid','2026-12-31T11:15:45');
 INSERT INTO "vus" VALUES('https://cadenaser.com/canarias/2026/12/31/mas-victorias-que-derrotas-el-cb-canarias-vuelve-a-cerrar-un-ano-muy-productivo-radio-club-tenerife/','Más victorias que derrotas: El CB Canarias vuelve a cerrar un año muy productivo','2026-12-31T11:15:45');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/vinicius-2027-le-pido-titulos-madrid-importante.html','Vinicius: "A 2027 le pido títulos para el Madrid, que es lo más importante"','2026-12-31T11:21:06');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','Fiesta en el Real Madrid: “Noto que me quieren”','2026-12-31T11:21:06');
 COMMIT;
