@@ -798,7 +798,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
-INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',2,44699,2762);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',4,69097,3040);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',1,11840,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -935,11 +935,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',17,34,208432,80524,3947,0.3824772);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',18,36,223179,83492,4178,3.98137900000000044e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',11,22,128864,170498,44337,1.13829240000000031e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',9,36,77760,29187,4801,0.0090191);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',4,8,6812,19021,525,0.0820312);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',5,10,7470,25042,572,0.106655);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25971,6 +25971,7 @@ INSERT INTO "decisions" VALUES(3756,'2026-12-31T08:35:43','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3757,'2026-12-31T08:50:42','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/socios-expulsados-real-madrid-llevan-club-tribunales.html','Marca','Socios expulsados del Real Madrid llevan al club a los tribunales','info',2,3,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3758,'2026-12-31T09:01:01','WEEK_MODE','https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','CaughtOffside','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3759,'2026-12-31T09:01:01','WEEK_MODE','https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Relevo','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3760,'2026-12-31T09:20:48','WEEK_MODE','https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','La Galerna','Cada vez es Nochevieja más a menudo','opinion',0,1,1,1,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'vœux pour 2027','01110',0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68480,11 +68481,6 @@ INSERT INTO "posts" VALUES(2375,'🔄 ميركاتو | فابريزيو روما
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-31T09:01:16','buffer:6b3619e25871fb99d5c3fb23','2026-12-31T09:01:24');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:03:17',0.27,1797498600,0.63,1797688800,0.2527237);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:05:43',0.3,1797498600,0.63,1797688800,4.31658000000000041e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:06:16',0.3,1797498600,0.63,1797688800,0.0887697);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:15:42',0.0,1797516600,0.63,1797688800,0.0464218);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:15:47',0.01,1797516600,0.63,1797688800,0.0448437);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:21:12',0.01,1797516600,0.63,1797688800,0.0859337);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:21:14',0.02,1797516600,0.63,1797688800,1.02081999999999988e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:46:01',0.02,1797516600,0.63,1797688800,4.37778000000000056e-02);
@@ -70629,6 +70625,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T08:51:02',0.04,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:01',0.04,1798715400,0.39,1798898400,0.0190667);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:16',0.04,1798715400,0.39,1798898400,0.0745572);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:21',0.04,1798715400,0.39,1798898400,0.00096598);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:20:45',0.04,1798715400,0.39,1798898400,0.0156607);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:20:48',0.04,1798715400,0.39,1798898400,0.0246238);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76811,4 +76809,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/valor-merca
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/socios-expulsados-real-madrid-llevan-club-tribunales.html','Socios expulsados del Real Madrid llevan al club a los tribunales','2026-12-31T08:50:57');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo','2026-12-31T09:01:01');
 INSERT INTO "vus" VALUES('https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','2026-12-31T09:01:16');
+INSERT INTO "vus" VALUES('https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','Cada vez es Nochevieja más a menudo','2026-12-31T09:20:48');
 COMMIT;
