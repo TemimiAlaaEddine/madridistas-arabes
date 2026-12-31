@@ -796,8 +796,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
-INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',6,118448,18977);
-INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',2,23812,1056);
+INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',8,161705,21699);
+INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',3,35699,1563);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -933,10 +933,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',13,26,149444,69401,2671,3.19310400000000049e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',7,14,72176,120689,35145,8.41451600000000077e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',14,28,164191,72059,3045,3.35161100000000045e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',8,16,86348,132365,37493,9.13056800000000112e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',5,20,41863,17511,2840,0.00534283);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',6,24,50825,20432,3347,0.00627055);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',4,8,6812,19021,525,0.0820312);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21952,6 +21952,13 @@ INSERT INTO "articles" VALUES(2371,'2026-12-31T08:09:01','actus','فلورنتي
 ويشمل القرار إندريك الذي أعلن رغبته في الرحيل بعد الفوز على ريال أفيلا في كأس الملك. وقد قدّم فنربخشة عرضًا لاستعارته، فيما يريد ميلان شراءه، لكن الملكي لم يقبل أيًّا منهما. ولن يفكر فلورنتينو في بيعه، وفق الموقع، إلا بعرض استثنائي يقارب 100 مليون يورو.
 
 ويعوّل مورينيو على الأقل مشاركة أيضًا، وهم ميندي ولونين وإسبي وميليتاو وإندريك. أما الصيف فقد يشهد صفقات ومغادرين، تبعًا للنتائج واحتياجات الفريق.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','info','["florentino", "mourinho", "endrick"]','','','','فلورنتينو ومورينيو يتفقان على إغلاق باب الدخول والخروج في يناير','[]','{"fr": "Florentino et Mourinho d''accord : ni recrue ni départ en janvier", "en": "Florentino and Mourinho agree: no signings or exits in January", "resume_fr": "Selon Defensa Central, Florentino Pérez et Mourinho ont décidé de ne recruter ni laisser partir personne cet hiver, en dehors du prêt déjà annoncé de Pitarch. Endrick resterait malgré les offres, sauf proposition hors marché d''environ 100 millions d''euros.", "resume_en": "According to Defensa Central, Florentino Pérez and Mourinho have decided on no signings or departures this winter beyond Pitarch''s announced loan. Endrick would stay despite offers, unless an exceptional bid of around €100 million arrives."}','https://defensacentral.com/uploads/s1/52/35/20/5/florentino-mourinho-fichajes-enero.jpeg','[]');
+INSERT INTO "articles" VALUES(2372,'2026-12-31T08:15:33','actus','800 مليون يورو لحماية أردا غولر حتى 2032','وصل إلى مدريد بجسد نحيل يزن نحو 63 كيلوغرامًا، واليوم يربطه النادي بشرط جزائي ضخم بعدما صار قطعة أساسية في الفريق.','ربط ريال مدريد نجمه التركي أردا غولر بعقد جديد يمتد حتى 2032، ويتضمن شرطًا جزائيًا قيمته 800 مليون يورو، بحسب ما ذكرت «هابرلر» التركية. ويرفع العقد راتب اللاعب السنوي إلى 9 ملايين يورو قبل الضرائب.
+
+وكان غولر قد اضطر في بداياته بإسبانيا إلى القتال من أجل دقائق اللعب، قبل أن يصبح قطعة لا غنى عنها في وسط الملكي وهجومه.
+
+ووراء هذا التحول عمل بدني كبير. فقد وصل اللاعب إلى مدريد بوزن يقارب 63 كيلوغرامًا، ثم التزم ببرنامج صارم للقوة واللياقة أضاف إليه نحو 12 كيلوغرامًا ليبلغ 75، مع زيادة كتلته العضلية وخفض نسبة الدهون. وساعده ذلك على تحمّل قوة المنافسة في الليغا ودوري أبطال أوروبا.
+
+وفي 28 ديسمبر، نال غولر إشادة عالمية في حفل «غلوب سوكر» بفضل هدفه الرائع من منتصف ملعبه أمام إلتشي، الذي يُضاف إلى تتويجه السابق بجائزة هدف الموسم في الليغا.','Emre Sarigul','إمري ساريغول','Turkish Football','tr','https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','info','["guler"]','','','','ريال مدريد يربط أردا غولر بعقد حتى 2032 وشرط جزائي بـ800 مليون يورو','[{"valeur": "800 م€", "libelle": "قيمة الشرط الجزائي"}, {"valeur": "9 م€", "libelle": "الراتب السنوي قبل الضرائب"}, {"valeur": "12 كغ", "libelle": "وزن أضافه منذ وصوله"}]','{"fr": "Une clause de 800 M€ pour protéger Arda Güler jusqu''en 2032", "en": "An €800m clause to protect Arda Güler until 2032", "source": "Haberler", "resume_fr": "Selon Haberler, le Real Madrid a lié Arda Güler par un nouveau contrat jusqu''en 2032, avec une clause libératoire de 800 M€ et un salaire annuel brut porté à 9 M€. Le Turc a aussi pris environ 12 kg depuis son arrivée grâce à un programme de renforcement.", "resume_en": "According to Haberler, Real Madrid have tied Arda Güler to a new contract until 2032, with an €800m release clause and a gross annual salary raised to €9m. The Turkish player has also gained about 12kg since arriving, through a strength programme."}','https://turkish-football.com/wp-content/uploads/2023/09/Screenshot-2023-09-11-at-17.54.03.png','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25934,6 +25941,7 @@ INSERT INTO "decisions" VALUES(3751,'2026-12-31T08:01:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3752,'2026-12-31T08:01:01','WEEK_MODE','https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Defensa Central','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3753,'2026-12-31T08:10:40','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Defensa Central','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3754,'2026-12-31T08:15:42','WEEK_MODE','https://www.footmercato.net/a3867331690433288451-real-madrid-vinicius-jr-a-pris-une-decision-pour-son-avenir','Foot Mercato','Real Madrid : Vinicius Jr a pris une décision pour son avenir',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3755,'2026-12-31T08:20:40','WEEK_MODE','https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Turkish Football','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28432,6 +28440,7 @@ INSERT INTO "liens_x" VALUES('13124052','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b35f32a0ddb17bb3e43ac45','https://twitter.com/ElMadridistAlaa/status/2138519566074458178','2026-12-31T06:16:12');
 INSERT INTO "liens_x" VALUES('13126891','https://x.com/ElMadridistAlaa/status/2138546960168804391','2026-12-31T08:05:02.623Z');
 INSERT INTO "liens_x" VALUES('buffer:6b360e15bb0f54f22dbf8471','https://twitter.com/ElMadridistAlaa/status/2138548470973694324','2026-12-31T08:11:02');
+INSERT INTO "liens_x" VALUES('buffer:6b36106dbb0f54f22dc09418','https://twitter.com/ElMadridistAlaa/status/2138550988797517844','2026-12-31T08:21:03');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30012,6 +30021,7 @@ INSERT INTO "page_facebook" VALUES(2365,'2026-12-31T07:46:08','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2368,'2026-12-31T08:02:44','1443899325477551_122128498455544862');
 INSERT INTO "page_facebook" VALUES(2370,'2026-12-31T08:02:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2371,'2026-12-31T08:11:06','1443899325477551_122128501533544862');
+INSERT INTO "page_facebook" VALUES(2372,'2026-12-31T08:21:06','1443899325477551_122128505691544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68399,8 +68409,14 @@ INSERT INTO "posts" VALUES(2371,'🔄 ميركاتو | ديفينسا سنترا
 أما الصيف فقد يشهد صفقات ومغادرين، بحسب النتائج واحتياجات الفريق.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T08:10:56','buffer:6b360e15bb0f54f22dbf8471','2026-12-31T08:11:02');
+INSERT INTO "posts" VALUES(2372,'🔄 ميركاتو | هابرلر التركية | 800 مليون يورو لمن يريد أردا غولر
+
+النجم التركي مرتبط بعقد جديد مع ريال مدريد حتى 2032، وراتبه السنوي يرتفع إلى 9 ملايين يورو قبل الضرائب.
+
+ووراء تألقه تحول بدني لافت: وصل إلى مدريد بنحو 63 كيلوغرامًا، وبلغ 75 بعد برنامج صارم للقوة واللياقة، مع عضلات أكثر ودهون أقل.
+
+#أردا_غولر #ريال_مدريد',NULL,'immédiat','2026-12-31T08:20:56','buffer:6b36106dbb0f54f22dc09418','2026-12-31T08:21:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T08:20:51',0.25,1797498600,0.62,1797688800,0.0380858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:24',0.26,1797498600,0.62,1797688800,0.0887357);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:27',0.26,1797498600,0.63,1797688800,9.55619999999999906e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:40:44',0.26,1797498600,0.63,1797688800,0.0384098);
@@ -70543,6 +70559,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T08:10:40',0.03,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:10:56',0.03,1798715400,0.39,1798898400,0.0737432);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:11:00',0.03,1798715400,0.39,1798898400,0.00084946);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:15:42',0.03,1798715400,0.39,1798898400,1.43166999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:20:40',0.03,1798715400,0.39,1798898400,1.58507000000000022e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:20:56',0.03,1798715400,0.39,1798898400,7.16052000000000077e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:21:01',0.03,1798715400,0.39,1798898400,0.00092772);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76720,4 +76739,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/alexan
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','2026-12-31T08:02:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','2026-12-31T08:10:56');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3867331690433288451-real-madrid-vinicius-jr-a-pris-une-decision-pour-son-avenir','Real Madrid : Vinicius Jr a pris une décision pour son avenir','2026-12-31T08:15:42');
+INSERT INTO "vus" VALUES('https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','2026-12-31T08:20:56');
 COMMIT;
