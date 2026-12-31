@@ -805,7 +805,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
-INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',6,118239,6642);
+INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',7,137060,6902);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -942,7 +942,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',45,90,621348,178347,12279,0.8984928);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',46,92,636095,182419,12539,9.1885949999999994e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',27,54,355616,378191,77180,2.3202336);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',18,72,156319,56218,8513,0.01707049);
@@ -26111,6 +26111,8 @@ INSERT INTO "decisions" VALUES(3800,'2026-12-31T13:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3801,'2026-12-31T13:11:09','WEEK_MODE','https://defensacentral.com/actualidad/oficial-madrid-confirma-lesion-courtois-en-tobillo-derecho_348863_102.html','Defensa Central','Oficial: el Madrid confirma la lesión de Courtois en el tobillo derecho','info',2,1,3,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3802,'2026-12-31T13:11:09','WEEK_MODE','https://www.vi.nl/nieuws/real-madrid-moet-courtois-in-eerste-deel-nieuwe-jaar-missen-door-enkelblessure','Voetbal International','Real Madrid moet Courtois in eerste deel nieuwe jaar missen door enkelblessure',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3803,'2026-12-31T13:26:04','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html','El País','Thibaut Courtois, al menos tres semanas de baja',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3804,'2026-12-31T13:30:58','WEEK_MODE','https://t.me/FabrizioRomanoTG/69951','Fabrizio Romano','🚨 Thibaut Courtois, in pain. 🤕 @DAZNFutbol @DAZN_ES @SQuirante 🎥',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3805,'2026-12-31T13:30:58','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html','El Mundo','Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70953,6 +70955,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:09',0.04,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:26',0.04,1798733400,0.4,1798898400,0.0790292);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:31',0.05,1798733400,0.4,1798898400,0.00113326);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:26:04',0.05,1798733400,0.4,1798898400,0.0179987);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:30:58',0.05,1798733400,0.4,1798898400,0.0203667);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77170,4 +77173,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-moet-courtois-in-eerste-deel-nieuwe-jaar-missen-door-enkelblessure','Real Madrid moet Courtois in eerste deel nieuwe jaar missen door enkelblessure','2026-12-31T13:11:09');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/oficial-madrid-confirma-lesion-courtois-en-tobillo-derecho_348863_102.html','Oficial: el Madrid confirma la lesión de Courtois en el tobillo derecho','2026-12-31T13:11:27');
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html','Thibaut Courtois, al menos tres semanas de baja','2026-12-31T13:26:04');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69951','🚨 Thibaut Courtois, in pain. 🤕 @DAZNFutbol @DAZN_ES @SQuirante 🎥','2026-12-31T13:30:58');
+INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html','Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja','2026-12-31T13:30:58');
 COMMIT;
