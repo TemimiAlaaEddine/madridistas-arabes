@@ -814,7 +814,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
-INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',8,180847,7400);
+INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',10,231324,8202);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -950,8 +950,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',82,164,1166987,362103,22831,1.79374869999999964e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',43,86,555340,640986,126117,3.88082000000000082e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',83,166,1181734,367960,23286,1.82320539999999953e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',44,88,569512,656683,126464,3.94849920000000098e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -26296,6 +26296,8 @@ INSERT INTO "decisions" VALUES(3867,'2026-12-31T18:10:54','WEEK_MODE','https://e
 INSERT INTO "decisions" VALUES(3868,'2026-12-31T18:20:52','WEEK_MODE','https://defensacentral.com/actualidad/endrick-lesionado-gravedad-3-5-meses-baja_348880_102.html','Defensa Central','Endrick, lesionado de gravedad: de 3 a 5 meses de baja',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3869,'2026-12-31T18:26:02','WEEK_MODE','https://www.abc.es/deportes/real-madrid/fichaje-fin-ano-gabriel-incorpora-cantera-real-20261231190656-nt.html','ABC','Fichaje de fin de año: JJ Gabriel se incorpora a la cantera del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3870,'2026-12-31T18:30:51','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds','L''Equipe','Blessé à l''entraînement mercredi, l''attaquant du Real Madrid Endrick absent plusieurs mois ?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3871,'2026-12-31T18:35:40','WEEK_MODE','https://www.public.fr/kim-kardashian-kylian-mbappe-jordan-bardella-ces-histoires-damour-qui-ont-fait-sensation-en-2026','Public','Kim Kardashian, Kylian Mbappé, Jordan Bardella… Ces histoires d''amour qui ont fait sensation en 2026','info',0,0,1,0,1,3,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : حصيلة عامة لقصص المشاهير؛ ما يخص مبابي وإستير مكرر مما نُشر','garde',1,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3872,'2026-12-31T18:35:40','WEEK_MODE','https://www.managingmadrid.com/117179/official-endrick-out-four-months-with-foot-fracture','Managing Madrid','OFFICIAL: Endrick out four months with foot fracture',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69285,8 +69287,6 @@ INSERT INTO "posts" VALUES(2411,'📰 خبر | آس | مودريتش: «قضيت
 
 #مودريتش #ريال_مدريد',NULL,'immédiat','2026-12-31T18:06:06','buffer:6b369991897ea2906633b4ba','2026-12-31T18:06:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T18:30:55',0.18,1797534600,0.65,1797688800,0.0506718);
-INSERT INTO "quota_claude" VALUES('2026-12-17T18:31:19',0.18,1797534600,0.65,1797688800,0.0805257);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:50:51',0.19,1797534600,0.65,1797688800,0.0488918);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:51:07',0.2,1797534600,0.65,1797688800,0.0712117);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:00:54',0.2,1797534600,0.65,1797688800,0.0501158);
@@ -71492,6 +71492,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T18:10:54',0.07,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:20:52',0.07,1798752600,0.4,1798898400,2.48626999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:26:02',0.07,1798752600,0.4,1798898400,0.0254427);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:30:51',0.07,1798752600,0.4,1798898400,0.0252447);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:35:40',0.07,1798752600,0.4,1798898400,2.94567000000000023e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:35:43',0.08,1798752600,0.4,1798898400,0.0676792);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77777,4 +77779,6 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-31/endrick-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/endrick-lesionado-gravedad-3-5-meses-baja_348880_102.html','Endrick, lesionado de gravedad: de 3 a 5 meses de baja','2026-12-31T18:20:52');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/fichaje-fin-ano-gabriel-incorpora-cantera-real-20261231190656-nt.html','Fichaje de fin de año: JJ Gabriel se incorpora a la cantera del Real Madrid','2026-12-31T18:26:02');
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds','Blessé à l''entraînement mercredi, l''attaquant du Real Madrid Endrick absent plusieurs mois ?','2026-12-31T18:30:51');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117179/official-endrick-out-four-months-with-foot-fracture','OFFICIAL: Endrick out four months with foot fracture','2026-12-31T18:35:40');
+INSERT INTO "vus" VALUES('https://www.public.fr/kim-kardashian-kylian-mbappe-jordan-bardella-ces-histoires-damour-qui-ont-fait-sensation-en-2026','Kim Kardashian, Kylian Mbappé, Jordan Bardella… Ces histoires d''amour qui ont fait sensation en 2026','2026-12-31T18:35:43');
 COMMIT;
