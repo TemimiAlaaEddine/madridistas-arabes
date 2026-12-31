@@ -589,11 +589,11 @@ def conference_entraineur(con, a):
 
 PROMPT_RESUME = """Tu prépares pour le compte X « المدريديستا علاء » le résumé quotidien « حصاد ريال مدريد » du {jour}, à partir des articles
 publiés ce jour-là sur son site (liste plus bas).
-Choisis les 3 sujets qui comptent le plus pour un supporter (blessure, composition, résultat, transfert, polémique, opinion forte) ;
+Choisis de 3 à 5 sujets selon l'actualité, ceux qui comptent le plus pour un supporter (blessure, composition, résultat, transfert, polémique, opinion forte) ;
 un sujet traité par plusieurs articles ne compte qu'une fois. Varie les médias : à importance comparable, préfère un sujet d'un
-autre journal que les sujets déjà retenus, pour que le résumé ne cite pas trois fois le même.
+autre journal que les sujets déjà retenus, pour que le résumé ne cite pas toujours le même.
 Un seul tweet long en arabe (X Premium) :
-- Début : « 📌 حصاد ريال مدريد | » suivi de la date en arabe (ex. 17 نوفمبر), une ligne vide, une phrase qui annonce les 3 sujets.
+- Début : « 📌 حصاد ريال مدريد | » suivi de la date en arabe (ex. 17 نوفمبر), une ligne vide, une phrase qui annonce les sujets.
 - Puis un paragraphe par sujet, séparés par une ligne vide : « ▪️ » puis le fait ou l'avis en une ou deux phrases courtes, et la
   source entre parenthèses en fin de paragraphe : (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion signée. {nationalite}
 - Dernière ligne : « #ريال_مدريد ».
@@ -703,7 +703,7 @@ def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs):
 
 
 def resume_du_jour(con, utc=None):
-    """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : les 3 sujets de la veille,
+    """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : 3 à 5 sujets de la veille,
     choisis par Claude parmi les articles du site."""
     def blocs(de, a):
         return [f"- [{x['section']}, {'information' if x['section'] == 'actus' or x['mode'] == 'info' else 'opinion'}] {x['titre']} : {x['chapeau']}"

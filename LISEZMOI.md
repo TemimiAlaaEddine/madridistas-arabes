@@ -82,7 +82,7 @@ Les articles déjà traités sont dans `articles.db`. Dans git, elle est gardée
 
 « ✅ رسميًا » est réservé au site du club : un article de presse qui le porte part en « 📰 خبر ».
 
-**Résumé du jour** : au premier passage entre minuit et 3 h (heure de Madrid), Claude choisit les 3 sujets de la veille parmi les articles du site et publie tout de suite le tweet long « 📌 حصاد ريال مدريد » (2 à 5 sujets, sans lien, en variant les journaux) par Buffer, Typefully en secours. Une fois par jour (table `resumes`).
+**Résumé du jour** : au premier passage entre minuit et 3 h (heure de Madrid), Claude choisit de 3 à 5 sujets de la veille, selon l'actualité, parmi les articles du site et publie tout de suite le tweet long « 📌 حصاد ريال مدريد » (accepté dès 2 sujets, pour les jours creux ; sans lien, en variant les journaux) par Buffer, Typefully en secours. Une fois par jour (table `resumes`).
 
 **À la marge du jour** (« 📎 على هامش اليوم ») : les petites nouvelles, trop légères pour un post seul, attendent et partent ensemble après minuit (`threads.a_regrouper`, table `divers`).
 

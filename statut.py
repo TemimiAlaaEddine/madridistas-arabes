@@ -451,7 +451,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
               panne("Page Facebook"), actif=pfa > 0),
-        agent("resume", "📌", "Résumé du jour", "Tweet « حصاد ريال مدريد » : les 3 sujets de la veille, après minuit, publié par Buffer", "pipeline",
+        agent("resume", "📌", "Résumé du jour", "Tweet « حصاد ريال مدريد » : 3 à 5 sujets de la veille, après minuit, publié par Buffer", "pipeline",
               [("Hier", r_hier or "aucune trace"), ("Aujourd'hui", r_auj)], panne("Résumé du jour"), actif=r_auj == "publié sur X"),
         agent("divers", "📎", "على هامش اليوم", "Tweet des petites nouvelles de la veille (note du tri 4 ou moins), après minuit, publié par Buffer",
               "pipeline", [("Hier", d_hier or "aucune trace"), ("Aujourd'hui", d_auj)], panne("Divers du jour"), actif=d_auj == "publié sur X"),
