@@ -807,7 +807,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
-INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',8,159352,16565);
+INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -944,7 +944,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',54,108,754071,217307,14281,1.08766109999999982e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',55,110,768818,221927,14543,1.11023979999999977e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',29,58,383960,413524,94239,2.634998);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',24,96,209446,72966,11833,0.02261376);
@@ -26165,6 +26165,9 @@ INSERT INTO "decisions" VALUES(3814,'2026-12-31T14:10:43','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3815,'2026-12-31T14:21:13','WEEK_MODE','https://cadenaser.com/euskadi/2026/12/31/del-mundial-de-unai-simon-al-triunfo-epico-ante-el-betis-los-momentos-que-han-marcado-el-2026-del-athletic-radio-bilbao/','Cadena SER','Del Mundial de Unai Simón al triunfo épico ante el Betis: los momentos que han marcado el 2026 del Athletic',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3816,'2026-12-31T14:25:44','WEEK_MODE','https://www.msn.com/es-mx/deportes/futbol/no-hay-nada-en-marcha-fabrizio-romano-se-pronuncia-sobre-los-rumores-del-fichaje-de-vin%C3%ADcius-j%C3%BAnior-por-el-arsenal/ar-AA2kGbKm','Lente Desportiva on MSN','No hay nada en marcha: Fabrizio Romano se pronuncia sobre los rumores del fichaje de Vinícius Júnior por el Arsenal',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3817,'2026-12-31T14:40:42','WEEK_MODE','https://www.managingmadrid.com/117169/courtois-real-madrid-out-three-weeks-with-ankle-sprain','Managing Madrid','OFFICIAL: Courtois out three weeks with ankle sprain',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3818,'2026-12-31T14:50:48','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/rodrygo-me-veo-motivado-volver-jugador-conocio-madridismo.html','Marca','Rodrygo: "Me veo motivado para volver a ser el jugador que conoció el madridismo"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3819,'2026-12-31T14:50:48','WEEK_MODE','https://www.footmercato.net/a6923839296950325462-jt-foot-mercato-coup-dur-pour-le-real-madrid','Foot Mercato','JT Foot Mercato : coup dur pour le Real Madrid !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3820,'2026-12-31T14:50:48','WEEK_MODE','https://www.si.com/soccer/man-utd-surprise-talks-real-madrid-defensive-duo','Sports Illustrated','Man Utd Hold ‘Surprise Talks’ With Real Madrid Over Defensive Duo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28693,6 +28696,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b365b69e2ea5b48364f9eb9','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3660906fcef7f14c906a82','https://twitter.com/ElMadridistAlaa/status/2138637030242279427','2026-12-31T14:02:57');
 INSERT INTO "liens_x" VALUES('buffer:6b3660961ce30ac4b77ff8a4','https://twitter.com/ElMadridistAlaa/status/2138637056649658522','2026-12-31T14:03:03');
 INSERT INTO "liens_x" VALUES('13133925','https://x.com/ElMadridistAlaa/status/2138637554832548215','2026-12-31T14:05:02.005Z');
+INSERT INTO "liens_x" VALUES('13134803','https://x.com/ElMadridistAlaa/status/2138648879252095362','2026-12-31T14:50:02.047Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -71134,6 +71138,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T14:21:13',0.07,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T14:25:44',0.08,1798733400,0.4,1798898400,0.0204307);
 INSERT INTO "quota_claude" VALUES('2026-12-31T14:40:42',0.08,1798733400,0.4,1798898400,2.01306999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T14:45:39',0.08,1798733400,0.4,1798898400,0.00087346);
+INSERT INTO "quota_claude" VALUES('2026-12-31T14:50:48',0.08,1798733400,0.4,1798898400,0.0225787);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77365,4 +77370,7 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/damian-jones-es-
 INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/31/del-mundial-de-unai-simon-al-triunfo-epico-ante-el-betis-los-momentos-que-han-marcado-el-2026-del-athletic-radio-bilbao/','Del Mundial de Unai Simón al triunfo épico ante el Betis: los momentos que han marcado el 2026 del Athletic','2026-12-31T14:21:13');
 INSERT INTO "vus" VALUES('https://www.msn.com/es-mx/deportes/futbol/no-hay-nada-en-marcha-fabrizio-romano-se-pronuncia-sobre-los-rumores-del-fichaje-de-vin%C3%ADcius-j%C3%BAnior-por-el-arsenal/ar-AA2kGbKm','No hay nada en marcha: Fabrizio Romano se pronuncia sobre los rumores del fichaje de Vinícius Júnior por el Arsenal','2026-12-31T14:25:44');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117169/courtois-real-madrid-out-three-weeks-with-ankle-sprain','OFFICIAL: Courtois out three weeks with ankle sprain','2026-12-31T14:40:42');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/rodrygo-me-veo-motivado-volver-jugador-conocio-madridismo.html','Rodrygo: "Me veo motivado para volver a ser el jugador que conoció el madridismo"','2026-12-31T14:50:48');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6923839296950325462-jt-foot-mercato-coup-dur-pour-le-real-madrid','JT Foot Mercato : coup dur pour le Real Madrid !','2026-12-31T14:50:48');
+INSERT INTO "vus" VALUES('https://www.si.com/soccer/man-utd-surprise-talks-real-madrid-defensive-duo','Man Utd Hold ‘Surprise Talks’ With Real Madrid Over Defensive Duo','2026-12-31T14:50:48');
 COMMIT;
