@@ -811,7 +811,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
-INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',1,19593,268);
+INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',2,39254,443);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -947,7 +947,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',61,122,857300,250297,16735,1.25451199999999962e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',62,124,872047,255209,16910,1.27738869999999971e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',33,66,427134,482903,101061,2.9850673999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',27,108,236514,81949,13661,0.02559624);
@@ -26200,6 +26200,8 @@ INSERT INTO "decisions" VALUES(3828,'2026-12-31T15:50:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3829,'2026-12-31T15:50:39','WEEK_MODE','https://defensacentral.com/baloncesto/campazzo-es-maximo-asistente-madrid-en-acb-pesar-haberse-perdido-cinco-partidos_348827_102.html','Defensa Central','Campazzo es el máximo asistente del Madrid en la ACB a pesar de haberse perdido cinco partidos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3830,'2026-12-31T16:01:00','WEEK_MODE','https://defensacentral.com/baloncesto/cinco-jugadores-madrid-superan-40-acierto-en-triples-jantunen-es-mas-efectivo-con-647-en-acb_348828_102.html','Defensa Central','Cinco jugadores del Madrid superan el 40% de acierto en triples: Jantunen es el más efectivo con un 64,7% en ACB',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3831,'2026-12-31T16:01:00','WEEK_MODE','https://defensacentral.com/actualidad/madrid-puede-jugar-50-mas-partidos-en-enero-en-diciembre-hasta-810-minutos-rotaciones-mourinho_348862_102.html','Defensa Central','El Madrid puede jugar un 50% más de partidos en enero que en diciembre: hasta 810 minutos para las rotaciones de Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3832,'2026-12-31T16:05:40','WEEK_MODE','https://www.public.fr/ethan-mbappe-20-ans-et-amoureux-de-fanny-rossi-une-joueuse-du-rc-lens-aux-airs-dester-exposito','Public','Ethan Mbappé : 20 ans et amoureux de Fanny Rossi, une joueuse du RC Lens aux airs d''Ester Expósito',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3833,'2026-12-31T16:05:40','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-secure-jj-gabriel-150700172.html','Yahoo Sports','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69030,7 +69032,6 @@ INSERT INTO "posts" VALUES(2400,'📊 رقم | ديفينسا سنترال | 73%
 
 #ريال_مدريد',NULL,'regroupé','2026-12-31T15:50:53','regroupé','2026-12-31T15:50:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T16:01:18',0.11,1797534600,0.65,1797688800,0.0553678);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:15:55',0.11,1797534600,0.65,1797688800,0.0479638);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:25:41',0.12,1797534600,0.65,1797688800,0.0509238);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:26:07',0.12,1797534600,0.65,1797688800,0.0865917);
@@ -71207,6 +71208,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T15:41:08',0.1,1798733400,0.4,17988
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:50:39',0.1,1798733400,0.4,1798898400,2.35347000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:50:53',0.1,1798733400,0.4,1798898400,0.0801732);
 INSERT INTO "quota_claude" VALUES('2026-12-31T16:01:00',0.1,1798733400,0.4,1798898400,2.35347000000000021e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T16:05:40',0.1,1798733400,0.4,1798898400,0.0228767);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77452,4 +77454,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/campazzo-es-maxi
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/73-lectores-defensa-central-quiere-mourinho-siga-en-madrid-aunque-no-gane-ni-liga-ni-champions_348854_102.html','El 73% de los lectores de Defensa Central quiere que Mourinho siga en el Madrid aunque no gane ni la Liga ni la Champions','2026-12-31T15:50:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/cinco-jugadores-madrid-superan-40-acierto-en-triples-jantunen-es-mas-efectivo-con-647-en-acb_348828_102.html','Cinco jugadores del Madrid superan el 40% de acierto en triples: Jantunen es el más efectivo con un 64,7% en ACB','2026-12-31T16:01:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-puede-jugar-50-mas-partidos-en-enero-en-diciembre-hasta-810-minutos-rotaciones-mourinho_348862_102.html','El Madrid puede jugar un 50% más de partidos en enero que en diciembre: hasta 810 minutos para las rotaciones de Mourinho','2026-12-31T16:01:00');
+INSERT INTO "vus" VALUES('https://www.public.fr/ethan-mbappe-20-ans-et-amoureux-de-fanny-rossi-une-joueuse-du-rc-lens-aux-airs-dester-exposito','Ethan Mbappé : 20 ans et amoureux de Fanny Rossi, une joueuse du RC Lens aux airs d''Ester Expósito','2026-12-31T16:05:40');
+INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-secure-jj-gabriel-150700172.html','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United','2026-12-31T16:05:40');
 COMMIT;
