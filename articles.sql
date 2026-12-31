@@ -814,7 +814,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
-INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',2,49967,4851);
+INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',4,98852,7038);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -950,8 +950,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',77,154,1093252,333479,22290,1.66644919999999974e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',42,84,541168,626649,124109,3.80197080000000076e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',78,156,1107999,339104,22469,1.69221789999999971e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',43,86,555340,640986,126117,3.88082000000000082e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -22190,6 +22190,11 @@ INSERT INTO "articles" VALUES(2410,'2026-12-31T18:00:00','actus','كاريراس
 لكن الموقف قد يختلف الصيف المقبل. فإذا طلب كاريراس المغادرة ووصل عرض مُرضٍ لا يقل عن 35 إلى 40 مليون يورو، فسيدرس النادي الصفقة. وفي هذه الحالة سيطلب مورينيو التعاقد مع ظهير أيسر آخر موثوق.
 
 وكان كاريراس قد بدأ الموسم أساسيًا بعدما تأخر كوكوريا في الانضمام إلى التدريبات إثر تتويجه بكأس العالم مع إسبانيا. ثم استعاد الأخير المركز، وظهر بأفضل مستوياته هذا الموسم إلى جانب ديوماندي، فيما يواصل كاريراس الحصول على دقائق ضمن المداورة.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','info','["carreras", "mourinho", "cucurella", "mendy", "diomande"]','','','','باب رحيل كاريراس مغلق في يناير، وقد يُفتح في الصيف المقبل','[{"valeur": "35-40 م€", "libelle": "الحد الأدنى لدراسة بيعه صيفًا"}, {"valeur": "8", "libelle": "مباريات بدأها أساسيًا"}]','{"fr": "Carreras ne partira pas en janvier, mais la porte pourrait s''ouvrir cet été", "en": "Carreras will not leave in January, but a summer exit is possible", "resume_fr": "Selon Defensa Central, Mourinho exclut un départ de Carreras en janvier, car il en a besoin comme doublure de Cucurella. L''été prochain, une vente pourrait être étudiée si le joueur la demande et qu''une offre d''au moins 35 à 40 millions arrive.", "resume_en": "According to Defensa Central, Mourinho rules out a January exit for Carreras, who is needed as Cucurella''s backup. A summer sale could be considered if the player asks to leave and an offer of at least 35-40 million arrives."}','https://defensacentral.com/uploads/s1/52/35/81/0/mourinho-carreras-salida-enero.jpeg','[]');
+INSERT INTO "articles" VALUES(2411,'2026-12-31T16:43:08','actus','مودريتش: «قضيت 13 عامًا مع أفضل رئيس في التاريخ»','من محطته الحالية مع ميلان، عاد الكرواتي إلى سنواته الطويلة بقميص ريال مدريد بعبارة لا تحتمل التأويل.','وصف لوكا مودريتش الرئيس الذي عاش معه 13 عامًا بأنه الأفضل على مر التاريخ، في تصريحات نقلتها «آس»، استعاد فيها مشواره الطويل مع ريال مدريد.
+
+وقال النجم الكرواتي: «قضيت 13 عامًا مع أفضل رئيس في التاريخ».
+
+ولم تقتصر تصريحاته على الماضي، إذ تحدث أيضًا عن محطته الحالية مع ميلان، وعما يشعر به تجاه المستقبل.','Sabrina Uccello','سابرينا أوتشيلو','AS','es','https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','“Pasé 13 años con el mejor presidente de todos los tiempos”','info','["florentino"]','','','','مودريتش: قضيت 13 عامًا مع أفضل رئيس في التاريخ','[]','{"fr": "Modric : « J''ai passé 13 ans avec le meilleur président de tous les temps »", "en": "Modric: \"I spent 13 years with the best president of all time\"", "resume_fr": "Aujourd''hui à l''AC Milan, Luka Modric est revenu sur son long parcours au Real Madrid et affirme avoir passé 13 ans avec le meilleur président de tous les temps. Il a aussi évoqué son présent et son ressenti sur l''avenir.", "resume_en": "Now at AC Milan, Luka Modric looked back on his long spell at Real Madrid, saying he spent 13 years with the best president of all time. He also spoke about his present and how he feels about the future."}','','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26285,6 +26290,7 @@ INSERT INTO "decisions" VALUES(3861,'2026-12-31T17:50:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3862,'2026-12-31T17:55:42','WEEK_MODE','https://t.me/FabrizioRomanoTG/69964','Fabrizio Romano','🚨 Real Madrid confirm Endrick will undergo surgery and he will be out for 3/5 months. Endrick has been diagnosed with a fracture at the base of the first metatarsal in his left foot. 🎥 ➕ More:','info',3,1,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',9,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3863,'2026-12-31T18:01:09','WEEK_MODE','https://t.me/FabrizioRomanoTG/69965','Fabrizio Romano','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3864,'2026-12-31T18:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Defensa Central','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3865,'2026-12-31T18:05:47','WEEK_MODE','https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','AS','“Pasé 13 años con el mejor presidente de todos los tiempos”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28831,6 +28837,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3693e55871fb99d5fcf73c','https://twitter.
 INSERT INTO "liens_x" VALUES('13138457','https://x.com/ElMadridistAlaa/status/2138692922564575496','2026-12-31T17:45:02.788Z');
 INSERT INTO "liens_x" VALUES('buffer:6b36973e5871fb99d5fe5947','https://twitter.com/ElMadridistAlaa/status/2138695747792990364','2026-12-31T17:56:16');
 INSERT INTO "liens_x" VALUES('buffer:6b36987f5ba8f613239799fd','https://twitter.com/ElMadridistAlaa/status/2138697090314158523','2026-12-31T18:01:37');
+INSERT INTO "liens_x" VALUES('buffer:6b369991897ea2906633b4ba','https://twitter.com/ElMadridistAlaa/status/2138698239360504095','2026-12-31T18:06:10');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30445,6 +30452,7 @@ INSERT INTO "page_facebook" VALUES(2407,'2026-12-31T17:46:04','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2408,'2026-12-31T17:56:19','1443899325477551_122128661019544862');
 INSERT INTO "page_facebook" VALUES(2409,'2026-12-31T18:01:44','1443899325477551_122128662453544862');
 INSERT INTO "page_facebook" VALUES(2410,'2026-12-31T18:01:50','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2411,'2026-12-31T18:06:13','1443899325477551_122128663713544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69263,6 +69271,13 @@ INSERT INTO "posts" VALUES(2410,'🔄 ميركاتو | ديفينسا سنترا
 أما الصيف المقبل، فقد يدرس النادي بيعه إذا طلب اللاعب المغادرة ووصل عرض لا يقل عن 35 إلى 40 مليون يورو. وحينها سيطلب مورينيو ظهيرًا أيسر آخر موثوقًا.
 
 #كاريراس #ريال_مدريد',NULL,'regroupé','2026-12-31T18:01:35','regroupé','2026-12-31T18:01:37');
+INSERT INTO "posts" VALUES(2411,'📰 خبر | آس | مودريتش: «قضيت 13 عامًا مع أفضل رئيس في التاريخ»
+
+الكرواتي، لاعب ميلان حاليًا، يعود بالذاكرة إلى مشواره الطويل مع ريال مدريد.
+
+وتطرق أيضًا إلى محطته الحالية وما يشعر به تجاه المستقبل.
+
+#مودريتش #ريال_مدريد',NULL,'immédiat','2026-12-31T18:06:06','buffer:6b369991897ea2906633b4ba','2026-12-31T18:06:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:10:57',0.15,1797534600,0.65,1797688800,0.0511658);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:11:25',0.16,1797534600,0.65,1797688800,0.1364558);
@@ -71468,6 +71483,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T17:56:09',0.06,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:56:13',0.06,1798752600,0.4,1798898400,8.64850000000000123e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:01:09',0.06,1798752600,0.4,1798898400,0.0307247);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:01:34',0.06,1798752600,0.4,1798898400,0.1048612);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:05:47',0.06,1798752600,0.4,1798898400,0.0257687);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:06:06',0.07,1798752600,0.4,1798898400,7.88492000000000081e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71480,7 +71497,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-le-profil-en-chiffres-d-endrick/20248254#at_medium=RSS_feeds','2026-12-24T16:30:56',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/la-navidad-llego-al-real-madrid-los-futbolistas-sorprenden-con-inesperadas-actividades-en-pleno-entrenamiento-f202612-v/','2026-12-24T18:35:37',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','2026-12-26T07:10:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-video-que-ha-subido-vinicius-en-pleno-dia-de-navidad-es-una-declaracion-de-intenciones-f202612-v/','2026-12-26T07:50:39',1);
@@ -71528,6 +71544,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/homenaje-navide
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','2026-12-31T11:20:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','2026-12-31T15:20:56',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','2026-12-31T15:41:03',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','2026-12-31T18:05:48',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77747,4 +77764,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a2867442760129375902-real-
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69964','🚨 Real Madrid confirm Endrick will undergo surgery and he will be out for 3/5 months. Endrick has been diagnosed with a fracture at the base of the first metatarsal in his left foot. 🎥 ➕ More:','2026-12-31T17:55:57');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69965','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','2026-12-31T18:01:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','2026-12-31T18:01:35');
+INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','“Pasé 13 años con el mejor presidente de todos los tiempos”','2026-12-31T18:06:07');
 COMMIT;
