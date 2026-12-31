@@ -805,7 +805,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
-INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',3,53708,3488);
+INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',5,99555,6564);
+INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -941,10 +942,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',43,86,591854,170415,11715,8.58167399999999913e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',26,52,341444,365264,74590,2.2412044);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',44,88,606601,174412,12201,0.8804941);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',27,54,355616,378191,77180,2.3202336);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',17,68,148883,51868,8136,0.01593723);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',18,72,156319,56218,8513,0.01707049);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',9,18,14282,49958,1020,2.11496200000000023e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22068,6 +22069,13 @@ INSERT INTO "articles" VALUES(2389,'2026-12-31T13:00:00','actus','91 هدفًا 
 وضمت القائمة، التي جاءت دون حارس مرمى، أيضًا هاري كين بـ56 هدفًا، وإيرلينغ هالاند بـ48، وفلوريان فيرتز بـ19، وأليكس غريمالدو بـ14، إلى جانب ناثانيال براون وفيرجيل فان دايك وماتياس غينتر بتسعة أهداف لكل منهم.
 
 وترى الصحيفة أن عودة باز المحتملة في الصيف ستمنح جوزيه مورينيو لاعبًا يضمن حصة مهمة من الأهداف، بخصائص تكمل ما لدى نجوم الفريق. لكن الأمر يبقى مرهونًا بما يقرره اللاعب في يونيو، رغم أن رحيله عن فريق سيسك فابريغاس يعد محسومًا بحسبها.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mbappe-bellingham-nico-paz-forman-parte-once-mas-goleador-2026-suman-91-tantos-entre-tres_348858_102.html','Mbappé, Bellingham y Nico Paz forman parte del once más goleador de 2026: suman 91 tantos entre los tres','info','["mbappe", "bellingham", "mourinho", "vinicius"]','','','','مبابي وبيلينغهام ونيكو باز سجلوا معًا 91 هدفًا خلال عام 2026','[{"valeur": "91", "libelle": "هدفًا للثلاثي في 2026"}, {"valeur": "50", "libelle": "هدفًا لمبابي خلال العام"}, {"valeur": "21", "libelle": "هدفًا لنيكو باز"}]','{"fr": "Mbappé, Bellingham et Nico Paz cumulent 91 buts en 2026", "en": "Mbappé, Bellingham and Nico Paz combine for 91 goals in 2026", "source": "Score 90", "resume_fr": "Mbappé (50 buts), Nico Paz (21) et Bellingham (20) figurent dans le onze le plus prolifique de 2026 établi par Score 90. Un retour de Paz, joueur de Côme, au Real Madrid cet été reste à confirmer.", "resume_en": "Mbappé (50 goals), Nico Paz (21) and Bellingham (20) made Score 90''s highest-scoring XI of 2026. A summer return to Real Madrid for Paz, who plays for Como, is still unconfirmed."}','https://defensacentral.com/uploads/s1/52/35/86/9/mbappe-madrid-nico-futbol.jpeg','[]');
+INSERT INTO "articles" VALUES(2390,'2026-12-31T13:01:28','actus','التواء في الكاحل الأيمن.. ريال مدريد يؤكد إصابة كورتوا','النادي لم يحدد مدة الغياب، لكن التقديرات تتحدث عن نحو شهر في مرحلة حساسة من الموسم، ولونين مطالب بحراسة المرمى.','أكد ريال مدريد أن حارسه كورتوا يعاني التواءً في الكاحل الأيمن، بعد خروجه مصابًا من المران المفتوح في ملعب ألفريدو دي ستيفانو يوم 31 ديسمبر، بحسب «ديفينسا سنترال».
+
+وجاء التشخيص بعد الفحوصات التي خضع لها الحارس البلجيكي، فيما لم يحدد النادي مدة غيابه، كما هي عادته. لكنّ مصادر مختلفة تشير إلى أنه قد يبتعد عن الملاعب نحو شهر، مع إمكانية لحاقه بكأس السوبر الإسباني.
+
+وسيتولى لونين حراسة المرمى خلال فترة الغياب، في وقت دقيق من الموسم. فالملكي مطالب بالعودة سريعًا إلى إيقاع المنافسة بعد عطلة أعياد الميلاد، إذ يواجه خيتافي يوم الأحد ساعيًا إلى البدء في تقليص الفارق في الليغا.
+
+وتنتظر الفريق في الأسابيع المقبلة أيضًا مواجهة أوروبا في ثمن نهائي كأس الملك، ثم الجولتان الأخيرتان من مرحلة الدوري في دوري أبطال أوروبا.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/oficial-madrid-confirma-lesion-courtois-en-tobillo-derecho_348863_102.html','Oficial: el Madrid confirma la lesión de Courtois en el tobillo derecho','info','["courtois", "lunin"]','','','','ريال مدريد يؤكد إصابة كورتوا بالتواء في الكاحل الأيمن دون تحديد مدة غيابه','[]','{"fr": "Le Real Madrid confirme une entorse de la cheville droite pour Courtois", "en": "Real Madrid confirm Courtois has sprained his right ankle", "resume_fr": "Sorti blessé de l''entraînement ouvert au public, Courtois souffre d''une entorse de la cheville droite, confirme le Real Madrid, sans donner de durée d''absence. Différentes sources évoquent environ un mois ; Lunin prendrait la relève.", "resume_en": "Courtois, who limped out of an open training session, has a sprained right ankle, Real Madrid confirmed without giving a timeline. Various sources suggest about a month out, with Lunin set to step in."}','https://defensacentral.com/uploads/s1/52/35/99/5/courtois-lesion-baja.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26100,6 +26108,8 @@ INSERT INTO "decisions" VALUES(3797,'2026-12-31T12:35:38','WEEK_MODE','https://s
 INSERT INTO "decisions" VALUES(3798,'2026-12-31T13:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mbappe-bellingham-nico-paz-forman-parte-once-mas-goleador-2026-suman-91-tantos-entre-tres_348858_102.html','Defensa Central','Mbappé, Bellingham y Nico Paz forman parte del once más goleador de 2026: suman 91 tantos entre los tres','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3799,'2026-12-31T13:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/continuidad-rodrygo-puede-facilitar-endrick-vuelva-intentar-salir-real-madrid-en-enero_348849_102.html','Defensa Central','La continuidad de Rodrygo puede facilitar que Endrick vuelva a intentar salir del Real Madrid en enero','opinion',1,1,2,0,0,3,'PUBLISH','opinion notée 6/10','garde',6,'avenir d''endrick','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3800,'2026-12-31T13:01:03','WEEK_MODE','https://defensacentral.com/baloncesto/andres-feliz-acaba-2026-como-maximo-anotador-madrid-en-acb-esta-temporada_348825_102.html','Defensa Central','Andrés Feliz acaba 2026 como el máximo anotador del Madrid en la ACB esta temporada',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3801,'2026-12-31T13:11:09','WEEK_MODE','https://defensacentral.com/actualidad/oficial-madrid-confirma-lesion-courtois-en-tobillo-derecho_348863_102.html','Defensa Central','Oficial: el Madrid confirma la lesión de Courtois en el tobillo derecho','info',2,1,3,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',7,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3802,'2026-12-31T13:11:09','WEEK_MODE','https://www.vi.nl/nieuws/real-madrid-moet-courtois-in-eerste-deel-nieuwe-jaar-missen-door-enkelblessure','Voetbal International','Real Madrid moet Courtois in eerste deel nieuwe jaar missen door enkelblessure',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26451,6 +26461,7 @@ INSERT INTO "faits" VALUES(258,2345,'2026-12-30T17:51:00','Raúl Asencio est ble
 INSERT INTO "faits" VALUES(259,2345,'2026-12-30T17:51:00','Dean Huijsen souffre d''une entorse au genou droit depuis le 15 décembre 2026, avec une indisponibilité estimée alors à deux ou trois semaines.');
 INSERT INTO "faits" VALUES(260,2366,'2026-12-31T08:02:29','Fin décembre 2026, Mourinho fait d''Alexander-Arnold un milieu de terrain, latéral droit seulement en cas de besoin.');
 INSERT INTO "faits" VALUES(261,2387,'2026-12-31T11:41:08','31 décembre 2026 : Courtois, blessé à la cheville, devrait être absent environ trois semaines (selon The Athletic).');
+INSERT INTO "faits" VALUES(262,2390,'2026-12-31T13:11:26','31 décembre 2026 : Courtois se fait une entorse de la cheville droite à l''entraînement, confirmée par le Real Madrid.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -28619,6 +28630,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b363bcb897ea29066074c86','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b363f592d966fc1e327440a','https://twitter.com/ElMadridistAlaa/status/2138601368067699029','2026-12-31T11:41:15');
 INSERT INTO "liens_x" VALUES('buffer:6b3645370ddb17bb3e667f1c','https://twitter.com/ElMadridistAlaa/status/2138607667786490249','2026-12-31T12:06:16');
 INSERT INTO "liens_x" VALUES('buffer:6b364771897ea290660c9537','https://twitter.com/ElMadridistAlaa/status/2138610058883690760','2026-12-31T12:15:46');
+INSERT INTO "liens_x" VALUES('buffer:6b3654830ddb17bb3e6e35ca','https://twitter.com/ElMadridistAlaa/status/2138624096128598391','2026-12-31T13:11:34');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30216,6 +30228,7 @@ INSERT INTO "page_facebook" VALUES(2386,'2026-12-31T11:26:11','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2387,'2026-12-31T11:41:23','1443899325477551_122128565505544862');
 INSERT INTO "page_facebook" VALUES(2388,'2026-12-31T12:06:16','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2389,'2026-12-31T13:01:22','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2390,'2026-12-31T13:11:39','1443899325477551_122128582611544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68761,8 +68774,14 @@ INSERT INTO "posts" VALUES(2389,'📊 رقم | سكور 90 | مبابي وبيل
 وقد يجتمع لاعب كومو بالثنائي في ريال مدريد إذا تأكدت عودته في الصيف، لكن الأمر يرتبط بما يقرره في يونيو.
 
 #ريال_مدريد',NULL,'regroupé','2026-12-31T13:01:22','regroupé','2026-12-31T13:01:22');
+INSERT INTO "posts" VALUES(2390,'🏥 إصابة | ديفينسا سنترال | ريال مدريد يؤكد التواء كاحل كورتوا الأيمن
+
+النادي لم يحدد مدة الغياب، لكن مصادر مختلفة تتحدث عن نحو شهر، مع إمكانية لحاق الحارس بكأس السوبر الإسباني.
+
+وسيحرس لونين المرمى في غيابه، والبداية المنتظرة أمام خيتافي يوم الأحد، ثم مباريات في كأس الملك ودوري الأبطال خلال الأسابيع المقبلة.
+
+#كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-31T13:11:27','buffer:6b3654830ddb17bb3e6e35ca','2026-12-31T13:11:34');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T13:02:10',0.13,1797516600,0.64,1797688800,0.1387157);
 INSERT INTO "quota_claude" VALUES('2026-12-17T13:15:46',0.14,1797516600,0.64,1797688800,0.0430658);
 INSERT INTO "quota_claude" VALUES('2026-12-17T13:25:38',0.15,1797516600,0.64,1797688800,0.0452678);
 INSERT INTO "quota_claude" VALUES('2026-12-17T13:25:58',0.15,1797516600,0.64,1797688800,0.0679777);
@@ -70932,6 +70951,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T12:35:38',0.03,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:01:01',0.03,1798733400,0.4,1798898400,0.0235767);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:01:03',0.03,1798733400,0.4,1798898400,0.0276398);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:01:22',0.04,1798733400,0.4,1798898400,8.31331999999999904e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:09',0.04,1798733400,0.4,1798898400,2.23266999999999979e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:26',0.04,1798733400,0.4,1798898400,0.0790292);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:31',0.05,1798733400,0.4,1798898400,0.00113326);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77146,4 +77168,6 @@ INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/just-real-mad
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/continuidad-rodrygo-puede-facilitar-endrick-vuelva-intentar-salir-real-madrid-en-enero_348849_102.html','La continuidad de Rodrygo puede facilitar que Endrick vuelva a intentar salir del Real Madrid en enero','2026-12-31T13:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/andres-feliz-acaba-2026-como-maximo-anotador-madrid-en-acb-esta-temporada_348825_102.html','Andrés Feliz acaba 2026 como el máximo anotador del Madrid en la ACB esta temporada','2026-12-31T13:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mbappe-bellingham-nico-paz-forman-parte-once-mas-goleador-2026-suman-91-tantos-entre-tres_348858_102.html','Mbappé, Bellingham y Nico Paz forman parte del once más goleador de 2026: suman 91 tantos entre los tres','2026-12-31T13:01:22');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/real-madrid-moet-courtois-in-eerste-deel-nieuwe-jaar-missen-door-enkelblessure','Real Madrid moet Courtois in eerste deel nieuwe jaar missen door enkelblessure','2026-12-31T13:11:09');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/oficial-madrid-confirma-lesion-courtois-en-tobillo-derecho_348863_102.html','Oficial: el Madrid confirma la lesión de Courtois en el tobillo derecho','2026-12-31T13:11:27');
 COMMIT;
