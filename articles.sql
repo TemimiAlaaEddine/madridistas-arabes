@@ -816,7 +816,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
 INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',10,231324,8202);
 INSERT INTO "appels_claude" VALUES('2026-12-31T19','sonnet',7,128184,4196);
-INSERT INTO "appels_claude" VALUES('2026-12-31T20','sonnet',4,82992,6375);
+INSERT INTO "appels_claude" VALUES('2026-12-31T20','sonnet',5,103781,6548);
 INSERT INTO "appels_claude" VALUES('2026-12-31T20','haiku',2,23772,585);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -953,7 +953,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',88,176,1255469,397136,24314,1.95758289999999957e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',89,178,1270216,403176,24487,1.98495159999999959e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',47,94,612028,703217,135898,4.23323880000000141e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',3,6,3285,10504,27,0.0426265);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154,336841,116732,19991,0.03672571);
@@ -26330,6 +26330,7 @@ INSERT INTO "decisions" VALUES(3875,'2026-12-31T19:36:08','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3876,'2026-12-31T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','Defensa Central','Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de mbappé','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3877,'2026-12-31T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Defensa Central','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'cantera en youth league','11211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3878,'2026-12-31T20:40:46','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/la-insolita-lesion-thibaut-courtois-companero-federico-valverde-el-real-madrid-se-lesiono-el-tobillo-la-ultima-practica-del-ano-n6068846','El Observador','La insólita lesión de Thibaut Courtois, compañero de Federico Valverde en el Real Madrid: se lesionó el tobillo en la última práctica del año',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3879,'2026-12-31T20:55:37','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/un-nuevo-companero-federico-valverde-real-madrid-cerro-la-contratacion-jj-gabriel-joya-inglesa-16-anos-que-se-fue-del-manchester-united-n6068847','El Observador','Un nuevo compañero para Federico Valverde: Real Madrid cerró la contratación de JJ Gabriel, joya inglesa de 16 años que se fue del Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71601,6 +71602,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:36',0.09,1798752600,0.41,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:39',0.1,1798752600,0.41,1798898400,0.001082);
 INSERT INTO "quota_claude" VALUES('2026-12-31T20:40:46',0.1,1798752600,0.41,1798898400,0.0263767);
 INSERT INTO "quota_claude" VALUES('2026-12-31T20:45:42',0.1,1798752600,0.41,1798898400,0.00083765);
+INSERT INTO "quota_claude" VALUES('2026-12-31T20:55:37',0.1,1798752600,0.41,1798898400,2.73687000000000027e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77894,4 +77896,5 @@ INSERT INTO "vus" VALUES('https://as.com/us/videos/de-ganar-la-champions-a-apren
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco','2026-12-31T20:01:02');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','2026-12-31T20:01:02');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/la-insolita-lesion-thibaut-courtois-companero-federico-valverde-el-real-madrid-se-lesiono-el-tobillo-la-ultima-practica-del-ano-n6068846','La insólita lesión de Thibaut Courtois, compañero de Federico Valverde en el Real Madrid: se lesionó el tobillo en la última práctica del año','2026-12-31T20:40:46');
+INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/un-nuevo-companero-federico-valverde-real-madrid-cerro-la-contratacion-jj-gabriel-joya-inglesa-16-anos-que-se-fue-del-manchester-united-n6068847','Un nuevo compañero para Federico Valverde: Real Madrid cerró la contratación de JJ Gabriel, joya inglesa de 16 años que se fue del Manchester United','2026-12-31T20:55:37');
 COMMIT;
