@@ -804,7 +804,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
-INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',4,82743,2369);
+INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -940,7 +940,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',41,82,562360,162506,10889,8.15313999999999872e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',42,84,577107,166443,11094,8.34590699999999907e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',25,50,327272,351886,71770,2.1580712);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',17,68,148883,51868,8136,0.01593723);
@@ -26086,6 +26086,8 @@ INSERT INTO "decisions" VALUES(3792,'2026-12-31T11:51:10','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3793,'2026-12-31T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Defensa Central','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3794,'2026-12-31T12:06:02','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Marca','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','info',0,1,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3795,'2026-12-31T12:10:43','WEEK_MODE','https://www.futbolfantasy.com/laliga/noticias/159036-courtois-estara-unas-tres-semanas-de-baja-por-su-lesion-en-el-tobillo-derecho-segun-the-athle','FútbolFantasy','Courtois estará unas tres semanas de baja por su lesión en el tobillo derecho, según The Athletic',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3796,'2026-12-31T12:35:38','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/la-pareja-de-diogenes-vinicius-da-detalles-del-accidente-en-el-que-murio-el-futbolista-con-su-madre-y-su-hijo-la-mayoria-no-sabia-nadar-cadena-ser/','Cadena SER','La pareja de Diógenes Vinicius da detalles del accidente en el que murió el futbolista con su madre y su hijo: "La mayoría no sabía nadar"',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3797,'2026-12-31T12:35:38','WEEK_MODE','https://sports.yahoo.com/soccer/articles/just-real-madrid-superstar-three-115600834.html','Yahoo Sports','Just in: Real Madrid superstar out for three weeks after ankle injury in training',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68736,9 +68738,6 @@ INSERT INTO "posts" VALUES(2388,'📸 خارج الملعب | ماركا | بي�
 
 #بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-31T12:06:13','buffer:6b3645370ddb17bb3e667f1c','2026-12-31T12:06:16');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T12:20:44',0.1,1797516600,0.64,1797688800,4.52737999999999959e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T12:20:49',0.1,1797516600,0.64,1797688800,0.0483677);
-INSERT INTO "quota_claude" VALUES('2026-12-17T12:35:36',0.11,1797516600,0.64,1797688800,0.0426838);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:36:00',0.11,1797516600,0.64,1797688800,0.0787297);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:40:45',0.11,1797516600,0.64,1797688800,0.0437338);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:40:49',0.12,1797516600,0.64,1797688800,0.0463417);
@@ -70909,6 +70908,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T12:00:57',0.02,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:06:02',0.02,1798733400,0.4,1798898400,0.0182287);
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:06:13',0.03,1798733400,0.4,1798898400,0.0726572);
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:10:43',0.03,1798733400,0.4,1798898400,0.0175667);
+INSERT INTO "quota_claude" VALUES('2026-12-31T12:35:38',0.03,1798733400,0.4,1798898400,0.0192767);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77118,4 +77118,6 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/prime
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?','2026-12-31T12:00:57');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','2026-12-31T12:06:13');
 INSERT INTO "vus" VALUES('https://www.futbolfantasy.com/laliga/noticias/159036-courtois-estara-unas-tres-semanas-de-baja-por-su-lesion-en-el-tobillo-derecho-segun-the-athle','Courtois estará unas tres semanas de baja por su lesión en el tobillo derecho, según The Athletic','2026-12-31T12:10:43');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/la-pareja-de-diogenes-vinicius-da-detalles-del-accidente-en-el-que-murio-el-futbolista-con-su-madre-y-su-hijo-la-mayoria-no-sabia-nadar-cadena-ser/','La pareja de Diógenes Vinicius da detalles del accidente en el que murió el futbolista con su madre y su hijo: "La mayoría no sabía nadar"','2026-12-31T12:35:38');
+INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/just-real-madrid-superstar-three-115600834.html','Just in: Real Madrid superstar out for three weeks after ankle injury in training','2026-12-31T12:35:38');
 COMMIT;
