@@ -800,6 +800,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
+INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',2,44071,801);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -935,8 +936,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',20,40,252673,89337,4672,4.29415300000000055e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',13,26,157208,194659,47976,1.27416880000000021e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',21,42,267420,92443,5156,4.48158000000000056e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',14,28,171380,206701,48293,1.326928);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',12,48,104356,37603,6256,1.1696960000000001e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',5,10,7470,25042,572,0.106655);
@@ -25986,6 +25987,8 @@ INSERT INTO "decisions" VALUES(3759,'2026-12-31T09:01:01','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3760,'2026-12-31T09:20:48','WEEK_MODE','https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','La Galerna','Cada vez es Nochevieja más a menudo','opinion',0,1,1,1,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'vœux pour 2027','01110',0,0,NULL);
 INSERT INTO "decisions" VALUES(3761,'2026-12-31T09:50:51','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Defensa Central','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3762,'2026-12-31T09:55:55','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','Marca','¡Courtois se lesiona en el entrenamiento a puerta abierta!','info',2,3,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',8,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3763,'2026-12-31T10:01:00','WEEK_MODE','https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','AS','Alarma con Courtois','info',2,1,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real · écarté à la rédaction : doublon de « DÉJÀ PUBLIÉ » : blessure de Courtois à l''entraînement ouvert au public','garde',7,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3764,'2026-12-31T10:01:00','WEEK_MODE','https://defensacentral.com/actualidad/courtois-se-retira-entrenamiento-puerta-abierta-real-madrid_348844_102.html','Defensa Central','Courtois se retira del entrenamiento a puerta abierta del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70666,6 +70669,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T09:51:09',0.05,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:55:55',0.05,1798715400,0.39,1798898400,1.56726999999999977e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:56:06',0.05,1798715400,0.39,1798898400,0.0647292);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:56:11',0.05,1798715400,0.39,1798898400,0.00083617);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:01:00',0.05,1798715400,0.39,1798898400,1.87426999999999975e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:01:05',0.05,1798715400,0.39,1798898400,5.2759200000000006e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -70678,16 +70683,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/Vinicius-junior-sur-la-question-du-racisme-ce-que-j-ai-endure-sur-le-terrain-est-insignifiant-compare-a-ce-que-vivent-les-gens-en-dehors/1752881#at_medium=RSS_feeds','2026-12-23T13:31:08',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-detalle-de-diomande-que-explica-a-la-perfeccion-el-gran-jugador-de-equipo-que-es-f202612-v/','2026-12-23T13:55:40',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-aparicion-de-mourinho-en-el-mensaje-de-navidad-del-real-madrid-con-una-promesa-que-encantara-al-madridismo-f202612-v/','2026-12-23T17:01:07',1);
-INSERT INTO "relus_bright" VALUES('https://elpais.com/deportes/futbol/2026-12-23/vinicius-cinco-goles-tres-asistencias-y-cero-puntos-desde-agosto.html','2026-12-23T17:05:47',1);
-INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds','2026-12-23T18:05:46',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/bellingham-no-duda-ni-un-segundo-al-elegir-al-mejor-jugador-con-el-que-ha-jugado-f202612-v/','2026-12-23T21:00:56',1);
-INSERT INTO "relus_bright" VALUES('https://www.hln.be/voetbal/exclusief-thibaut-courtois-over-zijn-tweede-carriere-als-ondernemer-heel-veel-gebeurt-tussendoor-soms-tot-frustratie-van-mijn-vrouw~afbc4d2f/','2026-12-24T06:10:41',1);
-INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-perez-mourinho-valverde-et-vinicius-jr-souhaitent-de-joyeuses-fetes-aux-fans/20248220#at_medium=RSS_feeds','2026-12-24T07:25:45',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/al-nassr-se-rinde-al-madrid-la-grandeza-no-conoce-colores-f202612-n/','2026-12-24T09:15:47',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/asi-se-disfruta-de-la-navidad-el-baile-viral-de-diomande-en-sus-vacaciones-f202612-v/','2026-12-24T09:35:53',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/','2026-12-24T10:10:46',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/la-cbs-dicta-sentencia-sobre-lo-que-necesita-el-madrid-para-ganar-la-16-de-escucha-obligada-para-el-madridista-f202612-v/','2026-12-24T10:40:44',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/actualidad/sociedad/fantasia-en-el-bernabeu-f202612-n/','2026-12-24T10:50:43',1);
@@ -70736,6 +70731,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-momentazo-ard
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/robbie-keane-bellingham-ya-es-una-superestrella-f202612-n/','2026-12-30T10:40:50',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/thiago-pitarch-tendra-ficha-del-filial-f202612-n/','2026-12-30T11:30:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/','2026-12-30T12:15:49',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','2026-12-31T10:01:01',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -76851,4 +76847,6 @@ INSERT INTO "vus" VALUES('https://www.caughtoffside.com/2026/12/31/fabrizio-roma
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','Cada vez es Nochevieja más a menudo','2026-12-31T09:20:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','2026-12-31T09:51:05');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','¡Courtois se lesiona en el entrenamiento a puerta abierta!','2026-12-31T09:56:06');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-se-retira-entrenamiento-puerta-abierta-real-madrid_348844_102.html','Courtois se retira del entrenamiento a puerta abierta del Real Madrid','2026-12-31T10:01:00');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','Alarma con Courtois','2026-12-31T10:01:05');
 COMMIT;
