@@ -814,6 +814,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
+INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',2,49967,4851);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -949,8 +950,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',76,152,1078505,327885,21603,1.6357244999999998e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',41,82,526996,611199,119945,3.69710960000000055e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',77,154,1093252,333479,22290,1.66644919999999974e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',42,84,541168,626649,124109,3.80197080000000076e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -22177,6 +22178,18 @@ INSERT INTO "articles" VALUES(2408,'2026-12-31T17:53:06','actus','ريال مد�
 وأظهر التشخيص إصابة اللاعب بكسر في قاعدة المشط الأول بقدمه اليسرى.
 
 وبحسب رومانو، سيغيب إندريك عن الملاعب لفترة تتراوح بين ثلاثة وخمسة أشهر.','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69964','🚨 Real Madrid confirm Endrick will undergo surgery and he will be out for 3/5 months. Endrick has been diagnosed with a fracture at the base of the first metatarsal in his left foot. 🎥 ➕ More:','info','["endrick"]','','','','إندريك يخضع لعملية جراحية بعد تشخيص كسر في قدمه اليسرى','[]','{"fr": "Le Real Madrid confirme qu''Endrick va être opéré d''une fracture au pied", "en": "Real Madrid confirm Endrick will have surgery on a fractured foot", "resume_fr": "Le Real Madrid confirme qu''Endrick sera opéré, rapporte Fabrizio Romano. Le Brésilien souffre d''une fracture à la base du premier métatarsien du pied gauche et devrait être absent de 3 à 5 mois.", "resume_en": "Real Madrid have confirmed that Endrick will undergo surgery, Fabrizio Romano reports. The Brazilian has a fracture at the base of the first metatarsal in his left foot and is expected to be out for 3 to 5 months."}','https://img.asmedia.epimg.net/resizer/v2/RTQC4UG4EBFPVGUUQZEYR7SI54.jpeg?auth=8a23964ed441540c6a2654017475ebc5589c2284dc46b77c9b5ca22846e4437a&width=1472&height=828&focal=719%2C231','[]');
+INSERT INTO "articles" VALUES(2409,'2026-12-31T17:58:25','actus','مانشستر يونايتد يحتفظ بحق مطابقة العروض لجي جي غابرييل','انتقال الموهبة ذات الـ16 عامًا إلى ريال مدريد لا يقطع صلة ناديه السابق به تمامًا.','اتفق ريال مدريد ومانشستر يونايتد على أن يتقاضى النادي الإنجليزي مقابلًا في صفقة جي جي غابرييل يفوق التعويض المقدّر بـ300 ألف جنيه إسترليني، بحسب فابريتسيو رومانو.
+
+ولا يقتصر مكسب يونايتد على المال، إذ تفيد معلومات الصحفي الإيطالي بأن النادي ضمن بندين في الاتفاق الخاص باللاعب البالغ 16 عامًا.
+
+البند الأول يمنحه نسبة من أي بيع مستقبلي للاعب، والثاني يمنحه حق مطابقة العروض التي تخصه.','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69965','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','info','[]','','','','مانشستر يونايتد يضمن نسبة من إعادة البيع وحق مطابقة العروض لغابرييل','[]','{"fr": "Manchester United garde un droit d''alignement sur les offres pour JJ Gabriel", "en": "Manchester United secure matching rights for JJ Gabriel", "resume_fr": "Selon Fabrizio Romano, le Real Madrid et Manchester United ont convenu d''une somme supérieure à l''indemnité de 300 000 livres pour JJ Gabriel, 16 ans. United obtient aussi un pourcentage à la revente et un droit d''alignement sur les offres.", "resume_en": "According to Fabrizio Romano, Real Madrid and Manchester United agreed a fee higher than the £300k compensation for 16-year-old JJ Gabriel. United also secured a sell-on clause and matching rights."}','','[]');
+INSERT INTO "articles" VALUES(2410,'2026-12-31T18:00:00','actus','كاريراس باقٍ في يناير.. وباب الرحيل قد يُفتح صيفًا','مورينيو يحتاج إلى الظهير الأيسر بديلًا لكوكوريا، لكن موقفه قد يتغير مع نهاية الموسم إذا توافرت شروط محددة.','استبعد مورينيو رحيل ألفارو كاريراس عن ريال مدريد في سوق يناير، رغم ربط اسمه بروما وليفربول، بحسب ما ذكرت «ديفينسا سنترال».
+
+ويرى المدرب أنه يحتاج إلى اللاعب بديلًا لكوكوريا، ولا يريد أن يبقى ميندي خياره الثاني الوحيد في الجهة اليسرى.
+
+لكن الموقف قد يختلف الصيف المقبل. فإذا طلب كاريراس المغادرة ووصل عرض مُرضٍ لا يقل عن 35 إلى 40 مليون يورو، فسيدرس النادي الصفقة. وفي هذه الحالة سيطلب مورينيو التعاقد مع ظهير أيسر آخر موثوق.
+
+وكان كاريراس قد بدأ الموسم أساسيًا بعدما تأخر كوكوريا في الانضمام إلى التدريبات إثر تتويجه بكأس العالم مع إسبانيا. ثم استعاد الأخير المركز، وظهر بأفضل مستوياته هذا الموسم إلى جانب ديوماندي، فيما يواصل كاريراس الحصول على دقائق ضمن المداورة.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','info','["carreras", "mourinho", "cucurella", "mendy", "diomande"]','','','','باب رحيل كاريراس مغلق في يناير، وقد يُفتح في الصيف المقبل','[{"valeur": "35-40 م€", "libelle": "الحد الأدنى لدراسة بيعه صيفًا"}, {"valeur": "8", "libelle": "مباريات بدأها أساسيًا"}]','{"fr": "Carreras ne partira pas en janvier, mais la porte pourrait s''ouvrir cet été", "en": "Carreras will not leave in January, but a summer exit is possible", "resume_fr": "Selon Defensa Central, Mourinho exclut un départ de Carreras en janvier, car il en a besoin comme doublure de Cucurella. L''été prochain, une vente pourrait être étudiée si le joueur la demande et qu''une offre d''au moins 35 à 40 millions arrive.", "resume_en": "According to Defensa Central, Mourinho rules out a January exit for Carreras, who is needed as Cucurella''s backup. A summer sale could be considered if the player asks to leave and an offer of at least 35-40 million arrives."}','https://defensacentral.com/uploads/s1/52/35/81/0/mourinho-carreras-salida-enero.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26270,6 +26283,8 @@ INSERT INTO "decisions" VALUES(3859,'2026-12-31T17:50:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3860,'2026-12-31T17:50:48','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261231/endrick-fractura-pie-izquierdo-operado-delantero-madrid-baja-meses/1003744513059_0.html','El Español','Endrick se fractura el pie izquierdo y será operado: el delantero del Madrid estará de baja entre tres y cinco meses',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3861,'2026-12-31T17:50:48','WEEK_MODE','https://www.footmercato.net/a2867442760129375902-real-madrid-blesse-au-pied-endrick-va-etre-absent-5-mois','Foot Mercato','Real Madrid : blessé au pied, Endrick va être absent 5 mois !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3862,'2026-12-31T17:55:42','WEEK_MODE','https://t.me/FabrizioRomanoTG/69964','Fabrizio Romano','🚨 Real Madrid confirm Endrick will undergo surgery and he will be out for 3/5 months. Endrick has been diagnosed with a fracture at the base of the first metatarsal in his left foot. 🎥 ➕ More:','info',3,1,2,2,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',9,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3863,'2026-12-31T18:01:09','WEEK_MODE','https://t.me/FabrizioRomanoTG/69965','Fabrizio Romano','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3864,'2026-12-31T18:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Defensa Central','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28815,6 +28830,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b36928ebb0f54f22dfea246','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3693e55871fb99d5fcf73c','https://twitter.com/ElMadridistAlaa/status/2138692151559028841','2026-12-31T17:41:59');
 INSERT INTO "liens_x" VALUES('13138457','https://x.com/ElMadridistAlaa/status/2138692922564575496','2026-12-31T17:45:02.788Z');
 INSERT INTO "liens_x" VALUES('buffer:6b36973e5871fb99d5fe5947','https://twitter.com/ElMadridistAlaa/status/2138695747792990364','2026-12-31T17:56:16');
+INSERT INTO "liens_x" VALUES('buffer:6b36987f5ba8f613239799fd','https://twitter.com/ElMadridistAlaa/status/2138697090314158523','2026-12-31T18:01:37');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30427,6 +30443,8 @@ INSERT INTO "page_facebook" VALUES(2405,'2026-12-31T17:36:24','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2406,'2026-12-31T17:42:11','1443899325477551_122128656051544862');
 INSERT INTO "page_facebook" VALUES(2407,'2026-12-31T17:46:04','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2408,'2026-12-31T17:56:19','1443899325477551_122128661019544862');
+INSERT INTO "page_facebook" VALUES(2409,'2026-12-31T18:01:44','1443899325477551_122128662453544862');
+INSERT INTO "page_facebook" VALUES(2410,'2026-12-31T18:01:50','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69231,8 +69249,21 @@ INSERT INTO "posts" VALUES(2408,'🏥 إصابة | فابريتسيو رومان
 ومن المنتظر أن يغيب عن الملاعب بين ثلاثة وخمسة أشهر.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-31T17:55:57','buffer:6b36973e5871fb99d5fe5947','2026-12-31T17:56:16');
+INSERT INTO "posts" VALUES(2409,'🔄 ميركاتو | فابريتسيو رومانو | يونايتد يحتفظ بحق مطابقة العروض لجي جي غابرييل
+
+النادي الإنجليزي لم يخرج بالمال وحده من انتقال موهبته ذات الـ16 عامًا إلى ريال مدريد.
+
+المقابل المتفق عليه بين الناديين يفوق التعويض المقدّر بـ300 ألف جنيه إسترليني، ومعه نسبة ليونايتد من أي بيع مستقبلي.
+
+#جي_جي_غابرييل #ريال_مدريد',NULL,'immédiat','2026-12-31T18:01:35','buffer:6b36987f5ba8f613239799fd','2026-12-31T18:01:37');
+INSERT INTO "posts" VALUES(2410,'🔄 ميركاتو | ديفينسا سنترال | كاريراس لن يرحل في يناير.. والصيف قصة أخرى
+
+مورينيو يريده بديلًا لكوكوريا، ولا يريد الاكتفاء بميندي خيارًا ثانيًا في الجهة اليسرى.
+
+أما الصيف المقبل، فقد يدرس النادي بيعه إذا طلب اللاعب المغادرة ووصل عرض لا يقل عن 35 إلى 40 مليون يورو. وحينها سيطلب مورينيو ظهيرًا أيسر آخر موثوقًا.
+
+#كاريراس #ريال_مدريد',NULL,'regroupé','2026-12-31T18:01:35','regroupé','2026-12-31T18:01:37');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T18:01:23',0.15,1797534600,0.65,1797688800,6.83998000000000105e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:10:57',0.15,1797534600,0.65,1797688800,0.0511658);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:11:25',0.16,1797534600,0.65,1797688800,0.1364558);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:25:38',0.17,1797534600,0.65,1797688800,0.0487398);
@@ -71435,6 +71466,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T17:55:57',0.05,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:56:04',0.06,1798752600,0.4,1798898400,9.41559999999999923e-04);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:56:09',0.06,1798752600,0.4,1798898400,0.00098749);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:56:13',0.06,1798752600,0.4,1798898400,8.64850000000000123e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:01:09',0.06,1798752600,0.4,1798898400,0.0307247);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:01:34',0.06,1798752600,0.4,1798898400,0.1048612);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77712,4 +77745,6 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-mad
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261231/endrick-fractura-pie-izquierdo-operado-delantero-madrid-baja-meses/1003744513059_0.html','Endrick se fractura el pie izquierdo y será operado: el delantero del Madrid estará de baja entre tres y cinco meses','2026-12-31T17:50:48');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2867442760129375902-real-madrid-blesse-au-pied-endrick-va-etre-absent-5-mois','Real Madrid : blessé au pied, Endrick va être absent 5 mois !','2026-12-31T17:50:48');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69964','🚨 Real Madrid confirm Endrick will undergo surgery and he will be out for 3/5 months. Endrick has been diagnosed with a fracture at the base of the first metatarsal in his left foot. 🎥 ➕ More:','2026-12-31T17:55:57');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69965','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','2026-12-31T18:01:35');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','2026-12-31T18:01:35');
 COMMIT;
