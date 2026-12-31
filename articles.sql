@@ -796,7 +796,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
-INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',5,101057,18750);
+INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',6,118448,18977);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',2,23812,1056);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -933,7 +933,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',12,24,134697,66759,2444,3.04993700000000034e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',13,26,149444,69401,2671,3.19310400000000049e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',7,14,72176,120689,35145,8.41451600000000077e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',5,20,41863,17511,2840,0.00534283);
@@ -25933,6 +25933,7 @@ INSERT INTO "decisions" VALUES(3750,'2026-12-31T07:45:51','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3751,'2026-12-31T08:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/alexander-arnold-paso-dar-dos-asistencias-en-27-partidos-siete-en-10-cuando-klopp-acerco-centro-campo_348824_102.html','Defensa Central','Alexander Arnold pasó de dar dos asistencias en 27 partidos a siete en 10 cuando Klopp le acercó al centro del campo','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10 · écarté à la rédaction : fusionné avec 1','garde',8,'rôle de trent','12221',0,0,NULL);
 INSERT INTO "decisions" VALUES(3752,'2026-12-31T08:01:01','WEEK_MODE','https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Defensa Central','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3753,'2026-12-31T08:10:40','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Defensa Central','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3754,'2026-12-31T08:15:42','WEEK_MODE','https://www.footmercato.net/a3867331690433288451-real-madrid-vinicius-jr-a-pris-une-decision-pour-son-avenir','Foot Mercato','Real Madrid : Vinicius Jr a pris une décision pour son avenir',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68399,7 +68400,6 @@ INSERT INTO "posts" VALUES(2371,'🔄 ميركاتو | ديفينسا سنترا
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T08:10:56','buffer:6b360e15bb0f54f22dbf8471','2026-12-31T08:11:02');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T08:15:42',0.25,1797498600,0.62,1797688800,0.0412858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:20:51',0.25,1797498600,0.62,1797688800,0.0380858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:24',0.26,1797498600,0.62,1797688800,0.0887357);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:27',0.26,1797498600,0.63,1797688800,9.55619999999999906e-03);
@@ -70542,6 +70542,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T08:02:35',0.03,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:10:40',0.03,1798715400,0.39,1798898400,1.45087000000000011e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:10:56',0.03,1798715400,0.39,1798898400,0.0737432);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:11:00',0.03,1798715400,0.39,1798898400,0.00084946);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:15:42',0.03,1798715400,0.39,1798898400,1.43166999999999981e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76718,4 +76719,5 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/el-efecto-ma
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/alexander-arnold-paso-dar-dos-asistencias-en-27-partidos-siete-en-10-cuando-klopp-acerco-centro-campo_348824_102.html','Alexander Arnold pasó de dar dos asistencias en 27 partidos a siete en 10 cuando Klopp le acercó al centro del campo','2026-12-31T08:01:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','2026-12-31T08:02:29');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','2026-12-31T08:10:56');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3867331690433288451-real-madrid-vinicius-jr-a-pris-une-decision-pour-son-avenir','Real Madrid : Vinicius Jr a pris une décision pour son avenir','2026-12-31T08:15:42');
 COMMIT;
