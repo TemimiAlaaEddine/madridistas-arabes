@@ -820,6 +820,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T20','sonnet',5,103781,6548);
 INSERT INTO "appels_claude" VALUES('2026-12-31T20','haiku',2,23772,585);
 INSERT INTO "appels_claude" VALUES('2026-12-31T21','sonnet',3,62349,508);
 INSERT INTO "appels_claude" VALUES('2026-12-31T22','sonnet',1,11917,660);
+INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -955,12 +956,13 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',92,184,1314457,421278,24995,2.06687569999999976e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',93,186,1315115,441385,25067,2.1480935);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',47,94,612028,703217,135898,4.23323880000000141e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',3,6,3285,10504,27,0.0426265);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154,336841,116732,19991,0.03672571);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26337,6 +26339,7 @@ INSERT INTO "decisions" VALUES(3879,'2026-12-31T20:55:37','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3880,'2026-12-31T21:05:46','WEEK_MODE','https://us.marca.com/soccer/la-liga/2026/12/31/real-madrid-cierra-fichaje-jj-gabriel.html','MARCA USA','El Real Madrid cierra el fichaje de JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3881,'2026-12-31T21:10:48','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-anuncia-joia-16-anos-que-manchester-united-fez-tudo-para-manter/','Trivela','Real Madrid anuncia joia de 16 anos que o Manchester United fez de tudo para manter',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3882,'2026-12-31T21:31:05','WEEK_MODE','https://centredevils.co.uk/transfer-news/fabrizio-romano-confirms-manchester-united-make-contact-to-sign-real-madrid-star/','centredevils','Fabrizio Romano confirms Manchester United make contact to sign Real Madrid star',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3883,'2026-12-31T23:01:03','WEEK_MODE','https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','AS','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26364,6 +26367,7 @@ INSERT INTO "divers" VALUES('2026-12-27','buffer:6b3198c4da623337d2561782');
 INSERT INTO "divers" VALUES('2026-12-28','buffer:6b32ea8687798c4a5e5fa834');
 INSERT INTO "divers" VALUES('2026-12-29','buffer:6b343bc7816c717eb75a7a06');
 INSERT INTO "divers" VALUES('2026-12-30','buffer:6b358d49bb0f54f22d8e4ee3');
+INSERT INTO "divers" VALUES('2026-12-31','buffer:6b36decd7dc5efb273ebe30f');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
 INSERT INTO "essais_photo" VALUES(2383,'2026-12-31T11:11:03');
@@ -28892,6 +28896,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b36aeba57624d7ef75cf3ff','https://twitter.
 INSERT INTO "liens_x" VALUES('13141441','https://x.com/ElMadridistAlaa/status/2138728151618670798','2026-12-31T20:05:02.023Z');
 INSERT INTO "liens_x" VALUES('13142120','https://x.com/ElMadridistAlaa/status/2138739477657116707','2026-12-31T20:50:02.350Z');
 INSERT INTO "liens_x" VALUES('13143733','https://x.com/ElMadridistAlaa/status/2138757358784569731','2026-12-31T22:01:05.526Z');
+INSERT INTO "liens_x" VALUES('buffer:6b36debb392b2fb2d364fb77','https://twitter.com/ElMadridistAlaa/status/2138772502054576404','2026-12-31T23:01:16');
+INSERT INTO "liens_x" VALUES('buffer:6b36decd7dc5efb273ebe30f','https://twitter.com/ElMadridistAlaa/status/2138772580647538933','2026-12-31T23:01:35');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -69400,19 +69406,6 @@ INSERT INTO "posts" VALUES(2415,'🗞️ مقال مترجم | دييغو مين
 
 وأضاف: «أظن أن علينا أن ندير الأمور بالكرة بشكل أفضل لنصنع فرصًا أكثر للتسجيل، وأن نؤدي جيدًا… هكذا هي حياة فريق من المستوى العالي يريد أن يكون ضمن الأفضل في العالم».',NULL,'file','2026-12-31T20:01:36','13142120','2026-12-31T20:45:47');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:02:12',0.06,1797552600,0.66,1797688800,0.1635297);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:11:02',0.13,1797552600,0.67,1797688800,0.0543458);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:11:10',0.13,1797552600,0.67,1797688800,5.80237000000000044e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:21:18',0.19,1797552600,0.68,1797688800,6.16638000000000047e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:23:03',0.19,1797552600,0.68,1797688800,2.17533700000000024e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:31:05',0.23,1797552600,0.68,1797688800,0.0595218);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:31:52',0.24,1797552600,0.68,1797688800,0.1259257);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:40:51',0.26,1797552600,0.68,1797688800,0.0593378);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:41:57',0.26,1797552600,0.68,1797688800,0.1595857);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:42:19',0.28,1797552600,0.68,1797688800,1.1320199999999999e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T22:50:57',0.31,1797552600,0.69,1797688800,0.0579378);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:02',0.31,1797552600,0.69,1797688800,5.28637999999999955e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:28',0.32,1797552600,0.69,1797688800,0.0874537);
 INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:51',0.32,1797552600,0.69,1797688800,0.0535462);
 INSERT INTO "quota_claude" VALUES('2026-12-17T23:02:39',0.33,1797552600,0.69,1797688800,1.08768200000000009e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-17T23:11:11',0.34,1797552600,0.69,1797688800,0.0524878);
@@ -71607,6 +71600,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T21:05:46',0.1,1798752600,0.41,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T21:10:48',0.1,1798752600,0.41,1798898400,0.0269267);
 INSERT INTO "quota_claude" VALUES('2026-12-31T21:31:05',0.0,1798770600,0.41,1798898400,0.0285687);
 INSERT INTO "quota_claude" VALUES('2026-12-31T22:00:59',0.0,1798770600,0.41,1798898400,0.0264023);
+INSERT INTO "quota_claude" VALUES('2026-12-31T23:01:03',0.0,1798770600,0.41,1798898400,8.12177999999999927e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T23:01:14',0.01,1798770600,0.41,1798898400,0.0600458);
+INSERT INTO "quota_claude" VALUES('2026-12-31T23:01:33',0.01,1798770600,0.41,1798898400,5.29788999999999954e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71712,6 +71708,7 @@ INSERT INTO "resumes" VALUES('2026-12-27','buffer:6b3198b3463a1e367899b9fb');
 INSERT INTO "resumes" VALUES('2026-12-28','buffer:6b32ea7187798c4a5e5f9d50');
 INSERT INTO "resumes" VALUES('2026-12-29','buffer:6b343bb6ee76f8b08e308101');
 INSERT INTO "resumes" VALUES('2026-12-30','buffer:6b358d3bbb0f54f22d8e40e7');
+INSERT INTO "resumes" VALUES('2026-12-31','buffer:6b36debb392b2fb2d364fb77');
 CREATE TABLE suites_tirage (article_id INTEGER, debut TEXT, typefully TEXT, PRIMARY KEY (article_id, debut));
 INSERT INTO "suites_tirage" VALUES(1786,'2027-01-06T20:00:00','buffer:6b2a38d1ab866dbb53eb17e4');
 INSERT INTO "suites_tirage" VALUES(1786,'fini',NULL);
@@ -77906,4 +77903,5 @@ INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/u
 INSERT INTO "vus" VALUES('https://us.marca.com/soccer/la-liga/2026/12/31/real-madrid-cierra-fichaje-jj-gabriel.html','El Real Madrid cierra el fichaje de JJ Gabriel','2026-12-31T21:05:46');
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-anuncia-joia-16-anos-que-manchester-united-fez-tudo-para-manter/','Real Madrid anuncia joia de 16 anos que o Manchester United fez de tudo para manter','2026-12-31T21:10:48');
 INSERT INTO "vus" VALUES('https://centredevils.co.uk/transfer-news/fabrizio-romano-confirms-manchester-united-make-contact-to-sign-real-madrid-star/','Fabrizio Romano confirms Manchester United make contact to sign Real Madrid star','2026-12-31T21:31:05');
+INSERT INTO "vus" VALUES('https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año','2026-12-31T23:01:03');
 COMMIT;
