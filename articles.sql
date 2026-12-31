@@ -809,8 +809,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
-INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',3,54685,2314);
-INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',1,12285,650);
+INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',5,103029,5351);
+INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',2,24117,900);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -946,10 +946,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',56,112,783565,226575,15082,1.13570049999999977e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',30,60,384618,440262,95967,2.7592998);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',57,114,798312,231172,15567,1.1604171999999997e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',31,62,398790,455086,98519,2.84553699999999976e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',25,100,218588,76105,12483,0.02365838);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',26,104,227532,78989,12733,0.02445002);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22124,6 +22124,13 @@ INSERT INTO "articles" VALUES(2398,'2026-12-31T14:58:30','actus','رومانو: 
 وأكد رومانو أن الصفقة حُسمت بشكل نهائي، ولم تقتصر على الاتفاق مع اللاعب، إذ توصّل ريال مدريد ومانشستر يونايتد أيضًا إلى اتفاق على المقابل المالي.
 
 وبهذا التفاهم سوّى الناديان كل الأمور بينهما، ولن تكون هناك أي إجراءات قانونية بشأن انتقال اللاعب من النادي الإنجليزي إلى العاصمة الإسبانية.','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69954','🚨 EXCLUSIVE: Real Madrid sign and seal JJ Gabriel deal, here we go! ⚪️ 💣 Agreement confirmed also club to club with Man United on fee; no legal action and all sorted between clubs. JJ has signed his contract and becomes Real Madrid planed from Jan 1st as planned.','info','[]','','','','جي جي غابرييل يوقّع عقده ويصبح لاعبًا في ريال مدريد من الأول من يناير','[]','{"fr": "Fabrizio Romano : JJ Gabriel signe au Real Madrid et arrive en janvier", "en": "Fabrizio Romano: JJ Gabriel signs for Real Madrid and joins in January", "resume_fr": "Selon Fabrizio Romano, JJ Gabriel a signé son contrat et devient joueur du Real Madrid à partir du 1er janvier, comme prévu. Les clubs se sont aussi entendus avec Manchester United sur l''indemnité, sans action en justice.", "resume_en": "According to Fabrizio Romano, JJ Gabriel has signed his contract and becomes a Real Madrid player from January 1, as planned. The clubs have also agreed a fee with Manchester United, with no legal action."}','https://cdn4.telesco.pe/file/N8nvaR4xMTJZACdyLIpvkD5UH7YAM2ZTTv92zJjY0RF4zbqKbwkyFSnJ4150WArChqdDTFb9aHYNVx4Asn8r-AOiWjDUEAAaJeV0xartVuiIV9j_UeQBeSX4FjxDIO_MrZgDTLF9PCBeNY0-80tC5-z18HGNFTIuZGX6D56X4ySEqGaX1CuexqsF4ankeWbYvJB9sJgfBWJWIn8dpHeKd03bOeBRQnaEQn0JxYm2ZXJb2XkKB2jDLd3T16yuSBqDpKj4eXKgpdhURhl3stJo2D_IfB4NKYHra0NqfPCGuqG9qjJbLRNhkH93F1rGd9IMCQ2RSJ4D-WIwrUgLhHwmEQ.jpg','[]');
+INSERT INTO "articles" VALUES(2399,'2026-12-31T15:13:32','actus','مدرب راسينغ: بيتارش قد يبدأ أساسيًا أمام أتلتيك بلباو','الوافد الجديد من ريال مدريد قريب من الظهور في مباراة ذات حساسية خاصة لجماهير راسينغ سانتاندير، ومدربه يشرح ما يحتاج إليه ليتأقلم.','فتح خوسيه ألبيرتو لوبيز، مدرب راسينغ سانتاندير، الباب أمام مشاركة تياغو بيتارش أساسيًا يوم الأحد أمام أتلتيك بلباو على ملعب «إل ساردينيرو»، بحسب ما نقلت «آس».
+
+وقال المدرب في المؤتمر الصحفي الذي سبق المباراة إن لاعب الوسط المعار من ريال مدريد جديد على الفريق ويحتاج إلى التأقلم، ولذلك يحرص الجهاز الفني على البقاء قريبًا منه وتزويده بالتعليمات حتى يندمج تدريجيًا في فكرة الفريق وأسلوبه.
+
+وأوضح أن التموضع هو أصعب ما يواجه القادمين الجدد أحيانًا حين تضيق المساحات، لكنه أشاد بإمكانات اللاعب: «إنه لاعب ذو مستوى كبير، كما أثبت في ريال مدريد وكما سيثبت مع راسينغ».
+
+ويدخل راسينغ عام 2027 متقدمًا بثماني نقاط على منطقة الهبوط، لكنه لم يحقق النتائج التي أرادها في مبارياته الثلاث الأخيرة، وخسر آخر لقاء على ملعبه.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','info','["pitarch"]','','','','بيتارش لاعب ذو مستوى كبير، كما أثبت في ريال مدريد وكما سيثبت مع راسينغ','[]','{"fr": "Le coach du Racing : Thiago Pitarch pourrait être titulaire contre l''Athletic", "en": "Racing coach: Thiago Pitarch could start against Athletic", "resume_fr": "José Alberto López, entraîneur du Racing Santander, n''exclut pas de titulariser Thiago Pitarch, prêté par le Real Madrid, dimanche contre l''Athletic Bilbao. Il salue son niveau et estime que le joueur doit encore s''adapter au style de l''équipe.", "resume_en": "Racing Santander coach José Alberto López says Thiago Pitarch, on loan from Real Madrid, could start on Sunday against Athletic Bilbao. He praised the player''s level and said he still needs to adapt to the team''s style."}','https://img.asmedia.epimg.net/resizer/v2/XTZB7KN6NFCA5A6W2T6WTARY7U.jpg?auth=3bc713a574a0c67840d2cdf8dfa4f9529ec919351d35ff196d9b443a8e43b7da&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26178,6 +26185,7 @@ INSERT INTO "decisions" VALUES(3819,'2026-12-31T14:50:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3820,'2026-12-31T14:50:48','WEEK_MODE','https://www.si.com/soccer/man-utd-surprise-talks-real-madrid-defensive-duo','Sports Illustrated','Man Utd Hold ‘Surprise Talks’ With Real Madrid Over Defensive Duo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3821,'2026-12-31T15:01:29','WEEK_MODE','https://t.me/FabrizioRomanoTG/69954','Fabrizio Romano','🚨 EXCLUSIVE: Real Madrid sign and seal JJ Gabriel deal, here we go! ⚪️ 💣 Agreement confirmed also club to club with Man United on fee; no legal action and all sorted between clubs. JJ has signed his c','info',2,3,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3) · Fabrizio Romano (fait)','garde',8,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3822,'2026-12-31T15:01:29','WEEK_MODE','https://defensacentral.com/actualidad/alexander-arnold-supera-bellingham-bernardo-silva-en-ocasiones-generadas-por-minuto-en-liga_348867_102.html','Defensa Central','Alexander Arnold supera a Bellingham y Bernardo Silva en ocasiones generadas por minuto en la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rôle de trent','12111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3823,'2026-12-31T15:20:55','WEEK_MODE','https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','AS','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28708,6 +28716,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3660961ce30ac4b77ff8a4','https://twitter.
 INSERT INTO "liens_x" VALUES('13133925','https://x.com/ElMadridistAlaa/status/2138637554832548215','2026-12-31T14:05:02.005Z');
 INSERT INTO "liens_x" VALUES('13134803','https://x.com/ElMadridistAlaa/status/2138648879252095362','2026-12-31T14:50:02.047Z');
 INSERT INTO "liens_x" VALUES('buffer:6b366e660ddb17bb3e7ab629','https://twitter.com/ElMadridistAlaa/status/2138651895744872534','2026-12-31T15:02:02');
+INSERT INTO "liens_x" VALUES('buffer:6b3672edbb0f54f22deecc88','https://twitter.com/ElMadridistAlaa/status/2138656753172549993','2026-12-31T15:21:19');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30312,6 +30321,7 @@ INSERT INTO "page_facebook" VALUES(2395,'2026-12-31T14:03:23','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2396,'2026-12-31T14:03:29','1443899325477551_122128593069544862');
 INSERT INTO "page_facebook" VALUES(2397,'2026-12-31T14:03:34','1443899325477551_122128593135544862');
 INSERT INTO "page_facebook" VALUES(2398,'2026-12-31T15:02:07','1443899325477551_122128605963544862');
+INSERT INTO "page_facebook" VALUES(2399,'2026-12-31T15:21:23','1443899325477551_122128613757544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -68986,9 +68996,14 @@ INSERT INTO "posts" VALUES(2398,'🔄 ميركاتو | فابريتسيو روم
 وتوصّل ريال مدريد ومانشستر يونايتد إلى اتفاق على المقابل المالي، وسوّى الناديان كل الأمور بينهما دون اللجوء إلى أي إجراءات قانونية.
 
 #جي_جي_غابرييل #ريال_مدريد',NULL,'immédiat','2026-12-31T15:01:40','buffer:6b366e660ddb17bb3e7ab629','2026-12-31T15:02:02');
+INSERT INTO "posts" VALUES(2399,'🗣️ خوسيه ألبيرتو | «بيتارش لاعب ذو مستوى كبير، كما أثبت في ريال مدريد»
+
+مدرب راسينغ سانتاندير لا يستبعد الدفع بالمعار من الملكي أساسيًا يوم الأحد أمام أتلتيك بلباو.
+
+وقال إن هناك «احتمالًا» أن يبدأ اللقاء، لكنه لاعب جديد عليه أن يتأقلم، والجهاز الفني يحرص على البقاء قريبًا منه ليندمج تدريجيًا في أسلوب الفريق.
+
+#بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-31T15:21:13','buffer:6b3672edbb0f54f22deecc88','2026-12-31T15:21:19');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T15:02:22',0.06,1797534600,0.65,1797688800,0.1671117);
-INSERT INTO "quota_claude" VALUES('2026-12-17T15:05:38',0.08,1797534600,0.65,1797688800,0.0474078);
 INSERT INTO "quota_claude" VALUES('2026-12-17T15:36:04',0.09,1797534600,0.65,1797688800,0.0472318);
 INSERT INTO "quota_claude" VALUES('2026-12-17T15:36:17',0.09,1797534600,0.65,1797688800,0.0624377);
 INSERT INTO "quota_claude" VALUES('2026-12-17T15:40:46',0.1,1797534600,0.65,1797688800,0.0480378);
@@ -71160,6 +71175,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T15:01:27',0.08,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:01:29',0.08,1798733400,0.4,1798898400,0.0213088);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:01:40',0.08,1798733400,0.4,1798898400,0.1243018);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:01:47',0.09,1798733400,0.4,1798898400,0.00104462);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:20:55',0.09,1798733400,0.4,1798898400,0.0247167);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:21:13',0.09,1798733400,0.4,1798898400,0.0862372);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:21:17',0.09,1798733400,0.4,1798898400,0.00079164);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71172,8 +71190,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/fotorrelato/cuales-fueron-los-fichajes-de-invierno-mas-destacados-del-real-madrid-f202612-f/','2026-12-24T14:15:48',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-regalo-navideno-que-recibio-cada-jugador-del-madrid-lo-de-mbappe-es-tremendo-f202612-v/','2026-12-24T14:20:48',1);
 INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Video/Liga-real-madrid-le-profil-en-chiffres-d-endrick/20248254#at_medium=RSS_feeds','2026-12-24T16:30:56',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/la-navidad-llego-al-real-madrid-los-futbolistas-sorprenden-con-inesperadas-actividades-en-pleno-entrenamiento-f202612-v/','2026-12-24T18:35:37',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','2026-12-26T07:10:46',1);
@@ -71220,6 +71236,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/courtois-esta-a
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','2026-12-31T10:01:01',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/','2026-12-31T10:56:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','2026-12-31T11:20:47',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','2026-12-31T15:20:56',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77396,4 +77413,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a6923839296950325462-jt-fo
 INSERT INTO "vus" VALUES('https://www.si.com/soccer/man-utd-surprise-talks-real-madrid-defensive-duo','Man Utd Hold ‘Surprise Talks’ With Real Madrid Over Defensive Duo','2026-12-31T14:50:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-supera-bellingham-bernardo-silva-en-ocasiones-generadas-por-minuto-en-liga_348867_102.html','Alexander Arnold supera a Bellingham y Bernardo Silva en ocasiones generadas por minuto en la Liga','2026-12-31T15:01:29');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69954','🚨 EXCLUSIVE: Real Madrid sign and seal JJ Gabriel deal, here we go! ⚪️ 💣 Agreement confirmed also club to club with Man United on fee; no legal action and all sorted between clubs. JJ has signed his contract and becomes Real Madrid planed from Jan 1st as planned.','2026-12-31T15:01:40');
+INSERT INTO "vus" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','2026-12-31T15:21:13');
 COMMIT;
