@@ -804,7 +804,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
-INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',1,18490,194);
+INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',3,64197,2279);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -940,8 +940,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',39,78,532866,154999,10608,7.79518599999999839e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',24,48,313100,338812,69876,2.085414);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',40,80,547613,158709,10799,7.97747299999999825e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',25,50,327272,351886,71770,2.1580712);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',17,68,148883,51868,8136,0.01593723);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',8,16,13624,43183,973,1.8385640000000003e-01);
@@ -22055,6 +22055,11 @@ INSERT INTO "articles" VALUES(2387,'2026-12-31T11:36:01','actus','إصابة ف�
 وتأتي الإصابة مع عودة الملكي من العطلة الشتوية، إذ يستقبل خيتافي يوم الأحد على ملعب سانتياغو برنابيو.
 
 ووفق المدة المتوقعة، لن يقتصر غياب الحارس البلجيكي على هذه المواجهة، بل سيمتد خلال الأسابيع الأولى من العام الجديد.','Mario Cortegana','ماريو كورتيغانا','The Athletic','us','https://www.nytimes.com/athletic/7900430/2026/12/31/real-madrid-courtois-injury-ankle-training/','Real Madrid’s Thibaut Courtois expected to miss around three weeks due to ankle injury','info','["courtois"]','','','','كورتوا مرشح للغياب نحو ثلاثة أسابيع بسبب إصابة في الكاحل','[]','{"fr": "Courtois absent environ trois semaines à cause d''une blessure à la cheville", "en": "Courtois set to miss around three weeks with an ankle injury", "source": "Mario Cortegana (The Athletic)", "resume_fr": "Thibaut Courtois devrait manquer environ trois semaines en raison d''une blessure à la cheville, selon Mario Cortegana. Le Real Madrid reprend après la trêve hivernale en recevant Getafe dimanche au Santiago Bernabéu.", "resume_en": "Thibaut Courtois is expected to miss around three weeks with an ankle injury, according to Mario Cortegana. Real Madrid return from the winter break by hosting Getafe on Sunday at the Santiago Bernabeu."}','https://static01.nyt.com/athletic/uploads/wp/2026/10/25070923/GettyImages-2299647862-scaled-e1798716572542.jpg','[]');
+INSERT INTO "articles" VALUES(2388,'2026-12-31T11:59:49','actus','ساعة من التوقيعات.. بيلينغهام يأسر جماهير دي ستيفانو','لم يكن الإنجليزي على عجلة من أمره بعد المران المفتوح. وسوار صنعته طفلة بيديها وجد طريقه فورًا إلى معصمه.','خصّص جود بيلينغهام أكثر من ساعة لجماهير ريال مدريد بعد المران المفتوح في ملعب دي ستيفانو، بحسب «ماركا». وقّع الإنجليزي للمشجعين والتقط معهم الصور، وأهداهم ملابس تدريبه، واستقبل هدايا الصغار بحفاوة خاصة.
+
+قدّمت له طفلة سوارًا صنعته بنفسها فلم يتردد في ارتدائه. وعندما قيل له في قناة النادي إن الجماهير تحبه كثيرًا، أجاب بالإسبانية: «وأنا أحبهم أكثر».
+
+وترى الصحيفة أن هذه اللفتات تعكس رغبة ابن الثالثة والعشرين في أن يكون أحد كبار قادة الفريق، داخل الملعب وخارجه.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','info','["bellingham"]','','','','خصّص بيلينغهام أكثر من ساعة لجماهير ريال مدريد بعد المران المفتوح','[]','{"fr": "Une heure d''autographes : Bellingham conquiert les supporters au Di Stéfano", "en": "An hour of autographs: Bellingham wins over fans at the Di Stéfano", "resume_fr": "Après l''entraînement ouvert au public au Di Stéfano, Jude Bellingham a consacré plus d''une heure aux supporters du Real Madrid : autographes, photos et tenues d''entraînement offertes. Il a aussi enfilé un bracelet fabriqué par une petite fille.", "resume_en": "After the open training session at the Di Stéfano, Jude Bellingham spent more than an hour with Real Madrid fans, signing autographs, posing for photos and giving away training gear. He also put on a bracelet made by a young girl."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/31/6b36434a63696.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26079,6 +26084,7 @@ INSERT INTO "decisions" VALUES(3790,'2026-12-31T11:46:01','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3791,'2026-12-31T11:51:10','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugadores-entrenamiento-puerta-abierta-30-12-2026','Real Madrid CF (site officiel)','Valverde: “Es un día increíble, te llena de emoción ver a tantos niños”','info',0,1,1,0,1,1,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : doublon : vœux des joueurs pour 2027 après le entraînement ouvert, déjà publiés','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3792,'2026-12-31T11:51:10','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-emotivo-e-inolvidable-gesto-que-tendra-el-santos-la-esposa-diogenes-vinicius-su-fallecimiento-n6068802','El Observador','El emotivo e inolvidable gesto que tendrá el Santos con la esposa de Diógenes Vinicius tras su fallecimiento',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3793,'2026-12-31T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Defensa Central','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3794,'2026-12-31T12:06:02','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Marca','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','info',0,1,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28596,6 +28602,7 @@ INSERT INTO "liens_x" VALUES('13130087','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b363aa7897ea2906606c6f0','https://twitter.com/ElMadridistAlaa/status/2138596329404125231','2026-12-31T11:21:14');
 INSERT INTO "liens_x" VALUES('buffer:6b363bcb897ea29066074c86','https://twitter.com/ElMadridistAlaa/status/2138597558964429244','2026-12-31T11:26:06');
 INSERT INTO "liens_x" VALUES('buffer:6b363f592d966fc1e327440a','https://twitter.com/ElMadridistAlaa/status/2138601368067699029','2026-12-31T11:41:15');
+INSERT INTO "liens_x" VALUES('buffer:6b3645370ddb17bb3e667f1c','https://twitter.com/ElMadridistAlaa/status/2138607667786490249','2026-12-31T12:06:16');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30191,6 +30198,7 @@ INSERT INTO "page_facebook" VALUES(2384,'2026-12-31T11:11:03','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2385,'2026-12-31T11:21:18','1443899325477551_122128561707544862');
 INSERT INTO "page_facebook" VALUES(2386,'2026-12-31T11:26:11','1443899325477551_122128562919544862');
 INSERT INTO "page_facebook" VALUES(2387,'2026-12-31T11:41:23','1443899325477551_122128565505544862');
+INSERT INTO "page_facebook" VALUES(2388,'2026-12-31T12:06:16','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68718,10 +68726,14 @@ INSERT INTO "posts" VALUES(2387,'🚨 عاجل | ماريو كورتيغانا -
 الملكي يعود من العطلة الشتوية بمواجهة خيتافي يوم الأحد في سانتياغو برنابيو.
 
 #كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-31T11:41:08','buffer:6b363f592d966fc1e327440a','2026-12-31T11:41:15');
+INSERT INTO "posts" VALUES(2388,'📸 خارج الملعب | ماركا | بيلينغهام يمنح الجماهير أكثر من ساعة من وقته
+
+بعد المران المفتوح في دي ستيفانو، بقي الإنجليزي يوقّع ويلتقط الصور دون استعجال، وأهدى المشجعين ملابس تدريبه.
+
+طفلة قدّمت له سوارًا صنعته بيديها فارتداه، وحين قيل له إن الجماهير تحبه كثيرًا أجاب بالإسبانية: «وأنا أحبهم أكثر».
+
+#بيلينغهام #ريال_مدريد',NULL,'immédiat','2026-12-31T12:06:13','buffer:6b3645370ddb17bb3e667f1c','2026-12-31T12:06:16');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T12:01:00',0.09,1797516600,0.64,1797688800,4.23037999999999955e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T12:01:29',0.09,1797516600,0.64,1797688800,0.0866837);
-INSERT INTO "quota_claude" VALUES('2026-12-17T12:05:55',0.09,1797516600,0.64,1797688800,0.0598157);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:20:44',0.1,1797516600,0.64,1797688800,4.52737999999999959e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:20:49',0.1,1797516600,0.64,1797688800,0.0483677);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:35:36',0.11,1797516600,0.64,1797688800,0.0426838);
@@ -70892,6 +70904,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:46:01',0.02,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:51:10',0.02,1798733400,0.4,1798898400,0.0196987);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:51:15',0.02,1798733400,0.4,1798898400,0.0634932);
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:00:57',0.02,1798733400,0.4,1798898400,1.83827000000000018e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T12:06:02',0.02,1798733400,0.4,1798898400,0.0182287);
+INSERT INTO "quota_claude" VALUES('2026-12-31T12:06:13',0.03,1798733400,0.4,1798898400,0.0726572);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77099,4 +77113,5 @@ INSERT INTO "vus" VALUES('https://www.lagalerna.com/real-madrid-anderlecht-en-el
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-emotivo-e-inolvidable-gesto-que-tendra-el-santos-la-esposa-diogenes-vinicius-su-fallecimiento-n6068802','El emotivo e inolvidable gesto que tendrá el Santos con la esposa de Diógenes Vinicius tras su fallecimiento','2026-12-31T11:51:10');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugadores-entrenamiento-puerta-abierta-30-12-2026','Valverde: “Es un día increíble, te llena de emoción ver a tantos niños”','2026-12-31T11:51:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?','2026-12-31T12:00:57');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','2026-12-31T12:06:13');
 COMMIT;
