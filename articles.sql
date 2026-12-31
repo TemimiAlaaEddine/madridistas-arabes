@@ -805,7 +805,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
-INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',9,184165,9054);
+INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -942,7 +942,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',47,94,650842,186394,12786,0.9387082);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',48,96,665589,190532,12917,0.9580489);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',28,56,369788,392398,79085,2.3975328);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',18,72,156319,56218,8513,0.01707049);
@@ -26121,6 +26121,7 @@ INSERT INTO "decisions" VALUES(3803,'2026-12-31T13:26:04','WEEK_MODE','https://e
 INSERT INTO "decisions" VALUES(3804,'2026-12-31T13:30:58','WEEK_MODE','https://t.me/FabrizioRomanoTG/69951','Fabrizio Romano','🚨 Thibaut Courtois, in pain. 🤕 @DAZNFutbol @DAZN_ES @SQuirante 🎥',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3805,'2026-12-31T13:30:58','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html','El Mundo','Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3806,'2026-12-31T13:40:43','WEEK_MODE','https://as.com/futbol/bernardo-silva-galactico-terrenal-f202612-n/','AS','Bernardo Silva, galáctico terrenal','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',4,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3807,'2026-12-31T13:55:48','WEEK_MODE','https://www.hln.be/voetbal/het-was-een-daad-van-liefde-iets-wat-hij-niet-onder-controle-had-ook-makelaar-van-overleden-ploegmaat-neymar-rouwt-om-tragisch-bootongeluk~af4adb6d/','HLN','“Het was een daad van liefde, iets wat hij niet onder controle had”: ook makelaar van overleden ploegmaat Neymar rouwt om tragisch bootongeluk',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68802,9 +68803,6 @@ INSERT INTO "posts" VALUES(2391,'📸 خارج الملعب | آس | برنار�
 
 #برناردو_سيلفا #ريال_مدريد',NULL,'immédiat','2026-12-31T13:40:56','buffer:6b365b69e2ea5b48364f9eb9','2026-12-31T13:40:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T13:41:15',0.16,1797516600,0.64,1797688800,0.0769197);
-INSERT INTO "quota_claude" VALUES('2026-12-17T13:46:10',0.17,1797516600,0.64,1797688800,0.0449578);
-INSERT INTO "quota_claude" VALUES('2026-12-17T13:55:41',0.18,1797516600,0.64,1797688800,0.0455878);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:01:09',0.18,1797516600,0.64,1797688800,0.0490758);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:05:48',0.19,1797516600,0.64,1797688800,4.46277999999999952e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:06:12',0.19,1797516600,0.64,1797688800,0.0772317);
@@ -70974,6 +70972,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T13:26:04',0.05,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:30:58',0.05,1798733400,0.4,1798898400,0.0203667);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:40:43',0.05,1798733400,0.4,1798898400,0.0198487);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:40:56',0.05,1798733400,0.4,1798898400,0.0772992);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:55:48',0.05,1798733400,0.4,1798898400,1.93407000000000023e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77194,4 +77193,5 @@ INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-31/thibaut-
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69951','🚨 Thibaut Courtois, in pain. 🤕 @DAZNFutbol @DAZN_ES @SQuirante 🎥','2026-12-31T13:30:58');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html','Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja','2026-12-31T13:30:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/bernardo-silva-galactico-terrenal-f202612-n/','Bernardo Silva, galáctico terrenal','2026-12-31T13:40:56');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/het-was-een-daad-van-liefde-iets-wat-hij-niet-onder-controle-had-ook-makelaar-van-overleden-ploegmaat-neymar-rouwt-om-tragisch-bootongeluk~af4adb6d/','“Het was een daad van liefde, iets wat hij niet onder controle had”: ook makelaar van overleden ploegmaat Neymar rouwt om tragisch bootongeluk','2026-12-31T13:55:48');
 COMMIT;
