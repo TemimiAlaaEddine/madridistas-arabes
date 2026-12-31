@@ -804,7 +804,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
-INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',3,64197,2279);
+INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',4,82743,2369);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -940,7 +940,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',40,80,547613,158709,10799,7.97747299999999825e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',41,82,562360,162506,10889,8.15313999999999872e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',25,50,327272,351886,71770,2.1580712);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',17,68,148883,51868,8136,0.01593723);
@@ -26085,6 +26085,7 @@ INSERT INTO "decisions" VALUES(3791,'2026-12-31T11:51:10','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3792,'2026-12-31T11:51:10','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-emotivo-e-inolvidable-gesto-que-tendra-el-santos-la-esposa-diogenes-vinicius-su-fallecimiento-n6068802','El Observador','El emotivo e inolvidable gesto que tendrá el Santos con la esposa de Diógenes Vinicius tras su fallecimiento',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3793,'2026-12-31T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Defensa Central','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3794,'2026-12-31T12:06:02','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Marca','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','info',0,1,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3795,'2026-12-31T12:10:43','WEEK_MODE','https://www.futbolfantasy.com/laliga/noticias/159036-courtois-estara-unas-tres-semanas-de-baja-por-su-lesion-en-el-tobillo-derecho-segun-the-athle','FútbolFantasy','Courtois estará unas tres semanas de baja por su lesión en el tobillo derecho, según The Athletic',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70906,6 +70907,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:51:15',0.02,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:00:57',0.02,1798733400,0.4,1798898400,1.83827000000000018e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:06:02',0.02,1798733400,0.4,1798898400,0.0182287);
 INSERT INTO "quota_claude" VALUES('2026-12-31T12:06:13',0.03,1798733400,0.4,1798898400,0.0726572);
+INSERT INTO "quota_claude" VALUES('2026-12-31T12:10:43',0.03,1798733400,0.4,1798898400,0.0175667);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77114,4 +77116,5 @@ INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/e
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugadores-entrenamiento-puerta-abierta-30-12-2026','Valverde: “Es un día increíble, te llena de emoción ver a tantos niños”','2026-12-31T11:51:15');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?','2026-12-31T12:00:57');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/hora-bellingham-asi-ejerce-lider-gana-aficion.html','Una hora con Bellingham: así se ejerce de líder y se gana a una afición','2026-12-31T12:06:13');
+INSERT INTO "vus" VALUES('https://www.futbolfantasy.com/laliga/noticias/159036-courtois-estara-unas-tres-semanas-de-baja-por-su-lesion-en-el-tobillo-derecho-segun-the-athle','Courtois estará unas tres semanas de baja por su lesión en el tobillo derecho, según The Athletic','2026-12-31T12:10:43');
 COMMIT;
