@@ -814,7 +814,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
-INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',4,98852,7038);
+INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',5,119424,7159);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -950,7 +950,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',78,156,1107999,339104,22469,1.69221789999999971e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',79,158,1122746,344927,22590,1.71819859999999979e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',43,86,555340,640986,126117,3.88082000000000082e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
@@ -26291,6 +26291,8 @@ INSERT INTO "decisions" VALUES(3862,'2026-12-31T17:55:42','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3863,'2026-12-31T18:01:09','WEEK_MODE','https://t.me/FabrizioRomanoTG/69965','Fabrizio Romano','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3864,'2026-12-31T18:01:09','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Defensa Central','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3865,'2026-12-31T18:05:47','WEEK_MODE','https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','AS','“Pasé 13 años con el mejor presidente de todos los tiempos”','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3866,'2026-12-31T18:10:54','WEEK_MODE','https://www.vi.nl/nieuws/zware-blessure-lijkt-streep-te-zetten-door-endrick-transfer','Voetbal International','Zware blessure lijkt streep te zetten door Endrick-transfer',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3867,'2026-12-31T18:10:54','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-31/endrick-baja-entre-tres-y-cinco-meses.html','El País','Endrick, baja entre tres y cinco meses',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71485,6 +71487,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T18:01:09',0.06,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:01:34',0.06,1798752600,0.4,1798898400,0.1048612);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:05:47',0.06,1798752600,0.4,1798898400,0.0257687);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:06:06',0.07,1798752600,0.4,1798898400,7.88492000000000081e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:10:54',0.07,1798752600,0.4,1798898400,0.0259807);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77765,4 +77768,6 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69964','🚨 Real Madrid
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69965','🚨 Real Madrid and Man United agreed a higher fee than £300k compensation for JJ Gabriel. Understand #MUFC have secured two clauses: sell-on AND also matching rights for the 16 year old. 🎥 ➕ More:','2026-12-31T18:01:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-descarta-salida-carreras-en-enero-deja-abierta-posibilidad-su-marcha-en-verano_348857_102.html','Mourinho descarta la salida de Carreras en enero y deja abierta la posibilidad de su marcha en verano','2026-12-31T18:01:35');
 INSERT INTO "vus" VALUES('https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','“Pasé 13 años con el mejor presidente de todos los tiempos”','2026-12-31T18:06:07');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/zware-blessure-lijkt-streep-te-zetten-door-endrick-transfer','Zware blessure lijkt streep te zetten door Endrick-transfer','2026-12-31T18:10:54');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-31/endrick-baja-entre-tres-y-cinco-meses.html','Endrick, baja entre tres y cinco meses','2026-12-31T18:10:54');
 COMMIT;
