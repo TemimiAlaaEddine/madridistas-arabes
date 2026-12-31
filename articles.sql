@@ -802,8 +802,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',13,274487,15005);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',2,23720,792);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',15,319526,17666);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -939,10 +939,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',35,70,473878,139838,9381,7.00689799999999918e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',22,44,284756,312477,67155,1.95002160000000013e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',36,72,488625,143647,9917,7.2276449999999992e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',23,46,298928,324784,69280,2.0219208);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',16,64,140182,49189,7821,0.01515652);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',17,68,148883,51868,8136,0.01593723);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',7,14,10876,37190,926,1.59135600000000015e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22049,6 +22049,11 @@ INSERT INTO "articles" VALUES(2386,'2026-12-31T09:30:00','actus','ريال مد�
 بدأ اللاعبون المران بتمارين التنشيط و«الروندو» والجري، ثم انتقلوا إلى تدريبات الاستحواذ والضغط وتدوير الكرة. وبعدها خاضوا عدة مباريات مصغّرة في مساحات ضيقة، قبل أن يختتموا الحصة بالتسديد على المرمى.
 
 وعلى صعيد الغيابات، يواصل أسينسيو وهاوسن برنامج التعافي الخاص بكل منهما، بينما تدرّب إندريك وأرنولد داخل مرافق النادي.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-completo-un-entrenamiento-muy-especial-31-12-2026','Un entrenamiento muy especial para despedir el año','info','["mourinho", "asencio", "huijsen", "endrick", "trent"]','','','','ريال مدريد يخوض حصته الأخيرة هذا العام أمام جماهيره في دي ستيفانو','[]','{"fr": "Le Real Madrid termine l''année par un entraînement devant ses supporters", "en": "Real Madrid end the year with a training session in front of their fans", "resume_fr": "Le Real Madrid a tenu sa dernière séance de l''année devant ses socios au stade Alfredo Di Stéfano, avant de recevoir Getafe dimanche en Liga. Asencio et Huijsen poursuivent leur récupération, tandis qu''Endrick et Trent ont travaillé en salle.", "resume_en": "Real Madrid held their last session of the year in front of club members at the Alfredo Di Stéfano stadium, ahead of Sunday''s La Liga game against Getafe. Asencio and Huijsen are still recovering, while Endrick and Trent trained indoors."}','https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-01_HE11809?wid=1200&hei=675','["https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-01_HE11809?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11923?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE12038?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11931-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19226?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV16753?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11686?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11949?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV17455?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV16625?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11809?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV17038?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11570?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19679?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV18459?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV18441?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV18383?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19540?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19599?wid=1200"]');
+INSERT INTO "articles" VALUES(2387,'2026-12-31T11:36:01','actus','إصابة في الكاحل تبعد كورتوا نحو ثلاثة أسابيع','الحارس البلجيكي مرشح لغياب يمتد أسابيع، في وقت يستعد فيه ريال مدريد لاستئناف مبارياته بعد العطلة الشتوية.','يُنتظر أن يغيب تيبو كورتوا، حارس ريال مدريد، نحو ثلاثة أسابيع بسبب إصابة في الكاحل، بحسب ما كشفه الصحفي ماريو كورتيغانا في «ذا أتلتيك».
+
+وتأتي الإصابة مع عودة الملكي من العطلة الشتوية، إذ يستقبل خيتافي يوم الأحد على ملعب سانتياغو برنابيو.
+
+ووفق المدة المتوقعة، لن يقتصر غياب الحارس البلجيكي على هذه المواجهة، بل سيمتد خلال الأسابيع الأولى من العام الجديد.','Mario Cortegana','ماريو كورتيغانا','The Athletic','us','https://www.nytimes.com/athletic/7900430/2026/12/31/real-madrid-courtois-injury-ankle-training/','Real Madrid’s Thibaut Courtois expected to miss around three weeks due to ankle injury','info','["courtois"]','','','','كورتوا مرشح للغياب نحو ثلاثة أسابيع بسبب إصابة في الكاحل','[]','{"fr": "Courtois absent environ trois semaines à cause d''une blessure à la cheville", "en": "Courtois set to miss around three weeks with an ankle injury", "source": "Mario Cortegana (The Athletic)", "resume_fr": "Thibaut Courtois devrait manquer environ trois semaines en raison d''une blessure à la cheville, selon Mario Cortegana. Le Real Madrid reprend après la trêve hivernale en recevant Getafe dimanche au Santiago Bernabéu.", "resume_en": "Thibaut Courtois is expected to miss around three weeks with an ankle injury, according to Mario Cortegana. Real Madrid return from the winter break by hosting Getafe on Sunday at the Santiago Bernabeu."}','https://static01.nyt.com/athletic/uploads/wp/2026/10/25070923/GettyImages-2299647862-scaled-e1798716572542.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26065,6 +26070,9 @@ INSERT INTO "decisions" VALUES(3783,'2026-12-31T11:30:53','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3784,'2026-12-31T11:30:53','WEEK_MODE','https://as.com/futbol/fotorrelato/el-ultimo-entrenamiento-del-ano-del-real-madrid-a-puerta-abierta-f202612-f/','AS','El último entrenamiento del año del Real Madrid, a puerta abierta',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3785,'2026-12-31T11:35:46','WEEK_MODE','https://www.lagalerna.com/que-juegue-el-castilla/','La Galerna','"Que juegue el Castilla"','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport des recrues','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3786,'2026-12-31T11:35:46','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/courtois-sofre-lesao-em-treino-aberto-do-real-madrid.ghtml','ge.globo','Courtois sofre lesão em treino aberto do Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3787,'2026-12-31T11:40:53','WEEK_MODE','https://www.nytimes.com/athletic/7900430/2026/12/31/real-madrid-courtois-injury-ankle-training/','The Athletic','Real Madrid’s Thibaut Courtois expected to miss around three weeks due to ankle injury','info',3,3,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real · Mario Cortegana (fait)','garde',8,NULL,NULL,1,0,1);
+INSERT INTO "decisions" VALUES(3788,'2026-12-31T11:40:53','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-madridismo-disfruto-en-el-alfredo-di-stefano-31-12-2026','Real Madrid CF (site officiel)','El madridismo disfrutó en el Di Stéfano',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3789,'2026-12-31T11:40:53','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-diomande-piden-titulos-2027-cucurella-agradece-el-carino-madridismo_348851_102.html','Defensa Central','Mbappé y Diomande le piden "títulos" al 2027 y Cucurella agradece "el cariño del madridismo"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26415,6 +26423,7 @@ INSERT INTO "faits" VALUES(257,2344,'2026-12-30T17:02:09','Saison 2026-2027 : Va
 INSERT INTO "faits" VALUES(258,2345,'2026-12-30T17:51:00','Raúl Asencio est blessé (nouvelle fissure au tibia droit), retour attendu fin février ou en mars 2027 (au 30 décembre 2026).');
 INSERT INTO "faits" VALUES(259,2345,'2026-12-30T17:51:00','Dean Huijsen souffre d''une entorse au genou droit depuis le 15 décembre 2026, avec une indisponibilité estimée alors à deux ou trois semaines.');
 INSERT INTO "faits" VALUES(260,2366,'2026-12-31T08:02:29','Fin décembre 2026, Mourinho fait d''Alexander-Arnold un milieu de terrain, latéral droit seulement en cas de besoin.');
+INSERT INTO "faits" VALUES(261,2387,'2026-12-31T11:41:08','31 décembre 2026 : Courtois, blessé à la cheville, devrait être absent environ trois semaines (selon The Athletic).');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -28580,6 +28589,7 @@ INSERT INTO "liens_x" VALUES('13129100','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13130087','https://x.com/ElMadridistAlaa/status/2138592256127049958','2026-12-31T11:05:02.001Z');
 INSERT INTO "liens_x" VALUES('buffer:6b363aa7897ea2906606c6f0','https://twitter.com/ElMadridistAlaa/status/2138596329404125231','2026-12-31T11:21:14');
 INSERT INTO "liens_x" VALUES('buffer:6b363bcb897ea29066074c86','https://twitter.com/ElMadridistAlaa/status/2138597558964429244','2026-12-31T11:26:06');
+INSERT INTO "liens_x" VALUES('buffer:6b363f592d966fc1e327440a','https://twitter.com/ElMadridistAlaa/status/2138601368067699029','2026-12-31T11:41:15');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30174,6 +30184,7 @@ INSERT INTO "page_facebook" VALUES(2383,'2026-12-31T11:11:03','sans : hors du te
 INSERT INTO "page_facebook" VALUES(2384,'2026-12-31T11:11:03','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2385,'2026-12-31T11:21:18','1443899325477551_122128561707544862');
 INSERT INTO "page_facebook" VALUES(2386,'2026-12-31T11:26:11','1443899325477551_122128562919544862');
+INSERT INTO "page_facebook" VALUES(2387,'2026-12-31T11:41:23','1443899325477551_122128565505544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68694,8 +68705,14 @@ INSERT INTO "posts" VALUES(2386,'🏋️ تدريبات | ريال مدريد | 
 أسينسيو وهاوسن يواصلان التعافي، وإندريك وأرنولد تدرّبا داخل مرافق النادي.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T11:25:57','buffer:6b363bcb897ea29066074c86','2026-12-31T11:26:06');
+INSERT INTO "posts" VALUES(2387,'🚨 عاجل | ماريو كورتيغانا - ذا أتلتيك الأمريكية | كورتوا يغيب نحو ثلاثة أسابيع
+
+إصابة في الكاحل تبعد حارس ريال مدريد في مطلع العام الجديد.
+
+الملكي يعود من العطلة الشتوية بمواجهة خيتافي يوم الأحد في سانتياغو برنابيو.
+
+#كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-31T11:41:08','buffer:6b363f592d966fc1e327440a','2026-12-31T11:41:15');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T11:40:53',0.08,1797516600,0.64,1797688800,0.0463398);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:01:00',0.09,1797516600,0.64,1797688800,4.23037999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:01:29',0.09,1797516600,0.64,1797688800,0.0866837);
 INSERT INTO "quota_claude" VALUES('2026-12-17T12:05:55',0.09,1797516600,0.64,1797688800,0.0598157);
@@ -70861,6 +70878,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:30:53',0.01,1798733400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:30:58',0.01,1798733400,0.39,1798898400,0.0594392);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:35:43',0.01,1798733400,0.39,1798898400,0.0198927);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:35:46',0.02,1798733400,0.39,1798898400,2.33787999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:40:53',0.02,1798733400,0.39,1798898400,0.0220747);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:41:08',0.02,1798733400,0.39,1798898400,0.0718992);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:41:12',0.02,1798733400,0.4,1798898400,0.00078071);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71089,6 +71109,7 @@ INSERT INTO "visuels_tirage" VALUES('onze-1756','12759464','2026-12-17T19:10:58'
 INSERT INTO "visuels_tirage" VALUES('carte-1786','12787036','2026-12-18T19:08:59');
 INSERT INTO "visuels_tirage" VALUES('onze-1878','12836186','2026-12-20T18:51:31');
 INSERT INTO "visuels_tirage" VALUES('details-2350','13113725','2026-12-30T19:31:39');
+INSERT INTO "visuels_tirage" VALUES('details-2387','13130885','2026-12-31T11:41:19');
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
@@ -77060,4 +77081,7 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/fotorrelato/el-ultimo-entrenamie
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/cucurella-pedir-pocas-cosas-mejores-me-han-pasado-mundial-fichar-madrid.html','Cucurella: "Se pueden pedir pocas cosas mejores de las que me han pasado: Mundial y fichar por el Madrid"','2026-12-31T11:30:58');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/que-juegue-el-castilla/','"Que juegue el Castilla"','2026-12-31T11:35:46');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/courtois-sofre-lesao-em-treino-aberto-do-real-madrid.ghtml','Courtois sofre lesão em treino aberto do Real Madrid','2026-12-31T11:35:46');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-madridismo-disfruto-en-el-alfredo-di-stefano-31-12-2026','El madridismo disfrutó en el Di Stéfano','2026-12-31T11:40:53');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-diomande-piden-titulos-2027-cucurella-agradece-el-carino-madridismo_348851_102.html','Mbappé y Diomande le piden "títulos" al 2027 y Cucurella agradece "el cariño del madridismo"','2026-12-31T11:40:53');
+INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7900430/2026/12/31/real-madrid-courtois-injury-ankle-training/','Real Madrid’s Thibaut Courtois expected to miss around three weeks due to ankle injury','2026-12-31T11:41:08');
 COMMIT;
