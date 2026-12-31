@@ -798,6 +798,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',2,44699,2762);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',1,11840,597);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -933,10 +935,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',16,32,193685,77532,3385,0.3634105);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',10,20,114692,157714,42137,1.06373520000000021e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',17,34,208432,80524,3947,0.3824772);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',11,22,128864,170498,44337,1.13829240000000031e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',8,32,68812,26299,4204,0.00805312);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',9,36,77760,29187,4801,0.0090191);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',4,8,6812,19021,525,0.0820312);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21975,6 +21977,13 @@ INSERT INTO "articles" VALUES(2374,'2026-12-31T08:44:24','actus','أعضاء م�
 ووفق رواية المدّعين، طلب بعض القضاة محضر القرار، فقدّم النادي بعد ثلاثة أشهر وثيقة مؤرخة في 16 مارس 2026، تفوّض مدير القطاع الاجتماعي خوسيه لويس سانشيز، وهو ليس عضوًا في المجلس، بالمصادقة على ما سبق أن قرره.
 
 ويضيف المتضررون أن عمليات الطرد توقفت في فبراير، وأن الحالات المماثلة المسجلة منذ يناير 2025 لم تُنفذ بعد.','MIGUEL ÁNGEL GARCÍA','ميغيل أنخيل غارسيا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/31/socios-expulsados-real-madrid-llevan-club-tribunales.html','Socios expulsados del Real Madrid llevan al club a los tribunales','info','[]','','','','أعضاء طُردوا من ريال مدريد يقاضون لجنة الانضباط في النادي بتهمة التزوير','[{"valeur": "+150", "libelle": "مشترك أُبعدوا بحسب المشتكين"}, {"valeur": "40", "libelle": "عامًا من العضوية لبعض المتضررين"}]','{"fr": "Des socios exclus du Real Madrid portent l''affaire devant la justice", "en": "Expelled Real Madrid members take the club to court", "resume_fr": "Des socios exclus du Real Madrid ont déposé une plainte pénale pour faux contre la commission de discipline du club, rapporte Marca. Selon eux, les exclusions ont été appliquées sans la ratification du comité directeur exigée par les statuts. Plus d''une centaine de personnes seraient concernées.", "resume_en": "Expelled Real Madrid members have filed a criminal complaint alleging forgery against the club''s disciplinary committee, Marca reports. They say the expulsions were carried out without the board ratification required by the statutes. More than a hundred people are said to be affected."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b2a66ef63456.jpeg','[]');
+INSERT INTO "articles" VALUES(2375,'2026-12-31T00:48:00','actus','رومانو: مانشستر يونايتد لم يسأل عن إندريك','النادي الإنجليزي يريد تدعيم هجومه في يناير، لكن بمهاجم من نوع آخر. أما وجهة البرازيلي المفضلة ففي إيطاليا.','لا يبدو إندريك ضمن الخطط الحالية لمانشستر يونايتد في سوق يناير، إذ لم يستفسر النادي الإنجليزي عن مهاجم ريال مدريد، بحسب الصحفي فابريزيو رومانو.
+
+وأوضح رومانو عبر قناته على يوتيوب أن يونايتد لم يسأل عن البرازيلي، حتى خلال المحادثات التي تناولت لاعبين من ريال مدريد.
+
+ويبحث النادي الإنجليزي عن تعزيز هجومه بمهاجم صريح بمواصفات تقليدية. ورغم فوزه في آخر مباراتين بالدوري الإنجليزي، فإن بدايته الصعبة للموسم أظهرت حاجته إلى تدعيمات، خاصة مع القلق بشأن جاهزية بنيامين سيسكو. وتشير تقارير إلى إعجابه بأولي واتكينز، لكن إقناع الهلال بالتخلي عنه قد يكون بالغ الصعوبة.
+
+أما إندريك، البالغ 20 عامًا، فوجهته المفضلة ميلان، حيث قد يجد دقائق اللعب المنتظمة التي لم يحصل عليها مع مورينيو. وكان المهاجم قد أمضى النصف الثاني من الموسم الماضي معارًا إلى ليون.','','','CaughtOffside',NULL,'https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','info','["endrick", "mourinho"]','','','','مانشستر يونايتد لم يستفسر عن إندريك، ووجهة البرازيلي المفضلة هي ميلان','[]','{"fr": "Romano : Manchester United n''a pas demandé à recruter Endrick", "en": "Romano: Manchester United have not asked about Endrick", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, Manchester United n''a pas demandé d''informations sur Endrick, même lors des échanges portant sur des joueurs du Real Madrid. Le club anglais cherche un avant-centre plus classique. La destination préférée du Brésilien est l''AC Milan, où il pourrait jouer plus régulièrement.", "resume_en": "According to Fabrizio Romano, Manchester United did not ask about Endrick, even during talks concerning Real Madrid players. The English club wants a more conventional centre-forward. The Brazilian''s preferred destination is AC Milan, where he could play more regularly."}','https://icdn.caughtoffside.com/2026/12/COS-FeaturedHero-Image-Templates-13.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25960,6 +25969,8 @@ INSERT INTO "decisions" VALUES(3754,'2026-12-31T08:15:42','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3755,'2026-12-31T08:20:40','WEEK_MODE','https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Turkish Football','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3756,'2026-12-31T08:35:43','WEEK_MODE','https://www.relevo.com/futbol/liga-primera/valor-mercado-laliga-jugadores-suben.html','Relevo','Subidón en LaLiga: los 10 jugadores que más se han revalorizado desde verano','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3757,'2026-12-31T08:50:42','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/socios-expulsados-real-madrid-llevan-club-tribunales.html','Marca','Socios expulsados del Real Madrid llevan al club a los tribunales','info',2,3,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3758,'2026-12-31T09:01:01','WEEK_MODE','https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','CaughtOffside','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3759,'2026-12-31T09:01:01','WEEK_MODE','https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Relevo','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28462,6 +28473,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b360e15bb0f54f22dbf8471','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b36106dbb0f54f22dc09418','https://twitter.com/ElMadridistAlaa/status/2138550988797517844','2026-12-31T08:21:03');
 INSERT INTO "liens_x" VALUES('buffer:6b3617761ce30ac4b75f64e0','https://twitter.com/ElMadridistAlaa/status/2138558541564641489','2026-12-31T08:51:03');
 INSERT INTO "liens_x" VALUES('13127747','https://x.com/ElMadridistAlaa/status/2138558283921396112','2026-12-31T08:50:02.384Z');
+INSERT INTO "liens_x" VALUES('buffer:6b3619e25871fb99d5c3fb23','https://twitter.com/ElMadridistAlaa/status/2138561142465192272','2026-12-31T09:01:24');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30045,6 +30057,7 @@ INSERT INTO "page_facebook" VALUES(2371,'2026-12-31T08:11:06','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2372,'2026-12-31T08:21:06','1443899325477551_122128505691544862');
 INSERT INTO "page_facebook" VALUES(2373,'2026-12-31T08:35:59','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2374,'2026-12-31T08:51:07','1443899325477551_122128513359544862');
+INSERT INTO "page_facebook" VALUES(2375,'2026-12-31T09:01:28','1443899325477551_122128516695544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68459,9 +68472,14 @@ INSERT INTO "posts" VALUES(2374,'🏛️ الإدارة | ماركا | أعضا�
 ويقول المدّعون إن النادي قدّم للقضاء محضرًا مؤرخًا في 16 مارس 2026، بعد أكثر من عام على قرارات الطرد، يفوّض مديرًا ليس عضوًا في المجلس بالمصادقة على ما سبق أن قرره.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T08:50:57','buffer:6b3617761ce30ac4b75f64e0','2026-12-31T08:51:03');
+INSERT INTO "posts" VALUES(2375,'🔄 ميركاتو | فابريزيو رومانو | مانشستر يونايتد لم يسأل عن إندريك
+
+النادي الإنجليزي لم يستفسر عنه حتى خلال محادثاته بشأن لاعبين من ريال مدريد.
+
+يونايتد يبحث عن مهاجم صريح بمواصفات تقليدية، أما إندريك فوجهته المفضلة ميلان، حيث قد يجد دقائق اللعب المنتظمة التي لم يحصل عليها مع مورينيو.
+
+#إندريك #ريال_مدريد',NULL,'immédiat','2026-12-31T09:01:16','buffer:6b3619e25871fb99d5c3fb23','2026-12-31T09:01:24');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T08:55:37',0.27,1797498600,0.63,1797688800,0.0384498);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:01:04',0.27,1797498600,0.63,1797688800,0.0458878);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:03:17',0.27,1797498600,0.63,1797688800,0.2527237);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:05:43',0.3,1797498600,0.63,1797688800,4.31658000000000041e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:06:16',0.3,1797498600,0.63,1797688800,0.0887697);
@@ -70608,6 +70626,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T08:45:51',0.04,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:50:42',0.04,1798715400,0.39,1798898400,0.0135607);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:50:57',0.04,1798715400,0.39,1798898400,0.0733052);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:51:02',0.04,1798715400,0.39,1798898400,0.00089931);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:01',0.04,1798715400,0.39,1798898400,0.0190667);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:16',0.04,1798715400,0.39,1798898400,0.0745572);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:21',0.04,1798715400,0.39,1798898400,0.00096598);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76788,4 +76809,6 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a3867331690433288451-real-
 INSERT INTO "vus" VALUES('https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','2026-12-31T08:20:56');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/valor-mercado-laliga-jugadores-suben.html','Subidón en LaLiga: los 10 jugadores que más se han revalorizado desde verano','2026-12-31T08:35:58');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/socios-expulsados-real-madrid-llevan-club-tribunales.html','Socios expulsados del Real Madrid llevan al club a los tribunales','2026-12-31T08:50:57');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo','2026-12-31T09:01:01');
+INSERT INTO "vus" VALUES('https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','2026-12-31T09:01:16');
 COMMIT;
