@@ -809,7 +809,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
-INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',6,122416,5471);
+INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',8,169547,6413);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -946,8 +946,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',58,116,813059,235810,15687,1.18164789999999975e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',31,62,398790,455086,98519,2.84553699999999976e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',59,118,827806,240609,16199,1.20744259999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',32,64,412962,468495,98949,2.90489419999999975e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',27,108,236514,81949,13661,0.02559624);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -26187,6 +26187,8 @@ INSERT INTO "decisions" VALUES(3821,'2026-12-31T15:01:29','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3822,'2026-12-31T15:01:29','WEEK_MODE','https://defensacentral.com/actualidad/alexander-arnold-supera-bellingham-bernardo-silva-en-ocasiones-generadas-por-minuto-en-liga_348867_102.html','Defensa Central','Alexander Arnold supera a Bellingham y Bernardo Silva en ocasiones generadas por minuto en la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rôle de trent','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3823,'2026-12-31T15:20:55','WEEK_MODE','https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','AS','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3824,'2026-12-31T15:25:41','WEEK_MODE','https://as.com/futbol/videos/sorpresa-en-el-bernabeu-para-el-real-madrid-getafe-f202612-v/','AS','Sorpresa en el Bernabéu para el Real Madrid - Getafe',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3825,'2026-12-31T15:41:03','WEEK_MODE','https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','AS','Y volvió loco a los más de 5.000 presentes: la locura de Mbappé que querrán ver una y otra vez','info',0,1,2,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : مكرر : لمسة مبابي في المران المفتوح سبق نشرها (هدفه الذي أدهش فالديبيباس)، ولا عنصر جديدًا في النص','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3826,'2026-12-31T15:41:03','WEEK_MODE','https://as.com/futbol/thiago-pitarch-centra-la-atencion-ante-el-susto-con-yassir-zabiri-f202612-n/','AS','Thiago Pitarch centra la atención ante el susto con Yassir Zabiri',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69007,9 +69009,6 @@ INSERT INTO "posts" VALUES(2399,'🗣️ خوسيه ألبيرتو | «بيتا�
 
 #بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-31T15:21:13','buffer:6b3672edbb0f54f22deecc88','2026-12-31T15:21:19');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T15:36:04',0.09,1797534600,0.65,1797688800,0.0472318);
-INSERT INTO "quota_claude" VALUES('2026-12-17T15:36:17',0.09,1797534600,0.65,1797688800,0.0624377);
-INSERT INTO "quota_claude" VALUES('2026-12-17T15:40:46',0.1,1797534600,0.65,1797688800,0.0480378);
 INSERT INTO "quota_claude" VALUES('2026-12-17T15:50:52',0.1,1797534600,0.65,1797688800,0.0508498);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:01:18',0.11,1797534600,0.65,1797688800,0.0553678);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:15:55',0.11,1797534600,0.65,1797688800,0.0479638);
@@ -71183,6 +71182,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T15:21:13',0.09,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:21:17',0.09,1798733400,0.4,1798898400,0.00079164);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:25:41',0.09,1798733400,0.4,1798898400,2.12306999999999981e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:25:47',0.09,1798733400,0.4,1798898400,1.14621999999999987e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:41:03',0.09,1798733400,0.4,1798898400,0.0257947);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:41:08',0.1,1798733400,0.4,1798898400,5.93572000000000057e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71242,6 +71243,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/alarma-con-cour
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/','2026-12-31T10:56:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','2026-12-31T11:20:47',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','2026-12-31T15:20:56',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','2026-12-31T15:41:03',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77420,4 +77422,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69954','🚨 EXCLUSIVE: Real Madrid sign and seal JJ Gabriel deal, here we go! ⚪️ 💣 Agreement confirmed also club to club with Man United on fee; no legal action and all sorted between clubs. JJ has signed his contract and becomes Real Madrid planed from Jan 1st as planned.','2026-12-31T15:01:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','2026-12-31T15:21:13');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sorpresa-en-el-bernabeu-para-el-real-madrid-getafe-f202612-v/','Sorpresa en el Bernabéu para el Real Madrid - Getafe','2026-12-31T15:25:41');
+INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-centra-la-atencion-ante-el-susto-con-yassir-zabiri-f202612-n/','Thiago Pitarch centra la atención ante el susto con Yassir Zabiri','2026-12-31T15:41:03');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','Y volvió loco a los más de 5.000 presentes: la locura de Mbappé que querrán ver una y otra vez','2026-12-31T15:41:08');
 COMMIT;
