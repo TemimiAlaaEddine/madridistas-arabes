@@ -814,7 +814,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
-INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',7,160369,7315);
+INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',8,180847,7400);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -950,7 +950,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',81,162,1152240,356374,22746,1.76850399999999963e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',82,164,1166987,362103,22831,1.79374869999999964e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',43,86,555340,640986,126117,3.88082000000000082e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
@@ -26295,6 +26295,7 @@ INSERT INTO "decisions" VALUES(3866,'2026-12-31T18:10:54','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3867,'2026-12-31T18:10:54','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-31/endrick-baja-entre-tres-y-cinco-meses.html','El País','Endrick, baja entre tres y cinco meses',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3868,'2026-12-31T18:20:52','WEEK_MODE','https://defensacentral.com/actualidad/endrick-lesionado-gravedad-3-5-meses-baja_348880_102.html','Defensa Central','Endrick, lesionado de gravedad: de 3 a 5 meses de baja',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3869,'2026-12-31T18:26:02','WEEK_MODE','https://www.abc.es/deportes/real-madrid/fichaje-fin-ano-gabriel-incorpora-cantera-real-20261231190656-nt.html','ABC','Fichaje de fin de año: JJ Gabriel se incorpora a la cantera del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3870,'2026-12-31T18:30:51','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds','L''Equipe','Blessé à l''entraînement mercredi, l''attaquant du Real Madrid Endrick absent plusieurs mois ?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71490,6 +71491,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T18:06:06',0.07,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:10:54',0.07,1798752600,0.4,1798898400,0.0259807);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:20:52',0.07,1798752600,0.4,1798898400,2.48626999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:26:02',0.07,1798752600,0.4,1798898400,0.0254427);
+INSERT INTO "quota_claude" VALUES('2026-12-31T18:30:51',0.07,1798752600,0.4,1798898400,0.0252447);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77774,4 +77776,5 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/zware-blessure-lijkt-streep-t
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-31/endrick-baja-entre-tres-y-cinco-meses.html','Endrick, baja entre tres y cinco meses','2026-12-31T18:10:54');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/endrick-lesionado-gravedad-3-5-meses-baja_348880_102.html','Endrick, lesionado de gravedad: de 3 a 5 meses de baja','2026-12-31T18:20:52');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/fichaje-fin-ano-gabriel-incorpora-cantera-real-20261231190656-nt.html','Fichaje de fin de año: JJ Gabriel se incorpora a la cantera del Real Madrid','2026-12-31T18:26:02');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds','Blessé à l''entraînement mercredi, l''attaquant du Real Madrid Endrick absent plusieurs mois ?','2026-12-31T18:30:51');
 COMMIT;
