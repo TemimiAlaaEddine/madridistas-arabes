@@ -816,6 +816,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
 INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',10,231324,8202);
 INSERT INTO "appels_claude" VALUES('2026-12-31T19','sonnet',7,128184,4196);
+INSERT INTO "appels_claude" VALUES('2026-12-31T20','sonnet',3,62201,6302);
+INSERT INTO "appels_claude" VALUES('2026-12-31T20','haiku',1,11878,256);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -951,11 +953,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',86,172,1225975,385155,23878,1.90234149999999968e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',46,92,597856,686455,130050,4.10628960000000109e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',87,174,1240722,391094,24241,1.93120619999999965e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',47,94,612028,703217,135898,4.23323880000000141e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',3,6,3285,10504,27,0.0426265);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',37,150,327866,113817,19662,0.03588806);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22208,6 +22210,16 @@ INSERT INTO "articles" VALUES(2412,'2026-12-31T19:30:00','actus','مورينيو
 INSERT INTO "articles" VALUES(2413,'2026-12-31T19:35:02','actus','من دوري الأبطال إلى قيادة السيارة.. أمنيات الملكي لعام 2027','لاعبو ريال مدريد يكشفون ما يتمنونه في العام الجديد، وبيلينغهام يفاجئ بإجابة بعيدة تمامًا عن زملائه.','كشف لاعبو ريال مدريد عن أمنياتهم لعام 2027، في جولة تراوحت بين التتويج بدوري أبطال أوروبا وتعلّم قيادة السيارة، بحسب «آس».
 
 أما بيلينغهام فخرج عن الخط، وفاجأ بإجابة مختلفة تمامًا عن إجابات زملائه.','AStv,Ruth Hernandez','روث هيرنانديز','AS','es','https://as.com/us/videos/de-ganar-la-champions-a-aprender-a-conducir-los-propositos-de-ano-nuevo-del-real-madrid-f202612-v/','¡De ganar la Champions a aprender a conducir! Los propósitos de Año Nuevo del Real Madrid','info','["bellingham"]','','','','أمنيات لاعبي ريال مدريد لعام 2027 تمتد من دوري الأبطال إلى قيادة السيارة','[]','{"fr": "De la Ligue des champions au permis de conduire : les vœux du Real Madrid pour 2027", "en": "From the Champions League to learning to drive: Real Madrid''s wishes for 2027", "resume_fr": "Les joueurs du Real Madrid ont dévoilé leurs vœux pour 2027, entre victoire en Ligue des champions et apprentissage de la conduite. Jude Bellingham a surpris avec une réponse totalement différente de celles de ses coéquipiers.", "resume_en": "Real Madrid players revealed their wishes for 2027, ranging from winning the Champions League to learning to drive. Jude Bellingham surprised with an answer completely different from his teammates''."}','https://img.asmedia.epimg.net/resizer/v2/DS4HILZB2NG3JPQKZ6GEUM7AZI.png?auth=d743c8f9af4b158622df0e678a415983b95ef6cff8a37e46adf6d1275c877029&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2414,'2026-12-31T20:00:00','tactique','يانييز وثيريا: 8 أهداف من 18 تطرق باب الفريق الأول','ثنائي شاب يقود هجوم ريال مدريد في دوري أبطال أوروبا للشباب. أحدهما ذاق اللعب مع الكبار، والآخر ما زال ينتظر ظهوره الرسمي الأول.','ثمانية أهداف من أصل 18 سجلها دانييل يانييز وأليكسيس ثيريا وحدهما، أي 44% من حصيلة ريال مدريد في دوري أبطال أوروبا للشباب. ويرى بورخا دياث في «ديفينسا سنترال» أن هذا الأداء يجعل اسميهما مطروحين بقوة أكبر للعب مع الفريق الأول، بعدما أنهى الفريق مرحلة الدوري رابعًا دون هزيمة، بأربعة انتصارات وتعادلين.
+
+يانييز، ابن الـ19 عامًا، سجل خمسة أهداف هذا الموسم، وبات أكثر من خاض مباريات في المسابقة بـ29 مباراة. وسبق له الظهور مع الكبار منذ أشركه أنشيلوتي أمام جيرونا، لكن الكاتب ينبه إلى أن وجود ديوماندي وأردا غولر ورودريغو وإندريك قد يغلق أمامه الأبواب.
+
+أما ثيريا، صاحب الأهداف الثلاثة، فلم يلعب رسميًا مع الفريق الأول رغم دخوله ثلاث قوائم. ومع ذلك نال إعجاب مورينيو في فترة الإعداد، وفي نظر دياث قد يكون التالي في طابور الظهور بعد أنخيل كارفاخال وناسي.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','resume','["mourinho"]','','','','يانييز وثيريا سجلا وحدهما 44% من أهداف ريال مدريد في دوري الشباب','[{"valeur": "44%", "libelle": "من أهداف الفريق في دوري الشباب"}, {"valeur": "5", "libelle": "أهداف ليانييز هذا الموسم"}, {"valeur": "3", "libelle": "أهداف لثيريا هذا الموسم"}]','{"fr": "Yáñez et Ciria, 8 buts sur 18, frappent à la porte de l''équipe première", "en": "Yáñez and Ciria, 8 of 18 goals, are knocking on the first-team door"}','https://defensacentral.com/uploads/s1/52/36/05/4/yanez-ciria-youth-league.jpeg','[]');
+INSERT INTO "articles" VALUES(2415,'2026-12-31T20:00:00','tactique','مبابي في دوري الأبطال: 0.97 هدف لكل مباراة مع الملكي','معدله التهديفي الأوروبي بقميص ريال مدريد يتجاوز بوضوح ما حققه مع موناكو وباريس سان جيرمان. والجماهير تنتظر أن تتحول الأرقام إلى ألقاب.','30 هدفًا في 31 مباراة: هكذا تبدو حصيلة كيليان مبابي مع ريال مدريد في دوري أبطال أوروبا. ويرى دييغو مينغوال في «ديفينسا سنترال» أن الفرنسي لا يحتاج إلى الجوائز كي يعرف العالم موهبته، فأرقامه تتحدث عنه، وقد سجل هذا الموسم ثمانية أهداف في ست مباريات بالبطولة.
+
+ويشير إلى أن ثنائيته في مرمى أرسنال رفعت رصيده إلى 78 هدفًا، وهو رقم لم يبلغه أي لاعب قبل سن 28. أما معدله فقفز من 0.67 مع موناكو و0.66 مع باريس سان جيرمان إلى 0.97 مع الملكي، وفي نظر الكاتب قد يصل إلى هدف كامل في كل مباراة.
+
+لكن المهم الآن، بحسبه، أن يُترجم ذلك إلى ألقاب يطالب بها المشجعون ويرونها قريبة هذا الموسم، خصوصًا بعد التأهل المباشر المبكر إلى ثمن النهائي. ويذكّر بأن مبابي أوفى بوعده بمواصلة التحسن، وكان قد قال قبل مواجهة إنتر: «بالطبع عليّ أن أتحسن».','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco','resume','["mbappe", "mourinho"]','','','','معدل مبابي في دوري الأبطال قفز مع ريال مدريد إلى 0.97 هدف للمباراة','[{"valeur": "0.97", "libelle": "هدف لكل مباراة مع الملكي"}, {"valeur": "78", "libelle": "هدفًا بدوري الأبطال قبل 28 عامًا"}, {"valeur": "8", "libelle": "أهداف في 6 مباريات هذا الموسم"}]','{"fr": "Mbappé en Ligue des champions : 0,97 but par match avec le Real", "en": "Mbappé in the Champions League: 0.97 goals per game for Real Madrid"}','https://defensacentral.com/uploads/s1/52/36/49/0/mbappe-madrid-futbol-soccer.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -22436,6 +22448,7 @@ INSERT INTO "creneaux" VALUES('2026-12-31 09h (3 h)','2026-12-31T08:01:01','WEEK
 INSERT INTO "creneaux" VALUES('2026-12-31 12h (3 h)','2026-12-31T11:01:26','WEEK_MODE',302,0,302,1,1);
 INSERT INTO "creneaux" VALUES('2026-12-31 15h (3 h)','2026-12-31T14:01:15','WEEK_MODE',300,0,300,3,3);
 INSERT INTO "creneaux" VALUES('2026-12-31 18h (3 h)','2026-12-31T17:01:06','WEEK_MODE',296,0,296,2,2);
+INSERT INTO "creneaux" VALUES('2026-12-31 21h (3 h)','2026-12-31T20:01:02','WEEK_MODE',293,0,293,2,2);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT, bascule INTEGER, leger INTEGER, seule INTEGER);
@@ -26314,6 +26327,8 @@ INSERT INTO "decisions" VALUES(3872,'2026-12-31T18:35:40','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3873,'2026-12-31T19:01:00','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-complete-deal-j-170124174.html','Yahoo Sports','OFFICIAL: Real Madrid complete deal for J.J Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3874,'2026-12-31T19:30:48','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-prefiere-mantener-endrick-antes-recuperar-mastantuono-en-enero_348859_102.html','Defensa Central','Mourinho prefiere mantener a Endrick antes que recuperar a Mastantuono en enero','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3875,'2026-12-31T19:36:08','WEEK_MODE','https://as.com/us/videos/de-ganar-la-champions-a-aprender-a-conducir-los-propositos-de-ano-nuevo-del-real-madrid-f202612-v/','AS','¡De ganar la Champions a aprender a conducir! Los propósitos de Año Nuevo del Real Madrid','info',0,1,2,1,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3876,'2026-12-31T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','Defensa Central','Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de mbappé','11111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3877,'2026-12-31T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Defensa Central','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'cantera en youth league','11211',0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26672,6 +26687,7 @@ INSERT INTO "faits" VALUES(264,2403,'2026-12-31T17:01:51','31 décembre 2026 : l
 INSERT INTO "faits" VALUES(265,2406,'2026-12-31T17:41:34','Le 31 décembre 2026, le Real Madrid a annoncé une fracture à la base du premier métatarsien du pied gauche d''Endrick, qui doit être opéré.');
 INSERT INTO "faits" VALUES(266,2407,'2026-12-31T17:46:03','Fin décembre 2026 : JJ Gabriel (16 ans), venu de Manchester United, rejoint l''académie du Real Madrid, sous réserve de l''autorisation internationale.');
 INSERT INTO "faits" VALUES(267,2408,'2026-12-31T17:55:57','Endrick : fracture à la base du premier métatarsien du pied gauche, opération confirmée par le Real Madrid, absence annoncée de 3 à 5 mois selon Fabrizio Romano (31 décembre 2026).');
+INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son total à 78 buts en Ligue des champions avec un doublé à l''Emirates contre Arsenal, un record avant 28 ans.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -27092,6 +27108,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-31T14:45:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T15:25:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T17:01:55');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T17:41:59');
+INSERT INTO "heures_opinions" VALUES('2026-12-31T20:01:36');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -31412,6 +31429,8 @@ INSERT INTO "plan_opinions" VALUES(927,'https://defensacentral.com/real-madrid-n
 INSERT INTO "plan_opinions" VALUES(928,'https://www.lagalerna.com/real-madrid-anderlecht-en-el-balneario/','2026-12-31 15h (3 h)','choisie',4,'Real Madrid-Anderlecht en el balneario');
 INSERT INTO "plan_opinions" VALUES(929,'https://trivela.com.br/espanha/diomande-incrivel-melhor-contratacao-real-madrid-2026-27-konate-mourinho/','2026-12-31 18h (3 h)','choisie',9,'Diomandé é incrível, mas melhor contratação do Real Madrid para 2026/27 é reforço pouco falado');
 INSERT INTO "plan_opinions" VALUES(930,'https://defensacentral.com/actualidad/alexander-arnold-supera-bellingham-bernardo-silva-en-ocasiones-generadas-por-minuto-en-liga_348867_102.html','2026-12-31 18h (3 h)','choisie',6,'Alexander Arnold supera a Bellingham y Bernardo Silva en ocasiones generadas por minuto en la Liga');
+INSERT INTO "plan_opinions" VALUES(931,'https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','2026-12-31 21h (3 h)','choisie',6,'Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League');
+INSERT INTO "plan_opinions" VALUES(932,'https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','2026-12-31 21h (3 h)','choisie',5,'Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -69317,10 +69336,58 @@ INSERT INTO "posts" VALUES(2413,'📸 خارج الملعب | آس | من دور
 لاعبو ريال مدريد كشفوا أمنياتهم لعام 2027، لكن بيلينغهام فاجأ بإجابة مختلفة تمامًا عن زملائه.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T19:36:23','buffer:6b36aeba57624d7ef75cf3ff','2026-12-31T19:36:28');
+INSERT INTO "posts" VALUES(2414,'🗞️ مقال مترجم | بورخا دياث - ديفينسا سنترال | ثنائي شاب يسجل 44% من أهداف الملكي
+
+يانييز وثيريا يقودان هجوم شباب ريال مدريد في أوروبا، واسماهما يترددان بقوة أكبر للعب مع الفريق الأول.
+
+أنهى الفريق مرحلة الدوري في دوري أبطال أوروبا للشباب رابعًا دون هزيمة، بأربعة انتصارات وتعادلين.
+
+سجل خلالها 18 هدفًا، ثمانية منها بتوقيع الثنائي، وفي نظر دياث هما ركيزتا الهجوم اللتان تبرهنان على جودتهما.
+
+يانييز (19 عامًا) كان مهمًا في تتويج ريال مدريد بالبطولة الموسم الماضي. وهذا الموسم سجل خمسة أهداف، وأصبح بـ29 مباراة أكثر من لعب في المسابقة.
+
+ولن يكون غريبًا أن ينال دقائق مع الكبار هذا الموسم، فأنشيلوتي منحه ظهوره الأول أمام جيرونا في ديسمبر 2024، وإن دخل في الدقيقة 89 دون وقت لإظهار قدراته.
+
+الموسم الماضي لعب 32 دقيقة أمام إلتشي وقدم تمريرة حاسمة، ثم 13 دقيقة أمام أوفييدو.
+
+الخبرة موجودة إذن، لكن ديوماندي وأردا غولر ورودريغو وإندريك قد يغلقون أمامه الأبواب.
+
+حالة ثيريا (18 عامًا) مختلفة. هو أيضًا من أبطال الموسم الماضي وسجل ثلاثة أهداف هذا الموسم، لكنه لم يخض أي مباراة رسمية مع الفريق الأول.
+
+دخل القائمة ثلاث مرات دون أن يلعب، وهو أمر يراه دياث مفهومًا لأنه وصل قبل عام فقط، في الميركاتو الشتوي.
+
+غير أن مستواه أعجب مورينيو الذي أشرف عليه في فترة الإعداد وأشركه مع الفريق الأول. ظهر أول مرة أمام فيورنتينا أساسيًا، وسجل الهدف الثاني وترك انطباعًا كبيرًا.
+
+ومورينيو منح الظهور الأول لاثنين من أبناء الأكاديمية هذا الموسم. تعامل بجدية مع مواجهة أفيلا في دور الـ32 من كأس الملك واستعان بلاعبي الفريق الأول، لكنه وجد مساحة للشابين.
+
+دخل أنخيل كارفاخال في الدقيقة 77 بدلًا من فينيسيوس، وناسي في الدقيقة 86 بدلًا من دمفريز.
+
+وقد يكون ثيريا التالي، فهو ويانييز يطالبان بحضور أكبر عبر عروضهما القوية في دوري الشباب.',NULL,'file','2026-12-31T20:01:36','13141441','2026-12-31T20:01:44');
+INSERT INTO "posts" VALUES(2415,'🗞️ مقال مترجم | دييغو مينغوال - ديفينسا سنترال | مبابي يقترب من هدف في كل مباراة أوروبية
+
+معدله في دوري الأبطال مع ريال مدريد بلغ 0.97، متجاوزًا أرقامه مع موناكو وباريس سان جيرمان.
+
+يصف مينغوال الفرنسي بأنه أفضل لاعب على الكوكب، وهو ما اعترفت به جوائز غلوب سوكر قبل أيام.
+
+لكن الأكثر إبهارًا في نظره أن صاحب الأهداف الثمانية في ست مباريات بالبطولة هذا الموسم لا يحتاج إلى التكريم كي يعرف العالم موهبته وقوته التهديفية، فأرقامه تتحدث عنه.
+
+ومن الأمثلة ثنائيته أمام أرسنال في ملعب الإمارات، التي رفعت رصيده إلى 78 هدفًا، وهي أعلى حصيلة يبلغها أي لاعب قبل أن يتم 28 عامًا.
+
+والخبر السار لريال مدريد أن مبابي قادر دائمًا على تقديم المزيد ومواصلة التطور، كما فعل طوال مسيرته.
+
+معدلاته في دوري الأبطال:
+▪️ موناكو: 0.67 (6 أهداف في 9 مباريات)
+▪️ باريس سان جيرمان: 0.66 (42 هدفًا في 64 مباراة)
+▪️ ريال مدريد: 0.97 (30 هدفًا في 31 مباراة)
+
+ويتوقع مينغوال أن يواصل المعدل ارتفاعه مع توالي المواسم. كثيرون يرون أنه سيبلغ هدفًا في كل مباراة، وهو أمر وارد جدًا بالنظر إلى أرقامه منذ وصوله إلى النادي.
+
+المهم الآن للملكي أن يتحول ذلك إلى ألقاب، فهذا ما يطالب به المشجعون ويرونه قريبًا جدًا هذا الموسم، خصوصًا بعد أن حسم فريق مورينيو مبكرًا تأهله المباشر إلى ثمن النهائي.
+
+ومبابي أوفى بكلمته، إذ أكد قبل مواجهة إنتر ميلان رغبته في مواصلة التحسن: «أريد أن أفعل الأمور بذكاء وأن أقول إن عليّ بالطبع أن أتحسن، لكنني لا أحب المقارنة، لأنني أظن أنني فعلت أشياء كثيرة لا يفعلها الآخرون».
+
+وأضاف: «أظن أن علينا أن ندير الأمور بالكرة بشكل أفضل لنصنع فرصًا أكثر للتسجيل، وأن نؤدي جيدًا… هكذا هي حياة فريق من المستوى العالي يريد أن يكون ضمن الأفضل في العالم».',NULL,'a_envoyer','2026-12-31T20:01:36',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:46:01',0.01,1797552600,0.66,1797688800,0.0489078);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:50:53',0.01,1797552600,0.66,1797688800,0.0499358);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:55:54',0.02,1797552600,0.66,1797688800,0.0530318);
 INSERT INTO "quota_claude" VALUES('2026-12-17T20:26:00',0.02,1797552600,0.66,1797688800,0.0523698);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:01:14',0.02,1797552600,0.66,1797688800,0.0544678);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:01:20',0.03,1797552600,0.66,1797688800,0.1043838);
@@ -71525,6 +71592,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T19:31:04',0.08,1798752600,0.41,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T19:31:05',0.08,1798752600,0.41,1798898400,0.0098349);
 INSERT INTO "quota_claude" VALUES('2026-12-31T19:36:08',0.08,1798752600,0.41,1798898400,0.0257327);
 INSERT INTO "quota_claude" VALUES('2026-12-31T19:36:23',0.09,1798752600,0.41,1798898400,0.0739812);
+INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:01',0.09,1798752600,0.41,1798898400,0.0288647);
+INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:02',0.09,1798752600,0.41,1798898400,4.06478000000000047e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:36',0.09,1798752600,0.41,1798898400,1.26949199999999984e-01);
+INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:39',0.1,1798752600,0.41,1798898400,0.001082);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77815,4 +77886,6 @@ INSERT INTO "vus" VALUES('https://www.public.fr/kim-kardashian-kylian-mbappe-jor
 INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-complete-deal-j-170124174.html','OFFICIAL: Real Madrid complete deal for J.J Gabriel','2026-12-31T19:01:00');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-prefiere-mantener-endrick-antes-recuperar-mastantuono-en-enero_348859_102.html','Mourinho prefiere mantener a Endrick antes que recuperar a Mastantuono en enero','2026-12-31T19:31:02');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/de-ganar-la-champions-a-aprender-a-conducir-los-propositos-de-ano-nuevo-del-real-madrid-f202612-v/','¡De ganar la Champions a aprender a conducir! Los propósitos de Año Nuevo del Real Madrid','2026-12-31T19:36:23');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco','2026-12-31T20:01:02');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','2026-12-31T20:01:02');
 COMMIT;
