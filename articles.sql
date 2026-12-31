@@ -30312,6 +30312,7 @@ INSERT INTO "page_facebook" VALUES(2395,'2026-12-31T14:03:23','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2396,'2026-12-31T14:03:29','1443899325477551_122128593069544862');
 INSERT INTO "page_facebook" VALUES(2397,'2026-12-31T14:03:34','1443899325477551_122128593135544862');
 INSERT INTO "page_facebook" VALUES(2398,'2026-12-31T15:02:07','1443899325477551_122128605963544862');
+CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
