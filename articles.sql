@@ -807,7 +807,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
-INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',5,101762,16342);
+INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',6,120938,16371);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',5,58083,2903);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -944,7 +944,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',51,102,709830,203964,14058,1.027623);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',52,104,724577,208391,14087,1.0470997);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',29,58,383960,413524,94239,2.634998);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',23,92,200510,70090,11416,0.0217403);
@@ -26162,6 +26162,7 @@ INSERT INTO "decisions" VALUES(3811,'2026-12-31T14:05:43','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3812,'2026-12-31T14:05:43','WEEK_MODE','https://www.elespanol.com/deportes/20261231/thibaut-courtois-lesionado-belga-semanas-baja-esguince-tobillo-derecho/1003744512798_0.html','El Español','Thibaut Courtois, lesionado: el belga estará al menos tres semanas de baja por un esguince en el tobillo derecho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3813,'2026-12-31T14:10:43','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-desgarrador-comunicado-la-esposa-diogenes-vinicius-no-saltamos-fuimos-arrojados-al-mar-n6068814','El Observador','El desgarrador comunicado de la esposa de Diógenes Vinicius: "No saltamos, fuimos arrojados al mar"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3814,'2026-12-31T14:10:43','WEEK_MODE','https://defensacentral.com/baloncesto/damian-jones-es-jugador-con-mejor-porcentaje-en-tiros-2-en-toda-acb-supera-86_348826_102.html','Defensa Central','Damian Jones es el jugador con mejor porcentaje en tiros de 2 en toda la ACB: supera el 86%',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3815,'2026-12-31T14:21:13','WEEK_MODE','https://cadenaser.com/euskadi/2026/12/31/del-mundial-de-unai-simon-al-triunfo-epico-ante-el-betis-los-momentos-que-han-marcado-el-2026-del-athletic-radio-bilbao/','Cadena SER','Del Mundial de Unai Simón al triunfo épico ante el Betis: los momentos que han marcado el 2026 del Athletic',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68959,11 +68960,6 @@ INSERT INTO "posts" VALUES(2397,'🎤 مقابلة | ريال مدريد تي ف
 
 #رودريغو #ريال_مدريد',NULL,'immédiat','2026-12-31T14:02:42','buffer:6b3660961ce30ac4b77ff8a4','2026-12-31T14:03:03');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T14:10:52',0.0,1797534600,0.64,1797688800,0.0448398);
-INSERT INTO "quota_claude" VALUES('2026-12-17T14:11:25',0.01,1797534600,0.64,1797688800,0.0946277);
-INSERT INTO "quota_claude" VALUES('2026-12-17T14:11:27',0.02,1797534600,0.64,1797688800,0.0131518);
-INSERT INTO "quota_claude" VALUES('2026-12-17T14:16:02',0.02,1797534600,0.64,1797688800,0.0104722);
-INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:05',0.02,1797534600,0.64,1797688800,4.51977999999999963e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:31',0.02,1797534600,0.64,1797688800,0.0795537);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:21:36',0.03,1797534600,0.65,1797688800,0.0104762);
 INSERT INTO "quota_claude" VALUES('2026-12-17T14:25:40',0.03,1797534600,0.65,1797688800,1.0484199999999999e-02);
@@ -71136,6 +71132,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T14:03:08',0.07,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T14:05:41',0.07,1798733400,0.4,1798898400,0.0225227);
 INSERT INTO "quota_claude" VALUES('2026-12-31T14:05:43',0.07,1798733400,0.4,1798898400,0.0330318);
 INSERT INTO "quota_claude" VALUES('2026-12-31T14:10:43',0.07,1798733400,0.4,1798898400,2.1046699999999998e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T14:21:13',0.07,1798733400,0.4,1798898400,1.9476700000000003e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77364,4 +77361,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/diomande-incrivel-melho
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/20261231/thibaut-courtois-lesionado-belga-semanas-baja-esguince-tobillo-derecho/1003744512798_0.html','Thibaut Courtois, lesionado: el belga estará al menos tres semanas de baja por un esguince en el tobillo derecho','2026-12-31T14:05:43');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-desgarrador-comunicado-la-esposa-diogenes-vinicius-no-saltamos-fuimos-arrojados-al-mar-n6068814','El desgarrador comunicado de la esposa de Diógenes Vinicius: "No saltamos, fuimos arrojados al mar"','2026-12-31T14:10:43');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/damian-jones-es-jugador-con-mejor-porcentaje-en-tiros-2-en-toda-acb-supera-86_348826_102.html','Damian Jones es el jugador con mejor porcentaje en tiros de 2 en toda la ACB: supera el 86%','2026-12-31T14:10:43');
+INSERT INTO "vus" VALUES('https://cadenaser.com/euskadi/2026/12/31/del-mundial-de-unai-simon-al-triunfo-epico-ante-el-betis-los-momentos-que-han-marcado-el-2026-del-athletic-radio-bilbao/','Del Mundial de Unai Simón al triunfo épico ante el Betis: los momentos que han marcado el 2026 del Athletic','2026-12-31T14:21:13');
 COMMIT;
