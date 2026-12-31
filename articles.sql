@@ -793,7 +793,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T01','sonnet',1,16479,120);
 INSERT INTO "appels_claude" VALUES('2026-12-31T03','sonnet',1,16471,183);
 INSERT INTO "appels_claude" VALUES('2026-12-31T05','sonnet',4,54917,5231);
 INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
-INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',6,107886,5123);
+INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -930,7 +930,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',6,12,46215,53341,919,2.27199500000000026e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',7,14,60962,55433,999,2.37846200000000035e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',3,6,15488,62588,9342,0.3453328);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',3,12,25388,10182,1784,3.18348000000000025e-03);
@@ -25869,6 +25869,7 @@ INSERT INTO "decisions" VALUES(3739,'2026-12-31T06:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3740,'2026-12-31T06:01:03','WEEK_MODE','https://defensacentral.com/actualidad/carreras-ha-perdido-70-sus-minutos-con-mourinho-respecto-xabi-alonso-1878-564_348815_102.html','Defensa Central','Carreras ha perdido el 70% de sus minutos con Mourinho respecto a Xabi Alonso: de 1.878 a 564','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'temps de jeu carreras','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3741,'2026-12-31T06:05:36','WEEK_MODE','https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','AS','Vinicius se prepara para todo','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3742,'2026-12-31T06:15:48','WEEK_MODE','https://as.com/futbol/vuelven-los-conciertos-al-bernabeu-f202612-n/','AS','Vuelven los conciertos al Bernabéu','info',2,2,1,0,1,2,'PUBLISH','information (importance 2, intérêt 1)','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3743,'2026-12-31T06:30:46','WEEK_MODE','https://www.hln.be/voetbal/ik-kon-hen-niet-meer-grijpen-ik-heb-gefaald-weduwe-van-overleden-ploegmaat-neymar-doet-verhaal-van-tragisch-ongeval-waarbij-ook-zoontje-omkwam~af4adb6d/','HLN','“Ik kon hen niet meer grijpen. Ik heb gefaald...”: weduwe van overleden ploegmaat Neymar doet verhaal van tragisch ongeval, waarbij ook zoontje omkwam',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70291,6 +70292,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T06:05:50',0.02,1798697400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:15:48',0.0,1798715400,0.39,1798898400,0.0114927);
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:16:02',0.0,1798715400,0.39,1798898400,0.0700192);
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:16:09',0.0,1798715400,0.39,1798898400,1.15150000000000017e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-31T06:30:46',0.0,1798715400,0.39,1798898400,0.0106467);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76456,4 +76458,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-g
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carreras-ha-perdido-70-sus-minutos-con-mourinho-respecto-xabi-alonso-1878-564_348815_102.html','Carreras ha perdido el 70% de sus minutos con Mourinho respecto a Xabi Alonso: de 1.878 a 564','2026-12-31T06:01:03');
 INSERT INTO "vus" VALUES('https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','Vinicius se prepara para todo','2026-12-31T06:05:50');
 INSERT INTO "vus" VALUES('https://as.com/futbol/vuelven-los-conciertos-al-bernabeu-f202612-n/','Vuelven los conciertos al Bernabéu','2026-12-31T06:15:48');
+INSERT INTO "vus" VALUES('https://www.hln.be/voetbal/ik-kon-hen-niet-meer-grijpen-ik-heb-gefaald-weduwe-van-overleden-ploegmaat-neymar-doet-verhaal-van-tragisch-ongeval-waarbij-ook-zoontje-omkwam~af4adb6d/','“Ik kon hen niet meer grijpen. Ik heb gefaald...”: weduwe van overleden ploegmaat Neymar doet verhaal van tragisch ongeval, waarbij ook zoontje omkwam','2026-12-31T06:30:46');
 COMMIT;
