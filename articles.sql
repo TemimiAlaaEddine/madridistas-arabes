@@ -811,7 +811,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
-INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',2,39254,443);
+INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',3,59036,638);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -947,7 +947,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',62,124,872047,255209,16910,1.27738869999999971e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',63,126,886794,260242,17105,1.3009493999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',33,66,427134,482903,101061,2.9850673999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',27,108,236514,81949,13661,0.02559624);
@@ -26202,6 +26202,9 @@ INSERT INTO "decisions" VALUES(3830,'2026-12-31T16:01:00','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3831,'2026-12-31T16:01:00','WEEK_MODE','https://defensacentral.com/actualidad/madrid-puede-jugar-50-mas-partidos-en-enero-en-diciembre-hasta-810-minutos-rotaciones-mourinho_348862_102.html','Defensa Central','El Madrid puede jugar un 50% más de partidos en enero que en diciembre: hasta 810 minutos para las rotaciones de Mourinho',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3832,'2026-12-31T16:05:40','WEEK_MODE','https://www.public.fr/ethan-mbappe-20-ans-et-amoureux-de-fanny-rossi-une-joueuse-du-rc-lens-aux-airs-dester-exposito','Public','Ethan Mbappé : 20 ans et amoureux de Fanny Rossi, une joueuse du RC Lens aux airs d''Ester Expósito',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3833,'2026-12-31T16:05:40','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-secure-jj-gabriel-150700172.html','Yahoo Sports','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3834,'2026-12-31T16:31:02','WEEK_MODE','https://www.diezminutos.es/famosos-corazon/famosos-extranjeros/a74823354/desgarradoras-palabras-mujer-diogenes-vinicius-accidente-lancha/','Diez Minutos','Las desgarradoras palabras de la mujer de Diógenes Vinícius tras el accidente de lancha: "No pude coger a mi hijo, yo fallé"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3835,'2026-12-31T16:31:02','WEEK_MODE','https://www.football365.com/news/man-utd-romano-reveals-here-we-go-first-2027-transfer-real-madrid-deal-signed','Football365','Man Utd: Romano reveals ‘here we go’ for first 2027 transfer as Real Madrid deal ‘signed and sealed’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3836,'2026-12-31T16:31:02','WEEK_MODE','https://es.besoccer.com/noticia/el-real-madrid-ata-a-jj-gabriel-fichaje-anunciado-por-fabrizio-romano-1450633','BeSoccer','El Real Madrid ata a JJ Gabriel: fichaje anunciado por Fabrizio Romano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69032,9 +69035,6 @@ INSERT INTO "posts" VALUES(2400,'📊 رقم | ديفينسا سنترال | 73%
 
 #ريال_مدريد',NULL,'regroupé','2026-12-31T15:50:53','regroupé','2026-12-31T15:50:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T16:15:55',0.11,1797534600,0.65,1797688800,0.0479638);
-INSERT INTO "quota_claude" VALUES('2026-12-17T16:25:41',0.12,1797534600,0.65,1797688800,0.0509238);
-INSERT INTO "quota_claude" VALUES('2026-12-17T16:26:07',0.12,1797534600,0.65,1797688800,0.0865917);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:31:21',0.13,1797534600,0.65,1797688800,0.0490098);
 INSERT INTO "quota_claude" VALUES('2026-12-17T17:01:54',0.14,1797534600,0.65,1797688800,1.0287969999999999e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:01:23',0.15,1797534600,0.65,1797688800,6.83998000000000105e-02);
@@ -71209,6 +71209,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T15:50:39',0.1,1798733400,0.4,17988
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:50:53',0.1,1798733400,0.4,1798898400,0.0801732);
 INSERT INTO "quota_claude" VALUES('2026-12-31T16:01:00',0.1,1798733400,0.4,1798898400,2.35347000000000021e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T16:05:40',0.1,1798733400,0.4,1798898400,0.0228767);
+INSERT INTO "quota_claude" VALUES('2026-12-31T16:31:02',0.0,1798752600,0.4,1798898400,0.0235607);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77456,4 +77457,7 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/cinco-jugadores-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/madrid-puede-jugar-50-mas-partidos-en-enero-en-diciembre-hasta-810-minutos-rotaciones-mourinho_348862_102.html','El Madrid puede jugar un 50% más de partidos en enero que en diciembre: hasta 810 minutos para las rotaciones de Mourinho','2026-12-31T16:01:00');
 INSERT INTO "vus" VALUES('https://www.public.fr/ethan-mbappe-20-ans-et-amoureux-de-fanny-rossi-une-joueuse-du-rc-lens-aux-airs-dester-exposito','Ethan Mbappé : 20 ans et amoureux de Fanny Rossi, une joueuse du RC Lens aux airs d''Ester Expósito','2026-12-31T16:05:40');
 INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-secure-jj-gabriel-150700172.html','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United','2026-12-31T16:05:40');
+INSERT INTO "vus" VALUES('https://www.diezminutos.es/famosos-corazon/famosos-extranjeros/a74823354/desgarradoras-palabras-mujer-diogenes-vinicius-accidente-lancha/','Las desgarradoras palabras de la mujer de Diógenes Vinícius tras el accidente de lancha: "No pude coger a mi hijo, yo fallé"','2026-12-31T16:31:02');
+INSERT INTO "vus" VALUES('https://www.football365.com/news/man-utd-romano-reveals-here-we-go-first-2027-transfer-real-madrid-deal-signed','Man Utd: Romano reveals ‘here we go’ for first 2027 transfer as Real Madrid deal ‘signed and sealed’','2026-12-31T16:31:02');
+INSERT INTO "vus" VALUES('https://es.besoccer.com/noticia/el-real-madrid-ata-a-jj-gabriel-fichaje-anunciado-por-fabrizio-romano-1450633','El Real Madrid ata a JJ Gabriel: fichaje anunciado por Fabrizio Romano','2026-12-31T16:31:02');
 COMMIT;
