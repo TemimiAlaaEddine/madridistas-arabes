@@ -802,7 +802,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',8,175405,11688);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',9,202230,13615);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',2,23720,792);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -940,7 +940,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,59
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',33,66,444384,132280,8792,6.61610399999999931e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',20,40,256412,286834,64623,1.81928720000000021e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',21,42,270584,299485,66550,1.89058240000000021e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',16,64,140182,49189,7821,0.01515652);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',6,12,8128,31905,730,0.1357568);
@@ -22042,6 +22042,13 @@ INSERT INTO "articles" VALUES(2385,'2026-12-31T11:16:37','actus','الألقاب
 أما رودريغو، الذي عانى الإصابة في العام الأخير، فطلب «عامًا بلا إصابات». ورأى ميليتاو أن المباراة الأولى في العام الجديد بالبرنابيو ستكون مذهلة، ووعد كاريراس الجماهير بأن المكافأة ستأتي قريبًا.
 
 ولم يعكّر الأجواء سوى خروج كورتوا من المران متأثرًا بانزعاج بدني. وذكرت «ماركا» أن فينيسيوس اشتغل على لياقته خلال عطلة الميلاد، سعيًا إلى استعادة أفضل مستوياته ومكانه أساسيًا.','Sergio López','سيرجيو لوبيز','AS','es','https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','Fiesta en el Real Madrid: “Noto que me quieren”','info','["vinicius", "bellingham", "mbappe", "rodrygo", "militao", "carreras", "courtois"]','','','','لاعبو ريال مدريد يودعون 2026 وسط جماهيرهم ويضعون الألقاب على رأس أمنياتهم','[]','{"fr": "Les joueurs du Real Madrid réclament avant tout des titres pour 2027", "en": "Real Madrid players put trophies at the top of their 2027 wishes", "resume_fr": "Lors du dernier entraînement de 2026, ouvert au public, les joueurs du Real Madrid ont formulé leurs vœux pour 2027, les titres en tête. Bellingham a dit aimer les supporters encore plus qu''eux ne l''aiment, et Rodrygo souhaite une année sans blessures.", "resume_en": "At the final training session of 2026, open to the public, Real Madrid players shared their wishes for 2027, with trophies first. Bellingham said he loves the fans even more than they love him, and Rodrygo wants an injury-free year."}','https://img.asmedia.epimg.net/resizer/v2/375A4BB2VVJYPJREULR3GLVKZM.jpg?auth=01dbdd9ffb1e0edbb420a0f385c2827bd16d8a8132ad3a5484ed69805aed2644&width=1472&height=828&focal=2888%2C741','[]');
+INSERT INTO "articles" VALUES(2386,'2026-12-31T09:30:00','actus','ريال مدريد يودّع العام بمران أمام جماهيره','مدرجات ممتلئة في ملعب ألفريدو دي ستيفانو تابعت الحصة الأخيرة قبل استقبال خيتافي، في وقت غاب فيه أربعة لاعبين عن المران الجماعي.','خاض ريال مدريد حصته التدريبية الأخيرة هذا العام أمام جماهيره في ملعب ألفريدو دي ستيفانو، بدلًا من ملعبي التدريب المعتادين 1 و2 في المدينة الرياضية. وملأ أعضاء النادي من حاملي التذاكر المدرجات لمتابعة نجومهم وتشجيعهم.
+
+ويواصل رجال جوزيه مورينيو التحضير لأولى مبارياتهم في العام الجديد، حين يستقبلون خيتافي يوم الأحد على ملعب سانتياغو برنابيو، ضمن الجولة الثامنة عشرة من الدوري الإسباني.
+
+بدأ اللاعبون المران بتمارين التنشيط و«الروندو» والجري، ثم انتقلوا إلى تدريبات الاستحواذ والضغط وتدوير الكرة. وبعدها خاضوا عدة مباريات مصغّرة في مساحات ضيقة، قبل أن يختتموا الحصة بالتسديد على المرمى.
+
+وعلى صعيد الغيابات، يواصل أسينسيو وهاوسن برنامج التعافي الخاص بكل منهما، بينما تدرّب إندريك وأرنولد داخل مرافق النادي.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-completo-un-entrenamiento-muy-especial-31-12-2026','Un entrenamiento muy especial para despedir el año','info','["mourinho", "asencio", "huijsen", "endrick", "trent"]','','','','ريال مدريد يخوض حصته الأخيرة هذا العام أمام جماهيره في دي ستيفانو','[]','{"fr": "Le Real Madrid termine l''année par un entraînement devant ses supporters", "en": "Real Madrid end the year with a training session in front of their fans", "resume_fr": "Le Real Madrid a tenu sa dernière séance de l''année devant ses socios au stade Alfredo Di Stéfano, avant de recevoir Getafe dimanche en Liga. Asencio et Huijsen poursuivent leur récupération, tandis qu''Endrick et Trent ont travaillé en salle.", "resume_en": "Real Madrid held their last session of the year in front of club members at the Alfredo Di Stéfano stadium, ahead of Sunday''s La Liga game against Getafe. Asencio and Huijsen are still recovering, while Endrick and Trent trained indoors."}','https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-01_HE11809?wid=1200&hei=675','["https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-01_HE11809?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11923?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE12038?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11931-1?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19226?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV16753?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11686?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11949?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV17455?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV16625?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11809?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV17038?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_HE11570?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19679?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV18459?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV18441?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV18383?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19540?wid=1200", "https://assets.realmadrid.com/is/image/realmadrid/_AV19599?wid=1200"]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -28567,6 +28574,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b362a3b1ce30ac4b7676606','https://twitter.
 INSERT INTO "liens_x" VALUES('13129100','https://x.com/ElMadridistAlaa/status/2138578415070629947','2026-12-31T10:10:02.030Z');
 INSERT INTO "liens_x" VALUES('13130087','https://x.com/ElMadridistAlaa/status/2138592256127049958','2026-12-31T11:05:02.001Z');
 INSERT INTO "liens_x" VALUES('buffer:6b363aa7897ea2906606c6f0','https://twitter.com/ElMadridistAlaa/status/2138596329404125231','2026-12-31T11:21:14');
+INSERT INTO "liens_x" VALUES('buffer:6b363bcb897ea29066074c86','https://twitter.com/ElMadridistAlaa/status/2138597558964429244','2026-12-31T11:26:06');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30160,6 +30168,7 @@ INSERT INTO "page_facebook" VALUES(2382,'2026-12-31T11:02:06','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2383,'2026-12-31T11:11:03','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2384,'2026-12-31T11:11:03','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2385,'2026-12-31T11:21:18','1443899325477551_122128561707544862');
+INSERT INTO "page_facebook" VALUES(2386,'2026-12-31T11:26:11','1443899325477551_122128562919544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68671,6 +68680,15 @@ INSERT INTO "posts" VALUES(2385,'🏋️ تدريبات | آس | بيلينغه�
 ▪️ ميليتاو: المباراة الأولى في العام الجديد بالبرنابيو ستكون مذهلة
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T11:21:06','buffer:6b363aa7897ea2906606c6f0','2026-12-31T11:21:14');
+INSERT INTO "posts" VALUES(2386,'🏋️ تدريبات | ريال مدريد | مدرجات ممتلئة في المران الأخير هذا العام
+
+الملكي ترك ملاعب التدريب المعتادة وانتقل إلى ملعب ألفريدو دي ستيفانو، استعدادًا لاستقبال خيتافي يوم الأحد في الدوري.
+
+الحصة شملت «الروندو» والاستحواذ والضغط وتدوير الكرة، ثم مباريات مصغّرة وتسديدًا على المرمى.
+
+أسينسيو وهاوسن يواصلان التعافي، وإندريك وأرنولد تدرّبا داخل مرافق النادي.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-31T11:25:57','buffer:6b363bcb897ea29066074c86','2026-12-31T11:26:06');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:31:15',0.08,1797516600,0.64,1797688800,4.44617999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:40:53',0.08,1797516600,0.64,1797688800,0.0463398);
@@ -70834,6 +70852,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:15:45',0.0,1798733400,0.39,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:20:45',0.01,1798733400,0.39,1798898400,0.0212587);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:21:06',0.01,1798733400,0.39,1798898400,0.0864952);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:21:11',0.01,1798733400,0.39,1798898400,8.67890000000000067e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:25:57',0.01,1798733400,0.39,1798898400,0.0712952);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77028,4 +77047,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Thibaut-cou
 INSERT INTO "vus" VALUES('https://cadenaser.com/canarias/2026/12/31/mas-victorias-que-derrotas-el-cb-canarias-vuelve-a-cerrar-un-ano-muy-productivo-radio-club-tenerife/','Más victorias que derrotas: El CB Canarias vuelve a cerrar un año muy productivo','2026-12-31T11:15:45');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/vinicius-2027-le-pido-titulos-madrid-importante.html','Vinicius: "A 2027 le pido títulos para el Madrid, que es lo más importante"','2026-12-31T11:21:06');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/fiesta-en-el-real-madrid-noto-que-me-quieren-f202612-n/','Fiesta en el Real Madrid: “Noto que me quieren”','2026-12-31T11:21:06');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-completo-un-entrenamiento-muy-especial-31-12-2026','Un entrenamiento muy especial para despedir el año','2026-12-31T11:25:57');
 COMMIT;
