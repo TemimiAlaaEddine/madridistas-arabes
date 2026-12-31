@@ -818,6 +818,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',10,231324,8202);
 INSERT INTO "appels_claude" VALUES('2026-12-31T19','sonnet',7,128184,4196);
 INSERT INTO "appels_claude" VALUES('2026-12-31T20','sonnet',5,103781,6548);
 INSERT INTO "appels_claude" VALUES('2026-12-31T20','haiku',2,23772,585);
+INSERT INTO "appels_claude" VALUES('2026-12-31T21','sonnet',1,20759,91);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -953,7 +954,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',89,178,1270216,403176,24487,1.98495159999999959e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',90,180,1284963,409186,24578,2.01138029999999945e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',47,94,612028,703217,135898,4.23323880000000141e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',3,6,3285,10504,27,0.0426265);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154,336841,116732,19991,0.03672571);
@@ -26331,6 +26332,7 @@ INSERT INTO "decisions" VALUES(3876,'2026-12-31T20:01:02','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3877,'2026-12-31T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Defensa Central','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'cantera en youth league','11211',0,0,NULL);
 INSERT INTO "decisions" VALUES(3878,'2026-12-31T20:40:46','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/la-insolita-lesion-thibaut-courtois-companero-federico-valverde-el-real-madrid-se-lesiono-el-tobillo-la-ultima-practica-del-ano-n6068846','El Observador','La insólita lesión de Thibaut Courtois, compañero de Federico Valverde en el Real Madrid: se lesionó el tobillo en la última práctica del año',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3879,'2026-12-31T20:55:37','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/un-nuevo-companero-federico-valverde-real-madrid-cerro-la-contratacion-jj-gabriel-joya-inglesa-16-anos-que-se-fue-del-manchester-united-n6068847','El Observador','Un nuevo compañero para Federico Valverde: Real Madrid cerró la contratación de JJ Gabriel, joya inglesa de 16 años que se fue del Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3880,'2026-12-31T21:05:46','WEEK_MODE','https://us.marca.com/soccer/la-liga/2026/12/31/real-madrid-cierra-fichaje-jj-gabriel.html','MARCA USA','El Real Madrid cierra el fichaje de JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69393,8 +69395,6 @@ INSERT INTO "posts" VALUES(2415,'🗞️ مقال مترجم | دييغو مين
 
 وأضاف: «أظن أن علينا أن ندير الأمور بالكرة بشكل أفضل لنصنع فرصًا أكثر للتسجيل، وأن نؤدي جيدًا… هكذا هي حياة فريق من المستوى العالي يريد أن يكون ضمن الأفضل في العالم».',NULL,'file','2026-12-31T20:01:36','13142120','2026-12-31T20:45:47');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T21:01:14',0.02,1797552600,0.66,1797688800,0.0544678);
-INSERT INTO "quota_claude" VALUES('2026-12-17T21:01:20',0.03,1797552600,0.66,1797688800,0.1043838);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:41:26',0.03,1797552600,0.66,1797688800,0.0507458);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:50:56',0.04,1797552600,0.66,1797688800,0.0526038);
 INSERT INTO "quota_claude" VALUES('2026-12-17T21:55:43',0.04,1797552600,0.66,1797688800,0.0553138);
@@ -71603,6 +71603,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T20:01:39',0.1,1798752600,0.41,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T20:40:46',0.1,1798752600,0.41,1798898400,0.0263767);
 INSERT INTO "quota_claude" VALUES('2026-12-31T20:45:42',0.1,1798752600,0.41,1798898400,0.00083765);
 INSERT INTO "quota_claude" VALUES('2026-12-31T20:55:37',0.1,1798752600,0.41,1798898400,2.73687000000000027e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T21:05:46',0.1,1798752600,0.41,1798898400,0.0264287);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77897,4 +77898,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-promedia-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yanez-ciria-dos-canteranos-firman-44-goles-real-madrid-en-youth-league_348865_102.html','Yáñez y Ciria, los dos canteranos que firman el 44% de los goles del Real Madrid en la Youth League','2026-12-31T20:01:02');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/la-insolita-lesion-thibaut-courtois-companero-federico-valverde-el-real-madrid-se-lesiono-el-tobillo-la-ultima-practica-del-ano-n6068846','La insólita lesión de Thibaut Courtois, compañero de Federico Valverde en el Real Madrid: se lesionó el tobillo en la última práctica del año','2026-12-31T20:40:46');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/un-nuevo-companero-federico-valverde-real-madrid-cerro-la-contratacion-jj-gabriel-joya-inglesa-16-anos-que-se-fue-del-manchester-united-n6068847','Un nuevo compañero para Federico Valverde: Real Madrid cerró la contratación de JJ Gabriel, joya inglesa de 16 años que se fue del Manchester United','2026-12-31T20:55:37');
+INSERT INTO "vus" VALUES('https://us.marca.com/soccer/la-liga/2026/12/31/real-madrid-cierra-fichaje-jj-gabriel.html','El Real Madrid cierra el fichaje de JJ Gabriel','2026-12-31T21:05:46');
 COMMIT;
