@@ -804,6 +804,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
+INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',1,18490,194);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -939,7 +940,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',38,76,518119,151258,10414,7.61135899999999865e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',39,78,532866,154999,10608,7.79518599999999839e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',24,48,313100,338812,69876,2.085414);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',17,68,148883,51868,8136,0.01593723);
@@ -26077,6 +26078,7 @@ INSERT INTO "decisions" VALUES(3789,'2026-12-31T11:40:53','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3790,'2026-12-31T11:46:01','WEEK_MODE','https://www.lagalerna.com/real-madrid-anderlecht-en-el-balneario/','La Galerna','Real Madrid-Anderlecht en el balneario','opinion',0,2,1,0,1,3,'PUBLISH','opinion notée 4/10','garde',4,'souvenir real-anderlecht','01201',0,0,NULL);
 INSERT INTO "decisions" VALUES(3791,'2026-12-31T11:51:10','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugadores-entrenamiento-puerta-abierta-30-12-2026','Real Madrid CF (site officiel)','Valverde: “Es un día increíble, te llena de emoción ver a tantos niños”','info',0,1,1,0,1,1,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : doublon : vœux des joueurs pour 2027 après le entraînement ouvert, déjà publiés','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3792,'2026-12-31T11:51:10','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-emotivo-e-inolvidable-gesto-que-tendra-el-santos-la-esposa-diogenes-vinicius-su-fallecimiento-n6068802','El Observador','El emotivo e inolvidable gesto que tendrá el Santos con la esposa de Diógenes Vinicius tras su fallecimiento',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3793,'2026-12-31T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Defensa Central','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70889,6 +70891,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T11:45:59',0.02,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:46:01',0.02,1798733400,0.4,1798898400,0.0247208);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:51:10',0.02,1798733400,0.4,1798898400,0.0196987);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:51:15',0.02,1798733400,0.4,1798898400,0.0634932);
+INSERT INTO "quota_claude" VALUES('2026-12-31T12:00:57',0.02,1798733400,0.4,1798898400,1.83827000000000018e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77095,4 +77098,5 @@ INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7900430/2026/12/31/re
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/real-madrid-anderlecht-en-el-balneario/','Real Madrid-Anderlecht en el balneario','2026-12-31T11:46:01');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-emotivo-e-inolvidable-gesto-que-tendra-el-santos-la-esposa-diogenes-vinicius-su-fallecimiento-n6068802','El emotivo e inolvidable gesto que tendrá el Santos con la esposa de Diógenes Vinicius tras su fallecimiento','2026-12-31T11:51:10');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/declaraciones-jugadores-entrenamiento-puerta-abierta-30-12-2026','Valverde: “Es un día increíble, te llena de emoción ver a tantos niños”','2026-12-31T11:51:15');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vota-en-encuesta-debe-madrid-vender-vinicius-endrick-recuperar-nico-paz-jacobo-ramon_348834_102.html','Vota en la encuesta, ¿debe el Madrid vender a Vinicius y Endrick y recuperar a Nico Paz y Jacobo Ramón?','2026-12-31T12:00:57');
 COMMIT;
