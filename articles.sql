@@ -812,7 +812,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
-INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',15,350129,17079);
+INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',17,398974,19936);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',6,77112,3900);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -949,8 +949,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',73,146,1034264,310931,20097,1.54841239999999968e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',39,78,498652,582850,115234,3.53376120000000026e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',74,148,1049011,316568,20623,1.57769909999999979e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',40,80,512824,597135,117565,3.61563240000000041e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',33,134,294166,101383,17561,0.03201216);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -22165,6 +22165,13 @@ INSERT INTO "articles" VALUES(2405,'2026-12-31T17:33:01','actus','إصابة ف�
 INSERT INTO "articles" VALUES(2406,'2026-12-31T17:36:11','actus','كسر في القدم اليسرى يقود إندريك إلى الجراحة','الفحوصات الطبية كشفت إصابة جديدة للمهاجم البرازيلي، والعملية منتظرة خلال الأيام المقبلة.','تعرّض إندريك، مهاجم ريال مدريد، لكسر في قاعدة عظمة المشط الأولى بالقدم اليسرى، وسيخضع لعملية جراحية خلال الأيام المقبلة، بحسب ما ذكرت «غلوبو إسبورتي» البرازيلية.
 
 وأصدر النادي الملكي، اليوم الخميس، بيانًا بشأن الإصابة الجديدة للمهاجم البرازيلي، بعد فحوصات طبية خضع لها في وقت سابق من اليوم نفسه وكشفت عن الكسر.','','','ge.globo','br','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/endrick-sofre-fratura-no-pe-esquerdo-e-vai-precisar-passar-por-cirurgia.ghtml','Endrick sofre fratura no pé esquerdo e vai precisar passar por cirurgia','info','["endrick"]','','','','إندريك يتعرض لكسر في القدم اليسرى وسيخضع لعملية جراحية خلال أيام','[]','{"fr": "Une fracture au pied gauche envoie Endrick sur la table d''opération", "en": "Left foot fracture sends Endrick to surgery", "resume_fr": "Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche. Le Real Madrid a publié un communiqué ce jeudi après des examens médicaux, et l''attaquant brésilien doit être opéré dans les prochains jours.", "resume_en": "Endrick has fractured the base of the first metatarsal in his left foot. Real Madrid issued a statement on Thursday after medical tests, and the Brazilian forward is set to undergo surgery in the coming days."}','https://img.asmedia.epimg.net/resizer/v2/X52QXI7IVFLEJH62AU7NEJM7GA.jpg?auth=c86307abc58225780fed5c65c0db7a061eed46921690ab3a08925f94cd799036&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2407,'2026-12-31T17:43:10','actus','مانشستر يونايتد يضمن نسبة من بيع جي جي غابرييل مستقبلًا','رحيل الموهبة الشابة إلى ريال مدريد لم يمر دون مقابل للنادي الإنجليزي. تعويض مالي وبند للمستقبل، وعلاقة جيدة بين الناديين سهّلت الحل.','اتفق مانشستر يونايتد مع ريال مدريد على تعويض مالي مقابل انتقال المهاجم الشاب جي جي غابرييل، يُعتقد أنه يتجاوز مبلغ 300 ألف جنيه إسترليني الذي تحدده لوائح «فيفا»، بحسب «الغارديان» البريطانية. وضمن النادي الإنجليزي أيضًا بندًا مهمًا يمنحه نسبة من بيع اللاعب مستقبلًا.
+
+ولم يكن يونايتد يرغب في خسارة ابن الـ16 عامًا، الذي غادره في سبتمبر، لكنه تحرك لتسهيل الانتقال حين تأكد من إصراره على الرحيل. وكان للعلاقة الجيدة بين الناديين دور كبير في إنهاء الملف وديًا.
+
+وقال يونايتد في بيانه إن الانتقال يبقى رهن الحصول على التصريح الدولي وتسجيل اللاعب، فيما أعلن ريال مدريد انضمامه إلى أكاديميته.
+
+ولم يلعب غابرييل، المولود في لندن، أي مباراة منذ تسجيله ثلاثية أمام صباح في دوري أبطال أوروبا للشباب يوم 10 سبتمبر.','Jamie Jackson','جيمي جاكسون','The Guardian','gb','https://www.theguardian.com/football/2026/dec/31/jj-gabriel-seals-real-madrid-move-manchester-united-fee-sell-on-clause','JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause','info','[]','','','','مانشستر يونايتد ضمن تعويضًا ماليًا ونسبة من بيع جي جي غابرييل مستقبلًا','[]','{"fr": "Manchester United obtient un pourcentage à la revente de JJ Gabriel", "en": "Manchester United secure a sell-on clause for JJ Gabriel", "resume_fr": "Manchester United a convenu avec le Real Madrid d''une indemnité pour JJ Gabriel, 16 ans, qui serait supérieure aux 300 000 livres prévues par la FIFA, avec une importante clause à la revente. Le transfert reste soumis à l''autorisation internationale et à l''enregistrement du joueur.", "resume_en": "Manchester United have agreed a fee with Real Madrid for 16-year-old JJ Gabriel, believed to exceed the £300,000 set by FIFA rules, plus a significant sell-on clause. The move is still subject to international clearance and registration."}','https://i.guim.co.uk/img/media/adc6c12e02489d269f7154dd89cc70808dac1f08/529_331_3649_2918/master/3649.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=dec4f5559c0d3ca9fdf074f01f57096c','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26249,6 +26256,10 @@ INSERT INTO "decisions" VALUES(3850,'2026-12-31T17:35:51','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3851,'2026-12-31T17:41:20','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/endrick-sofre-fratura-no-pe-esquerdo-e-vai-precisar-passar-por-cirurgia.ghtml','ge.globo','Endrick sofre fratura no pé esquerdo e vai precisar passar por cirurgia','info',3,2,3,3,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',9,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3852,'2026-12-31T17:41:20','WEEK_MODE','https://www.hln.be/buitenlands-voetbal/einde-van-de-soap-real-madrid-stelt-supertalent-jj-gabriel-16-officieel-voor~af348655/','HLN','Einde van de soap: Real Madrid stelt supertalent JJ Gabriel (16) officieel voor',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3853,'2026-12-31T17:41:20','WEEK_MODE','https://defensacentral.com/actualidad/oficial-real-madrid-anuncia-fichaje-jj-gabriel_348879_102.html','Defensa Central','Oficial: el Real Madrid anuncia el fichaje de JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3854,'2026-12-31T17:45:48','WEEK_MODE','https://www.theguardian.com/football/2026/dec/31/jj-gabriel-seals-real-madrid-move-manchester-united-fee-sell-on-clause','The Guardian','JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3855,'2026-12-31T17:45:48','WEEK_MODE','https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/','AS','Otro palo para Endrick: lesionado de tres a cinco meses',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3856,'2026-12-31T17:45:48','WEEK_MODE','https://www.vi.nl/video/barcelona-lijkt-af-te-stevenen-op-een-eenvoudige-landstitel','Voetbal International','''Barcelona lijkt af te stevenen op een eenvoudige landstitel''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3857,'2026-12-31T17:45:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/endrick-entre-tres-y-cinco-meses-de-baja-sufre-una-fractura-de-metatarso-y-pasara-por-quirofano-cadena-ser/','Cadena SER','Endrick, entre tres y cinco meses de baja: sufre una fractura de metatarso y pasará por quirófano',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26604,6 +26615,7 @@ INSERT INTO "faits" VALUES(262,2390,'2026-12-31T13:11:26','31 décembre 2026 : C
 INSERT INTO "faits" VALUES(263,2397,'2026-12-31T14:02:41','Fin décembre 2026, Rodrygo, blessé au genou depuis début mars 2026, a repris l''entraînement collectif.');
 INSERT INTO "faits" VALUES(264,2403,'2026-12-31T17:01:51','31 décembre 2026 : le Real Madrid officialise l''arrivée de JJ Gabriel dans son centre de formation, en accord avec Manchester United.');
 INSERT INTO "faits" VALUES(265,2406,'2026-12-31T17:41:34','Le 31 décembre 2026, le Real Madrid a annoncé une fracture à la base du premier métatarsien du pied gauche d''Endrick, qui doit être opéré.');
+INSERT INTO "faits" VALUES(266,2407,'2026-12-31T17:46:03','Fin décembre 2026 : JJ Gabriel (16 ans), venu de Manchester United, rejoint l''académie du Real Madrid, sous réserve de l''autorisation internationale.');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -28790,6 +28802,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b368a812d966fc1e34b7e8a','https://twitter.
 INSERT INTO "liens_x" VALUES('13137693','https://x.com/ElMadridistAlaa/status/2138682855178088729','2026-12-31T17:05:02.478Z');
 INSERT INTO "liens_x" VALUES('buffer:6b36928ebb0f54f22dfea246','https://twitter.com/ElMadridistAlaa/status/2138690711629238742','2026-12-31T17:36:16');
 INSERT INTO "liens_x" VALUES('buffer:6b3693e55871fb99d5fcf73c','https://twitter.com/ElMadridistAlaa/status/2138692151559028841','2026-12-31T17:41:59');
+INSERT INTO "liens_x" VALUES('13138457','https://x.com/ElMadridistAlaa/status/2138692922564575496','2026-12-31T17:45:02.788Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30400,6 +30413,7 @@ INSERT INTO "page_facebook" VALUES(2403,'2026-12-31T17:02:10','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2404,'2026-12-31T17:10:54','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2405,'2026-12-31T17:36:24','1443899325477551_122128654269544862');
 INSERT INTO "page_facebook" VALUES(2406,'2026-12-31T17:42:11','1443899325477551_122128656051544862');
+INSERT INTO "page_facebook" VALUES(2407,'2026-12-31T17:46:04','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69188,6 +69202,15 @@ INSERT INTO "posts" VALUES(2406,'🏥 إصابة | غلوبو إسبورتي ا�
 ريال مدريد أصدر بيانًا بشأن الإصابة اليوم الخميس، بعد فحوصات طبية أجراها اللاعب في وقت سابق من اليوم.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-31T17:41:34','buffer:6b3693e55871fb99d5fcf73c','2026-12-31T17:41:59');
+INSERT INTO "posts" VALUES(2407,'🔄 ميركاتو | الغارديان البريطانية | يونايتد يضمن نسبة من بيع غابرييل مستقبلًا
+
+النادي الإنجليزي اتفق أيضًا مع ريال مدريد على تعويض يُعتقد أنه يتجاوز 300 ألف جنيه إسترليني المحددة في لوائح «فيفا».
+
+يونايتد لم يكن يريد خسارة ابن الـ16 عامًا، لكنه سهّل رحيله حين تأكد من إصراره، وساعدت العلاقة الجيدة بين الناديين على حل الملف وديًا.
+
+ولم يلعب المهاجم منذ ثلاثيته أمام صباح في دوري أبطال أوروبا للشباب يوم 10 سبتمبر.
+
+#جي_جي_غابرييل #ريال_مدريد',NULL,'regroupé','2026-12-31T17:46:03','regroupé','2026-12-31T17:46:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:01:23',0.15,1797534600,0.65,1797688800,6.83998000000000105e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T18:10:57',0.15,1797534600,0.65,1797688800,0.0511658);
@@ -71384,6 +71407,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T17:41:42',0.04,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:41:50',0.04,1798752600,0.4,1798898400,0.00127843);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:41:56',0.04,1798752600,0.4,1798898400,0.00098725);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:42:03',0.04,1798752600,0.4,1798898400,0.00081742);
+INSERT INTO "quota_claude" VALUES('2026-12-31T17:45:48',0.04,1798752600,0.4,1798898400,0.0292867);
+INSERT INTO "quota_claude" VALUES('2026-12-31T17:46:03',0.05,1798752600,0.4,1798898400,0.0818712);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77652,4 +77677,8 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69961','🚨 BREAKING: E
 INSERT INTO "vus" VALUES('https://www.hln.be/buitenlands-voetbal/einde-van-de-soap-real-madrid-stelt-supertalent-jj-gabriel-16-officieel-voor~af348655/','Einde van de soap: Real Madrid stelt supertalent JJ Gabriel (16) officieel voor','2026-12-31T17:41:20');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/oficial-real-madrid-anuncia-fichaje-jj-gabriel_348879_102.html','Oficial: el Real Madrid anuncia el fichaje de JJ Gabriel','2026-12-31T17:41:20');
 INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/31/endrick-sofre-fratura-no-pe-esquerdo-e-vai-precisar-passar-por-cirurgia.ghtml','Endrick sofre fratura no pé esquerdo e vai precisar passar por cirurgia','2026-12-31T17:41:34');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/','Otro palo para Endrick: lesionado de tres a cinco meses','2026-12-31T17:45:48');
+INSERT INTO "vus" VALUES('https://www.vi.nl/video/barcelona-lijkt-af-te-stevenen-op-een-eenvoudige-landstitel','''Barcelona lijkt af te stevenen op een eenvoudige landstitel''','2026-12-31T17:45:48');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/endrick-entre-tres-y-cinco-meses-de-baja-sufre-una-fractura-de-metatarso-y-pasara-por-quirofano-cadena-ser/','Endrick, entre tres y cinco meses de baja: sufre una fractura de metatarso y pasará por quirófano','2026-12-31T17:45:48');
+INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/31/jj-gabriel-seals-real-madrid-move-manchester-united-fee-sell-on-clause','JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause','2026-12-31T17:46:03');
 COMMIT;
