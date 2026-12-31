@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est contrôlé ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 256
+Dernier fait relu : 261
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, sont contrôlés et rangés ici chaque nuit par `faits.py`, qui met ce numéro à jour.)
 
 ## Effectif et staff
@@ -19,7 +19,7 @@ Dernier fait relu : 256
 - 2025-26, seconde moitié de saison : Endrick prêté à Lyon, 8 buts et 8 passes décisives en 21 matchs (1 631 minutes, 77 par match). Source : Trivela (Matheus Cristianini).
 - Novembre 2026 : Mourinho refuse publiquement un départ d'Endrick en janvier (« qu'ils oublient », « qui le veut devra se battre avec moi », TNT Sports). Sources : Trivela (Pedro Ramos), Marca (Joel del Río).
 - 2026-11-13 : Rodrygo, gravement blessé le 2 mars 2026 contre Getafe (rupture des ligaments croisés : ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars ; cette blessure l'a privé du Mondial 2026. Mourinho n'attend pas son retour en Liga avant la fin de 2026 (2026-12-01). Le 11 décembre 2026, Rodrygo a repris l'essentiel d'un entraînement collectif, 283 jours après sa blessure. Le 22 décembre 2026, il est encore absent et Mourinho situe son retour vers la mi-janvier 2027. Sources : Marca (JOEL DEL RÍO), Foot Mercato (Jordan Pardon), Defensa Central (Borja Díaz), AS (Sergio López) et Cadena SER pour la blessure du 2 mars, AS (Marco Ruiz, Tomás Roncero) pour la reprise de l'entraînement collectif, Defensa Central (Alexis Rodríguez) pour le retour vers la mi-janvier 2027, Marca (MIGUEL ANGEL LARA, 2026-12-28) pour la privation du Mondial.
-- 2026-12-26 : Asencio, fracture de stress au tibia droit, opéré une première fois le 1er octobre 2026 ; rechute à l'entraînement à la mi-décembre, réopéré le 17 décembre, absent jusqu'en février 2027. Sources : Marca (JOEL DEL RÍO) pour la première opération ; AS (Maite Martín) et Foot Mercato (Chemssdine Belgacem) pour la seconde et le retour.
+- 2026-12-30 : Asencio, fracture de stress au tibia droit, opéré une première fois le 1er octobre 2026 ; rechute à l'entraînement à la mi-décembre, réopéré le 17 décembre ; son absence pourrait durer jusqu'à fin février, voire mars 2027. Sources : Marca (JOEL DEL RÍO) pour la première opération ; AS (Maite Martín) et Foot Mercato (Chemssdine Belgacem) pour la seconde ; AS (Sergio López) pour le retour.
 - 2026-11-13 : Thiago Pitarch a fait ses débuts avec l'Espagne U21 lors de la victoire 2-0 contre le Japon, avec Espi également entré en jeu. Source : Managing Madrid (Hridyam Arora).
 - 2026-11-15 : Latif Issman, milieu de l'UD Logroñés, a signé avec le Real Madrid en novembre 2026 et rejoindra le Castilla l'été prochain. Source : Marca (NACHO LABARGA).
 - 2026-11-15 : Jude Bellingham a été élu joueur de l'année de la sélection anglaise 2025-2026, pour la deuxième fois consécutive. Sources : AS (Pablo Montaño, Fernando S. Tavero), Marca (ALBERTO RUBIO).
@@ -62,7 +62,7 @@ Dernier fait relu : 256
 - 2026-12-16 : Le gardien David Kravets, 16 ans (Juvenil C), prolonge avec le Real Madrid jusqu'en 2028 (AS, 16 déc. 2026). Source : AS (Fernando S. Tavero).
 - 2026-12-16 : Yan Diomande a fini deuxième du Golden Boy 2026 de Tuttosport, derrière Cubarsí et devant Zaïre-Emery (novembre 2026). Source : AS (Héctor Pérez).
 - 2026-12-16 : Max Shulga est prêté par le Real Madrid à La Laguna Tenerife jusqu'à la fin de la saison 2026-2027 (communiqué officiel du 16 décembre 2026). Source : Real Madrid CF (site officiel).
-- 2026-12-16 : Huijsen souffre d'une entorse du ligament latéral externe du genou droit : absent à Ávila et à La Corogne, retour attendu contre Getafe en janvier (16 décembre 2026). Source : Cadena SER.
+- 2026-12-30 : Huijsen, absent depuis le 15 décembre 2026 pour une entorse du ligament latéral externe du genou droit, ne devrait probablement pas jouer contre Getafe début janvier 2027. Sources : Cadena SER pour la blessure ; AS (Sergio López) pour Getafe.
 - 2026-12-17 : Carlos Espí affiche le meilleur ratio de buts par minute de l'histoire du football espagnol : 6 buts en 182 minutes, selon Foot Mercato ; AS (Carlos Forjanes, 2026-12-19) confirme qu'il détient le meilleur ratio de buts de l'histoire du football espagnol (6 buts en 182 minutes, décembre 2026). Sources : Foot Mercato (Josué Cassé), AS (Carlos Forjanes).
 - 2026-12-20 : Mbappé a signé un doublé à Riazor contre le Deportivo le jour de ses 28 ans ; c'est son 21e doublé depuis son arrivée au Real Madrid (total de 21 au 22 décembre 2026), plus que tout attaquant des grands championnats (Kane et Raphinha : 20). Sources : AS (Carlos Forjanes) ; AS (Manu de Juan) pour le 21e doublé et la comparaison ; Real Madrid CF (site officiel) pour le total au 22 décembre.
 - 2026-12-20 : Aurélien Tchouaméni a atteint sa 150e victoire avec le Real Madrid à Riazor contre le Deportivo (décembre 2026), en 212 matchs et avec 8 titres. Source : Real Madrid CF (site officiel).
@@ -84,6 +84,7 @@ Dernier fait relu : 256
 - 2026-12-28 : Kylian Mbappé a été élu meilleur attaquant de l'année aux Globe Soccer Awards à Dubaï (décembre 2026). Source : Foot Mercato (Matthieu Margueritte).
 - 2026-12-28 : En décembre 2026, Kylian Mbappé a été élu joueur de l'année aux Globe Soccer Awards à Dubaï. Source : Foot Mercato (Matthieu Margueritte).
 - 2026-12-29 : Le Real Madrid a officialisé le prêt de Thiago Pitarch au Racing Santander jusqu'au 30 juin 2027. Source : Real Madrid CF (site officiel).
+- 2026-12-31 : Courtois, blessé à la cheville, devrait être absent environ trois semaines. Source : The Athletic (Mario Cortegana).
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
@@ -110,6 +111,7 @@ Dernier fait relu : 256
 - 2026-11-08 : l'attaque tourne très bien, mais la défense encaisse beaucoup en Europe (7 buts en 4 matchs de LDC). Source : validé par l'utilisateur.
 - 2026-11-24 : contre le PSV en Ligue des champions, Mourinho a remplacé ses deux défenseurs centraux à la mi-temps, une première dans l'histoire de la compétition. Source : Managing Madrid (Sam Leveridge).
 - 2026-11-27 : Mourinho a reconverti Valverde en latéral et associé Bernardo Silva à Tchouaméni dans le double pivot. Saison 2026-27 : il a replacé Valverde latéral droit en seconde période contre Villarreal, puis d'entrée contre Séville, et l'aligne à ce poste, devant Trent Alexander-Arnold et Dumfries, dans la plupart des matchs de Liga (1 280 minutes jouées en Liga). Le 12 décembre 2026, Valverde est devenu le latéral droit le plus utilisé par Mourinho (9 titularisations), depuis le 4-1 contre Séville en Liga. Au 15 décembre 2026, il est l'arrière droit titulaire : 8 des 9 derniers matches de Liga et 3 des 4 derniers de Ligue des champions. Constat de décembre 2026 : Valverde a pris le poste de latéral droit devant Trent et Dumfries. En 2026-27, Mourinho aligne aussi Güler en faux ailier droit, avec Valverde latéral droit. Sources : Defensa Central (Carlos Higueras Carrasco, Nano Antón, Borja Díaz), Trivela (Axel Clody), AS (Manu de Juan, Daniel López).
+- 2026-12-31 : selon Marca, Mourinho compte désormais utiliser Alexander-Arnold au milieu de terrain, et seulement en cas de besoin comme latéral droit. Source : Marca (MIGUEL ANGEL LARA).
 
 ## Matchs de la saison (score, buteurs, faits marquants)
 
