@@ -796,7 +796,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
-INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',8,161705,21699);
+INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',10,206406,24304);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',3,35699,1563);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -933,8 +933,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',14,28,164191,72059,3045,3.35161100000000045e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',8,16,86348,132365,37493,9.13056800000000112e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',15,30,178938,74784,3276,3.49849800000000044e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',9,18,100520,145418,39867,9.90430000000000143e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',6,24,50825,20432,3347,0.00627055);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',4,8,6812,19021,525,0.0820312);
@@ -21959,6 +21959,15 @@ INSERT INTO "articles" VALUES(2372,'2026-12-31T08:15:33','actus','800 مليون
 ووراء هذا التحول عمل بدني كبير. فقد وصل اللاعب إلى مدريد بوزن يقارب 63 كيلوغرامًا، ثم التزم ببرنامج صارم للقوة واللياقة أضاف إليه نحو 12 كيلوغرامًا ليبلغ 75، مع زيادة كتلته العضلية وخفض نسبة الدهون. وساعده ذلك على تحمّل قوة المنافسة في الليغا ودوري أبطال أوروبا.
 
 وفي 28 ديسمبر، نال غولر إشادة عالمية في حفل «غلوب سوكر» بفضل هدفه الرائع من منتصف ملعبه أمام إلتشي، الذي يُضاف إلى تتويجه السابق بجائزة هدف الموسم في الليغا.','Emre Sarigul','إمري ساريغول','Turkish Football','tr','https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','info','["guler"]','','','','ريال مدريد يربط أردا غولر بعقد حتى 2032 وشرط جزائي بـ800 مليون يورو','[{"valeur": "800 م€", "libelle": "قيمة الشرط الجزائي"}, {"valeur": "9 م€", "libelle": "الراتب السنوي قبل الضرائب"}, {"valeur": "12 كغ", "libelle": "وزن أضافه منذ وصوله"}]','{"fr": "Une clause de 800 M€ pour protéger Arda Güler jusqu''en 2032", "en": "An €800m clause to protect Arda Güler until 2032", "source": "Haberler", "resume_fr": "Selon Haberler, le Real Madrid a lié Arda Güler par un nouveau contrat jusqu''en 2032, avec une clause libératoire de 800 M€ et un salaire annuel brut porté à 9 M€. Le Turc a aussi pris environ 12 kg depuis son arrivée grâce à un programme de renforcement.", "resume_en": "According to Haberler, Real Madrid have tied Arda Güler to a new contract until 2032, with an €800m release clause and a gross annual salary raised to €9m. The Turkish player has also gained about 12kg since arriving, through a strength programme."}','https://turkish-football.com/wp-content/uploads/2023/09/Screenshot-2023-09-11-at-17.54.03.png','[]');
+INSERT INTO "articles" VALUES(2373,'2026-12-31T08:32:42','actus','لا أحد في العالم قفزت قيمته منذ الصيف مثل بيلينغهام','أربعة من لاعبي الملكي بين العشرة الأكثر ارتفاعًا في القيمة السوقية بالليغا، وأحدهم زادت قيمته 125% رغم دقائقه القليلة.','ارتفعت القيمة السوقية لجود بيلينغهام من 130 إلى 200 مليون يورو منذ 1 يوليو 2026، وهي أكبر زيادة في العالم خلال هذه الفترة وفق موقع «ترانسفير ماركت»، بحسب ما أورده «ريليفو».
+
+وتبلغ قفزة الإنجليزي 53.8%، ويربطها التقرير بمونديال كبير مع منتخب بلاده وتطور دوره مع ريال مدريد، إذ بات من أكثر اللاعبين مشاركة مع مورينيو بعد تعافيه من إصابة الكتف.
+
+ويضم ترتيب العشرة الأوائل في الليغا ثلاثة آخرين من الملكي. أردا غولر ارتفع من 90 إلى 120 مليون يورو، والزيادة نفسها حققها ديوماندي القادم من لايبزيغ هذا الصيف، لتقترب قيمته من 125 مليونًا دفعها النادي لضمه بحسب الموقع ذاته.
+
+أما إسبي فانتقل من 20 إلى 45 مليون يورو، بزيادة 125%، بعدما استغل دقائقه القليلة.
+
+وفي برشلونة، جاء لامين يامال ثانيًا في الليغا بزيادة 50 مليونًا رفعت قيمته إلى 250 مليون يورو.','Marcos Durán','ماركوس دوران','Relevo','es','https://www.relevo.com/futbol/liga-primera/valor-mercado-laliga-jugadores-suben.html','Subidón en LaLiga: los 10 jugadores que más se han revalorizado desde verano','info','["bellingham", "guler", "diomande", "espi"]','','','','قيمة بيلينغهام السوقية قفزت 70 مليون يورو منذ يوليو لتبلغ 200 مليون','[{"valeur": "200 م€", "libelle": "القيمة السوقية الحالية لبيلينغهام"}, {"valeur": "+70 م€", "libelle": "زيادة بيلينغهام منذ يوليو"}, {"valeur": "125%", "libelle": "ارتفاع قيمة إسبي السوقية"}]','{"fr": "Aucun joueur au monde n''a vu sa valeur grimper autant que Bellingham depuis l''été", "en": "No player in the world has gained more market value than Bellingham since summer", "resume_fr": "Selon Transfermarkt, la valeur de Jude Bellingham est passée de 130 à 200 millions d''euros depuis le 1er juillet, la plus forte hausse au monde. Arda Güler, Yan Diomande et Carlos Espí, eux aussi du Real Madrid, figurent dans le top 10 des progressions en Liga.", "resume_en": "According to Transfermarkt, Jude Bellingham''s value has risen from €130m to €200m since July 1, the biggest increase in the world. Real Madrid teammates Arda Güler, Yan Diomande and Carlos Espí are also among La Liga''s top 10 risers."}','https://www.relevo.com/wp-content/uploads/2026/12/10-jugadores-mas-revalorizados-desde-verano-liga-1200x675.jpg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25942,6 +25951,7 @@ INSERT INTO "decisions" VALUES(3752,'2026-12-31T08:01:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3753,'2026-12-31T08:10:40','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Defensa Central','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3754,'2026-12-31T08:15:42','WEEK_MODE','https://www.footmercato.net/a3867331690433288451-real-madrid-vinicius-jr-a-pris-une-decision-pour-son-avenir','Foot Mercato','Real Madrid : Vinicius Jr a pris une décision pour son avenir',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3755,'2026-12-31T08:20:40','WEEK_MODE','https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Turkish Football','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3756,'2026-12-31T08:35:43','WEEK_MODE','https://www.relevo.com/futbol/liga-primera/valor-mercado-laliga-jugadores-suben.html','Relevo','Subidón en LaLiga: los 10 jugadores que más se han revalorizado desde verano','info',1,1,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -30022,6 +30032,7 @@ INSERT INTO "page_facebook" VALUES(2368,'2026-12-31T08:02:44','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2370,'2026-12-31T08:02:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2371,'2026-12-31T08:11:06','1443899325477551_122128501533544862');
 INSERT INTO "page_facebook" VALUES(2372,'2026-12-31T08:21:06','1443899325477551_122128505691544862');
+INSERT INTO "page_facebook" VALUES(2373,'2026-12-31T08:35:59','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68416,9 +68427,18 @@ INSERT INTO "posts" VALUES(2372,'🔄 ميركاتو | هابرلر التركي
 ووراء تألقه تحول بدني لافت: وصل إلى مدريد بنحو 63 كيلوغرامًا، وبلغ 75 بعد برنامج صارم للقوة واللياقة، مع عضلات أكثر ودهون أقل.
 
 #أردا_غولر #ريال_مدريد',NULL,'immédiat','2026-12-31T08:20:56','buffer:6b36106dbb0f54f22dc09418','2026-12-31T08:21:03');
+INSERT INTO "posts" VALUES(2373,'📊 رقم | ريليفو | لا أحد في العالم قفزت قيمته مثل بيلينغهام
+
+من 130 إلى 200 مليون يورو منذ 1 يوليو،
+بحسب موقع «ترانسفير ماركت».
+
+وبين العشرة الأكثر ارتفاعًا في الليغا ثلاثة آخرون من ريال مدريد:
+▪️ أردا غولر: من 90 إلى 120 مليون يورو
+▪️ ديوماندي: من 90 إلى 120 مليون يورو
+▪️ إسبي: من 20 إلى 45 مليون يورو، بزيادة 125%
+
+#بيلينغهام #ريال_مدريد',NULL,'regroupé','2026-12-31T08:35:58','regroupé','2026-12-31T08:35:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:24',0.26,1797498600,0.62,1797688800,0.0887357);
-INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:27',0.26,1797498600,0.63,1797688800,9.55619999999999906e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:40:44',0.26,1797498600,0.63,1797688800,0.0384098);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:55:37',0.27,1797498600,0.63,1797688800,0.0384498);
 INSERT INTO "quota_claude" VALUES('2026-12-17T09:01:04',0.27,1797498600,0.63,1797688800,0.0458878);
@@ -70562,6 +70582,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T08:15:42',0.03,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:20:40',0.03,1798715400,0.39,1798898400,1.58507000000000022e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:20:56',0.03,1798715400,0.39,1798898400,7.16052000000000077e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:21:01',0.03,1798715400,0.39,1798898400,0.00092772);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:35:43',0.03,1798715400,0.39,1798898400,1.46886999999999989e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:35:58',0.03,1798715400,0.39,1798898400,0.0773732);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76740,4 +76762,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/situan-real-madr
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','2026-12-31T08:10:56');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3867331690433288451-real-madrid-vinicius-jr-a-pris-une-decision-pour-son-avenir','Real Madrid : Vinicius Jr a pris une décision pour son avenir','2026-12-31T08:15:42');
 INSERT INTO "vus" VALUES('https://turkish-football.com/real-madrid-lock-down-arda-guler-with-e800m-release-clause-until-2032/','Real Madrid Lock Down Arda Güler With €800m Release Clause Until 2032','2026-12-31T08:20:56');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/liga-primera/valor-mercado-laliga-jugadores-suben.html','Subidón en LaLiga: los 10 jugadores que más se han revalorizado desde verano','2026-12-31T08:35:58');
 COMMIT;
