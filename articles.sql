@@ -805,7 +805,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',19,393580,18806);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',3,35104,1107);
 INSERT INTO "appels_claude" VALUES('2026-12-31T12','sonnet',5,101429,2574);
-INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',7,137060,6902);
+INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',9,184165,9054);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -942,8 +942,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',46,92,636095,182419,12539,9.1885949999999994e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',27,54,355616,378191,77180,2.3202336);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',47,94,650842,186394,12786,0.9387082);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',28,56,369788,392398,79085,2.3975328);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',18,72,156319,56218,8513,0.01707049);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',9,18,14282,49958,1020,2.11496200000000023e-01);
@@ -22076,6 +22076,13 @@ INSERT INTO "articles" VALUES(2390,'2026-12-31T13:01:28','actus','التواء �
 وسيتولى لونين حراسة المرمى خلال فترة الغياب، في وقت دقيق من الموسم. فالملكي مطالب بالعودة سريعًا إلى إيقاع المنافسة بعد عطلة أعياد الميلاد، إذ يواجه خيتافي يوم الأحد ساعيًا إلى البدء في تقليص الفارق في الليغا.
 
 وتنتظر الفريق في الأسابيع المقبلة أيضًا مواجهة أوروبا في ثمن نهائي كأس الملك، ثم الجولتان الأخيرتان من مرحلة الدوري في دوري أبطال أوروبا.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/oficial-madrid-confirma-lesion-courtois-en-tobillo-derecho_348863_102.html','Oficial: el Madrid confirma la lesión de Courtois en el tobillo derecho','info','["courtois", "lunin"]','','','','ريال مدريد يؤكد إصابة كورتوا بالتواء في الكاحل الأيمن دون تحديد مدة غيابه','[]','{"fr": "Le Real Madrid confirme une entorse de la cheville droite pour Courtois", "en": "Real Madrid confirm Courtois has sprained his right ankle", "resume_fr": "Sorti blessé de l''entraînement ouvert au public, Courtois souffre d''une entorse de la cheville droite, confirme le Real Madrid, sans donner de durée d''absence. Différentes sources évoquent environ un mois ; Lunin prendrait la relève.", "resume_en": "Courtois, who limped out of an open training session, has a sprained right ankle, Real Madrid confirmed without giving a timeline. Various sources suggest about a month out, with Lunin set to step in."}','https://defensacentral.com/uploads/s1/52/35/99/5/courtois-lesion-baja.jpeg','[]');
+INSERT INTO "articles" VALUES(2391,'2026-12-31T13:30:09','actus','برناردو سيلفا.. نجم بلا بهرجة يكسب غرفة الملابس','سيارة صغيرة وسط سيارات فيراري، وشقة بلا غسالة أطباق. تفاصيل من حياة لاعب وصفه مورينيو بـ«النقيض التام للنجم».','في وقت كان زملاؤه في مانشستر سيتي يركنون سيارات فيراري ومازيراتي، كان برناردو سيلفا يصل بسيارة «سمارت» صغيرة، بحسب «آس». وفي موناكو سكن شقة من 55 مترًا مربعًا بلا غسالة أطباق، وكان ينشر غسيله على شرفة تطل على البحر.
+
+لاعب الوسط البرتغالي، البالغ 32 عامًا، يعيش أول موسمين تعاقد عليهما مع ريال مدريد، بعدما وضع جانبًا عرضي برشلونة وأتلتيكو. ويقول من يتعاملون معه في فالديبيباس إن أخلاقه رفيعة، كما يتقن الإسبانية.
+
+بعيدًا عن الملعب يقرأ الشعر ويتجنب ألعاب الفيديو، وتعلّم العزف على البيانو خلال الجائحة. ولديه كلبان، أحدهما اسمه «جون» وفاءً بوعد لزميله السابق جون ستونز.
+
+أما مورينيو فوصفه بـ«النقيض التام للنجم»، ويرى أن بساطته هي ما يكسبه إعجاب زملائه واحترامهم.','Carlos Forjanes','كارلوس فورخانيس','AS','es','https://as.com/futbol/bernardo-silva-galactico-terrenal-f202612-n/','Bernardo Silva, galáctico terrenal','info','["bernardo", "mourinho"]','','','','كان برناردو سيلفا يصل بسيارة صغيرة بينما يركن زملاؤه سيارات فيراري ومازيراتي','[]','{"fr": "Bernardo Silva, la star sans paillettes qui a conquis le vestiaire", "en": "Bernardo Silva, the low-key star who has won over the dressing room", "resume_fr": "AS dresse le portrait d''un Bernardo Silva très simple : une Smart au milieu des Ferrari à Manchester City, un appartement de 55 m² sans lave-vaisselle à Monaco. Au Real Madrid, Mourinho le décrit comme « l''anti-star » et salue une simplicité qui lui vaut le respect de ses coéquipiers.", "resume_en": "AS portrays a very down-to-earth Bernardo Silva: a Smart car among Ferraris at Manchester City and a 55 m² flat with no dishwasher in Monaco. At Real Madrid, Mourinho calls him \"the anti-star\" and says his simplicity earns him his teammates'' respect."}','https://img.asmedia.epimg.net/resizer/v2/NMATSXLONJHV3AW7HEE7F5JRBE.jpg?auth=ab20ada8e2f4d0de2731620b30834284d8a2cd506309e4fb624cb24e6573cb11&width=1472&height=828&focal=594%2C151','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26113,6 +26120,7 @@ INSERT INTO "decisions" VALUES(3802,'2026-12-31T13:11:09','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3803,'2026-12-31T13:26:04','WEEK_MODE','https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html','El País','Thibaut Courtois, al menos tres semanas de baja',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3804,'2026-12-31T13:30:58','WEEK_MODE','https://t.me/FabrizioRomanoTG/69951','Fabrizio Romano','🚨 Thibaut Courtois, in pain. 🤕 @DAZNFutbol @DAZN_ES @SQuirante 🎥',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3805,'2026-12-31T13:30:58','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html','El Mundo','Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3806,'2026-12-31T13:40:43','WEEK_MODE','https://as.com/futbol/bernardo-silva-galactico-terrenal-f202612-n/','AS','Bernardo Silva, galáctico terrenal','info',0,2,2,0,1,2,'PUBLISH','hors du terrain (leger_seul)','garde',4,NULL,NULL,0,1,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28634,6 +28642,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b363f592d966fc1e327440a','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3645370ddb17bb3e667f1c','https://twitter.com/ElMadridistAlaa/status/2138607667786490249','2026-12-31T12:06:16');
 INSERT INTO "liens_x" VALUES('buffer:6b364771897ea290660c9537','https://twitter.com/ElMadridistAlaa/status/2138610058883690760','2026-12-31T12:15:46');
 INSERT INTO "liens_x" VALUES('buffer:6b3654830ddb17bb3e6e35ca','https://twitter.com/ElMadridistAlaa/status/2138624096128598391','2026-12-31T13:11:34');
+INSERT INTO "liens_x" VALUES('buffer:6b365b69e2ea5b48364f9eb9','https://twitter.com/ElMadridistAlaa/status/2138631502048985474','2026-12-31T13:40:59');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30232,6 +30241,7 @@ INSERT INTO "page_facebook" VALUES(2387,'2026-12-31T11:41:23','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2388,'2026-12-31T12:06:16','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2389,'2026-12-31T13:01:22','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2390,'2026-12-31T13:11:39','1443899325477551_122128582611544862');
+INSERT INTO "page_facebook" VALUES(2391,'2026-12-31T13:40:59','sans : hors du terrain');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68784,8 +68794,14 @@ INSERT INTO "posts" VALUES(2390,'🏥 إصابة | ديفينسا سنترال |
 وسيحرس لونين المرمى في غيابه، والبداية المنتظرة أمام خيتافي يوم الأحد، ثم مباريات في كأس الملك ودوري الأبطال خلال الأسابيع المقبلة.
 
 #كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-31T13:11:27','buffer:6b3654830ddb17bb3e6e35ca','2026-12-31T13:11:34');
+INSERT INTO "posts" VALUES(2391,'📸 خارج الملعب | آس | برناردو سيلفا.. سيارة «سمارت» وسط سيارات فيراري
+
+هكذا كان يصل إلى تدريبات مانشستر سيتي، وفي موناكو سكن شقة من 55 مترًا بلا غسالة أطباق، ينشر غسيله على شرفة تطل على البحر.
+
+واليوم في ريال مدريد، يقرأ الشعر ويعزف البيانو، ومورينيو يسميه «النقيض التام للنجم».
+
+#برناردو_سيلفا #ريال_مدريد',NULL,'immédiat','2026-12-31T13:40:56','buffer:6b365b69e2ea5b48364f9eb9','2026-12-31T13:40:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T13:40:53',0.16,1797516600,0.64,1797688800,0.0441438);
 INSERT INTO "quota_claude" VALUES('2026-12-17T13:41:15',0.16,1797516600,0.64,1797688800,0.0769197);
 INSERT INTO "quota_claude" VALUES('2026-12-17T13:46:10',0.17,1797516600,0.64,1797688800,0.0449578);
 INSERT INTO "quota_claude" VALUES('2026-12-17T13:55:41',0.18,1797516600,0.64,1797688800,0.0455878);
@@ -70956,6 +70972,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:26',0.04,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:11:31',0.05,1798733400,0.4,1798898400,0.00113326);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:26:04',0.05,1798733400,0.4,1798898400,0.0179987);
 INSERT INTO "quota_claude" VALUES('2026-12-31T13:30:58',0.05,1798733400,0.4,1798898400,0.0203667);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:40:43',0.05,1798733400,0.4,1798898400,0.0198487);
+INSERT INTO "quota_claude" VALUES('2026-12-31T13:40:56',0.05,1798733400,0.4,1798898400,0.0772992);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77175,4 +77193,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/oficial-madrid-c
 INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html','Thibaut Courtois, al menos tres semanas de baja','2026-12-31T13:26:04');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69951','🚨 Thibaut Courtois, in pain. 🤕 @DAZNFutbol @DAZN_ES @SQuirante 🎥','2026-12-31T13:30:58');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html','Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja','2026-12-31T13:30:58');
+INSERT INTO "vus" VALUES('https://as.com/futbol/bernardo-silva-galactico-terrenal-f202612-n/','Bernardo Silva, galáctico terrenal','2026-12-31T13:40:56');
 COMMIT;
