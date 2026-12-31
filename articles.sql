@@ -812,7 +812,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
-INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',2,50165,8214);
+INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',3,69988,8435);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',1,12047,732);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -949,7 +949,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',65,130,916288,269768,17586,1.3468207999999997e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',66,132,931035,274842,17807,1.37080549999999967e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',34,68,427792,512911,108880,3.1833592);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',28,112,244088,86418,14393,0.02693218);
@@ -26223,6 +26223,8 @@ INSERT INTO "decisions" VALUES(3835,'2026-12-31T16:31:02','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3836,'2026-12-31T16:31:02','WEEK_MODE','https://es.besoccer.com/noticia/el-real-madrid-ata-a-jj-gabriel-fichaje-anunciado-por-fabrizio-romano-1450633','BeSoccer','El Real Madrid ata a JJ Gabriel: fichaje anunciado por Fabrizio Romano',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3837,'2026-12-31T16:55:32','WEEK_MODE','https://www.teamtalk.com/manchester-united/fabrizio-romano-confirms-man-utd-star-is-joining-real-madrid-here-we-go','TEAMtalk','Fabrizio Romano confirms Man Utd star is joining Real Madrid – ‘here we go’',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3838,'2026-12-31T17:01:05','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-jj-gabriel-31-12-2026','Real Madrid CF (site officiel)','Comunicado Oficial: JJ Gabriel','info',2,1,2,2,1,1,'PUBLISH','site du club','garde',7,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3839,'2026-12-31T17:05:50','WEEK_MODE','https://as.com/futbol/primera-rfef/oficial-jj-gabriel-al-real-madrid-f202612-n/','AS','Oficial: JJ Gabriel, al Real Madrid',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3840,'2026-12-31T17:05:50','WEEK_MODE','https://www.managingmadrid.com/117174/real-madrid-gabriel-news-rumors','Managing Madrid','Real Madrid complete deal for J.J Gabriel -report',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28759,6 +28761,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b366e660ddb17bb3e7ab629','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3672edbb0f54f22deecc88','https://twitter.com/ElMadridistAlaa/status/2138656753172549993','2026-12-31T15:21:19');
 INSERT INTO "liens_x" VALUES('13135606','https://x.com/ElMadridistAlaa/status/2138659001529466883','2026-12-31T15:30:15.310Z');
 INSERT INTO "liens_x" VALUES('buffer:6b368a812d966fc1e34b7e8a','https://twitter.com/ElMadridistAlaa/status/2138682069165171093','2026-12-31T17:01:55');
+INSERT INTO "liens_x" VALUES('13137693','https://x.com/ElMadridistAlaa/status/2138682855178088729','2026-12-31T17:05:02.478Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -71311,6 +71314,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T16:55:32',0.0,1798752600,0.4,17988
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:01:05',0.0,1798752600,0.4,1798898400,2.44206999999999965e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:01:51',0.0,1798752600,0.4,1798898400,1.98291800000000018e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:02:01',0.02,1798752600,0.4,1798898400,1.33593999999999987e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-31T17:05:50',0.02,1798752600,0.4,1798898400,0.0239847);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77563,4 +77567,6 @@ INSERT INTO "vus" VALUES('https://www.football365.com/news/man-utd-romano-reveal
 INSERT INTO "vus" VALUES('https://es.besoccer.com/noticia/el-real-madrid-ata-a-jj-gabriel-fichaje-anunciado-por-fabrizio-romano-1450633','El Real Madrid ata a JJ Gabriel: fichaje anunciado por Fabrizio Romano','2026-12-31T16:31:02');
 INSERT INTO "vus" VALUES('https://www.teamtalk.com/manchester-united/fabrizio-romano-confirms-man-utd-star-is-joining-real-madrid-here-we-go','Fabrizio Romano confirms Man Utd star is joining Real Madrid – ‘here we go’','2026-12-31T16:55:32');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-jj-gabriel-31-12-2026','Comunicado Oficial: JJ Gabriel','2026-12-31T17:01:51');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera-rfef/oficial-jj-gabriel-al-real-madrid-f202612-n/','Oficial: JJ Gabriel, al Real Madrid','2026-12-31T17:05:50');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117174/real-madrid-gabriel-news-rumors','Real Madrid complete deal for J.J Gabriel -report','2026-12-31T17:05:50');
 COMMIT;
