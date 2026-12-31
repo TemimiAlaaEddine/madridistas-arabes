@@ -798,8 +798,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
-INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',6,113353,5292);
-INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',3,35646,1584);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -935,10 +935,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',19,38,237926,86381,4435,4.13742600000000071e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',12,24,143036,182942,46332,1.20943960000000028e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',20,40,252673,89337,4672,4.29415300000000055e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',13,26,157208,194659,47976,1.27416880000000021e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',11,44,95719,35026,5788,0.01086079);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',12,48,104356,37603,6256,1.1696960000000001e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',5,10,7470,25042,572,0.106655);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21991,6 +21991,11 @@ INSERT INTO "articles" VALUES(2376,'2026-12-31T09:41:41','actus','4 آلاف م�
 وبدا تأثر اللاعبين بحرارة الاستقبال واضحًا، وفي مقدمتهم فينيسيوس الذي لم يعش أفضل فتراته خلال 2026، ليختم العام محاطًا بمحبة جماهير تقدّر ما قدّمه للنادي طوال السنوات الماضية.
 
 ويطالب كثير من المدريديين بتكرار هذه الحصص المفتوحة أكثر من مرة خلال العام، لأن عدد من تتاح لهم فرصة الحضور قليل جدًا.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','info','["vinicius", "mourinho"]','','','','نحو 4 آلاف مشجع ملؤوا مدرجات دي ستيفانو لدعم لاعبي ريال مدريد','[]','{"fr": "4 000 supporters font le plein pour l''entraînement ouvert du Real Madrid", "en": "4,000 fans pack the stands for Real Madrid''s open training session", "resume_fr": "Environ 4 000 personnes ont assisté à l''entraînement ouvert du Real Madrid à Valdebebas. Les joueurs ont offert des ballons et des vêtements, posé pour des photos et signé des autographes. Vinícius a notamment profité de l''affection du public après une année 2026 compliquée.", "resume_en": "Around 4,000 people attended Real Madrid''s open training session at Valdebebas. Players handed out balls and items of clothing, posed for photos and signed autographs. Vinícius in particular enjoyed the fans'' affection after a difficult 2026."}','https://defensacentral.com/uploads/s1/52/35/39/9/entrenamiento-realmadrid-valdebebas.jpeg','[]');
+INSERT INTO "articles" VALUES(2377,'2026-12-31T09:49:48','actus','كورتوا يغادر المران المفتوح مصابًا بعد عشر دقائق','لحظة مقلقة أمام الجماهير: الحارس البلجيكي يتأذى في تمرين للحراس ولا يكمل الحصة.','تعرّض كورتوا للإصابة خلال المران المفتوح لريال مدريد أمام الجماهير، واضطر إلى مغادرة الحصة برفقة الطاقم الطبي، بحسب «ماركا».
+
+وتأذى الحارس البلجيكي بعد عشر دقائق من بداية المران، أثناء تمرين مع حراس المرمى، ليثير القلق حول حالته.
+
+ولم تحدد الصحيفة طبيعة الإصابة أو مدى خطورتها.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','¡Courtois se lesiona en el entrenamiento a puerta abierta!','info','["courtois"]','','','','كورتوا يصاب في المران المفتوح ويغادر برفقة الطاقم الطبي لريال مدريد','[]','{"fr": "Courtois se blesse et quitte l''entraînement ouvert au public", "en": "Courtois gets hurt and leaves Real Madrid''s open training session", "resume_fr": "Thibaut Courtois s''est fait mal au bout de dix minutes, lors d''un exercice avec les gardiens, à l''entraînement ouvert au public du Real Madrid. Il a quitté la séance accompagné du staff médical. La nature et la gravité de la blessure ne sont pas précisées.", "resume_en": "Thibaut Courtois got hurt ten minutes into Real Madrid''s open training session, during a goalkeeping drill. He left the session accompanied by the medical staff. The nature and severity of the injury have not been specified."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/31/6b362515e2dac.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25980,6 +25985,7 @@ INSERT INTO "decisions" VALUES(3758,'2026-12-31T09:01:01','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3759,'2026-12-31T09:01:01','WEEK_MODE','https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Relevo','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3760,'2026-12-31T09:20:48','WEEK_MODE','https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','La Galerna','Cada vez es Nochevieja más a menudo','opinion',0,1,1,1,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'vœux pour 2027','01110',0,0,NULL);
 INSERT INTO "decisions" VALUES(3761,'2026-12-31T09:50:51','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Defensa Central','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3762,'2026-12-31T09:55:55','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','Marca','¡Courtois se lesiona en el entrenamiento a puerta abierta!','info',2,3,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',8,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28486,6 +28492,7 @@ INSERT INTO "liens_x" VALUES('13127747','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3619e25871fb99d5c3fb23','https://twitter.com/ElMadridistAlaa/status/2138561142465192272','2026-12-31T09:01:24');
 INSERT INTO "liens_x" VALUES('13128454','https://x.com/ElMadridistAlaa/status/2138568368412348850','2026-12-31T09:30:06.744Z');
 INSERT INTO "liens_x" VALUES('buffer:6b36258e066df54c82fddc66','https://twitter.com/ElMadridistAlaa/status/2138573673309106293','2026-12-31T09:51:12');
+INSERT INTO "liens_x" VALUES('buffer:6b3626bc5871fb99d5c941c0','https://twitter.com/ElMadridistAlaa/status/2138574938286051622','2026-12-31T09:56:13');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30071,6 +30078,7 @@ INSERT INTO "page_facebook" VALUES(2373,'2026-12-31T08:35:59','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2374,'2026-12-31T08:51:07','1443899325477551_122128513359544862');
 INSERT INTO "page_facebook" VALUES(2375,'2026-12-31T09:01:28','1443899325477551_122128516695544862');
 INSERT INTO "page_facebook" VALUES(2376,'2026-12-31T09:51:16','1443899325477551_122128534935544862');
+INSERT INTO "page_facebook" VALUES(2377,'2026-12-31T09:56:17','1443899325477551_122128536321544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68501,6 +68509,13 @@ INSERT INTO "posts" VALUES(2376,'🏋️ تدريبات | ديفينسا سنت�
 وكان فينيسيوس من أبرز من لمسوا هذه المحبة، في ختام عام لم يعش خلاله أفضل فتراته.
 
 #ريال_مدريد',NULL,'immédiat','2026-12-31T09:51:05','buffer:6b36258e066df54c82fddc66','2026-12-31T09:51:12');
+INSERT INTO "posts" VALUES(2377,'🏥 إصابة | ماركا | كورتوا يتأذى ويغادر المران المفتوح
+
+الحارس البلجيكي لم يصمد سوى عشر دقائق قبل أن ينسحب برفقة الطاقم الطبي.
+
+الإصابة جاءت أثناء تمرين مع حراس المرمى، ولم تتضح طبيعتها أو خطورتها.
+
+#كورتوا #ريال_مدريد',NULL,'immédiat','2026-12-31T09:56:06','buffer:6b3626bc5871fb99d5c941c0','2026-12-31T09:56:13');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:10:37',0.02,1797516600,0.63,1797688800,0.0405918);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:11:02',0.02,1797516600,0.63,1797688800,8.12816999999999845e-02);
@@ -70648,6 +70663,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T09:25:52',0.04,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:50:51',0.04,1798715400,0.39,1798898400,0.0156047);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:51:05',0.05,1798715400,0.39,1798898400,0.0711472);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:51:09',0.05,1798715400,0.39,1798898400,0.00092344);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:55:55',0.05,1798715400,0.39,1798898400,1.56726999999999977e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:56:06',0.05,1798715400,0.39,1798898400,0.0647292);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:56:11',0.05,1798715400,0.39,1798898400,0.00083617);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76832,4 +76850,5 @@ INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/llega-el-mercado-de-invi
 INSERT INTO "vus" VALUES('https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','2026-12-31T09:01:16');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','Cada vez es Nochevieja más a menudo','2026-12-31T09:20:48');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','2026-12-31T09:51:05');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','¡Courtois se lesiona en el entrenamiento a puerta abierta!','2026-12-31T09:56:06');
 COMMIT;
