@@ -793,7 +793,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T01','sonnet',1,16479,120);
 INSERT INTO "appels_claude" VALUES('2026-12-31T03','sonnet',1,16471,183);
 INSERT INTO "appels_claude" VALUES('2026-12-31T05','sonnet',4,54917,5231);
 INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
-INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',2,22844,437);
+INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',4,65235,2753);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -929,8 +929,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',4,8,16721,49595,569,2.05758100000000027e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',1,2,658,25624,5006,0.1526258);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',5,10,31468,51440,678,2.15706800000000031e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',2,4,1316,50761,7213,0.2753136);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',2,8,16378,7232,842,0.00203198);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',2,4,3406,9520,387,0.0422986);
@@ -21883,6 +21883,13 @@ INSERT INTO "articles" VALUES(2360,'2026-12-30T18:30:00','tactique','9 تسلل�
 ويقارن دياث بين ثلاث مراحل. مع أنشيلوتي وقع الفرنسي في التسلل 25 مرة في الليغا، منها ثمانٍ في أول كلاسيكو له. ومع تشابي ألونسو انخفض العدد إلى 18، بفضل الضغط العالي الذي سمح للفريق باستعادة الكرة قرب مرمى المنافس.
 
 أما مع مورينيو فبلغ العدد 21 في عدد المباريات نفسه مع تشابي، لكنه يبقى أفضل بوضوح مما كان مع أنشيلوتي، رغم عودة الهجمة المرتدة سلاحًا أساسيًا. وبحسب دياث، صار مبابي ينتظر أكثر قبل الانطلاق، غير أنه تراجع مؤخرًا، ويحتاج إلى استعادة تركيزه حتى لا يدفع الثمن.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/mbappe-cae-20-mas-en-fuera-juego-en-liga-con-mourinho-con-xabi-alonso-pero-24-menos-con-ancelotti_348808_102.html','Mbappé cae un 20% más en fuera de juego en Liga con Mourinho que con Xabi Alonso, pero un 24% menos que con Ancelotti','resume','["mbappe", "mourinho"]','','','','مبابي وقع في التسلل تسع مرات خلال آخر خمس جولات من الليغا','[{"valeur": "9", "libelle": "تسللات في آخر 5 جولات"}, {"valeur": "1.80", "libelle": "معدل التسلل في المباراة مؤخرًا"}, {"valeur": "0.92", "libelle": "معدله في أول 13 جولة"}]','{"fr": "Neuf hors-jeu en cinq journées : Mbappé retombe dans un vieux travers", "en": "Nine offsides in five rounds: Mbappé slips back into an old habit"}','https://defensacentral.com/uploads/s1/52/34/72/6/mbappe-ancelotti-mourinho-xabi.jpeg','[]');
+INSERT INTO "articles" VALUES(2361,'2026-12-31T06:01:42','actus','فينيسيوس يعود بمظهر جديد ومستعدًا لكل الاحتمالات','اصطحب مدربه الشخصي إلى الإجازة ليستعيد مكانته في الفريق، لكن عينه لا تغفل عمّا قد يحمله سوق الانتقالات.','أمضى فينيسيوس إجازته الشتوية بين الراحة على شواطئ شمال شرق البرازيل وعمل بدني شاق مع مدربه الشخصي تياغو لوبو، الذي يعمل معه منذ 2020، بحسب «آس». وعاد البرازيلي إلى مدريد بمظهر مختلف تمامًا، وهدفه استعادة مكانته في ريال مدريد.
+
+وكان اللاعب قد أقرّ بأنه لم يستعد جيدًا بعد المونديال، وربط تراجع مستواه بذلك، وقال: «انتهى بي الأمر أتدرب أقل من السنوات الأخيرة».
+
+وفقد فينيسيوس مكانه الأساسي، ويبدو أنه فقد أيضًا الأفضلية لدى مورينيو لصالح ديوماندي. ولهذا تشير الصحيفة إلى أنه يترقب أي عرض قد يصل إلى وكلائه ويستحق الدراسة في سوق الشتاء، فيما يعمل محيطه باستمرار على فتح الأبواب أمامه، ويبقى القرار الأخير بيده.
+
+ويستعد البرازيلي، الذي جدّد عقده حتى 2032، ذهنيًا وبدنيًا لكل السيناريوهات، وأولها أن يفرض نفسه من جديد داخل الملعب.','Marco Ruiz','ماركو رويث','AS','es','https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','Vinicius se prepara para todo','info','["vinicius", "mourinho", "diomande"]','','','','أمضى فينيسيوس إجازته في عمل بدني شاق ليستعيد مكانته في ريال مدريد','[]','{"fr": "Vinicius revient avec un nouveau look, prêt à tous les scénarios", "en": "Vinicius returns with a new look, ready for any scenario", "resume_fr": "Selon AS, Vinicius a travaillé dur pendant ses vacances au Brésil avec son préparateur personnel pour retrouver son statut au Real Madrid. Ayant perdu sa place de titulaire, il reste aussi attentif aux offres qui pourraient parvenir à ses agents cet hiver.", "resume_en": "According to AS, Vinicius trained hard with his personal trainer during his holiday in Brazil to regain his status at Real Madrid. Having lost his starting spot, he is also alert to any offers that may reach his agents this winter."}','https://img.asmedia.epimg.net/resizer/v2/PYAFTKUJENFBFJPQYS3PQFU5CA.JPG?auth=732b3cde9b0e49b3fb83da3e73be3fdeb10e32e50c9c5e35ae7200788c377da8&width=1472&height=828&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25854,6 +25861,7 @@ INSERT INTO "decisions" VALUES(3737,'2026-12-31T05:20:38','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3738,'2026-12-31T05:20:38','WEEK_MODE','https://defensacentral.com/actualidad/verbruggen-posible-sucesor-courtois-triplica-sus-goles-evitados-acaba-contrato-en-2028_348812_102.html','Defensa Central','Verbruggen, el posible sucesor de Courtois que triplica sus goles evitados y acaba contrato en 2028','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de courtois','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3739,'2026-12-31T06:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/arda-guler-triplica-sus-asistencias-lejos-bernabeu-en-liga-bellingham-ha-dado-todas-suyas-en-casa_348818_102.html','Defensa Central','Arda Güler triplica sus asistencias lejos del Bernabéu en Liga y Bellingham ha dado todas las suyas en casa','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport de bellingham','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3740,'2026-12-31T06:01:03','WEEK_MODE','https://defensacentral.com/actualidad/carreras-ha-perdido-70-sus-minutos-con-mourinho-respecto-xabi-alonso-1878-564_348815_102.html','Defensa Central','Carreras ha perdido el 70% de sus minutos con Mourinho respecto a Xabi Alonso: de 1.878 a 564','opinion',1,2,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'temps de jeu carreras','11121',0,0,NULL);
+INSERT INTO "decisions" VALUES(3741,'2026-12-31T06:05:36','WEEK_MODE','https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','AS','Vinicius se prepara para todo','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29918,6 +29926,7 @@ INSERT INTO "page_facebook" VALUES(2355,'2026-12-30T21:46:15','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2356,'2026-12-30T22:25:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2357,'2026-12-30T22:46:02','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2358,'2026-12-30T22:50:56','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2361,'2026-12-31T06:05:51','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68114,8 +68123,16 @@ INSERT INTO "posts" VALUES(2360,'🗞️ مقال مترجم | بورخا ديا
 في أول 13 جولة سجل 12 تسللًا، بمعدل 0.92 في المباراة، وهو رقم قريب جدًا من أيام تشابي.
 
 أما في آخر خمس جولات فوقع 9 مرات، بمعدل 1.80. ويشدد دياث على أنه مطالب باستعادة تركيزه حتى لا يدفع ثمن ذلك.',NULL,'file','2026-12-31T05:01:39','13124052','2026-12-31T05:45:50');
+INSERT INTO "posts" VALUES(2361,'📰 خبر | آس | فينيسيوس يعود من الإجازة مستعدًا لكل الاحتمالات
+
+اصطحب مدربه الشخصي تياغو لوبو إلى البرازيل، وبدّل مظهره تمامًا، وهدفه استعادة مكانته في الفريق.
+
+وكان قد أقرّ بأن استعداده بعد المونديال لم يكن كافيًا: «انتهى بي الأمر أتدرب أقل من السنوات الأخيرة».
+
+لكنه يترقب أيضًا أي عرض يستحق الدراسة قد يصل إلى وكلائه في سوق الشتاء، بعدما فقد مكانه الأساسي، ويبدو أن مورينيو بات يفضّل ديوماندي عليه.
+
+#فينيسيوس #ريال_مدريد',NULL,'regroupé','2026-12-31T06:05:50','regroupé','2026-12-31T06:05:51');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T06:01:19',0.07,1797498600,0.6,1797688800,0.0762337);
 INSERT INTO "quota_claude" VALUES('2026-12-17T06:10:52',0.08,1797498600,0.6,1797688800,0.0411319);
 INSERT INTO "quota_claude" VALUES('2026-12-17T06:10:58',0.08,1797498600,0.61,1797688800,0.0417997);
 INSERT INTO "quota_claude" VALUES('2026-12-17T06:40:40',0.11,1797498600,0.61,1797688800,6.00878000000000037e-02);
@@ -70254,6 +70271,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T05:20:38',0.01,1798697400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T05:45:45',0.01,1798697400,0.39,1798898400,0.00084307);
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:01:00',0.01,1798697400,0.39,1798898400,0.0106767);
 INSERT INTO "quota_claude" VALUES('2026-12-31T06:01:03',0.01,1798697400,0.39,1798898400,0.0168308);
+INSERT INTO "quota_claude" VALUES('2026-12-31T06:05:36',0.02,1798697400,0.39,1798898400,9.94870000000000129e-03);
+INSERT INTO "quota_claude" VALUES('2026-12-31T06:05:50',0.02,1798697400,0.39,1798898400,0.1226878);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76417,4 +76436,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/nico-p
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/verbruggen-posible-sucesor-courtois-triplica-sus-goles-evitados-acaba-contrato-en-2028_348812_102.html','Verbruggen, el posible sucesor de Courtois que triplica sus goles evitados y acaba contrato en 2028','2026-12-31T05:20:38');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/arda-guler-triplica-sus-asistencias-lejos-bernabeu-en-liga-bellingham-ha-dado-todas-suyas-en-casa_348818_102.html','Arda Güler triplica sus asistencias lejos del Bernabéu en Liga y Bellingham ha dado todas las suyas en casa','2026-12-31T06:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/carreras-ha-perdido-70-sus-minutos-con-mourinho-respecto-xabi-alonso-1878-564_348815_102.html','Carreras ha perdido el 70% de sus minutos con Mourinho respecto a Xabi Alonso: de 1.878 a 564','2026-12-31T06:01:03');
+INSERT INTO "vus" VALUES('https://as.com/futbol/vinicius-se-prepara-para-todo-f202612-n/','Vinicius se prepara para todo','2026-12-31T06:05:50');
 COMMIT;
