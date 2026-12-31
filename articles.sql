@@ -812,7 +812,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
-INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',17,398974,19936);
+INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',18,419673,20191);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',6,77112,3900);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -949,7 +949,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',74,148,1049011,316568,20623,1.57769909999999979e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',75,150,1063758,322518,20878,1.60552779999999972e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',40,80,512824,597135,117565,3.61563240000000041e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',33,134,294166,101383,17561,0.03201216);
@@ -26260,6 +26260,10 @@ INSERT INTO "decisions" VALUES(3854,'2026-12-31T17:45:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3855,'2026-12-31T17:45:48','WEEK_MODE','https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/','AS','Otro palo para Endrick: lesionado de tres a cinco meses',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3856,'2026-12-31T17:45:48','WEEK_MODE','https://www.vi.nl/video/barcelona-lijkt-af-te-stevenen-op-een-eenvoudige-landstitel','Voetbal International','''Barcelona lijkt af te stevenen op een eenvoudige landstitel''',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3857,'2026-12-31T17:45:48','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/endrick-entre-tres-y-cinco-meses-de-baja-sufre-una-fractura-de-metatarso-y-pasara-por-quirofano-cadena-ser/','Cadena SER','Endrick, entre tres y cinco meses de baja: sufre una fractura de metatarso y pasará por quirófano',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3858,'2026-12-31T17:50:48','WEEK_MODE','https://t.me/FabrizioRomanoTG/69963','Fabrizio Romano','RT @Futbol_Frenzy : And just like that, 2026 is coming to an end… These are the 10 best fantasy players in Europe this season: 🥇 Raphinha: 435 🥈 Kylian Mbappé: 415 🥉 Lamine Yamal: 336 4. Erling Haalan',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3859,'2026-12-31T17:50:48','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Le-real-madrid-et-manchester-united-s-accordent-sur-le-transfert-de-la-pepite-jj-gabriel/1754074#at_medium=RSS_feeds','L''Equipe','Le Real Madrid et Manchester United s''accordent sur le transfert de la pépite JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3860,'2026-12-31T17:50:48','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20261231/endrick-fractura-pie-izquierdo-operado-delantero-madrid-baja-meses/1003744513059_0.html','El Español','Endrick se fractura el pie izquierdo y será operado: el delantero del Madrid estará de baja entre tres y cinco meses',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3861,'2026-12-31T17:50:48','WEEK_MODE','https://www.footmercato.net/a2867442760129375902-real-madrid-blesse-au-pied-endrick-va-etre-absent-5-mois','Foot Mercato','Real Madrid : blessé au pied, Endrick va être absent 5 mois !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71409,6 +71413,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T17:41:56',0.04,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:42:03',0.04,1798752600,0.4,1798898400,0.00081742);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:45:48',0.04,1798752600,0.4,1798898400,0.0292867);
 INSERT INTO "quota_claude" VALUES('2026-12-31T17:46:03',0.05,1798752600,0.4,1798898400,0.0818712);
+INSERT INTO "quota_claude" VALUES('2026-12-31T17:50:48',0.05,1798752600,0.4,1798898400,0.0278287);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77681,4 +77686,8 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/otro-palo-para-endrick-l
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/barcelona-lijkt-af-te-stevenen-op-een-eenvoudige-landstitel','''Barcelona lijkt af te stevenen op een eenvoudige landstitel''','2026-12-31T17:45:48');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/endrick-entre-tres-y-cinco-meses-de-baja-sufre-una-fractura-de-metatarso-y-pasara-por-quirofano-cadena-ser/','Endrick, entre tres y cinco meses de baja: sufre una fractura de metatarso y pasará por quirófano','2026-12-31T17:45:48');
 INSERT INTO "vus" VALUES('https://www.theguardian.com/football/2026/dec/31/jj-gabriel-seals-real-madrid-move-manchester-united-fee-sell-on-clause','JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause','2026-12-31T17:46:03');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69963','RT @Futbol_Frenzy : And just like that, 2026 is coming to an end… These are the 10 best fantasy players in Europe this season: 🥇 Raphinha: 435 🥈 Kylian Mbappé: 415 🥉 Lamine Yamal: 336 4. Erling Haaland: 334 5. Fermín López: 286 6. Patrik Schick: 285 7. Donyell Malen: 281 8. Yassir Zabiri: 278 9. Ami','2026-12-31T17:50:48');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Le-real-madrid-et-manchester-united-s-accordent-sur-le-transfert-de-la-pepite-jj-gabriel/1754074#at_medium=RSS_feeds','Le Real Madrid et Manchester United s''accordent sur le transfert de la pépite JJ Gabriel','2026-12-31T17:50:48');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20261231/endrick-fractura-pie-izquierdo-operado-delantero-madrid-baja-meses/1003744513059_0.html','Endrick se fractura el pie izquierdo y será operado: el delantero del Madrid estará de baja entre tres y cinco meses','2026-12-31T17:50:48');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a2867442760129375902-real-madrid-blesse-au-pied-endrick-va-etre-absent-5-mois','Real Madrid : blessé au pied, Endrick va être absent 5 mois !','2026-12-31T17:50:48');
 COMMIT;
