@@ -789,6 +789,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-30T21','sonnet',3,71518,2717);
 INSERT INTO "appels_claude" VALUES('2026-12-30T21','haiku',2,23794,1062);
 INSERT INTO "appels_claude" VALUES('2026-12-30T22','sonnet',6,152793,6378);
 INSERT INTO "appels_claude" VALUES('2026-12-30T23','sonnet',5,67860,4006);
+INSERT INTO "appels_claude" VALUES('2026-12-31T01','sonnet',1,16479,120);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -924,6 +925,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',1,2,658,15819,120,0.0645458);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -25825,6 +25827,7 @@ INSERT INTO "decisions" VALUES(3731,'2026-12-30T22:25:40','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3732,'2026-12-30T22:45:50','WEEK_MODE','https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Foot Mercato','Brésil : l’hommage de Vinícius Júnior à Diógenes','info',0,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3733,'2026-12-30T22:50:38','WEEK_MODE','https://as.com/futbol/primera/operacion-remontada-f202612-n/','AS','Operación Remontada','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3734,'2026-12-30T23:01:04','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-llevara-a-cabo-manana-un-entrenamiento-a-puerta-abierta-para-los-socios-29-12-2026','Real Madrid CF (site officiel)','El Real Madrid llevará a cabo hoy un entrenamiento a puerta abierta para los socios',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3735,'2026-12-31T01:10:43','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-news/117159/thiago-pitarch-explains-his-decision-to-leave-real-madrid-on-loan','Managing Madrid','Thiago Pitarch explains his decision to leave Real Madrid on loan',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -68034,14 +68037,6 @@ INSERT INTO "posts" VALUES(2358,'📰 خبر | آس | جهاز مورينيو م
 
 #ريال_مدريد',NULL,'regroupé','2026-12-30T22:50:55','regroupé','2026-12-30T22:50:56');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-16T23:31:00',0.08,1797469200,0.59,1797688800,2.78337000000000028e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:00:56',0.08,1797469200,0.59,1797688800,0.0358819);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:01:21',0.08,1797469200,0.59,1797688800,0.1178738);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:01:42',0.09,1797469200,0.6,1797688800,2.37620000000000018e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:10:41',0.09,1797469200,0.6,1797688800,0.0367299);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:11:25',0.1,1797469200,0.6,1797688800,0.1008217);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:40:52',0.1,1797469200,0.6,1797688800,0.0412419);
-INSERT INTO "quota_claude" VALUES('2026-12-17T00:40:58',0.11,1797469200,0.6,1797688800,4.66517000000000042e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T04:10:44',0.0,1797498600,0.6,1797688800,0.0545238);
 INSERT INTO "quota_claude" VALUES('2026-12-17T04:11:12',0.01,1797498600,0.6,1797688800,1.26931799999999983e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-17T05:01:31',0.04,1797498600,0.6,1797688800,0.0953657);
@@ -70180,6 +70175,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:15',0.04,1798678800,0.38,179
 INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:29',0.04,1798678800,0.38,1798898400,0.0516249);
 INSERT INTO "quota_claude" VALUES('2026-12-30T23:01:35',0.04,1798678800,0.39,1798898400,0.0276841);
 INSERT INTO "quota_claude" VALUES('2026-12-30T23:11:06',0.04,1798678800,0.39,1798898400,0.0161914);
+INSERT INTO "quota_claude" VALUES('2026-12-31T01:10:42',0.0,1798697400,0.39,1798898400,0.0645458);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76337,4 +76333,5 @@ INSERT INTO "vus" VALUES('https://as.com/us/videos/asi-es-la-fiesta-de-cumpleano
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2242103900630832636-bresil-lhommage-de-vinicius-junior-a-diogenes','Brésil : l’hommage de Vinícius Júnior à Diógenes','2026-12-30T22:46:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/operacion-remontada-f202612-n/','Operación Remontada','2026-12-30T22:50:55');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-llevara-a-cabo-manana-un-entrenamiento-a-puerta-abierta-para-los-socios-29-12-2026','El Real Madrid llevará a cabo hoy un entrenamiento a puerta abierta para los socios','2026-12-30T23:01:04');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-news/117159/thiago-pitarch-explains-his-decision-to-leave-real-madrid-on-loan','Thiago Pitarch explains his decision to leave Real Madrid on loan','2026-12-31T01:10:43');
 COMMIT;
