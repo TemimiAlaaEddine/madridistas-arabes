@@ -798,8 +798,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
-INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',4,69097,3040);
-INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',2,23754,1083);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',6,113353,5292);
+INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',3,35646,1584);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -935,10 +935,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',18,36,223179,83492,4178,3.98137900000000044e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',11,22,128864,170498,44337,1.13829240000000031e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',19,38,237926,86381,4435,4.13742600000000071e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',12,24,143036,182942,46332,1.20943960000000028e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',10,40,86745,32112,5287,9.93735000000000104e-03);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',11,44,95719,35026,5788,0.01086079);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',5,10,7470,25042,572,0.106655);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21984,6 +21984,13 @@ INSERT INTO "articles" VALUES(2375,'2026-12-31T00:48:00','actus','رومانو: 
 ويبحث النادي الإنجليزي عن تعزيز هجومه بمهاجم صريح بمواصفات تقليدية. ورغم فوزه في آخر مباراتين بالدوري الإنجليزي، فإن بدايته الصعبة للموسم أظهرت حاجته إلى تدعيمات، خاصة مع القلق بشأن جاهزية بنيامين سيسكو. وتشير تقارير إلى إعجابه بأولي واتكينز، لكن إقناع الهلال بالتخلي عنه قد يكون بالغ الصعوبة.
 
 أما إندريك، البالغ 20 عامًا، فوجهته المفضلة ميلان، حيث قد يجد دقائق اللعب المنتظمة التي لم يحصل عليها مع مورينيو. وكان المهاجم قد أمضى النصف الثاني من الموسم الماضي معارًا إلى ليون.','','','CaughtOffside',NULL,'https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','info','["endrick", "mourinho"]','','','','مانشستر يونايتد لم يستفسر عن إندريك، ووجهة البرازيلي المفضلة هي ميلان','[]','{"fr": "Romano : Manchester United n''a pas demandé à recruter Endrick", "en": "Romano: Manchester United have not asked about Endrick", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, Manchester United n''a pas demandé d''informations sur Endrick, même lors des échanges portant sur des joueurs du Real Madrid. Le club anglais cherche un avant-centre plus classique. La destination préférée du Brésilien est l''AC Milan, où il pourrait jouer plus régulièrement.", "resume_en": "According to Fabrizio Romano, Manchester United did not ask about Endrick, even during talks concerning Real Madrid players. The English club wants a more conventional centre-forward. The Brazilian''s preferred destination is AC Milan, where he could play more regularly."}','https://icdn.caughtoffside.com/2026/12/COS-FeaturedHero-Image-Templates-13.jpg','[]');
+INSERT INTO "articles" VALUES(2376,'2026-12-31T09:41:41','actus','4 آلاف مشجع يملؤون مدرجات دي ستيفانو لمتابعة مران الملكي','يوم ينتظره الصغار لرؤية نجومهم عن قرب، تخلّلته كرات وقمصان وتواقيع، وحمل دفعة معنوية لفينيسيوس في ختام عام لم يكن سهلًا عليه.','امتلأت مدرجات ملعب ألفريدو دي ستيفانو بنحو 4 آلاف مشجع حضروا لمتابعة مران ريال مدريد المفتوح في فالديبيباس، بحسب «ديفينسا سنترال»، ولم يتوقفوا عن دعم لاعبي المدرب مورينيو من البداية حتى النهاية.
+
+ويحافظ النادي على تقليد فتح أحد تدريباته مرة في السنة أمام الأعضاء، وهو موعد ينتظره آلاف الأطفال لرؤية نجومهم عن قرب. ولا تقتصر المناسبة على الفرجة، إذ يوزّع اللاعبون الكرات وبعض قطع الملابس على الحاضرين، ويلتقطون الصور ويوقّعون لأكبر عدد ممكن منهم.
+
+وبدا تأثر اللاعبين بحرارة الاستقبال واضحًا، وفي مقدمتهم فينيسيوس الذي لم يعش أفضل فتراته خلال 2026، ليختم العام محاطًا بمحبة جماهير تقدّر ما قدّمه للنادي طوال السنوات الماضية.
+
+ويطالب كثير من المدريديين بتكرار هذه الحصص المفتوحة أكثر من مرة خلال العام، لأن عدد من تتاح لهم فرصة الحضور قليل جدًا.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','info','["vinicius", "mourinho"]','','','','نحو 4 آلاف مشجع ملؤوا مدرجات دي ستيفانو لدعم لاعبي ريال مدريد','[]','{"fr": "4 000 supporters font le plein pour l''entraînement ouvert du Real Madrid", "en": "4,000 fans pack the stands for Real Madrid''s open training session", "resume_fr": "Environ 4 000 personnes ont assisté à l''entraînement ouvert du Real Madrid à Valdebebas. Les joueurs ont offert des ballons et des vêtements, posé pour des photos et signé des autographes. Vinícius a notamment profité de l''affection du public après une année 2026 compliquée.", "resume_en": "Around 4,000 people attended Real Madrid''s open training session at Valdebebas. Players handed out balls and items of clothing, posed for photos and signed autographs. Vinícius in particular enjoyed the fans'' affection after a difficult 2026."}','https://defensacentral.com/uploads/s1/52/35/39/9/entrenamiento-realmadrid-valdebebas.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25972,6 +25979,7 @@ INSERT INTO "decisions" VALUES(3757,'2026-12-31T08:50:42','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3758,'2026-12-31T09:01:01','WEEK_MODE','https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','CaughtOffside','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','info',1,1,1,1,1,2,'IGNORE','information secondaire (importance 1, intérêt 1) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3759,'2026-12-31T09:01:01','WEEK_MODE','https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Relevo','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3760,'2026-12-31T09:20:48','WEEK_MODE','https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','La Galerna','Cada vez es Nochevieja más a menudo','opinion',0,1,1,1,1,3,'IGNORE','opinion notée 3/10 (seuil 4)','garde',3,'vœux pour 2027','01110',0,0,NULL);
+INSERT INTO "decisions" VALUES(3761,'2026-12-31T09:50:51','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Defensa Central','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28477,6 +28485,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b3617761ce30ac4b75f64e0','https://twitter.
 INSERT INTO "liens_x" VALUES('13127747','https://x.com/ElMadridistAlaa/status/2138558283921396112','2026-12-31T08:50:02.384Z');
 INSERT INTO "liens_x" VALUES('buffer:6b3619e25871fb99d5c3fb23','https://twitter.com/ElMadridistAlaa/status/2138561142465192272','2026-12-31T09:01:24');
 INSERT INTO "liens_x" VALUES('13128454','https://x.com/ElMadridistAlaa/status/2138568368412348850','2026-12-31T09:30:06.744Z');
+INSERT INTO "liens_x" VALUES('buffer:6b36258e066df54c82fddc66','https://twitter.com/ElMadridistAlaa/status/2138573673309106293','2026-12-31T09:51:12');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30061,6 +30070,7 @@ INSERT INTO "page_facebook" VALUES(2372,'2026-12-31T08:21:06','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2373,'2026-12-31T08:35:59','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2374,'2026-12-31T08:51:07','1443899325477551_122128513359544862');
 INSERT INTO "page_facebook" VALUES(2375,'2026-12-31T09:01:28','1443899325477551_122128516695544862');
+INSERT INTO "page_facebook" VALUES(2376,'2026-12-31T09:51:16','1443899325477551_122128534935544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68482,9 +68492,16 @@ INSERT INTO "posts" VALUES(2375,'🔄 ميركاتو | فابريزيو روما
 يونايتد يبحث عن مهاجم صريح بمواصفات تقليدية، أما إندريك فوجهته المفضلة ميلان، حيث قد يجد دقائق اللعب المنتظمة التي لم يحصل عليها مع مورينيو.
 
 #إندريك #ريال_مدريد',NULL,'immédiat','2026-12-31T09:01:16','buffer:6b3619e25871fb99d5c3fb23','2026-12-31T09:01:24');
+INSERT INTO "posts" VALUES(2376,'🏋️ تدريبات | ديفينسا سنترال | 4 آلاف مشجع يملؤون مدرجات مران ريال مدريد
+
+المدرجات في فالديبيباس لم تتوقف عن دعم لاعبي مورينيو من البداية حتى النهاية.
+
+اللاعبون وزّعوا الكرات وبعض قطع الملابس، والتقطوا الصور ووقّعوا لأكبر عدد ممكن من الحاضرين.
+
+وكان فينيسيوس من أبرز من لمسوا هذه المحبة، في ختام عام لم يعش خلاله أفضل فتراته.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-31T09:51:05','buffer:6b36258e066df54c82fddc66','2026-12-31T09:51:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:46:01',0.02,1797516600,0.63,1797688800,4.37778000000000056e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T09:50:48',0.02,1797516600,0.63,1797688800,4.15057999999999954e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:10:37',0.02,1797516600,0.63,1797688800,0.0405918);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:11:02',0.02,1797516600,0.63,1797688800,8.12816999999999845e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:20:58',0.03,1797516600,0.63,1797688800,0.0403938);
@@ -70628,6 +70645,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T09:01:21',0.04,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:20:45',0.04,1798715400,0.39,1798898400,0.0156607);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:20:48',0.04,1798715400,0.39,1798898400,0.0246238);
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:25:52',0.04,1798715400,0.39,1798898400,0.00091825);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:50:51',0.04,1798715400,0.39,1798898400,0.0156047);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:51:05',0.05,1798715400,0.39,1798898400,0.0711472);
+INSERT INTO "quota_claude" VALUES('2026-12-31T09:51:09',0.05,1798715400,0.39,1798898400,0.00092344);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76811,4 +76831,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/so
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/llega-el-mercado-de-invierno-urgencias-abajo-calma-arriba-y-lukaku-camino-de-vigo.html','Llega el mercado de invierno: urgencias abajo, calma arriba y Lukaku camino de Vigo','2026-12-31T09:01:01');
 INSERT INTO "vus" VALUES('https://www.caughtoffside.com/2026/12/31/fabrizio-romano-explains-endrick-join-man-united-real-madrid/','Fabrizio Romano explains why Endrick is unlikely to join Man United from Real Madrid','2026-12-31T09:01:16');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/cada-vez-es-nochevieja-mas-a-menudo/','Cada vez es Nochevieja más a menudo','2026-12-31T09:20:48');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lleno-total-en-di-stefano-ver-entrenamiento-madrid-4000-espectadores-animando-mourinho_348842_102.html','Lleno total en el Di Stéfano para ver el entrenamiento del Madrid: 4.000 espectadores animando a los de Mourinho','2026-12-31T09:51:05');
 COMMIT;
