@@ -800,7 +800,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
-INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',9,187317,6172);
+INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',11,232515,8432);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -937,8 +937,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',26,52,341155,107916,6208,0.5279635);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',16,32,199724,232381,52612,1.47568040000000011e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',27,54,355902,111242,6660,0.5472662);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',17,34,213896,245330,54420,1.54697760000000017e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',14,56,122266,43393,7029,0.01342136);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',5,10,7470,25042,572,0.106655);
@@ -22010,6 +22010,11 @@ INSERT INTO "articles" VALUES(2379,'2026-12-31T10:29:21','actus','مدرب كو�
 ولم يتوقف المدرب عند الجانب الفني، إذ وصفه بالمتواضع والمهذب والمجتهد، وقال إنه كان قائدًا داخل الملعب وخارجه، يهتم بمن يحتاج إلى المساعدة من زملائه.
 
 وعند انتقاله إلى لايبزيغ، كتب كوناتي رسالة شكر على ما قدمه له النادي، معتبرًا العرض فرصة ذهبية لتطوره لا يمكنه تفويتها.','Éric Hély','إريك إيلي','AS','es','https://as.com/futbol/primera/eric-hely-konate-era-centrocampista-pero-le-convencimos-para-ser-un-fabuloso-central-f202612-n/','Éric Hély: “Konaté era centrocampista, pero le convencimos para ser un fabuloso central”','info','["konate"]','آس','David Alonso','','وصل كوناتي إلى أكاديمية سوشو لاعب ارتكاز قبل أن يتحول إلى قلب دفاع','[]','{"fr": "Le formateur de Konaté : « C''était un milieu, nous l''avons convaincu de jouer défenseur central »", "en": "Konaté''s youth coach: \"He was a midfielder, we convinced him to become a centre-back\"", "resume_fr": "Éric Hély, directeur de l''académie de Sochaux, raconte à AS qu''Ibrahima Konaté y est arrivé à 15 ans comme milieu défensif avant d''être replacé en défense centrale. Surpris au début, le joueur s''est vite adapté. Hély salue aussi son humilité et son leadership.", "resume_en": "Éric Hély, head of Sochaux''s academy, tells AS that Ibrahima Konaté arrived at 15 as a defensive midfielder before being moved to centre-back. Surprised at first, he adapted quickly. Hély also praises his humility and leadership."}','https://img.asmedia.epimg.net/resizer/v2/MF67JPMCSZA2PFBTEFYGDVNG3M.png?auth=c958f20fa64e0fde97a1ef76d35c9a84b7071aef3262609ee10319aa8a8928fe&width=1472&height=828&focal=879%2C389','[]');
+INSERT INTO "articles" VALUES(2380,'2026-12-31T10:34:36','actus','فينيسيوس وفالفيردي وبيلينغهام لم ينسوا أربيلوا في محنته','مدربهم السابق يمر بأيام صعبة في فولهام، وثلاثة من نجوم الملكي اختاروا، بحسب ما ذُكر، أن يقفوا إلى جانبه.','ذكرت «ديفينسا سنترال» أن فينيسيوس وفالفيردي وبيلينغهام تواصلوا مع أربيلوا، مدربهم السابق في ريال مدريد، لرفع معنوياته بعد خسارة فولهام 1-2 أمام أرسنال في آخر مباريات 2026.
+
+وبحسب الموقع، حافظ الثلاثة على علاقتهم الجيدة بالمدرب رغم افتراق الطرق، بعدما استعادوا معه أفضل مستوياتهم الموسم الماضي.
+
+ويعيش أربيلوا وضعًا حرجًا، إذ لم يفز فريقه منذ 24 أكتوبر، ويحتل المركز الثالث من القاع في الدوري الإنجليزي برصيد 13 نقطة.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/vinicius-valverde-bellingham-han-enviado-mensajes-apoyo-arbeloa-por-su-dificil-momento-en-fulham_348846_102.html','Vinicius, Valverde y Bellingham han enviado mensajes de apoyo a Arbeloa por su difícil momento en el Fulham','info','["vinicius", "valverde", "bellingham"]','','','','فينيسيوس وفالفيردي وبيلينغهام أرسلوا رسائل دعم إلى مدربهم السابق أربيلوا','[]','{"fr": "Vinicius, Valverde et Bellingham auraient envoyé leur soutien à Arbeloa", "en": "Vinicius, Valverde and Bellingham reportedly send Arbeloa messages of support", "resume_fr": "Selon Defensa Central, Vinicius, Valverde et Bellingham ont contacté Arbeloa, leur ancien entraîneur au Real Madrid, pour l''encourager après la défaite 1-2 de Fulham contre Arsenal. Fulham n''a plus gagné depuis le 24 octobre.", "resume_en": "According to Defensa Central, Vinicius, Valverde and Bellingham contacted Arbeloa, their former Real Madrid coach, to lift his spirits after Fulham''s 2-1 defeat to Arsenal. Fulham have not won since 24 October."}','https://defensacentral.com/uploads/s1/52/35/49/8/arbeloa-fulham-madrid.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26007,6 +26012,8 @@ INSERT INTO "decisions" VALUES(3766,'2026-12-31T10:10:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3767,'2026-12-31T10:15:38','WEEK_MODE','https://www.footmercato.net/a2147845646908838617-mercato-le-real-madrid-insiste-pour-soffrir-un-nouveau-crack-francais','Foot Mercato','Mercato : le Real Madrid insiste pour s’offrir un nouveau crack français',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3768,'2026-12-31T10:20:41','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-completo-un-entrenamiento-muy-especial-31-12-2026','Real Madrid CF (site officiel)','El equipo se está entrenando ante su afición','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3769,'2026-12-31T10:35:35','WEEK_MODE','https://as.com/futbol/primera/eric-hely-konate-era-centrocampista-pero-le-convencimos-para-ser-un-fabuloso-central-f202612-n/','AS','Éric Hély: “Konaté era centrocampista, pero le convencimos para ser un fabuloso central”','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3770,'2026-12-31T10:40:51','WEEK_MODE','https://defensacentral.com/actualidad/vinicius-valverde-bellingham-han-enviado-mensajes-apoyo-arbeloa-por-su-dificil-momento-en-fulham_348846_102.html','Defensa Central','Vinicius, Valverde y Bellingham han enviado mensajes de apoyo a Arbeloa por su difícil momento en el Fulham','info',0,2,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3771,'2026-12-31T10:40:51','WEEK_MODE','https://www.relevo.com/futbol/mejor-once-2026-jugador-por-equipo.html','Relevo','El mejor XI de 2026 sin repetir equipo: de David Raya a Raphinha',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -30105,6 +30112,7 @@ INSERT INTO "page_facebook" VALUES(2376,'2026-12-31T09:51:16','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2377,'2026-12-31T09:56:17','1443899325477551_122128536321544862');
 INSERT INTO "page_facebook" VALUES(2378,'2026-12-31T10:11:09','bloqué : doublon de 2376');
 INSERT INTO "page_facebook" VALUES(2379,'2026-12-31T10:35:50','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2380,'2026-12-31T10:41:04','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68558,8 +68566,12 @@ INSERT INTO "posts" VALUES(2379,'🎤 مقابلة | آس | إريك إيلي: �
 ويتذكره إيلي لاعبًا متواضعًا ومهذبًا ومجتهدًا، وقائدًا داخل الملعب وخارجه.
 
 #كوناتي #ريال_مدريد',NULL,'regroupé','2026-12-31T10:35:50','regroupé','2026-12-31T10:35:50');
+INSERT INTO "posts" VALUES(2380,'📸 خارج الملعب | ديفينسا سنترال | أنباء عن رسائل دعم لأربيلوا من ثلاثي الملكي
+
+فينيسيوس وفالفيردي وبيلينغهام لم ينسوا مدربهم السابق، وأرسلوا إليه ما يرفع معنوياته بعد خسارة فولهام أمام أرسنال.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-31T10:41:04','regroupé','2026-12-31T10:41:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T10:35:59',0.04,1797516600,0.63,1797688800,0.0770837);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:55:47',0.04,1797516600,0.63,1797688800,0.0428538);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:56:07',0.04,1797516600,0.63,1797688800,0.0671057);
 INSERT INTO "quota_claude" VALUES('2026-12-17T10:56:30',0.05,1797516600,0.63,1797688800,0.0109438);
@@ -70715,6 +70727,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T10:15:38',0.06,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:20:41',0.06,1798715400,0.39,1798898400,0.0152727);
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:35:35',0.06,1798715400,0.39,1798898400,0.0161127);
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:35:49',0.06,1798715400,0.39,1798898400,0.0776932);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:40:51',0.06,1798715400,0.39,1798898400,0.0193027);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:41:04',0.06,1798715400,0.39,1798898400,0.0712972);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76897,4 +76911,6 @@ INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/courtois-les
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/endrick-trent-unicas-ausencias-fiesta-di-stefano.html','Endrick y Trent, únicas ausencias en la fiesta del Di Stéfano','2026-12-31T10:11:03');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2147845646908838617-mercato-le-real-madrid-insiste-pour-soffrir-un-nouveau-crack-francais','Mercato : le Real Madrid insiste pour s’offrir un nouveau crack français','2026-12-31T10:15:38');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/eric-hely-konate-era-centrocampista-pero-le-convencimos-para-ser-un-fabuloso-central-f202612-n/','Éric Hély: “Konaté era centrocampista, pero le convencimos para ser un fabuloso central”','2026-12-31T10:35:50');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/mejor-once-2026-jugador-por-equipo.html','El mejor XI de 2026 sin repetir equipo: de David Raya a Raphinha','2026-12-31T10:40:51');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-valverde-bellingham-han-enviado-mensajes-apoyo-arbeloa-por-su-dificil-momento-en-fulham_348846_102.html','Vinicius, Valverde y Bellingham han enviado mensajes de apoyo a Arbeloa por su difícil momento en el Fulham','2026-12-31T10:41:04');
 COMMIT;
