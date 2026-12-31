@@ -809,8 +809,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
-INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',5,103029,5351);
-INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',2,24117,900);
+INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',6,122416,5471);
+INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -946,10 +946,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',57,114,798312,231172,15567,1.1604171999999997e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',58,116,813059,235810,15687,1.18164789999999975e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',31,62,398790,455086,98519,2.84553699999999976e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',26,104,227532,78989,12733,0.02445002);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',27,108,236514,81949,13661,0.02559624);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -26186,6 +26186,7 @@ INSERT INTO "decisions" VALUES(3820,'2026-12-31T14:50:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3821,'2026-12-31T15:01:29','WEEK_MODE','https://t.me/FabrizioRomanoTG/69954','Fabrizio Romano','🚨 EXCLUSIVE: Real Madrid sign and seal JJ Gabriel deal, here we go! ⚪️ 💣 Agreement confirmed also club to club with Man United on fee; no legal action and all sorted between clubs. JJ has signed his c','info',2,3,3,2,1,2,'PUBLISH','information (importance 2, intérêt 3) · Fabrizio Romano (fait)','garde',8,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3822,'2026-12-31T15:01:29','WEEK_MODE','https://defensacentral.com/actualidad/alexander-arnold-supera-bellingham-bernardo-silva-en-ocasiones-generadas-por-minuto-en-liga_348867_102.html','Defensa Central','Alexander Arnold supera a Bellingham y Bernardo Silva en ocasiones generadas por minuto en la Liga','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'rôle de trent','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3823,'2026-12-31T15:20:55','WEEK_MODE','https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','AS','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3824,'2026-12-31T15:25:41','WEEK_MODE','https://as.com/futbol/videos/sorpresa-en-el-bernabeu-para-el-real-madrid-getafe-f202612-v/','AS','Sorpresa en el Bernabéu para el Real Madrid - Getafe',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26956,6 +26957,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-31T10:06:00');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T11:01:57');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T14:03:03');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T14:45:36');
+INSERT INTO "heures_opinions" VALUES('2026-12-31T15:25:42');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -68969,7 +68971,7 @@ INSERT INTO "posts" VALUES(2394,'🗞️ مقال مترجم | لا غالرنا
 
 وبعد أربعين عامًا، يرى المقال أن الإسبان لم يتغيروا، وأن لقاء بين مدريد وأندرلخت عاد ليكون، لعشر دقائق، أفضل مباراة يمكن مشاهدتها.
 
-ما رأيكم؟ 👇',NULL,'a_envoyer','2026-12-31T14:02:41',NULL,NULL);
+ما رأيكم؟ 👇',NULL,'file','2026-12-31T14:02:41','13135606','2026-12-31T15:25:53');
 INSERT INTO "posts" VALUES(2395,'📰 خبر | آس | مبابي أفضل لاعب في 2026 بتصويت القراء
 
 الفرنسي نال أيضًا لقب أفضل مهاجم، وضاعف أصوات رافينيا.
@@ -71178,6 +71180,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T15:01:47',0.09,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:20:55',0.09,1798733400,0.4,1798898400,0.0247167);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:21:13',0.09,1798733400,0.4,1798898400,0.0862372);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:21:17',0.09,1798733400,0.4,1798898400,0.00079164);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:25:41',0.09,1798733400,0.4,1798898400,2.12306999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:25:47',0.09,1798733400,0.4,1798898400,1.14621999999999987e-03);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77414,4 +77418,5 @@ INSERT INTO "vus" VALUES('https://www.si.com/soccer/man-utd-surprise-talks-real-
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/alexander-arnold-supera-bellingham-bernardo-silva-en-ocasiones-generadas-por-minuto-en-liga_348867_102.html','Alexander Arnold supera a Bellingham y Bernardo Silva en ocasiones generadas por minuto en la Liga','2026-12-31T15:01:29');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69954','🚨 EXCLUSIVE: Real Madrid sign and seal JJ Gabriel deal, here we go! ⚪️ 💣 Agreement confirmed also club to club with Man United on fee; no legal action and all sorted between clubs. JJ has signed his contract and becomes Real Madrid planed from Jan 1st as planned.','2026-12-31T15:01:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','2026-12-31T15:21:13');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sorpresa-en-el-bernabeu-para-el-real-madrid-getafe-f202612-v/','Sorpresa en el Bernabéu para el Real Madrid - Getafe','2026-12-31T15:25:41');
 COMMIT;
