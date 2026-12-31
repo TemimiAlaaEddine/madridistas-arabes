@@ -800,7 +800,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
-INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',2,44071,801);
+INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',3,61866,994);
+INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',1,11888,494);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -936,10 +937,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',21,42,267420,92443,5156,4.48158000000000056e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',22,44,282167,95489,5349,4.63750700000000071e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',14,28,171380,206701,48293,1.326928);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',12,48,104356,37603,6256,1.1696960000000001e-02);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',13,52,113328,40515,6750,1.2616480000000001e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',5,10,7470,25042,572,0.106655);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -25989,6 +25990,7 @@ INSERT INTO "decisions" VALUES(3761,'2026-12-31T09:50:51','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3762,'2026-12-31T09:55:55','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','Marca','¡Courtois se lesiona en el entrenamiento a puerta abierta!','info',2,3,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',8,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3763,'2026-12-31T10:01:00','WEEK_MODE','https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','AS','Alarma con Courtois','info',2,1,3,3,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real · écarté à la rédaction : doublon de « DÉJÀ PUBLIÉ » : blessure de Courtois à l''entraînement ouvert au public','garde',7,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3764,'2026-12-31T10:01:00','WEEK_MODE','https://defensacentral.com/actualidad/courtois-se-retira-entrenamiento-puerta-abierta-real-madrid_348844_102.html','Defensa Central','Courtois se retira del entrenamiento a puerta abierta del Real Madrid',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3765,'2026-12-31T10:06:00','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/courtois-lesionado-en-el-entrenamiento-a-puertas-abiertas-del-real-madrid-para-despedir-el-2026-cadena-ser/','Cadena SER','Courtois, lesionado en el entrenamiento a puertas abiertas del Real Madrid para despedir el 2026',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26751,6 +26753,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-31T05:45:42');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T08:02:29');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T08:45:47');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T09:25:48');
+INSERT INTO "heures_opinions" VALUES('2026-12-31T10:06:00');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -68451,7 +68454,7 @@ INSERT INTO "posts" VALUES(2369,'🗞️ مقال مترجم | كارلوس إي
 
 يريد كاريراس أن يصعّب القرار على مورينيو في النصف الثاني، ليكون بديلًا مؤثرًا للدولي الإسباني، وليبرر نحو 50 مليون يورو دُفعت فيه قبل أكثر من عام بقليل.
 
-وكان قد غادر أكاديمية الملكي ليجرب حظه في مانشستر يونايتد، ثم مر بغرناطة لفترة قصيرة، قبل أن يصبح لاعبًا مهمًا في بنفيكا.',NULL,'a_envoyer','2026-12-31T08:02:29',NULL,NULL);
+وكان قد غادر أكاديمية الملكي ليجرب حظه في مانشستر يونايتد، ثم مر بغرناطة لفترة قصيرة، قبل أن يصبح لاعبًا مهمًا في بنفيكا.',NULL,'file','2026-12-31T08:02:29','13129100','2026-12-31T10:06:08');
 INSERT INTO "posts" VALUES(2370,'🔄 ميركاتو | تيم توك البريطانية | السويسري مانزامبي على رادار ريال مدريد
 
 لاعب وسط أستون فيلا، 21 عامًا، مطلوب أيضًا في أرسنال وليفربول.
@@ -70671,6 +70674,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T09:56:06',0.05,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T09:56:11',0.05,1798715400,0.39,1798898400,0.00083617);
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:01:00',0.05,1798715400,0.39,1798898400,1.87426999999999975e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:01:05',0.05,1798715400,0.39,1798898400,5.2759200000000006e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:06:00',0.05,1798715400,0.39,1798898400,1.5592700000000001e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:06:04',0.05,1798715400,0.39,1798898400,9.19520000000000059e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76849,4 +76854,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/lleno-
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/courtois-lesiona-entrenamiento-puerta-abierta.html','¡Courtois se lesiona en el entrenamiento a puerta abierta!','2026-12-31T09:56:06');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/courtois-se-retira-entrenamiento-puerta-abierta-real-madrid_348844_102.html','Courtois se retira del entrenamiento a puerta abierta del Real Madrid','2026-12-31T10:01:00');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/alarma-con-courtois-f202612-n/','Alarma con Courtois','2026-12-31T10:01:05');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/courtois-lesionado-en-el-entrenamiento-a-puertas-abiertas-del-real-madrid-para-despedir-el-2026-cadena-ser/','Courtois, lesionado en el entrenamiento a puertas abiertas del Real Madrid para despedir el 2026','2026-12-31T10:06:00');
 COMMIT;
