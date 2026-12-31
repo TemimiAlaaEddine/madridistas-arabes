@@ -800,7 +800,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',12,250373,26683);
 INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',5,59561,2420);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
-INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',6,124020,3552);
+INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',7,141875,3689);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -937,7 +937,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',24,48,311661,101674,5862,4.96578100000000077e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',25,50,326408,104780,5999,0.5118508);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',15,30,185552,218998,50338,1.3979872000000002e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',14,56,122266,43393,7029,0.01342136);
@@ -25998,6 +25998,7 @@ INSERT INTO "decisions" VALUES(3764,'2026-12-31T10:01:00','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3765,'2026-12-31T10:06:00','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/courtois-lesionado-en-el-entrenamiento-a-puertas-abiertas-del-real-madrid-para-despedir-el-2026-cadena-ser/','Cadena SER','Courtois, lesionado en el entrenamiento a puertas abiertas del Real Madrid para despedir el 2026',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3766,'2026-12-31T10:10:49','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/endrick-trent-unicas-ausencias-fiesta-di-stefano.html','Marca','Endrick y Trent, únicas ausencias en la fiesta del Di Stéfano','info',1,2,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3767,'2026-12-31T10:15:38','WEEK_MODE','https://www.footmercato.net/a2147845646908838617-mercato-le-real-madrid-insiste-pour-soffrir-un-nouveau-crack-francais','Foot Mercato','Mercato : le Real Madrid insiste pour s’offrir un nouveau crack français',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3768,'2026-12-31T10:20:41','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-completo-un-entrenamiento-muy-especial-31-12-2026','Real Madrid CF (site officiel)','El equipo se está entrenando ante su afición','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70695,6 +70696,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T10:10:49',0.05,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:11:03',0.05,1798715400,0.39,1798898400,0.0710592);
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:11:07',0.06,1798715400,0.39,1798898400,0.00080488);
 INSERT INTO "quota_claude" VALUES('2026-12-31T10:15:38',0.06,1798715400,0.39,1798898400,1.62007000000000019e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T10:20:41',0.06,1798715400,0.39,1798898400,0.0152727);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
