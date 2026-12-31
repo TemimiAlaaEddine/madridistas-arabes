@@ -815,7 +815,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
 INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',10,231324,8202);
-INSERT INTO "appels_claude" VALUES('2026-12-31T19','sonnet',1,20464,127);
+INSERT INTO "appels_claude" VALUES('2026-12-31T19','sonnet',5,78980,2627);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -951,9 +951,9 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',84,168,1196481,373675,23413,1.84881409999999957e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',44,88,569512,656683,126464,3.94849920000000098e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',85,170,1211228,379364,23769,1.87660879999999963e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',45,90,583684,671965,128590,4.03230840000000068e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',3,6,3285,10504,27,0.0426265);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22196,6 +22196,15 @@ INSERT INTO "articles" VALUES(2411,'2026-12-31T16:43:08','actus','مودريتش
 وقال النجم الكرواتي: «قضيت 13 عامًا مع أفضل رئيس في التاريخ».
 
 ولم تقتصر تصريحاته على الماضي، إذ تحدث أيضًا عن محطته الحالية مع ميلان، وعما يشعر به تجاه المستقبل.','Sabrina Uccello','سابرينا أوتشيلو','AS','es','https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','“Pasé 13 años con el mejor presidente de todos los tiempos”','info','["florentino"]','','','','مودريتش: قضيت 13 عامًا مع أفضل رئيس في التاريخ','[]','{"fr": "Modric : « J''ai passé 13 ans avec le meilleur président de tous les temps »", "en": "Modric: \"I spent 13 years with the best president of all time\"", "resume_fr": "Aujourd''hui à l''AC Milan, Luka Modric est revenu sur son long parcours au Real Madrid et affirme avoir passé 13 ans avec le meilleur président de tous les temps. Il a aussi évoqué son présent et son ressenti sur l''avenir.", "resume_en": "Now at AC Milan, Luka Modric looked back on his long spell at Real Madrid, saying he spent 13 years with the best president of all time. He also spoke about his present and how he feels about the future."}','','[]');
+INSERT INTO "articles" VALUES(2412,'2026-12-31T19:30:00','actus','مورينيو يغلق باب عودة ماستانتونو من فيورنتينا في يناير','الأرجنتيني غير مرتاح في إيطاليا ولا يستبعد قطع إعارته، لكن مدرب الملكي يريد أن يبقى الوضع على حاله.','يرفض جوزيه مورينيو عودة فرانكو ماستانتونو إلى ريال مدريد في يناير والموسم في منتصفه، وقد أبلغ مسؤولي النادي بموقفه بوضوح، حسب ما علمت «ديفينسا سنترال».
+
+ويأتي ذلك رغم أن اللاعب الأرجنتيني لا يشعر بالراحة في فيورنتينا، ولا يستبعد إنهاء إعارته. والحقيقة أن أحدًا في النادي لم يطرح جديًا فكرة استعادته الآن، إذ لا يرى له المسؤولون مكانًا في الفريق الأول حاليًا.
+
+ويأمل ريال مدريد أن تُحل خلافاته مع النادي الإيطالي سريعًا، لاعتقاده أنه قادر على تقديم موسم جيد يرفع قيمته ويسمح ببيعه في الصيف المقبل.
+
+أما ماستانتونو فيريد اللعب، ويفضّل الرحيل معارًا أو ببيع نهائي على قضاء معظم وقته على دكة البدلاء، خصوصًا أنه يرى صعوبة في بناء مسيرة طويلة داخل النادي.
+
+وفي المقابل، يرى النادي أن إمكانات إندريك تفوق إمكانات الأرجنتيني، وإذا بيع البرازيلي في الصيف فسيرغب في الاحتفاظ بحق إعادة شرائه وبأولوية التعاقد معه.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/mourinho-prefiere-mantener-endrick-antes-recuperar-mastantuono-en-enero_348859_102.html','Mourinho prefiere mantener a Endrick antes que recuperar a Mastantuono en enero','info','["mourinho", "endrick"]','','','','مورينيو يرفض عودة ماستانتونو من إعارته إلى فيورنتينا والموسم في منتصفه','[]','{"fr": "Mourinho ne veut pas du retour de Mastantuono en janvier", "en": "Mourinho does not want Mastantuono back in January", "resume_fr": "Selon Defensa Central, Mourinho refuse que Mastantuono, mal à l''aise à la Fiorentina, revienne au Real Madrid en janvier. Le club espère qu''il réussisse sa saison en Italie pour se revaloriser, en vue d''un transfert l''été prochain.", "resume_en": "According to Defensa Central, Mourinho does not want Mastantuono, unsettled at Fiorentina, back at Real Madrid in January. The club hopes he has a good season in Italy to raise his value ahead of a possible summer transfer."}','https://defensacentral.com/uploads/s1/52/35/88/9/jose-mourinho-franco-mastantuono-endrick-realmadrid.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26300,6 +26309,7 @@ INSERT INTO "decisions" VALUES(3870,'2026-12-31T18:30:51','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3871,'2026-12-31T18:35:40','WEEK_MODE','https://www.public.fr/kim-kardashian-kylian-mbappe-jordan-bardella-ces-histoires-damour-qui-ont-fait-sensation-en-2026','Public','Kim Kardashian, Kylian Mbappé, Jordan Bardella… Ces histoires d''amour qui ont fait sensation en 2026','info',0,0,1,0,1,3,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : حصيلة عامة لقصص المشاهير؛ ما يخص مبابي وإستير مكرر مما نُشر','garde',1,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3872,'2026-12-31T18:35:40','WEEK_MODE','https://www.managingmadrid.com/117179/official-endrick-out-four-months-with-foot-fracture','Managing Madrid','OFFICIAL: Endrick out four months with foot fracture',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3873,'2026-12-31T19:01:00','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-complete-deal-j-170124174.html','Yahoo Sports','OFFICIAL: Real Madrid complete deal for J.J Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3874,'2026-12-31T19:30:48','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-prefiere-mantener-endrick-antes-recuperar-mastantuono-en-enero_348859_102.html','Defensa Central','Mourinho prefiere mantener a Endrick antes que recuperar a Mastantuono en enero','info',1,1,2,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -30463,6 +30473,7 @@ INSERT INTO "page_facebook" VALUES(2408,'2026-12-31T17:56:19','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2409,'2026-12-31T18:01:44','1443899325477551_122128662453544862');
 INSERT INTO "page_facebook" VALUES(2410,'2026-12-31T18:01:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2411,'2026-12-31T18:06:13','1443899325477551_122128663713544862');
+INSERT INTO "page_facebook" VALUES(2412,'2026-12-31T19:31:05','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69288,10 +69299,14 @@ INSERT INTO "posts" VALUES(2411,'📰 خبر | آس | مودريتش: «قضيت
 وتطرق أيضًا إلى محطته الحالية وما يشعر به تجاه المستقبل.
 
 #مودريتش #ريال_مدريد',NULL,'immédiat','2026-12-31T18:06:06','buffer:6b369991897ea2906633b4ba','2026-12-31T18:06:10');
+INSERT INTO "posts" VALUES(2412,'🔄 ميركاتو | ديفينسا سنترال | مورينيو لا يريد عودة ماستانتونو في يناير
+
+الأرجنتيني غير مرتاح في فيورنتينا ولا يستبعد قطع إعارته، لكن مدرب الملكي أبلغ النادي رفضه بوضوح.
+
+ولم يطرح أحد في ريال مدريد عودته جديًا، فالنادي يأمل أن يحل خلافاته في إيطاليا ويقدم موسمًا يرفع قيمته قبل بيعه في الصيف.
+
+#ماستانتونو #ريال_مدريد',NULL,'regroupé','2026-12-31T19:31:02','regroupé','2026-12-31T19:31:05');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:05:34',0.21,1797534600,0.66,1797688800,0.0485458);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:10:52',0.0,1797552600,0.66,1797688800,0.0109538);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:20:48',0.0,1797552600,0.66,1797688800,0.0502858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:31:18',0.01,1797552600,0.66,1797688800,0.0499758);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:46:01',0.01,1797552600,0.66,1797688800,0.0489078);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:50:53',0.01,1797552600,0.66,1797688800,0.0499358);
@@ -71494,6 +71509,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T18:30:51',0.07,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:35:40',0.07,1798752600,0.4,1798898400,2.94567000000000023e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:35:43',0.08,1798752600,0.4,1798898400,0.0676792);
 INSERT INTO "quota_claude" VALUES('2026-12-31T19:01:00',0.08,1798752600,0.4,1798898400,2.56086999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T19:30:48',0.08,1798752600,0.41,1798898400,0.0277947);
+INSERT INTO "quota_claude" VALUES('2026-12-31T19:31:02',0.08,1798752600,0.41,1798898400,0.0838092);
+INSERT INTO "quota_claude" VALUES('2026-12-31T19:31:04',0.08,1798752600,0.41,1798898400,0.0145798);
+INSERT INTO "quota_claude" VALUES('2026-12-31T19:31:05',0.08,1798752600,0.41,1798898400,0.0098349);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77782,4 +77801,5 @@ INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Blesse-a-l-
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117179/official-endrick-out-four-months-with-foot-fracture','OFFICIAL: Endrick out four months with foot fracture','2026-12-31T18:35:40');
 INSERT INTO "vus" VALUES('https://www.public.fr/kim-kardashian-kylian-mbappe-jordan-bardella-ces-histoires-damour-qui-ont-fait-sensation-en-2026','Kim Kardashian, Kylian Mbappé, Jordan Bardella… Ces histoires d''amour qui ont fait sensation en 2026','2026-12-31T18:35:43');
 INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-complete-deal-j-170124174.html','OFFICIAL: Real Madrid complete deal for J.J Gabriel','2026-12-31T19:01:00');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-prefiere-mantener-endrick-antes-recuperar-mastantuono-en-enero_348859_102.html','Mourinho prefiere mantener a Endrick antes que recuperar a Mastantuono en enero','2026-12-31T19:31:02');
 COMMIT;
