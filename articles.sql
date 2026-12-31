@@ -795,7 +795,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T05','sonnet',4,54917,5231);
 INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
-INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',4,68282,5644);
+INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -931,8 +931,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',9,18,90456,59815,1589,0.2642316);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',4,8,29660,75617,14305,0.4485);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',10,20,105203,61932,1776,0.2760483);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',5,10,43832,88017,17110,0.5275712);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',3,12,25388,10182,1784,3.18348000000000025e-03);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',3,6,4064,16059,478,0.0694344);
@@ -21909,6 +21909,13 @@ INSERT INTO "articles" VALUES(2364,'2026-12-31T07:00:00','actus','خيتافي �
 في المقابل، لا يملك الملكي، المتأخر بثماني نقاط عن برشلونة، مجالًا للتعثر. كما أن خيتافي فاز في البرنابيو الموسم الماضي بهدف مارتن ساتريانو.
 
 وستشهد المباراة عودة داني كارفاخال إلى ملعبه القديم بقميص المنافس، بعدما انتقل إلى خيتافي في أكتوبر.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/getafe-llegara-bernabeu-sin-haber-marcado-solo-gol-fuera-casa-en-liga_348821_102.html','El Getafe llegará al Bernabéu sin haber marcado un solo gol fuera de casa en la Liga','info','["mbappe"]','','','','خيتافي يزور البرنابيو دون أن يسجل أي هدف خارج ملعبه في الليغا','[{"valeur": "0", "libelle": "أهداف خيتافي خارج ملعبه بالليغا"}, {"valeur": "1 من 24", "libelle": "نقاط خيتافي خارج أرضه"}, {"valeur": "17", "libelle": "هدفًا لمبابي في الليغا"}]','{"fr": "Getafe arrive au Bernabéu sans le moindre but à l''extérieur en Liga", "en": "Getafe head to the Bernabéu without a single away goal in LaLiga", "resume_fr": "Getafe, qui se déplace chez le Real Madrid le 3 janvier, n''a pris qu''un point sur 24 à l''extérieur en Liga, sans marquer et en encaissant 16 buts. Il avait toutefois gagné au Bernabéu la saison dernière, et Dani Carvajal y reviendra sous ses couleurs.", "resume_en": "Getafe, who visit Real Madrid on January 3, have taken just one point out of 24 away in LaLiga, scoring none and conceding 16. They did win at the Bernabéu last season, though, and Dani Carvajal will return there in their colours."}','https://defensacentral.com/uploads/s1/52/34/96/5/gol-getafe-levante-liga.jpeg','[]');
+INSERT INTO "articles" VALUES(2365,'2026-12-31T07:38:00','actus','صفقة كين التي لم تتم.. وكيف غيّرت مسار بيلينغهام','مهاجم إنجليزي كان قريبًا من البرنابيو بعد رحيل بنزيما، لكن اسمًا آخر في الانتظار أغلق الباب أمامه، وكان لذلك أثره على دور مواطنه.','كان بإمكان ريال مدريد التعاقد مع هاري كين بعد رحيل بنزيما، لكنه لم يفعل لأن مبابي كان سيصل في العام التالي، بحسب ما كشفه خافيير إيرايث في برنامج «إل لارغيرو» على إذاعة «كادينا سير».
+
+ويقول إيرايث إن أنشيلوتي طلب ضم المهاجم الإنجليزي، وإن النادي كان متفقًا معه شفهيًا، غير أن وجوده مع مبابي لم يكن ممكنًا. فجاء خوسيلو، وتُوّج الملكي بدوري الأبطال.
+
+وانعكس ذلك على بيلينغهام، إذ حوّله أنشيلوتي في غياب بنزيما إلى لاعب يقتحم منطقة الجزاء بامتياز. وبعد وصول مبابي تراجع مستواه لأسباب عدة، منها إصابة في الكتف وبعض الجدل الذي أثير حوله.
+
+أما هذا الموسم فاستعاد الإنجليزي أفضل مستوياته، وصار من أبرز لاعبي الفريق، ومعه يأتي تجديد عقده حتى 2032.','Javier Herráez','خافيير هيرايث','Cadena SER','es','https://cadenaser.com/nacional/2026/12/31/el-efecto-mariposa-que-pudo-cambiar-la-historia-de-bellingham-en-el-real-madrid-el-fichaje-que-nunca-llego-y-que-acabo-marcando-su-futuro-cadena-ser/','El efecto mariposa que pudo cambiar la historia de Bellingham en el Real Madrid: el fichaje que nunca llegó y que acabó marcando su futuro','info','["bellingham", "mbappe"]','راديو كادينا سير','David Justo','','ريال مدريد تخلى عن ضم هاري كين لأن مبابي كان سيصل في العام التالي','[]','{"fr": "Kane, le transfert jamais conclu qui a pesé sur le parcours de Bellingham", "en": "The Kane signing that never happened and how it shaped Bellingham''s path", "source": "Javier Herráez (Cadena SER)", "resume_fr": "Selon Javier Herráez (Cadena SER), le Real Madrid aurait pu recruter Harry Kane après le départ de Benzema, mais y a renoncé car Mbappé devait arriver l''année suivante. Sans Benzema, Ancelotti a alors fait de Bellingham un milieu très présent dans la surface.", "resume_en": "According to Javier Herráez (Cadena SER), Real Madrid could have signed Harry Kane after Benzema left, but passed because Mbappé was due the following year. Without Benzema, Ancelotti then turned Bellingham into a midfielder who constantly arrived in the box."}','https://cadenaser.com/resizer/v2/AAZXHAFX3NIUZNMYMW555O2UFQ.jpg?auth=b2643e0c8af2f9e5cd7ee4c325b69c3007cede38cfd9a0f544a15d2373ae120d&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25891,6 +25898,7 @@ INSERT INTO "decisions" VALUES(3746,'2026-12-31T07:00:54','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3747,'2026-12-31T07:00:54','WEEK_MODE','https://defensacentral.com/baloncesto/kyle-guy-tj-bamba-pondran-prueba-defensa-real-madrid-en-primer-partido-2027_348823_102.html','Defensa Central','Kyle Guy y TJ Bamba pondrán a prueba la defensa del Real Madrid en el primer partido de 2027',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3748,'2026-12-31T07:30:50','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/2026-ano-resurreccion-bellingham.html','Marca','2026, el año de la resurrección de Bellingham','opinion',1,1,2,0,1,2,'PUBLISH','opinion notée 8/10','garde',8,'apport de bellingham','22112',0,0,NULL);
 INSERT INTO "decisions" VALUES(3749,'2026-12-31T07:30:50','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/trent-cambia-oficio.html','Marca','Trent cambia de oficio','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 10/10','garde',10,'rôle de trent','22222',0,0,NULL);
+INSERT INTO "decisions" VALUES(3750,'2026-12-31T07:45:51','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/el-efecto-mariposa-que-pudo-cambiar-la-historia-de-bellingham-en-el-real-madrid-el-fichaje-que-nunca-llego-y-que-acabo-marcando-su-futuro-cadena-ser/','Cadena SER','El efecto mariposa que pudo cambiar la historia de Bellingham en el Real Madrid: el fichaje que nunca llegó y que acabó marcando su futuro','info',0,1,2,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29961,6 +29969,7 @@ INSERT INTO "page_facebook" VALUES(2361,'2026-12-31T06:05:51','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2362,'2026-12-31T06:16:15','1443899325477551_122128466961544862');
 INSERT INTO "page_facebook" VALUES(2363,'2026-12-31T07:01:25','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2364,'2026-12-31T07:01:25','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2365,'2026-12-31T07:46:08','sans : petite nouvelle');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68193,9 +68202,16 @@ INSERT INTO "posts" VALUES(2364,'📊 رقم | ديفينسا سنترال | خ�
 لكن خيتافي فاز في البرنابيو الموسم الماضي، ويعود إليه هذه المرة ومعه داني كارفاخال.
 
 #ريال_مدريد_خيتافي #الليغا',NULL,'regroupé','2026-12-31T07:01:24','regroupé','2026-12-31T07:01:25');
+INSERT INTO "posts" VALUES(2365,'🔄 ميركاتو | خافيير إيرايث - كادينا سير | ريال مدريد صرف النظر عن كين بسبب مبابي
+
+أنشيلوتي طلب المهاجم الإنجليزي بعد رحيل بنزيما، والنادي كان متفقًا معه شفهيًا.
+
+لكن وصول مبابي كان منتظرًا في العام التالي ولم يكن ممكنًا الجمع بينهما، فجاء خوسيلو وتُوّج الفريق بدوري الأبطال.
+
+وفي غياب بنزيما، حوّل أنشيلوتي بيلينغهام إلى لاعب يقتحم منطقة الجزاء بامتياز، قبل أن يتراجع مستواه بعد قدوم مبابي لأسباب عدة، ثم يستعيد بريقه هذا الموسم.
+
+#بيلينغهام #ريال_مدريد',NULL,'regroupé','2026-12-31T07:46:08','regroupé','2026-12-31T07:46:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T07:45:42',0.23,1797498600,0.62,1797688800,0.0396178);
-INSERT INTO "quota_claude" VALUES('2026-12-17T07:46:02',0.24,1797498600,0.62,1797688800,0.0671297);
 INSERT INTO "quota_claude" VALUES('2026-12-17T07:55:49',0.24,1797498600,0.62,1797688800,0.0398518);
 INSERT INTO "quota_claude" VALUES('2026-12-17T07:55:55',0.24,1797498600,0.62,1797688800,0.0485817);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:00:59',0.25,1797498600,0.62,1797688800,0.0393818);
@@ -70334,6 +70350,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T07:00:54',0.0,1798715400,0.39,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T07:01:24',0.0,1798715400,0.39,1798898400,1.03167200000000014e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-31T07:30:49',0.01,1798715400,0.39,1798898400,0.0114067);
 INSERT INTO "quota_claude" VALUES('2026-12-31T07:30:50',0.01,1798715400,0.39,1798898400,2.71357999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T07:45:51',0.01,1798715400,0.39,1798898400,0.0118167);
+INSERT INTO "quota_claude" VALUES('2026-12-31T07:46:08',0.01,1798715400,0.39,1798898400,7.90712000000000081e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76506,4 +76524,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/dioman
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/getafe-llegara-bernabeu-sin-haber-marcado-solo-gol-fuera-casa-en-liga_348821_102.html','El Getafe llegará al Bernabéu sin haber marcado un solo gol fuera de casa en la Liga','2026-12-31T07:01:24');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/2026-ano-resurreccion-bellingham.html','2026, el año de la resurrección de Bellingham','2026-12-31T07:30:50');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/trent-cambia-oficio.html','Trent cambia de oficio','2026-12-31T07:30:50');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/el-efecto-mariposa-que-pudo-cambiar-la-historia-de-bellingham-en-el-real-madrid-el-fichaje-que-nunca-llego-y-que-acabo-marcando-su-futuro-cadena-ser/','El efecto mariposa que pudo cambiar la historia de Bellingham en el Real Madrid: el fichaje que nunca llegó y que acabó marcando su futuro','2026-12-31T07:46:08');
 COMMIT;
