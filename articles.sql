@@ -809,7 +809,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T13','sonnet',10,203052,9185);
 INSERT INTO "appels_claude" VALUES('2026-12-31T13','haiku',1,11790,377);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','sonnet',9,178721,16827);
 INSERT INTO "appels_claude" VALUES('2026-12-31T14','haiku',6,69899,3320);
-INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',8,169547,6413);
+INSERT INTO "appels_claude" VALUES('2026-12-31T15','sonnet',10,217722,8793);
 INSERT INTO "appels_claude" VALUES('2026-12-31T15','haiku',3,36063,1828);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -946,8 +946,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',59,118,827806,240609,16199,1.20744259999999981e+00);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',32,64,412962,468495,98949,2.90489419999999975e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',60,120,842553,245453,16467,1.23097729999999971e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',33,66,427134,482903,101061,2.9850673999999997e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',27,108,236514,81949,13661,0.02559624);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',11,22,17688,63221,1114,2.65836800000000039e-01);
@@ -22131,6 +22131,11 @@ INSERT INTO "articles" VALUES(2399,'2026-12-31T15:13:32','actus','مدرب را�
 وأوضح أن التموضع هو أصعب ما يواجه القادمين الجدد أحيانًا حين تضيق المساحات، لكنه أشاد بإمكانات اللاعب: «إنه لاعب ذو مستوى كبير، كما أثبت في ريال مدريد وكما سيثبت مع راسينغ».
 
 ويدخل راسينغ عام 2027 متقدمًا بثماني نقاط على منطقة الهبوط، لكنه لم يحقق النتائج التي أرادها في مبارياته الثلاث الأخيرة، وخسر آخر لقاء على ملعبه.','Óscar García Mayo','أوسكار غارسيا مايو','AS','es','https://as.com/futbol/jose-alberto-thiago-pitarch-tiene-mucho-nivel-lo-demostro-en-el-real-madrid-f202612-n/','José Alberto: “Thiago Pitarch tiene mucho nivel, lo demostró en el Real Madrid”','info','["pitarch"]','','','','بيتارش لاعب ذو مستوى كبير، كما أثبت في ريال مدريد وكما سيثبت مع راسينغ','[]','{"fr": "Le coach du Racing : Thiago Pitarch pourrait être titulaire contre l''Athletic", "en": "Racing coach: Thiago Pitarch could start against Athletic", "resume_fr": "José Alberto López, entraîneur du Racing Santander, n''exclut pas de titulariser Thiago Pitarch, prêté par le Real Madrid, dimanche contre l''Athletic Bilbao. Il salue son niveau et estime que le joueur doit encore s''adapter au style de l''équipe.", "resume_en": "Racing Santander coach José Alberto López says Thiago Pitarch, on loan from Real Madrid, could start on Sunday against Athletic Bilbao. He praised the player''s level and said he still needs to adapt to the team''s style."}','https://img.asmedia.epimg.net/resizer/v2/XTZB7KN6NFCA5A6W2T6WTARY7U.jpg?auth=3bc713a574a0c67840d2cdf8dfa4f9529ec919351d35ff196d9b443a8e43b7da&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2400,'2026-12-31T15:45:00','actus','حتى دون الليغا أو دوري الأبطال.. 73% يتمسكون بمورينيو','موسمان بلا لقب كبير لم يدفعا أغلبية المشاركين في استطلاع إلى ربط مصير المدرب البرتغالي بحصاد هذا الموسم.','يريد 73% من قرّاء «ديفينسا سنترال» المشاركين في استطلاع للموقع أن يبقى مورينيو مدربًا لريال مدريد، حتى لو أنهى الموسم دون لقب الليغا أو دوري أبطال أوروبا. في المقابل، يرى 27% أن الإخفاق في التتويج بأحدهما يستوجب تغيير المدرب.
+
+ويأتي ذلك بعد موسمين لم يحرز خلالهما الملكي أيًا من الألقاب الكبرى. وفي الليغا، يحتل الفريق المركز الثاني بعد 18 مباراة برصيد 43 نقطة، بفارق 8 نقاط عن برشلونة المتصدر، رغم فوزه في الكلاسيكو على ملعب «كامب نو».
+
+أما في دوري الأبطال، فيتصدر ريال مدريد الترتيب بالعلامة الكاملة بعد ستة انتصارات، وتكفيه أربع نقاط إضافية لضمان المركز الأول، ومعه خوض مباريات الإياب في الأدوار الإقصائية على ملعب البرنابيو.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/73-lectores-defensa-central-quiere-mourinho-siga-en-madrid-aunque-no-gane-ni-liga-ni-champions_348854_102.html','El 73% de los lectores de Defensa Central quiere que Mourinho siga en el Madrid aunque no gane ni la Liga ni la Champions','info','["mourinho"]','','','','73% من المشاركين في الاستطلاع يريدون بقاء مورينيو حتى دون الليغا أو دوري الأبطال','[{"valeur": "73%", "libelle": "يؤيدون بقاء مورينيو مهما حدث"}, {"valeur": "27%", "libelle": "يطالبون بتغييره إذا أخفق"}, {"valeur": "8", "libelle": "نقاط تفصل الملكي عن برشلونة"}]','{"fr": "73 % des lecteurs sondés veulent garder Mourinho, même sans Liga ni Ligue des champions", "en": "73% of polled readers want Mourinho to stay, even without La Liga or the Champions League", "resume_fr": "Selon un sondage de Defensa Central auprès de ses lecteurs, 73 % veulent que Mourinho reste au Real Madrid même sans Liga ni Ligue des champions. Les 27 % restants estiment qu''il faudrait alors changer d''entraîneur.", "resume_en": "In a Defensa Central reader poll, 73% want Mourinho to stay at Real Madrid even without winning La Liga or the Champions League. The other 27% believe the club should then change coach."}','https://defensacentral.com/uploads/s1/52/35/73/1/mourinho-liga-champions-continuidad.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -26189,6 +26194,9 @@ INSERT INTO "decisions" VALUES(3823,'2026-12-31T15:20:55','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3824,'2026-12-31T15:25:41','WEEK_MODE','https://as.com/futbol/videos/sorpresa-en-el-bernabeu-para-el-real-madrid-getafe-f202612-v/','AS','Sorpresa en el Bernabéu para el Real Madrid - Getafe',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3825,'2026-12-31T15:41:03','WEEK_MODE','https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','AS','Y volvió loco a los más de 5.000 presentes: la locura de Mbappé que querrán ver una y otra vez','info',0,1,2,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : مكرر : لمسة مبابي في المران المفتوح سبق نشرها (هدفه الذي أدهش فالديبيباس)، ولا عنصر جديدًا في النص','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3826,'2026-12-31T15:41:03','WEEK_MODE','https://as.com/futbol/thiago-pitarch-centra-la-atencion-ante-el-susto-con-yassir-zabiri-f202612-n/','AS','Thiago Pitarch centra la atención ante el susto con Yassir Zabiri',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3827,'2026-12-31T15:50:39','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/73-lectores-defensa-central-quiere-mourinho-siga-en-madrid-aunque-no-gane-ni-liga-ni-champions_348854_102.html','Defensa Central','El 73% de los lectores de Defensa Central quiere que Mourinho siga en el Madrid aunque no gane ni la Liga ni la Champions','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',2,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3828,'2026-12-31T15:50:39','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2026/12/31/real-madrid-cierra-fichaje-jj-gabriel.html','Marca','El Real Madrid cierra el fichaje de JJ Gabriel',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3829,'2026-12-31T15:50:39','WEEK_MODE','https://defensacentral.com/baloncesto/campazzo-es-maximo-asistente-madrid-en-acb-pesar-haberse-perdido-cinco-partidos_348827_102.html','Defensa Central','Campazzo es el máximo asistente del Madrid en la ACB a pesar de haberse perdido cinco partidos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -30327,6 +30335,7 @@ INSERT INTO "page_facebook" VALUES(2396,'2026-12-31T14:03:29','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2397,'2026-12-31T14:03:34','1443899325477551_122128593135544862');
 INSERT INTO "page_facebook" VALUES(2398,'2026-12-31T15:02:07','1443899325477551_122128605963544862');
 INSERT INTO "page_facebook" VALUES(2399,'2026-12-31T15:21:23','1443899325477551_122128613757544862');
+INSERT INTO "page_facebook" VALUES(2400,'2026-12-31T15:50:54','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69008,8 +69017,16 @@ INSERT INTO "posts" VALUES(2399,'🗣️ خوسيه ألبيرتو | «بيتا�
 وقال إن هناك «احتمالًا» أن يبدأ اللقاء، لكنه لاعب جديد عليه أن يتأقلم، والجهاز الفني يحرص على البقاء قريبًا منه ليندمج تدريجيًا في أسلوب الفريق.
 
 #بيتارش #ريال_مدريد',NULL,'immédiat','2026-12-31T15:21:13','buffer:6b3672edbb0f54f22deecc88','2026-12-31T15:21:19');
+INSERT INTO "posts" VALUES(2400,'📊 رقم | ديفينسا سنترال | 73% يريدون بقاء مورينيو حتى دون لقب كبير
+
+الأغلبية في استطلاع للموقع لا تربط مستقبل المدرب بالفوز بالليغا أو دوري الأبطال.
+
+في المقابل، يرى 27% أن الخروج دون أحد اللقبين يستوجب تغيير المدرب.
+
+الملكي يتأخر عن برشلونة بـ8 نقاط في الليغا، لكنه يتصدر دوري الأبطال بستة انتصارات من ست مباريات.
+
+#ريال_مدريد',NULL,'regroupé','2026-12-31T15:50:53','regroupé','2026-12-31T15:50:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T15:50:52',0.1,1797534600,0.65,1797688800,0.0508498);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:01:18',0.11,1797534600,0.65,1797688800,0.0553678);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:15:55',0.11,1797534600,0.65,1797688800,0.0479638);
 INSERT INTO "quota_claude" VALUES('2026-12-17T16:25:41',0.12,1797534600,0.65,1797688800,0.0509238);
@@ -71184,6 +71201,8 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T15:25:41',0.09,1798733400,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:25:47',0.09,1798733400,0.4,1798898400,1.14621999999999987e-03);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:41:03',0.09,1798733400,0.4,1798898400,0.0257947);
 INSERT INTO "quota_claude" VALUES('2026-12-31T15:41:08',0.1,1798733400,0.4,1798898400,5.93572000000000057e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:50:39',0.1,1798733400,0.4,1798898400,2.35347000000000021e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T15:50:53',0.1,1798733400,0.4,1798898400,0.0801732);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77424,4 +77443,7 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/jose-alberto-thiago-pitarch-tien
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/sorpresa-en-el-bernabeu-para-el-real-madrid-getafe-f202612-v/','Sorpresa en el Bernabéu para el Real Madrid - Getafe','2026-12-31T15:25:41');
 INSERT INTO "vus" VALUES('https://as.com/futbol/thiago-pitarch-centra-la-atencion-ante-el-susto-con-yassir-zabiri-f202612-n/','Thiago Pitarch centra la atención ante el susto con Yassir Zabiri','2026-12-31T15:41:03');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','Y volvió loco a los más de 5.000 presentes: la locura de Mbappé que querrán ver una y otra vez','2026-12-31T15:41:08');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/real-madrid-cierra-fichaje-jj-gabriel.html','El Real Madrid cierra el fichaje de JJ Gabriel','2026-12-31T15:50:39');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/campazzo-es-maximo-asistente-madrid-en-acb-pesar-haberse-perdido-cinco-partidos_348827_102.html','Campazzo es el máximo asistente del Madrid en la ACB a pesar de haberse perdido cinco partidos','2026-12-31T15:50:39');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/73-lectores-defensa-central-quiere-mourinho-siga-en-madrid-aunque-no-gane-ni-liga-ni-champions_348854_102.html','El 73% de los lectores de Defensa Central quiere que Mourinho siga en el Madrid aunque no gane ni la Liga ni la Champions','2026-12-31T15:50:53');
 COMMIT;
