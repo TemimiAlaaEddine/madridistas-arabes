@@ -802,7 +802,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T09','sonnet',8,156949,7173);
 INSERT INTO "appels_claude" VALUES('2026-12-31T09','haiku',4,46864,2052);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','sonnet',13,258191,9237);
 INSERT INTO "appels_claude" VALUES('2026-12-31T10','haiku',2,23708,773);
-INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',2,46742,5257);
+INSERT INTO "appels_claude" VALUES('2026-12-31T11','sonnet',3,64909,5394);
 INSERT INTO "appels_claude" VALUES('2026-12-31T11','haiku',1,11838,400);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -939,7 +939,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',29,58,385396,117908,7471,0.5849976);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',30,60,400143,121326,7608,0.6015183);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',18,36,228068,259887,59513,1.65755680000000027e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',15,60,131213,46280,7429,0.01428863);
@@ -26032,6 +26032,7 @@ INSERT INTO "decisions" VALUES(3771,'2026-12-31T10:40:51','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3772,'2026-12-31T10:56:12','WEEK_MODE','https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/','AS','Homenaje navideño con runrún','opinion',1,0,1,1,1,2,'PUBLISH','opinion notée 4/10','garde',4,'entraînement de fin d''année','01021',0,0,NULL);
 INSERT INTO "decisions" VALUES(3773,'2026-12-31T10:56:12','WEEK_MODE','https://www.footmercato.net/a525392409279436398-real-madrid-alerte-pour-thibaut-courtois','Foot Mercato','Real Madrid : alerte pour Thibaut Courtois !',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3774,'2026-12-31T11:01:25','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/real-madrid-prepara-mosaico-en-bernabeu-getafe-conmemorar-sus-125-anos-historia_348836_102.html','Defensa Central','El Real Madrid prepara un mosaico en el Bernabéu ante el Getafe para conmemorar sus 125 años de historia','info',1,2,2,0,1,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3775,'2026-12-31T11:05:42','WEEK_MODE','https://as.com/tikitakas/musica/nacho-nos-inspiro-es-la-metafora-de-cuando-una-chica-te-deja-en-el-banquillo-f202612-n/','AS','“Nacho nos inspiró, es la metáfora de cuando una chica te deja en el banquillo”',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28543,6 +28544,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b36258e066df54c82fddc66','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b3626bc5871fb99d5c941c0','https://twitter.com/ElMadridistAlaa/status/2138574938286051622','2026-12-31T09:56:13');
 INSERT INTO "liens_x" VALUES('buffer:6b362a3b1ce30ac4b7676606','https://twitter.com/ElMadridistAlaa/status/2138578696017440972','2026-12-31T10:11:09');
 INSERT INTO "liens_x" VALUES('13129100','https://x.com/ElMadridistAlaa/status/2138578415070629947','2026-12-31T10:10:02.030Z');
+INSERT INTO "liens_x" VALUES('13130087','https://x.com/ElMadridistAlaa/status/2138592256127049958','2026-12-31T11:05:02.001Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -68624,8 +68626,6 @@ INSERT INTO "posts" VALUES(2382,'🏟️ برنابيو | ماريبيل دي خ
 
 #ريال_مدريد',NULL,'regroupé','2026-12-31T11:01:57','regroupé','2026-12-31T11:01:57');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T11:02:40',0.05,1797516600,0.63,1797688800,0.2134877);
-INSERT INTO "quota_claude" VALUES('2026-12-17T11:05:33',0.07,1797516600,0.64,1797688800,0.0467658);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:10:41',0.08,1797516600,0.64,1797688800,0.0420378);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:31:15',0.08,1797516600,0.64,1797688800,4.44617999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-17T11:40:53',0.08,1797516600,0.64,1797688800,0.0463398);
@@ -70782,6 +70782,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T10:56:12',0.07,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:01:25',0.07,1798715400,0.39,1798898400,0.0161667);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:01:57',0.07,1798715400,0.39,1798898400,0.1105792);
 INSERT INTO "quota_claude" VALUES('2026-12-31T11:02:01',0.07,1798715400,0.39,1798898400,8.67270000000000063e-04);
+INSERT INTO "quota_claude" VALUES('2026-12-31T11:05:42',0.07,1798715400,0.39,1798898400,0.0165207);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76967,4 +76968,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/vinicius-valverd
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/','Homenaje navideño con runrún','2026-12-31T10:56:12');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a525392409279436398-real-madrid-alerte-pour-thibaut-courtois','Real Madrid : alerte pour Thibaut Courtois !','2026-12-31T10:56:12');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/real-madrid-prepara-mosaico-en-bernabeu-getafe-conmemorar-sus-125-anos-historia_348836_102.html','El Real Madrid prepara un mosaico en el Bernabéu ante el Getafe para conmemorar sus 125 años de historia','2026-12-31T11:01:57');
+INSERT INTO "vus" VALUES('https://as.com/tikitakas/musica/nacho-nos-inspiro-es-la-metafora-de-cuando-una-chica-te-deja-en-el-banquillo-f202612-n/','“Nacho nos inspiró, es la metáfora de cuando una chica te deja en el banquillo”','2026-12-31T11:05:42');
 COMMIT;
