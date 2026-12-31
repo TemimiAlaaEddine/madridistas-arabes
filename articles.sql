@@ -796,8 +796,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T05','haiku',2,23618,842);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','sonnet',7,124727,5203);
 INSERT INTO "appels_claude" VALUES('2026-12-31T06','haiku',1,11964,942);
 INSERT INTO "appels_claude" VALUES('2026-12-31T07','sonnet',6,111722,8636);
-INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',3,57316,16142);
-INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',1,11996,687);
+INSERT INTO "appels_claude" VALUES('2026-12-31T08','sonnet',5,101057,18750);
+INSERT INTO "appels_claude" VALUES('2026-12-31T08','haiku',2,23812,1056);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -933,10 +933,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',11,22,119950,64239,2149,2.90485000000000048e-01);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',6,12,58004,108391,32832,7.67708400000000068e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',12,24,134697,66759,2444,3.04993700000000034e-01);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',7,14,72176,120689,35145,8.41451600000000077e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',4,16,32927,14635,2471,0.00449337);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',5,20,41863,17511,2840,0.00534283);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',4,8,6812,19021,525,0.0820312);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -21945,6 +21945,13 @@ INSERT INTO "articles" VALUES(2370,'2026-12-31T08:00:00','actus','مانزامب
 لكن الصحيفة الإسبانية ترى أنه لا يناسب الفريق حاليًا، لوجود بيلينغهام وأردا غولر وإبراهيم دياز في مركزه، إضافة إلى نيكو باز إذا عاد الصيف المقبل.
 
 وبحسب «ديفينسا سنترال»، يبحث النادي عن نوع آخر من اللاعبين: صانع لعب في الوسط يساعد على إخراج الكرة من الخلف وبناء الهجمة، على شاكلة برناردو سيلفا لكن أصغر سنًا. ولا يبدو العثور على لاعب بهذه المواصفات سهلًا الآن، لأن أفضل الأسماء مرتبطة بعقود يصعب فكها.','Nano Antón','نانو أنطون','Defensa Central','es','https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','info','["bellingham", "guler", "brahim", "bernardo"]','','','','يوهان مانزامبي ضمن قائمة اهتمامات ريال مدريد بحسب موقع بريطاني','[{"valeur": "60 م€", "libelle": "دفعها أستون فيلا لضمه"}, {"valeur": "8", "libelle": "تمريرات حاسمة في 14 مباراة"}]','{"fr": "Le Suisse Manzambi, d''Aston Villa, sur les tablettes du Real Madrid", "en": "Aston Villa''s Swiss midfielder Manzambi linked with Real Madrid", "source": "TEAMtalk", "resume_fr": "Selon TEAMtalk, Johan Manzambi (21 ans, Aston Villa) figure sur la liste du Real Madrid, comme sur celles d''Arsenal et de Liverpool. Defensa Central estime toutefois que son profil ne correspond pas aux besoins actuels, le club cherchant plutôt un milieu créateur.", "resume_en": "According to TEAMtalk, Aston Villa''s Johan Manzambi, 21, is on Real Madrid''s list, as well as Arsenal''s and Liverpool''s. Defensa Central, however, believes he does not fit current needs, with the club looking for a deeper creative midfielder instead."}','https://defensacentral.com/uploads/s1/52/35/16/5/johan-manzambi-jugador-premier-league.jpeg','[]');
+INSERT INTO "articles" VALUES(2371,'2026-12-31T08:09:01','actus','فلورنتينو ومورينيو يتفقان: لا صفقات ولا رحيل في يناير','عروض على الطاولة ولاعبون قليلو المشاركة، ومع ذلك يبدو باب الميركاتو الشتوي مغلقًا في الاتجاهين. وحده رقم ضخم قد يغيّر الموقف في حالة إندريك.','اتفق فلورنتينو بيريز ومورينيو على ألا يضم ريال مدريد أي لاعب في الميركاتو الشتوي وألا يبيع أحدًا، بحسب ما كشف موقع «ديفينسا سنترال». وتبقى إعارة تياغو بيتارش إلى راسينغ سانتاندير الحركة الوحيدة المقررة.
+
+ويرى النادي والمدرب أن الفريق لا يحتاج إلى السوق، إذ يريد مورينيو إنهاء الموسم بالمجموعة التي بدأه بها.
+
+ويشمل القرار إندريك الذي أعلن رغبته في الرحيل بعد الفوز على ريال أفيلا في كأس الملك. وقد قدّم فنربخشة عرضًا لاستعارته، فيما يريد ميلان شراءه، لكن الملكي لم يقبل أيًّا منهما. ولن يفكر فلورنتينو في بيعه، وفق الموقع، إلا بعرض استثنائي يقارب 100 مليون يورو.
+
+ويعوّل مورينيو على الأقل مشاركة أيضًا، وهم ميندي ولونين وإسبي وميليتاو وإندريك. أما الصيف فقد يشهد صفقات ومغادرين، تبعًا للنتائج واحتياجات الفريق.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','info','["florentino", "mourinho", "endrick"]','','','','فلورنتينو ومورينيو يتفقان على إغلاق باب الدخول والخروج في يناير','[]','{"fr": "Florentino et Mourinho d''accord : ni recrue ni départ en janvier", "en": "Florentino and Mourinho agree: no signings or exits in January", "resume_fr": "Selon Defensa Central, Florentino Pérez et Mourinho ont décidé de ne recruter ni laisser partir personne cet hiver, en dehors du prêt déjà annoncé de Pitarch. Endrick resterait malgré les offres, sauf proposition hors marché d''environ 100 millions d''euros.", "resume_en": "According to Defensa Central, Florentino Pérez and Mourinho have decided on no signings or departures this winter beyond Pitarch''s announced loan. Endrick would stay despite offers, unless an exceptional bid of around €100 million arrives."}','https://defensacentral.com/uploads/s1/52/35/20/5/florentino-mourinho-fichajes-enero.jpeg','[]');
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
@@ -25925,6 +25932,7 @@ INSERT INTO "decisions" VALUES(3749,'2026-12-31T07:30:50','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3750,'2026-12-31T07:45:51','WEEK_MODE','https://cadenaser.com/nacional/2026/12/31/el-efecto-mariposa-que-pudo-cambiar-la-historia-de-bellingham-en-el-real-madrid-el-fichaje-que-nunca-llego-y-que-acabo-marcando-su-futuro-cadena-ser/','Cadena SER','El efecto mariposa que pudo cambiar la historia de Bellingham en el Real Madrid: el fichaje que nunca llegó y que acabó marcando su futuro','info',0,1,2,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 2)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3751,'2026-12-31T08:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/alexander-arnold-paso-dar-dos-asistencias-en-27-partidos-siete-en-10-cuando-klopp-acerco-centro-campo_348824_102.html','Defensa Central','Alexander Arnold pasó de dar dos asistencias en 27 partidos a siete en 10 cuando Klopp le acercó al centro del campo','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10 · écarté à la rédaction : fusionné avec 1','garde',8,'rôle de trent','12221',0,0,NULL);
 INSERT INTO "decisions" VALUES(3752,'2026-12-31T08:01:01','WEEK_MODE','https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Defensa Central','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3753,'2026-12-31T08:10:40','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Defensa Central','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','info',2,1,2,0,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',6,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -28422,6 +28430,7 @@ INSERT INTO "liens_x" VALUES('13123156','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13124052','https://x.com/ElMadridistAlaa/status/2138512983240413291','2026-12-31T05:50:01.914Z');
 INSERT INTO "liens_x" VALUES('buffer:6b35f32a0ddb17bb3e43ac45','https://twitter.com/ElMadridistAlaa/status/2138519566074458178','2026-12-31T06:16:12');
 INSERT INTO "liens_x" VALUES('13126891','https://x.com/ElMadridistAlaa/status/2138546960168804391','2026-12-31T08:05:02.623Z');
+INSERT INTO "liens_x" VALUES('buffer:6b360e15bb0f54f22dbf8471','https://twitter.com/ElMadridistAlaa/status/2138548470973694324','2026-12-31T08:11:02');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30001,6 +30010,7 @@ INSERT INTO "page_facebook" VALUES(2364,'2026-12-31T07:01:25','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2365,'2026-12-31T07:46:08','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2368,'2026-12-31T08:02:44','1443899325477551_122128498455544862');
 INSERT INTO "page_facebook" VALUES(2370,'2026-12-31T08:02:50','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2371,'2026-12-31T08:11:06','1443899325477551_122128501533544862');
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
 INSERT INTO "plan_opinions" VALUES(2,'https://defensacentral.com/real-madrid-noticias/por-real-sociedad-real-madrid-notas-partido_347353_102.html','2026-12-03 06h (2 h)','groupe',NULL,'Uno por uno del Real Sociedad - Real Madrid: notas del partido');
@@ -68379,8 +68389,16 @@ INSERT INTO "posts" VALUES(2370,'🔄 ميركاتو | تيم توك البري�
 وترى ديفينسا سنترال أنه لا يناسب الفريق حاليًا لازدحام مركزه، وأن النادي يبحث عن صانع لعب يبني الهجمة من الخلف، على طريقة برناردو سيلفا لكن أصغر سنًا.
 
 #مانزامبي #ريال_مدريد',NULL,'regroupé','2026-12-31T08:02:29','regroupé','2026-12-31T08:02:29');
+INSERT INTO "posts" VALUES(2371,'🔄 ميركاتو | ديفينسا سنترال | لا صفقات ولا رحيل عن ريال مدريد في يناير
+
+فلورنتينو ومورينيو على رأي واحد: الفريق لا يحتاج إلى السوق الشتوية، وإعارة بيتارش هي الحركة الوحيدة المقررة.
+
+حتى إندريك باقٍ رغم عرض إعارة من فنربخشة ورغبة ميلان في شرائه، ولن يُفتح باب بيعه إلا بعرض استثنائي يقارب 100 مليون يورو.
+
+أما الصيف فقد يشهد صفقات ومغادرين، بحسب النتائج واحتياجات الفريق.
+
+#ريال_مدريد',NULL,'immédiat','2026-12-31T08:10:56','buffer:6b360e15bb0f54f22dbf8471','2026-12-31T08:11:02');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T08:10:40',0.25,1797498600,0.62,1797688800,0.0417338);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:15:42',0.25,1797498600,0.62,1797688800,0.0412858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:20:51',0.25,1797498600,0.62,1797688800,0.0380858);
 INSERT INTO "quota_claude" VALUES('2026-12-17T08:21:24',0.26,1797498600,0.62,1797688800,0.0887357);
@@ -70521,6 +70539,9 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T08:00:59',0.01,1798715400,0.39,179
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:01:01',0.01,1798715400,0.39,1798898400,1.25967999999999982e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:02:29',0.01,1798715400,0.39,1798898400,0.2401372);
 INSERT INTO "quota_claude" VALUES('2026-12-31T08:02:35',0.03,1798715400,0.39,1798898400,0.00130989);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:10:40',0.03,1798715400,0.39,1798898400,1.45087000000000011e-02);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:10:56',0.03,1798715400,0.39,1798898400,0.0737432);
+INSERT INTO "quota_claude" VALUES('2026-12-31T08:11:00',0.03,1798715400,0.39,1798898400,0.00084946);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -76696,4 +76717,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/31/tr
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2026/12/31/el-efecto-mariposa-que-pudo-cambiar-la-historia-de-bellingham-en-el-real-madrid-el-fichaje-que-nunca-llego-y-que-acabo-marcando-su-futuro-cadena-ser/','El efecto mariposa que pudo cambiar la historia de Bellingham en el Real Madrid: el fichaje que nunca llegó y que acabó marcando su futuro','2026-12-31T07:46:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/alexander-arnold-paso-dar-dos-asistencias-en-27-partidos-siete-en-10-cuando-klopp-acerco-centro-campo_348824_102.html','Alexander Arnold pasó de dar dos asistencias en 27 partidos a siete en 10 cuando Klopp le acercó al centro del campo','2026-12-31T08:01:01');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/situan-real-madrid-pasos-johan-manzambi-centrocampista-aston-villa_348833_102.html','Sitúan al Real Madrid tras los pasos de Johan Manzambi, centrocampista del Aston Villa','2026-12-31T08:02:29');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/florentino-mourinho-tienen-acuerdo-no-habra-fichajes-en-mercado-invierno_348835_102.html','Florentino y Mourinho tienen un acuerdo: no habrá fichajes en el mercado de invierno','2026-12-31T08:10:56');
 COMMIT;
