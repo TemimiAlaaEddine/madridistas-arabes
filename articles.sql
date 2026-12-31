@@ -815,6 +815,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T16','sonnet',4,78563,724);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','sonnet',20,468027,23296);
 INSERT INTO "appels_claude" VALUES('2026-12-31T17','haiku',9,111384,5745);
 INSERT INTO "appels_claude" VALUES('2026-12-31T18','sonnet',10,231324,8202);
+INSERT INTO "appels_claude" VALUES('2026-12-31T19','sonnet',1,20464,127);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -950,7 +951,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.photo_convient',35,140
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.meme_nouvelle',5,10,5912,17309,135,7.1197200000000016e-02);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.regroupement',2,4,2627,18436,3610,1.10114700000000009e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-30','threads.unes_du_jour',2,8,15595,10010,226,0.0438755);
-INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',83,166,1181734,367960,23286,1.82320539999999953e+00);
+INSERT INTO "appels_prompts" VALUES('2026-12-31','tri',84,168,1196481,373675,23413,1.84881409999999957e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','redaction',44,88,569512,656683,126464,3.94849920000000098e+00);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.meme_nouvelle',1,2,658,4513,9,0.0182118);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',36,146,320386,109423,19406,0.03480606);
@@ -26298,6 +26299,7 @@ INSERT INTO "decisions" VALUES(3869,'2026-12-31T18:26:02','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3870,'2026-12-31T18:30:51','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds','L''Equipe','Blessé à l''entraînement mercredi, l''attaquant du Real Madrid Endrick absent plusieurs mois ?',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3871,'2026-12-31T18:35:40','WEEK_MODE','https://www.public.fr/kim-kardashian-kylian-mbappe-jordan-bardella-ces-histoires-damour-qui-ont-fait-sensation-en-2026','Public','Kim Kardashian, Kylian Mbappé, Jordan Bardella… Ces histoires d''amour qui ont fait sensation en 2026','info',0,0,1,0,1,3,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : حصيلة عامة لقصص المشاهير؛ ما يخص مبابي وإستير مكرر مما نُشر','garde',1,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3872,'2026-12-31T18:35:40','WEEK_MODE','https://www.managingmadrid.com/117179/official-endrick-out-four-months-with-foot-fracture','Managing Madrid','OFFICIAL: Endrick out four months with foot fracture',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3873,'2026-12-31T19:01:00','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-complete-deal-j-170124174.html','Yahoo Sports','OFFICIAL: Real Madrid complete deal for J.J Gabriel',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69287,9 +69289,6 @@ INSERT INTO "posts" VALUES(2411,'📰 خبر | آس | مودريتش: «قضيت
 
 #مودريتش #ريال_مدريد',NULL,'immédiat','2026-12-31T18:06:06','buffer:6b369991897ea2906633b4ba','2026-12-31T18:06:10');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T18:50:51',0.19,1797534600,0.65,1797688800,0.0488918);
-INSERT INTO "quota_claude" VALUES('2026-12-17T18:51:07',0.2,1797534600,0.65,1797688800,0.0712117);
-INSERT INTO "quota_claude" VALUES('2026-12-17T19:00:54',0.2,1797534600,0.65,1797688800,0.0501158);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:05:34',0.21,1797534600,0.66,1797688800,0.0485458);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:10:52',0.0,1797552600,0.66,1797688800,0.0109538);
 INSERT INTO "quota_claude" VALUES('2026-12-17T19:20:48',0.0,1797552600,0.66,1797688800,0.0502858);
@@ -71494,6 +71493,7 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T18:26:02',0.07,1798752600,0.4,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:30:51',0.07,1798752600,0.4,1798898400,0.0252447);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:35:40',0.07,1798752600,0.4,1798898400,2.94567000000000023e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T18:35:43',0.08,1798752600,0.4,1798898400,0.0676792);
+INSERT INTO "quota_claude" VALUES('2026-12-31T19:01:00',0.08,1798752600,0.4,1798898400,2.56086999999999981e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77781,4 +77781,5 @@ INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/fichaje-fin-an
 INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds','Blessé à l''entraînement mercredi, l''attaquant du Real Madrid Endrick absent plusieurs mois ?','2026-12-31T18:30:51');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117179/official-endrick-out-four-months-with-foot-fracture','OFFICIAL: Endrick out four months with foot fracture','2026-12-31T18:35:40');
 INSERT INTO "vus" VALUES('https://www.public.fr/kim-kardashian-kylian-mbappe-jordan-bardella-ces-histoires-damour-qui-ont-fait-sensation-en-2026','Kim Kardashian, Kylian Mbappé, Jordan Bardella… Ces histoires d''amour qui ont fait sensation en 2026','2026-12-31T18:35:43');
+INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-complete-deal-j-170124174.html','OFFICIAL: Real Madrid complete deal for J.J Gabriel','2026-12-31T19:01:00');
 COMMIT;
