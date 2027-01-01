@@ -838,7 +838,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
 INSERT INTO "appels_claude" VALUES('2027-01-01T13','sonnet',8,138373,4908);
 INSERT INTO "appels_claude" VALUES('2027-01-01T14','sonnet',5,98054,8161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T14','haiku',2,23794,1235);
-INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',2,44639,1537);
+INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',4,90218,4384);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -981,8 +981,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',33,66,442570,114015,8539,5.85839000000000109e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',20,40,261870,283841,55136,1.712991);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',34,68,456804,117405,8807,6.03506400000000109e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',21,42,277158,296504,57715,1.7909658);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',10,40,82487,36738,5480,0.01091647);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',7,14,10876,32025,557,0.1347856);
@@ -22371,6 +22371,13 @@ INSERT INTO "articles" VALUES(2435,'2027-01-01T14:19:00','actus','فالفيرد
 INSERT INTO "articles" VALUES(2436,'2027-01-01T08:40:00','actus','ريال مدريد يفتتح تدريبات العام الجديد وعينه على خيتافي','أول حصة تدريبية في السنة للاعبي مورينيو، والموعد المقبل في البرنابيو ضمن الليغا.','يخوض لاعبو ريال مدريد أول حصة تدريبية لهم في العام الجديد بالمدينة الرياضية للنادي، تحت قيادة مورينيو، وفق ما نشره الموقع الرسمي للملكي.
 
 وتأتي الحصة في إطار مواصلة التحضير لمواجهة خيتافي يوم الأحد على ملعب سانتياغو برنابيو، ضمن الجولة الثامنة عشرة من الليغا.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-real-madrid-se-esta-entrenando-01-01-2027','El Real Madrid se está entrenando','info','["mourinho"]','','','','ريال مدريد يخوض أول تدريب في العام الجديد استعدادًا لمواجهة خيتافي','[]','{"fr": "Le Real Madrid lance l''année à l''entraînement avant Getafe", "en": "Real Madrid open the new year in training ahead of Getafe", "resume_fr": "Les joueurs de Mourinho effectuent leur première séance de l''année à la Ciudad Real Madrid. Ils poursuivent leur préparation pour la réception de Getafe dimanche au Bernabéu, lors de la 18e journée de Liga.", "resume_en": "Mourinho''s players are holding their first session of the year at Real Madrid City. They are continuing to prepare for Sunday''s home game against Getafe at the Bernabéu on matchday 18 of LaLiga."}','https://assets.realmadrid.com/is/image/realmadrid/ND_ENTRENAMIENTO_01_AV16773?wid=1200&hei=675','[]');
+INSERT INTO "articles" VALUES(2437,'2027-01-01T15:24:34','actus','تامي أبراهام.. خيار يعرفه مورينيو لتعويض إندريك','مهاجم لا يكاد يلعب مع أستون فيلا قد يمنح الملكي حلًا مؤقتًا في منطقة الجزاء، إذا قرر النادي دخول سوق يناير.','يبرز الإنجليزي تامي أبراهام، مهاجم أستون فيلا، اسمًا مناسبًا لتعويض إندريك إذا قرر ريال مدريد التعاقد مع مهاجم في يناير، بحسب «ديفينسا سنترال». ويحتاج البرازيلي إلى جراحة بسبب كسر في قدمه اليسرى، وتقدّر «إل باييس» غيابه بين ثلاثة وخمسة أشهر.
+
+وفقد أبراهام مكانه مع المدرب أوناي إيمري، إذ لم يلعب في الدوري الإنجليزي منذ 19 سبتمبر. وتشير «الغارديان» البريطانية إلى احتمال رحيله هذا الشهر، وستكون الإعارة حتى نهاية الموسم الصيغة الأنسب للملكي إن وافق ناديه.
+
+ويعرف مورينيو اللاعب جيدًا، فقد سجل معه في روما 27 هدفًا في موسمه الأول وتوّج بدوري المؤتمر الأوروبي. كما يقدّم مواصفات تختلف عن إندريك: طول القامة، واللعب وظهره إلى المرمى، ومهاجمة الكرات العرضية.
+
+وتعيد الفكرة إلى الأذهان استعارة مورينيو للتوغولي إيمانويل أديبايور من مانشستر سيتي في يناير 2011.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/tammy-abraham-posibles-sustitutos-endrick-si-madrid-acude-mercado-lesion-brasileno_348888_102.html','Tammy Abraham, uno de los posibles sustitutos de Endrick si el Madrid acude al mercado tras la lesión del brasileño','info','["endrick", "mourinho"]','','','','تامي أبراهام اسم يناسب ريال مدريد لتعويض إندريك إذا قرر التعاقد مع مهاجم','[]','{"fr": "Tammy Abraham, une option connue de Mourinho pour remplacer Endrick", "en": "Tammy Abraham, an option Mourinho knows well to replace Endrick", "resume_fr": "Selon Defensa Central, Tammy Abraham, peu utilisé à Aston Villa, a le profil pour remplacer Endrick, blessé au pied, si le Real Madrid recrute en janvier. Un prêt jusqu''à la fin de la saison serait la formule la plus intéressante pour le club. Mourinho l''a dirigé à la Roma.", "resume_en": "According to Defensa Central, Tammy Abraham, barely used at Aston Villa, fits the bill to replace the injured Endrick if Real Madrid sign a striker in January. A loan until the end of the season would suit the club best. Mourinho coached him at Roma."}','https://defensacentral.com/uploads/s1/52/36/59/0/tammy-abrahm-aston-villa-endrick-fichajes.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26530,6 +26537,7 @@ INSERT INTO "decisions" VALUES(3919,'2027-01-01T13:55:33','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3920,'2027-01-01T14:16:06','WEEK_MODE','https://www.vi.nl/video/mourinho-moet-met-real-madrid-een-antwoord-vinden-op-barcelona','Voetbal International','Mourinho moet met Real Madrid een antwoord vinden op Barcelona','opinion',1,1,1,0,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'course au titre','10010',0,0,NULL);
 INSERT INTO "decisions" VALUES(3921,'2027-01-01T14:25:35','WEEK_MODE','https://www.elobservador.com.uy/futbol-internacional/el-deseo-federico-valverde-2027-real-madrid-y-los-recuerdos-su-infancia-los-ninos-que-fueron-la-practica-merengue-n6068866','El Observador','El deseo de Federico Valverde para 2027 en Real Madrid y los recuerdos de su infancia ante los niños que fueron a la práctica merengue','info',1,1,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3922,'2027-01-01T15:10:37','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-real-madrid-se-esta-entrenando-01-01-2027','Real Madrid CF (site officiel)','El Real Madrid se está entrenando','info',NULL,NULL,NULL,NULL,1,1,'PUBLISH','site du club','garde',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3923,'2027-01-01T15:30:47','WEEK_MODE','https://defensacentral.com/actualidad/tammy-abraham-posibles-sustitutos-endrick-si-madrid-acude-mercado-lesion-brasileno_348888_102.html','Defensa Central','Tammy Abraham, uno de los posibles sustitutos de Endrick si el Madrid acude al mercado tras la lesión del brasileño','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26898,6 +26906,7 @@ INSERT INTO "faits" VALUES(272,2425,'2027-01-01T09:21:07','Le 31 décembre 2026,
 INSERT INTO "faits" VALUES(273,2426,'2027-01-01T10:05:59','Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche et doit être opéré (annonce du Real Madrid, fin décembre 2026).');
 INSERT INTO "faits" VALUES(274,2428,'2027-01-01T12:01:15','Ligue des champions 2026-27, 3e journée de la phase de ligue : Real Madrid 4-1 Leipzig au Bernabéu.');
 INSERT INTO "faits" VALUES(275,2430,'2027-01-01T12:26:19','Courtois, victime d''une entorse à la cheville droite au dernier entraînement de 2026, devrait manquer trois à quatre semaines.');
+INSERT INTO "faits" VALUES(276,2437,'2027-01-01T15:31:04','Endrick souffre d''une fracture au pied gauche qui nécessite une opération ; El País prévoit une absence de trois à cinq mois (annoncé vers le 1er janvier 2027).');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -26945,6 +26954,12 @@ INSERT INTO "graphies" VALUES('fabrizio-romano','فابريزيو رومانو',
 INSERT INTO "graphies" VALUES('romano','رومانو','2027-01-01T12:56:22');
 INSERT INTO "graphies" VALUES('florentino-perez','فلورنتينو بيريز','2027-01-01T13:16:19');
 INSERT INTO "graphies" VALUES('perez','بيريز','2027-01-01T13:16:19');
+INSERT INTO "graphies" VALUES('tammy-abraham','تامي أبراهام','2027-01-01T15:31:04');
+INSERT INTO "graphies" VALUES('abraham','أبراهام','2027-01-01T15:31:04');
+INSERT INTO "graphies" VALUES('unai-emery','أوناي إيمري','2027-01-01T15:31:04');
+INSERT INTO "graphies" VALUES('emery','إيمري','2027-01-01T15:31:04');
+INSERT INTO "graphies" VALUES('emmanuel-adebayor','إيمانويل أديبايور','2027-01-01T15:31:04');
+INSERT INTO "graphies" VALUES('adebayor','أديبايور','2027-01-01T15:31:04');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30795,6 +30810,7 @@ INSERT INTO "page_facebook" VALUES(2431,'2027-01-01T12:56:31','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2432,'2027-01-01T13:16:19','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2435,'2027-01-01T14:25:50','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2436,'2027-01-01T15:10:55','1443899325477551_122128912227544862');
+INSERT INTO "page_facebook" VALUES(2437,'2027-01-01T15:31:04','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69944,6 +69960,15 @@ INSERT INTO "posts" VALUES(2436,'🏋️ تدريبات | ريال مدريد | 
 المواجهة يوم الأحد في البرنابيو، ضمن الجولة الثامنة عشرة من الليغا.
 
 #ريال_مدريد_خيتافي #الليغا',NULL,'immédiat','2027-01-01T15:10:47','buffer:6b37c1f85871fb99d577cfd0','2027-01-01T15:10:50');
+INSERT INTO "posts" VALUES(2437,'🔄 ميركاتو | ديفينسا سنترال | تامي أبراهام خيار مناسب لتعويض إندريك
+
+مهاجم أستون فيلا لا يكاد يلعب، ومورينيو يعرفه جيدًا من أيام روما، حيث سجل 27 هدفًا في موسمه الأول.
+
+وإذا قرر ريال مدريد دخول سوق يناير، فالإعارة حتى نهاية الموسم هي الصيغة الأنسب له، بشرط موافقة النادي الإنجليزي.
+
+ويقدّم أبراهام حلًا مختلفًا عن إندريك: مهاجم طويل يشغل قلبي الدفاع، ويلعب وظهره إلى المرمى، ويهاجم الكرات العرضية.
+
+#أبراهام #ريال_مدريد',NULL,'regroupé','2027-01-01T15:31:04','regroupé','2027-01-01T15:31:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-18T15:40:59',0.0,1797626400,0.8,1797688800,0.0487838);
 INSERT INTO "quota_claude" VALUES('2026-12-18T15:41:25',0.01,1797626400,0.8,1797688800,0.0789317);
@@ -72101,6 +72126,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T14:25:49',0.03,1798824600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T14:46:02',0.04,1798824600,0.44,1798898400,0.00105918);
 INSERT INTO "quota_claude" VALUES('2027-01-01T15:10:37',0.04,1798824600,0.44,1798898400,0.0159654);
 INSERT INTO "quota_claude" VALUES('2027-01-01T15:10:47',0.04,1798824600,0.44,1798898400,0.0628168);
+INSERT INTO "quota_claude" VALUES('2027-01-01T15:30:47',0.04,1798824600,0.44,1798898400,0.0176674);
+INSERT INTO "quota_claude" VALUES('2027-01-01T15:31:04',0.04,1798824600,0.44,1798898400,7.79748000000000107e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78444,4 +78471,5 @@ INSERT INTO "vus" VALUES('https://turkish-football.com/arda-gulers-curious-home-
 INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-moet-met-real-madrid-een-antwoord-vinden-op-barcelona','Mourinho moet met Real Madrid een antwoord vinden op Barcelona','2027-01-01T14:16:06');
 INSERT INTO "vus" VALUES('https://www.elobservador.com.uy/futbol-internacional/el-deseo-federico-valverde-2027-real-madrid-y-los-recuerdos-su-infancia-los-ninos-que-fueron-la-practica-merengue-n6068866','El deseo de Federico Valverde para 2027 en Real Madrid y los recuerdos de su infancia ante los niños que fueron a la práctica merengue','2027-01-01T14:25:49');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-real-madrid-se-esta-entrenando-01-01-2027','El Real Madrid se está entrenando','2027-01-01T15:10:47');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/tammy-abraham-posibles-sustitutos-endrick-si-madrid-acude-mercado-lesion-brasileno_348888_102.html','Tammy Abraham, uno de los posibles sustitutos de Endrick si el Madrid acude al mercado tras la lesión del brasileño','2027-01-01T15:31:04');
 COMMIT;
