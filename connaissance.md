@@ -2,7 +2,7 @@
 
 Mémoire durable que nous construisons ensemble pour les scripts (commande `/script`). Une ligne par fait, avec sa date et sa source. Seulement ce qui est contrôlé ou validé par toi : pas de rumeur sans le dire.
 
-Dernier fait relu : 261
+Dernier fait relu : 275
 (Les faits notés automatiquement à chaque passage, table `faits` de la base, sont contrôlés et rangés ici chaque nuit par `faits.py`, qui met ce numéro à jour.)
 
 ## Effectif et staff
@@ -18,7 +18,7 @@ Dernier fait relu : 261
 - 2026-11-10 : Endrick, environ 140 minutes et 1 but (contre la Roma) en 7 matchs toutes compétitions ; 84 minutes en Liga. Les totaux varient de 140 à 156 minutes selon les sources. Sources : Marca (Jesús Mata, José Luis Hurtado), Trivela.
 - 2025-26, seconde moitié de saison : Endrick prêté à Lyon, 8 buts et 8 passes décisives en 21 matchs (1 631 minutes, 77 par match). Source : Trivela (Matheus Cristianini).
 - Novembre 2026 : Mourinho refuse publiquement un départ d'Endrick en janvier (« qu'ils oublient », « qui le veut devra se battre avec moi », TNT Sports). Sources : Trivela (Pedro Ramos), Marca (Joel del Río).
-- 2026-11-13 : Rodrygo, gravement blessé le 2 mars 2026 contre Getafe (rupture des ligaments croisés : ligament croisé antérieur et ménisque externe du genou droit), a été opéré le 10 mars ; cette blessure l'a privé du Mondial 2026. Mourinho n'attend pas son retour en Liga avant la fin de 2026 (2026-12-01). Le 11 décembre 2026, Rodrygo a repris l'essentiel d'un entraînement collectif, 283 jours après sa blessure. Le 22 décembre 2026, il est encore absent et Mourinho situe son retour vers la mi-janvier 2027. Sources : Marca (JOEL DEL RÍO), Foot Mercato (Jordan Pardon), Defensa Central (Borja Díaz), AS (Sergio López) et Cadena SER pour la blessure du 2 mars, AS (Marco Ruiz, Tomás Roncero) pour la reprise de l'entraînement collectif, Defensa Central (Alexis Rodríguez) pour le retour vers la mi-janvier 2027, Marca (MIGUEL ANGEL LARA, 2026-12-28) pour la privation du Mondial.
+- 2026-12-31 : Rodrygo, gravement blessé le 2 mars 2026 contre Getafe (ligament croisé antérieur et ménisque externe du genou droit), opéré le 10 mars et privé du Mondial 2026, a effectué le 31 décembre sa deuxième séance avec le groupe, sans avoir encore rejoué en match officiel ; le 22 décembre, Mourinho situait son retour vers la mi-janvier 2027. Sources : Cadena SER pour la blessure et la reprise, Defensa Central (Alexis Rodríguez) pour le retour prévu, Marca (MIGUEL ANGEL LARA) pour le Mondial.
 - 2026-12-30 : Asencio, fracture de stress au tibia droit, opéré une première fois le 1er octobre 2026 ; rechute à l'entraînement à la mi-décembre, réopéré le 17 décembre ; son absence pourrait durer jusqu'à fin février, voire mars 2027. Sources : Marca (JOEL DEL RÍO) pour la première opération ; AS (Maite Martín) et Foot Mercato (Chemssdine Belgacem) pour la seconde ; AS (Sergio López) pour le retour.
 - 2026-11-13 : Thiago Pitarch a fait ses débuts avec l'Espagne U21 lors de la victoire 2-0 contre le Japon, avec Espi également entré en jeu. Source : Managing Madrid (Hridyam Arora).
 - 2026-11-15 : Latif Issman, milieu de l'UD Logroñés, a signé avec le Real Madrid en novembre 2026 et rejoindra le Castilla l'été prochain. Source : Marca (NACHO LABARGA).
@@ -84,7 +84,9 @@ Dernier fait relu : 261
 - 2026-12-28 : Kylian Mbappé a été élu meilleur attaquant de l'année aux Globe Soccer Awards à Dubaï (décembre 2026). Source : Foot Mercato (Matthieu Margueritte).
 - 2026-12-28 : En décembre 2026, Kylian Mbappé a été élu joueur de l'année aux Globe Soccer Awards à Dubaï. Source : Foot Mercato (Matthieu Margueritte).
 - 2026-12-29 : Le Real Madrid a officialisé le prêt de Thiago Pitarch au Racing Santander jusqu'au 30 juin 2027. Source : Real Madrid CF (site officiel).
-- 2026-12-31 : Courtois, blessé à la cheville, devrait être absent environ trois semaines. Source : The Athletic (Mario Cortegana).
+- 2026-12-31 : Courtois s'est fait une entorse de la cheville droite à l'entraînement ouvert ; le Real Madrid a confirmé la blessure sans donner de durée d'absence, que la presse estime à environ trois à quatre semaines. Sources : Defensa Central (Borja Díaz), The Athletic (Mario Cortegana), Cadena SER (Marcos Gómez).
+- 2026-12-31 : Le Real Madrid a annoncé qu'Endrick souffre d'une fracture à la base du premier métatarsien du pied gauche et doit être opéré ; son absence est estimée à trois à cinq mois. Sources : ge.globo ; Fabrizio Romano pour la durée.
+- 2026-12-31 : Le Real Madrid a officialisé l'arrivée à son centre de formation de JJ Gabriel, attaquant anglais de 16 ans venu de Manchester United, en accord avec ce club et sous réserve de l'autorisation internationale ; il doit commencer le 2 janvier 2027, d'abord avec le Castilla, avec le projet de l'intégrer régulièrement aux entraînements de l'équipe première. Source : Real Madrid CF (site officiel) ; The Guardian (Jamie Jackson) pour l'âge et l'autorisation ; AS (José Félix Díaz) pour le 2 janvier ; Fabrizio Romano pour les entraînements.
 
 ## Système de jeu et tendances
 Évolution des compos de Mourinho en 2026-27 (validé par l'utilisateur le 2026-11-08). Mourinho explique rarement ses choix : FAIT = sourcé, LECTURE = interprétation, HYPOTHÈSE = non confirmé. Fil rouge, trois phases : la construction (qui forme le double pivot ?), l'attaque placée (encombrement à gauche entre Mbappé et Vinícius) et la transition défensive (qui protège les couloirs ?).
