@@ -144,14 +144,16 @@ try:
 finally:
     _t.SUITE_DEPUIS = _depuis
 
-# 3 ter. « regroupé » (gardé pour على هامش اليوم) : contrôlé, mais pas compté comme tweet envoyé
+# 3 ter. « regroupé » (gardé pour على هامش اليوم) : contrôlé, mais pas compté comme tweet envoyé ; c'est un des articles collectés
 _b = base()
+_b.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT, journal TEXT)")
+_b.executemany("INSERT INTO articles VALUES (?, ?, 'actus', 'AS')", [(i, s.iso(UTC)) for i in (1, 2, 4)])
 _b.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, envoye TEXT, typefully TEXT, date TEXT)")
 _b.executemany("INSERT INTO posts VALUES (?, '📰 x', ?, ?, ?, ?)", [(1, "immédiat", s.iso(UTC), "buffer:1", s.iso(UTC)), (2, "regroupé", s.iso(UTC), "regroupé", s.iso(UTC))])
 d = s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
 assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["valeur"] == "1", d["kpi"]
-assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["details"][1] == "0 article collecté · 1 gardé pour « \u2068على هامش اليوم\u2069 »"
-assert sum(d["graphes"]["par_jour"][s.GARDES]) == 1 and sum(d["graphes"]["par_jour"]["Tweets d'articles"]) == 1
+assert next((k["valeur"], k["detail"]) for k in d["kpi"] if k["nom"] == "Articles collectés") == ("3", "1 gardé pour « \u2068على هامش اليوم\u2069 »")
+assert sum(d["graphes"]["par_jour"][s.GARDES]) == 1 and sum(d["graphes"]["par_jour"]["Articles à tweeter"]) == 2 and sum(d["graphes"]["par_jour"]["Tweets d'articles"]) == 1
 _ag = {a["id"]: dict(a["rangs"])["Aujourd'hui"] for a in d["agents"] if a["id"] in ("editeur_x", "controleur")}
 assert "gardé" not in dict(next(a for a in d["agents"] if a["id"] == "editeur_x")["rangs"])["Hier"]  # rien de gardé : pas de mention
 assert _ag["editeur_x"] == "1 tweet envoyé, dont 1 publié(s) tout de suite · 1 gardé pour « \u2068على هامش اليوم\u2069 »" and _ag["controleur"].startswith("2 tweets contrôlés"), _ag
@@ -170,7 +172,7 @@ try:
 finally:
     _cf.lire_etat, _cal.lire_direct = _lus
 _k = next(k for k in d["kpi"] if k["nom"] == "Tweets X")
-assert _k["valeur"] == "3" and _k["details"][0].startswith("1 d'articles · 2 autres"), _k
+assert _k["valeur"] == "3" and _k["detail"].startswith("1 d'articles · 2 autres"), _k
 _b.execute("INSERT INTO posts VALUES (3, '📰 y', 'file', ?, '9', ?)", (s.iso(UTC + timedelta(minutes=5)), s.iso(UTC)))  # programmé : pas encore parti
 _cf.lire_etat, _cal.lire_direct = lambda: [], lambda: {}
 try:
@@ -178,7 +180,7 @@ try:
 finally:
     _cf.lire_etat, _cal.lire_direct = _lus
 _k = next(k for k in d["kpi"] if k["nom"] == "Tweets X")
-assert _k["valeur"] == "3" and _k["details"][0].startswith("1 d'articles · 2 autres"), _k
+assert _k["valeur"] == "3" and _k["detail"].startswith("1 d'articles · 2 autres"), _k
 
 # 4. API indisponibles : la page le dit au lieu d'afficher des zéros
 d, html = rendre([], None, None, github_ok=False, indispo=["Quota Typefully : donnée indisponible, l'API Typefully a répondu « 401 »."])
