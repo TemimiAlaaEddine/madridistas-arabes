@@ -821,6 +821,8 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T20','haiku',2,23772,585);
 INSERT INTO "appels_claude" VALUES('2026-12-31T21','sonnet',3,62349,508);
 INSERT INTO "appels_claude" VALUES('2026-12-31T22','sonnet',1,11917,660);
 INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
+INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',3,45770,2509);
+INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -963,6 +965,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',1,2,658,15480,334,6.53298000000000073e-02);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',1,2,658,24719,2166,1.20605800000000012e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',1,4,7589,4503,577,0.00126539);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22225,6 +22231,11 @@ INSERT INTO "articles" VALUES(2415,'2026-12-31T20:00:00','tactique','مبابي 
 ويشير إلى أن ثنائيته في مرمى أرسنال رفعت رصيده إلى 78 هدفًا، وهو رقم لم يبلغه أي لاعب قبل سن 28. أما معدله فقفز من 0.67 مع موناكو و0.66 مع باريس سان جيرمان إلى 0.97 مع الملكي، وفي نظر الكاتب قد يصل إلى هدف كامل في كل مباراة.
 
 لكن المهم الآن، بحسبه، أن يُترجم ذلك إلى ألقاب يطالب بها المشجعون ويرونها قريبة هذا الموسم، خصوصًا بعد التأهل المباشر المبكر إلى ثمن النهائي. ويذكّر بأن مبابي أوفى بوعده بمواصلة التحسن، وكان قد قال قبل مواجهة إنتر: «بالطبع عليّ أن أتحسن».','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/mbappe-promedia-casi-gol-por-partido-en-champions-ficho-por-madrid-mejora-sus-cifras-en-psg-monaco_348883_102.html','Mbappé promedia casi un gol por partido en Champions desde que fichó por el Madrid: mejora sus cifras en PSG y Mónaco','resume','["mbappe", "mourinho"]','','','','معدل مبابي في دوري الأبطال قفز مع ريال مدريد إلى 0.97 هدف للمباراة','[{"valeur": "0.97", "libelle": "هدف لكل مباراة مع الملكي"}, {"valeur": "78", "libelle": "هدفًا بدوري الأبطال قبل 28 عامًا"}, {"valeur": "8", "libelle": "أهداف في 6 مباريات هذا الموسم"}]','{"fr": "Mbappé en Ligue des champions : 0,97 but par match avec le Real", "en": "Mbappé in the Champions League: 0.97 goals per game for Real Madrid"}','https://defensacentral.com/uploads/s1/52/36/49/0/mbappe-madrid-futbol-soccer.jpeg','[]');
+INSERT INTO "articles" VALUES(2416,'2027-01-01T02:13:20','actus','جي جي غابرييل للكاستيا على الورق.. وعينه على مران الكبار','توقيع اللاعب مع رديف ريال مدريد ليس سوى جانب من الصورة، فالخطة الموضوعة له تقرّبه من الفريق الأول.','يخطط ريال مدريد لإشراك جي جي غابرييل بانتظام في تدريبات الفريق الأول، بعدما وقّع اللاعب رسميًا لفريق الرديف «كاستيا»، بحسب فابريزيو رومانو.
+
+وكان هذا المسار جزءًا أساسيًا من المشروع الذي قدّمه النادي الملكي للاعب، أي ألا يقتصر مشواره على الرديف، بل أن يحتك باستمرار بنجوم الفريق الأول في التدريبات.
+
+أما غابرييل فوصف انتقاله إلى ريال مدريد بأنه «حلم تحقق».','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69968','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “dream come true”.','info','[]','','','','يخطط ريال مدريد لإشراك جي جي غابرييل بانتظام في تدريبات الفريق الأول','[]','{"fr": "JJ Gabriel signe avec le Castilla, avec l''entraînement des pros au programme", "en": "JJ Gabriel signs for Castilla, with first-team training in the plan", "resume_fr": "Selon Fabrizio Romano, JJ Gabriel a officiellement signé avec le Castilla, l''équipe réserve du Real Madrid. Le plan est de l''intégrer régulièrement aux entraînements de l''équipe première, un élément clé du parcours que le club lui a présenté. Le joueur parle d''un « rêve devenu réalité ».", "resume_en": "According to Fabrizio Romano, JJ Gabriel has officially signed for Castilla, Real Madrid''s reserve side. The plan is to include him in regular first-team training, a key part of the pathway the club presented to him. The player called the move a \"dream come true\"."}','https://cdn4.telesco.pe/file/DLaT3dJU84MF__smsPWY8p7JAFTAAr5kumsjdF7LVcx9K7VMxM40I9dL4z6IPMLoxal8CmqyjKvquydU72LzP9yMdxUyzfDqQeOZaLonQp0T5-fuXtx7ZQ_l_0yvbbVqrOIIuu5FdSW80JcIv0A97RzlKxpJwAC2OY55AaB8FFeXQXO56f90A9tb6pUWX8W7JmLtyOvuxIbCanfoo3szWyUfF_0s528MhMdH8m8kK9Ca1g5oWpNgBPnY5HBTw1TP3nT2YSVbiM1gh3Z1_2KqcOj2dMt1TBsQMSdS_ehKjtmCHayQ2Ay9xq3lvOQl3QwHQ7NEy0Lg_eBuF7WHzQiyow.jpg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26341,6 +26352,7 @@ INSERT INTO "decisions" VALUES(3880,'2026-12-31T21:05:46','WEEK_MODE','https://u
 INSERT INTO "decisions" VALUES(3881,'2026-12-31T21:10:48','WEEK_MODE','https://trivela.com.br/espanha/real-madrid-anuncia-joia-16-anos-que-manchester-united-fez-tudo-para-manter/','Trivela','Real Madrid anuncia joia de 16 anos que o Manchester United fez de tudo para manter',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3882,'2026-12-31T21:31:05','WEEK_MODE','https://centredevils.co.uk/transfer-news/fabrizio-romano-confirms-manchester-united-make-contact-to-sign-real-madrid-star/','centredevils','Fabrizio Romano confirms Manchester United make contact to sign Real Madrid star',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3883,'2026-12-31T23:01:03','WEEK_MODE','https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','AS','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3884,'2027-01-01T02:20:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69968','Fabrizio Romano','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “d','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26701,6 +26713,7 @@ INSERT INTO "faits" VALUES(265,2406,'2026-12-31T17:41:34','Le 31 décembre 2026,
 INSERT INTO "faits" VALUES(266,2407,'2026-12-31T17:46:03','Fin décembre 2026 : JJ Gabriel (16 ans), venu de Manchester United, rejoint l''académie du Real Madrid, sous réserve de l''autorisation internationale.');
 INSERT INTO "faits" VALUES(267,2408,'2026-12-31T17:55:57','Endrick : fracture à la base du premier métatarsien du pied gauche, opération confirmée par le Real Madrid, absence annoncée de 3 à 5 mois selon Fabrizio Romano (31 décembre 2026).');
 INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son total à 78 buts en Ligue des champions avec un doublé à l''Emirates contre Arsenal, un record avant 28 ans.');
+INSERT INTO "faits" VALUES(269,2416,'2027-01-01T02:20:59','En janvier 2027, JJ Gabriel a officiellement signé au Real Madrid pour évoluer avec le Castilla.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
@@ -28900,6 +28913,7 @@ INSERT INTO "liens_x" VALUES('13142120','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13143733','https://x.com/ElMadridistAlaa/status/2138757358784569731','2026-12-31T22:01:05.526Z');
 INSERT INTO "liens_x" VALUES('buffer:6b36debb392b2fb2d364fb77','https://twitter.com/ElMadridistAlaa/status/2138772502054576404','2026-12-31T23:01:16');
 INSERT INTO "liens_x" VALUES('buffer:6b36decd7dc5efb273ebe30f','https://twitter.com/ElMadridistAlaa/status/2138772580647538933','2026-12-31T23:01:35');
+INSERT INTO "liens_x" VALUES('buffer:6b370d9385d68a419cf97c35','https://twitter.com/ElMadridistAlaa/status/2138822801926521081','2027-01-01T02:21:09');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30517,6 +30531,7 @@ INSERT INTO "page_facebook" VALUES(2410,'2026-12-31T18:01:50','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2411,'2026-12-31T18:06:13','1443899325477551_122128663713544862');
 INSERT INTO "page_facebook" VALUES(2412,'2026-12-31T19:31:05','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2413,'2026-12-31T19:36:28','sans : hors du terrain');
+INSERT INTO "page_facebook" VALUES(2416,'2027-01-01T02:21:13','1443899325477551_122128758969544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69407,24 +69422,14 @@ INSERT INTO "posts" VALUES(2415,'🗞️ مقال مترجم | دييغو مين
 ومبابي أوفى بكلمته، إذ أكد قبل مواجهة إنتر ميلان رغبته في مواصلة التحسن: «أريد أن أفعل الأمور بذكاء وأن أقول إن عليّ بالطبع أن أتحسن، لكنني لا أحب المقارنة، لأنني أظن أنني فعلت أشياء كثيرة لا يفعلها الآخرون».
 
 وأضاف: «أظن أن علينا أن ندير الأمور بالكرة بشكل أفضل لنصنع فرصًا أكثر للتسجيل، وأن نؤدي جيدًا… هكذا هي حياة فريق من المستوى العالي يريد أن يكون ضمن الأفضل في العالم».',NULL,'file','2026-12-31T20:01:36','13142120','2026-12-31T20:45:47');
+INSERT INTO "posts" VALUES(2416,'🔄 ميركاتو | فابريزيو رومانو | جي جي غابرييل على موعد مع مران الكبار
+
+اللاعب وقّع رسميًا لفريق الرديف «كاستيا»، لكن الخطة أن يشارك بانتظام في تدريبات الفريق الأول.
+
+وكان هذا المسار جزءًا أساسيًا مما عرضه عليه ريال مدريد، فيما وصف غابرييل انتقاله بأنه «حلم تحقق».
+
+#جي_جي_غابرييل #ريال_مدريد',NULL,'immédiat','2027-01-01T02:20:59','buffer:6b370d9385d68a419cf97c35','2027-01-01T02:21:09');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:01:51',0.32,1797552600,0.69,1797688800,0.0535462);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:02:39',0.33,1797552600,0.69,1797688800,1.08768200000000009e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:11:11',0.34,1797552600,0.69,1797688800,0.0524878);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:20:52',0.34,1797552600,0.69,1797688800,0.0575738);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:21:16',0.35,1797552600,0.69,1797688800,8.63557000000000074e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:31:11',0.35,1797552600,0.69,1797688800,0.0581398);
-INSERT INTO "quota_claude" VALUES('2026-12-17T23:32:16',0.36,1797552600,0.69,1797688800,0.1498257);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:01:09',0.4,1797552600,0.7,1797688800,0.0386158);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:01:18',0.4,1797552600,0.7,1797688800,0.0241385);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:01:46',0.41,1797552600,0.7,1797688800,0.0344247);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:10:55',0.0,1797570600,0.7,1797688800,0.0409458);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:31:05',0.0,1797570600,0.7,1797688800,4.2709800000000006e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:31:58',0.01,1797570600,0.7,1797688800,1.22213700000000008e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-18T00:40:54',0.05,1797570600,0.7,1797688800,4.12658000000000052e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T01:01:05',0.05,1797570600,0.7,1797688800,0.0428138);
-INSERT INTO "quota_claude" VALUES('2026-12-18T01:11:07',0.07,1797570600,0.71,1797688800,0.0403598);
-INSERT INTO "quota_claude" VALUES('2026-12-18T02:10:58',0.1,1797570600,0.71,1797688800,4.19058000000000069e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T03:51:02',0.11,1797570600,0.71,1797688800,0.0615238);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:01:09',0.11,1797570600,0.71,1797688800,0.0472418);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:02:15',0.11,1797570600,0.71,1797688800,0.1827398);
@@ -71605,6 +71610,10 @@ INSERT INTO "quota_claude" VALUES('2026-12-31T22:00:59',0.0,1798770600,0.41,1798
 INSERT INTO "quota_claude" VALUES('2026-12-31T23:01:03',0.0,1798770600,0.41,1798898400,8.12177999999999927e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-31T23:01:14',0.01,1798770600,0.41,1798898400,0.0600458);
 INSERT INTO "quota_claude" VALUES('2026-12-31T23:01:33',0.01,1798770600,0.41,1798898400,5.29788999999999954e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T02:20:44',0.14,1798770600,0.42,1798898400,6.53298000000000073e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T02:20:59',0.14,1798770600,0.43,1798898400,1.20605800000000012e-01);
+INSERT INTO "quota_claude" VALUES('2027-01-01T02:21:00',0.15,1798770600,0.43,1798898400,0.0145238);
+INSERT INTO "quota_claude" VALUES('2027-01-01T02:21:06',0.15,1798770600,0.43,1798898400,0.00126539);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77906,4 +77915,5 @@ INSERT INTO "vus" VALUES('https://us.marca.com/soccer/la-liga/2026/12/31/real-ma
 INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-anuncia-joia-16-anos-que-manchester-united-fez-tudo-para-manter/','Real Madrid anuncia joia de 16 anos que o Manchester United fez de tudo para manter','2026-12-31T21:10:48');
 INSERT INTO "vus" VALUES('https://centredevils.co.uk/transfer-news/fabrizio-romano-confirms-manchester-united-make-contact-to-sign-real-madrid-star/','Fabrizio Romano confirms Manchester United make contact to sign Real Madrid star','2026-12-31T21:31:05');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año','2026-12-31T23:01:03');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69968','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “dream come true”.','2027-01-01T02:20:59');
 COMMIT;
