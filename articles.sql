@@ -835,7 +835,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',10,211349,11070);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
-INSERT INTO "appels_claude" VALUES('2027-01-01T13','sonnet',4,69532,3218);
+INSERT INTO "appels_claude" VALUES('2027-01-01T13','sonnet',6,114622,4588);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -978,8 +978,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',28,56,371400,97652,7416,0.50202);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',16,32,200718,233440,45064,1.4045358);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',29,58,385634,100794,7859,5.20445400000000058e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',17,34,216006,245862,45991,1.46502659999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',8,32,66021,29418,4245,0.00866951);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',5,10,5380,25095,364,0.104578);
@@ -26504,6 +26504,7 @@ INSERT INTO "decisions" VALUES(3914,'2027-01-01T12:56:08','WEEK_MODE','https://m
 INSERT INTO "decisions" VALUES(3915,'2027-01-01T13:00:58','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-vinicius-ni-bellingham-diomande-es-mejor-interpreta-presion-exige-mourinho_348875_102.html','Defensa Central','Ni Mbappé, ni Vinicius ni Bellingham: Diomande es el que mejor interpreta la presión que exige Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport des recrues','21212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3916,'2027-01-01T13:00:58','WEEK_MODE','https://www.footmercato.net/a9193093931211890427-lac-milan-a-trouve-son-plan-b-apres-la-blessure-dendrick','Foot Mercato','L’AC Milan a trouvé son plan B après la blessure d’Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3917,'2027-01-01T13:16:01','WEEK_MODE','https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','AS','El Bernabéu Infinito está cerca','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3918,'2027-01-01T13:20:41','WEEK_MODE','https://www.defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','Defensa Central','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · José Félix Díaz (accord) · écarté à la rédaction : doublon : pas de départ en janvier et décision à l''été déjà publiés (Romano sur Arsenal, position de Mourinho)','garde',5,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -72012,6 +72013,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T13:00:56',0.0,1798824600,0.44,1798
 INSERT INTO "quota_claude" VALUES('2027-01-01T13:00:58',0.01,1798824600,0.44,1798898400,2.58417999999999981e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T13:16:01',0.01,1798824600,0.44,1798898400,1.55713999999999991e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T13:16:19',0.02,1798824600,0.44,1798898400,7.61527999999999927e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T13:20:41',0.02,1798824600,0.44,1798898400,1.8425399999999998e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T13:20:49',0.02,1798824600,0.44,1798898400,6.04908000000000042e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78350,4 +78353,5 @@ INSERT INTO "vus" VALUES('https://madriduniversal.com/fabrizio-romano-reveals-wh
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-vinicius-ni-bellingham-diomande-es-mejor-interpreta-presion-exige-mourinho_348875_102.html','Ni Mbappé, ni Vinicius ni Bellingham: Diomande es el que mejor interpreta la presión que exige Mourinho','2027-01-01T13:00:58');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9193093931211890427-lac-milan-a-trouve-son-plan-b-apres-la-blessure-dendrick','L’AC Milan a trouvé son plan B après la blessure d’Endrick','2027-01-01T13:00:58');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','El Bernabéu Infinito está cerca','2027-01-01T13:16:19');
+INSERT INTO "vus" VALUES('https://www.defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','2027-01-01T13:20:49');
 COMMIT;
