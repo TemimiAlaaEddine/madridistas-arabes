@@ -827,7 +827,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',7,103218,2641);
 INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 INSERT INTO "appels_claude" VALUES('2027-01-01T07','sonnet',1,16390,104);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',4,68548,10701);
-INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',1,11935,552);
+INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -973,7 +973,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627
 INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',11,22,129422,50040,2006,2.33206199999999974e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',5,10,32550,101090,17167,0.579305);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',2,8,15107,8916,1129,0.00249957);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',3,12,24085,11834,1718,3.46784999999999975e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',3,6,4064,13446,141,0.0556124);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -27202,6 +27202,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-31T17:41:59');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T20:01:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T20:45:38');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T08:02:00');
+INSERT INTO "heures_opinions" VALUES('2027-01-01T08:45:33');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -69570,7 +69571,7 @@ INSERT INTO "posts" VALUES(2420,'🗞️ مقال مترجم | كارلوس إي
 
 وعلى المستوى الشخصي، يطارد مبابي لقب الهداف المحلي التاسع تواليًا، بعد ستة في الدوري الفرنسي واثنين في الليغا.
 
-المحطة المقبلة خيتافي يوم 3 يناير. الفرنسي وحده سجل ما يقارب ضعف أهداف الضيوف، الذين لم يهزوا الشباك خارج ملعبهم بعد.',NULL,'a_envoyer','2027-01-01T08:02:00',NULL,NULL);
+المحطة المقبلة خيتافي يوم 3 يناير. الفرنسي وحده سجل ما يقارب ضعف أهداف الضيوف، الذين لم يهزوا الشباك خارج ملعبهم بعد.',NULL,'file','2027-01-01T08:02:00','13153033','2027-01-01T08:45:43');
 INSERT INTO "posts" VALUES(2421,'🗞️ مقال مترجم | بورخا دياث - ديفينسا سنترال | نوسا يسجل كل 169 دقيقة.. وفينيسيوس كل 387
 
 الأرقام من دوري الأبطال هذا الموسم، وجناح لايبزيغ النرويجي، ابن 21 عامًا، أصبح من الأسماء المرتبطة بريال مدريد.
@@ -71754,6 +71755,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T08:01:01',0.02,1798806600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:02:00',0.03,1798806600,0.43,1798898400,0.2199218);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:02:05',0.03,1798806600,0.44,1798898400,0.00123418);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:40:40',0.03,1798806600,0.44,1798898400,0.0122454);
+INSERT INTO "quota_claude" VALUES('2027-01-01T08:45:38',0.04,1798806600,0.44,1798898400,0.00096828);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
