@@ -824,6 +824,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',4,62006,2617);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
 INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',7,103218,2641);
+INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',2,42861,2691);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -966,8 +967,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',6,12,58252,39281,1116,0.1741332);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',2,4,1316,50648,4039,2.43121600000000021e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',7,14,72486,41299,1365,0.1861226);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',3,6,16604,61965,6481,0.3143424);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',1,4,7589,4503,577,0.00126539);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',2,4,3406,8050,94,0.0334886);
@@ -22245,6 +22246,15 @@ INSERT INTO "articles" VALUES(2417,'2027-01-01T05:00:00','actus','كوكوريا
 وتميّز الإسباني بخياره عن بقية الفريق، إذ فضّل 15 لاعبًا، منهم بيلينغهام وكورتوا وإبراهيم دياز، السيارات الهجينة القابلة للشحن، فيما اختار آخرون مثل مبابي وفينيسيوس وكامافينغا سيارات كهربائية بالكامل.
 
 وكان كوكوريا قد كشف في برنامج كوميدي أنه يملك «مرسيدس» من الفئة G بقوة 585 حصانًا ومقود على اليمين.','','','El Español','es','https://www.elespanol.com/motor/20270101/marc-cucurella-anos-deja-coche-volante-derecha-lujoso-suv-caballos-filas-asientos/1003744512217_0.html','Marc Cucurella, 28 años, deja atrás su coche con volante a la derecha por un lujoso SUV: 530 caballos y tres filas de asientos','info','["cucurella"]','','','','اختار كوكوريا سيارة بسبعة مقاعد وقوة 530 حصانًا تناسب عائلته الكبيرة','[{"valeur": "530", "libelle": "حصانًا قوة سيارته الجديدة"}, {"valeur": "7", "libelle": "مقاعد في ثلاثة صفوف"}]','{"fr": "Cucurella choisit un SUV à sept places et 530 chevaux", "en": "Cucurella picks a seven-seat, 530-horsepower SUV", "resume_fr": "Dans le cadre du partenariat entre le Real Madrid et BMW Espagne, Marc Cucurella a choisi un X7 M60i de 530 chevaux à trois rangées de sièges, idéal pour sa famille nombreuse. Plusieurs de ses coéquipiers ont préféré des modèles électriques ou hybrides.", "resume_en": "Under Real Madrid''s partnership with BMW Spain, Marc Cucurella chose a 530-horsepower X7 M60i with three rows of seats, well suited to his large family. Several teammates opted for electric or hybrid models instead."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11435358.jpg?p=f:jpeg/c:3600:2028:nowe:190:120/w:1706/h:960&h=q1P5xfyM','[]');
+INSERT INTO "articles" VALUES(2418,'2027-01-01T06:00:00','actus','ليفربول يراقب أرنولد ودمفريز تحسبًا لرحيل فريمبونغ','ظهيران لا يلعبان كثيرًا في مدريد قد يجدان طريقًا إلى أنفيلد، وأحدهما يعرف المكان جيدًا.','يراقب ليفربول وضع ترينت ألكسندر أرنولد ودمفريز في ريال مدريد، ويعدّهما مرشحين لتعويض فريمبونغ إذا رحل الصيف المقبل، بحسب ما ذكرت «ديفينسا سنترال». ولم يقدّم فريمبونغ في الدوري الإنجليزي المستوى الذي ظهر به مع باير ليفركوزن، رغم أن عقده يمتد حتى 2030.
+
+وفي مدريد، تحوّل فالفيردي إلى ظهير أيمن وخطف المكان بـ1843 دقيقة، مقابل 806 دقائق لدمفريز و585 لأرنولد.
+
+ووفق الموقع، فإن النادي مستعد للتخلي عن أرنولد إذا وصل عرض مغرٍ. ويرتبط الإنجليزي بعقد حتى 2031 وتبلغ قيمته السوقية 50 مليون يورو، لكن رحيله عن ليفربول ترك استياءً لدى جماهيره.
+
+أما دمفريز فسبق أن تابعه ليفربول عن قرب قبل أن يختار فريمبونغ. وقد ضمّه ريال مدريد هذا الصيف مقابل 20 مليون يورو، ويسعى إلى استرداد هذا المبلغ إذا رحل.
+
+ولا يوجد أي تحرك فعلي في الوقت الحالي، لكن الجهة اليمنى قد تكون من أكثر المراكز تغيّرًا العام المقبل.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/liverpool-valora-fichar-dumfries-recuperar-alexander-arnold-si-frimpong-se-marcha_348871_102.html','El Liverpool valora fichar a Dumfries o recuperar a Alexander Arnold si Frimpong se marcha','info','["trent", "dumfries", "valverde"]','','','','ليفربول يضع أرنولد ودمفريز ضمن المرشحين لتعويض فريمبونغ إذا رحل في الصيف','[{"valeur": "1843", "libelle": "دقيقة لفالفيردي في مركز الظهير"}, {"valeur": "806", "libelle": "دقائق لدمفريز في المركز"}, {"valeur": "585", "libelle": "دقيقة لأرنولد في المركز"}]','{"fr": "Liverpool surveille Alexander-Arnold et Dumfries en cas de départ de Frimpong", "en": "Liverpool eye Alexander-Arnold and Dumfries in case Frimpong leaves", "resume_fr": "Selon Defensa Central, Liverpool voit en Alexander-Arnold et Dumfries des candidats pour remplacer Frimpong s''il part l''été prochain. Le Real Madrid serait prêt à écouter des offres, mais rien n''est engagé pour l''instant.", "resume_en": "According to Defensa Central, Liverpool see Alexander-Arnold and Dumfries as candidates to replace Frimpong if he leaves next summer. Real Madrid would be open to offers, but nothing is under way for now."}','https://defensacentral.com/uploads/s1/52/36/23/1/frimpong-dumfries-alexander-arnold.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26371,6 +26381,7 @@ INSERT INTO "decisions" VALUES(3887,'2027-01-01T05:05:31','WEEK_MODE','https://g
 INSERT INTO "decisions" VALUES(3888,'2027-01-01T05:15:40','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/117197/scouting-report-jj-gabriel-real-madrids-latest-acquisition-from-manchester-united','Managing Madrid','SCOUTING REPORT: JJ Gabriel—Real Madrid’s latest acquisition from Manchester United','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport des recrues','12212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3889,'2027-01-01T05:20:49','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Defensa Central','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'avenir de vinicius','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3890,'2027-01-01T05:50:45','WEEK_MODE','https://madriduniversal.com/here-we-go-real-madrid-secure-jj-gabriel-signing-from-manchester-united/','Madrid Universal','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3891,'2027-01-01T06:01:18','WEEK_MODE','https://defensacentral.com/actualidad/liverpool-valora-fichar-dumfries-recuperar-alexander-arnold-si-frimpong-se-marcha_348871_102.html','Defensa Central','El Liverpool valora fichar a Dumfries o recuperar a Alexander Arnold si Frimpong se marcha','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26733,6 +26744,7 @@ INSERT INTO "faits" VALUES(267,2408,'2026-12-31T17:55:57','Endrick : fracture à
 INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son total à 78 buts en Ligue des champions avec un doublé à l''Emirates contre Arsenal, un record avant 28 ans.');
 INSERT INTO "faits" VALUES(269,2416,'2027-01-01T02:20:59','En janvier 2027, JJ Gabriel a officiellement signé au Real Madrid pour évoluer avec le Castilla.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
+INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30551,6 +30563,7 @@ INSERT INTO "page_facebook" VALUES(2412,'2026-12-31T19:31:05','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2413,'2026-12-31T19:36:28','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2416,'2027-01-01T02:21:13','1443899325477551_122128758969544862');
 INSERT INTO "page_facebook" VALUES(2417,'2027-01-01T05:05:44','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2418,'2027-01-01T06:01:33','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69455,8 +69468,16 @@ INSERT INTO "posts" VALUES(2417,'📸 خارج الملعب | إل إسباني�
 وبينما ذهب كثير من زملائه إلى الكهرباء والهجين، فضّل كوكوريا محرك V8 يصل به من الصفر إلى 100 كلم/س في 4.7 ثوانٍ.
 
 #كوكوريا #ريال_مدريد',NULL,'regroupé','2027-01-01T05:05:44','regroupé','2027-01-01T05:05:44');
+INSERT INTO "posts" VALUES(2418,'🔄 ميركاتو | ديفينسا سنترال | ليفربول يراقب أرنولد ودمفريز في ريال مدريد
+
+النادي الإنجليزي يعدّهما مرشحين لتعويض فريمبونغ إذا رحل الصيف المقبل.
+
+فالفيردي حسم الجهة اليمنى بـ1843 دقيقة، مقابل 806 لدمفريز و585 لأرنولد. والملكي مستعد للتخلي عن الإنجليزي إذا وصل عرض مغرٍ، ويريد استرداد الـ20 مليون يورو التي دفعها في دمفريز إذا رحل.
+
+لا يوجد أي تحرك فعلي حتى الآن.
+
+#أرنولد #ريال_مدريد',NULL,'regroupé','2027-01-01T06:01:33','regroupé','2027-01-01T06:01:33');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T06:01:06',0.01,1797589200,0.71,1797688800,0.0465598);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:01:21',0.24,1797589200,0.74,1797688800,0.0623258);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:02:37',0.25,1797589200,0.74,1797688800,2.1089380000000002e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:02:39',0.27,1797589200,0.74,1797688800,0.0152482);
@@ -71640,6 +71661,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T05:15:40',0.02,1798788600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:20:47',0.02,1798788600,0.43,1798898400,1.01234000000000011e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:20:49',0.02,1798788600,0.43,1798898400,0.0123728);
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:50:45',0.02,1798788600,0.43,1798898400,0.0102554);
+INSERT INTO "quota_claude" VALUES('2027-01-01T06:01:18',0.02,1798788600,0.43,1798898400,1.1989399999999999e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T06:01:33',0.03,1798788600,0.43,1798898400,0.0712208);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77948,4 +77971,5 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/motor/20270101/marc-cucurell
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/117197/scouting-report-jj-gabriel-real-madrids-latest-acquisition-from-manchester-united','SCOUTING REPORT: JJ Gabriel—Real Madrid’s latest acquisition from Manchester United','2027-01-01T05:15:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','2027-01-01T05:20:49');
 INSERT INTO "vus" VALUES('https://madriduniversal.com/here-we-go-real-madrid-secure-jj-gabriel-signing-from-manchester-united/','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United','2027-01-01T05:50:45');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/liverpool-valora-fichar-dumfries-recuperar-alexander-arnold-si-frimpong-se-marcha_348871_102.html','El Liverpool valora fichar a Dumfries o recuperar a Alexander Arnold si Frimpong se marcha','2027-01-01T06:01:33');
 COMMIT;
