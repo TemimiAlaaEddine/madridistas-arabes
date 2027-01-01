@@ -828,6 +828,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 INSERT INTO "appels_claude" VALUES('2027-01-01T07','sonnet',1,16390,104);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',6,111317,13483);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
+INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',2,44921,4770);
+INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',2,23726,836);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -970,10 +972,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',12,24,143656,52395,2332,2.47313599999999966e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',6,12,47838,111978,19623,0.6489498);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',13,26,157890,55002,2787,0.263719);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',7,14,63126,124766,23938,0.7447846);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',3,12,24085,11834,1718,3.46784999999999975e-03);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',5,20,42004,17633,2554,0.00522564);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',3,6,4064,13446,141,0.0556124);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22278,6 +22280,22 @@ INSERT INTO "articles" VALUES(2422,'2027-01-01T08:48:30','actus','جي جي غا
 وقال اللاعب إنه يحقق حلمًا، واصفًا التوقيع للملكي بأنه «شرف هائل». وأكد أنه يدرك ما يمثله شعار النادي وما يقف خلفه من تاريخ، قبل أن يشكر الجماهير على دعمها ويتعهد بتقديم كل ما لديه من أجلها، خاتمًا رسالته بهتاف «هلا مدريد».
 
 ويُعد غابرييل من أبرز المواهب الإنجليزية في جيله، وكان يتألق في أكاديمية مانشستر يونايتد الذي علّق عليه آمالًا كبيرة، لكنه اختار أن يواصل تطوره في ريال مدريد. ويمثل التعاقد معه ضربة ناجحة لإدارة النادي، التي ظفرت بلاعب لفت الأنظار في سن مبكرة جدًا.','Hanif Ben Berkane','هانيف بن بركان','Foot Mercato','fr','https://www.footmercato.net/a3353154986824493540-real-madrid-les-premiers-mots-de-la-pepite-jj-gabriel','Real Madrid : les premiers mots de la pépite JJ Gabriel','info','[]','','','','جي جي غابرييل لجماهير ريال مدريد: جاء دوري لأقدّم كل ما لدي من أجلكم','[]','{"fr": "JJ Gabriel aux supporters du Real Madrid : « Aujourd''hui, je réalise un rêve »", "en": "JJ Gabriel to Real Madrid fans: \"Today I''m living a dream\"", "resume_fr": "Après l''officialisation de sa signature, JJ Gabriel, attaquant anglais de 16 ans venu de Manchester United, a adressé son premier message aux supporters sur Instagram. Il parle d''un rêve réalisé et d''un immense honneur, et promet de tout donner.", "resume_en": "After his signing was made official, JJ Gabriel, a 16-year-old English forward who came from Manchester United, sent his first message to fans on Instagram. He called it a dream and a huge honour, and promised to give everything."}','https://assets-fr.imgfoot.com/media/cache/1200x675/jj-gabriel-2627.jpg','[]');
+INSERT INTO "articles" VALUES(2423,'2027-01-01T08:54:50','actus','«لاعب مختلف».. هكذا أقنع ريال مدريد مورينيو بجي جي غابرييل','قبل شهرين تلقى المدرب وصفًا واضحًا لموهبة مانشستر يونايتد، ونادي العاصمة رأى أمامه فرصة لا يجوز أن تفلت.','أبلغ مسؤولو ريال مدريد مورينيو قبل شهرين برغبتهم في ضم جي جي غابرييل بعبارة واضحة: «إنه لاعب مختلف. جيد جدًا، لكنه قادر على أن يصبح أفضل بكثير»، بحسب ما كشف خوسيه فيليكس دياث في «آس».
+
+وكان فنيو النادي قد وضعوا الصفقة في خانة الأولوية المطلقة، حتى قبل أن يقرر اللاعب، وعمره آنذاك 15 عامًا، قطع علاقته بمانشستر يونايتد لأنه لم يفتح له باب الفريق الأول.
+
+ويبدأ غابرييل مشواره المدريدي السبت 2 يناير، ووجهته الأولى الكاستيا، وقد يلعب أيضًا مع فريق الشباب «ج». ويريد مورينيو متابعة عمله عن قرب، على أن يصعد اللاعب تدريجيًا إذا أقنع بمستواه وسلوكه، فيما يحرص المسؤولون في فالديبيباس على ألا يشعر بأي ضغط.
+
+وحرص ريال مدريد على التفاهم الكامل مع النادي الإنجليزي، وهو ما تأكد مساء 31 ديسمبر، متفوقًا على اهتمام باريس سان جيرمان وبرشلونة.','José Félix Díaz','خوسيه فيليكس دياث','AS','es','https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','Así convencieron a Mourinho del fichaje de JJ Gabriel','info','["mourinho"]','','','','ريال مدريد أبلغ مورينيو أن جي جي غابرييل لاعب مختلف وقادر على التطور كثيرًا','[]','{"fr": "« Un joueur différent » : comment le Real Madrid a convaincu Mourinho pour JJ Gabriel", "en": "According to José Félix Díaz (AS), the club told Mourinho two months ago that JJ Gabriel was a different player with much room to grow. The youngster starts on January 2, first with Castilla, and can ", "source": "José Félix Díaz (AS)", "resume_fr": "Selon José Félix Díaz (AS), le club a présenté il y a deux mois JJ Gabriel à Mourinho comme un joueur différent, capable de beaucoup progresser. Le jeune attaquant commence le 2 janvier, d''abord au Castilla, et pourra monter s''il convainc.", "resume_en": "According to José Félix Díaz (AS), the club told Mourinho two months ago that JJ Gabriel was a different player with much room to grow. The youngster starts on January 2, first with Castilla, and can move up if he convinces."}','https://img.asmedia.epimg.net/resizer/v2/N52F5ZOC75JARKXIEAYGGPSRHU.jpg?auth=e5fdb884b984c41a7499aaa7fec696981c5175b2ecf741ad24cd28c834fee319&width=1472&height=828&focal=1744%2C503','[]');
+INSERT INTO "articles" VALUES(2424,'2027-01-01T09:00:00','actus','روديغر بات حرًا في التفاوض.. وريال مدريد لا يستعجل','دخل المدافع الألماني الأشهر الستة الأخيرة من عقده، لكن النادي يريد أن يرى مستواه في المرحلة الحاسمة قبل أن يقرر.','أصبح بإمكان أنطونيو روديغر التفاوض مع أي ناد آخر بشأن الموسم المقبل اعتبارًا من 1 يناير، إذ ينتهي عقده مع ريال مدريد في 30 يونيو 2027، فيما يفضل النادي الانتظار بضعة أشهر قبل أن يقرر عرض تمديد جديد عليه، بحسب «ديفينسا سنترال».
+
+وتسمح لوائح «فيفا» للاعب في الأشهر الستة الأخيرة من عقده بالتوقيع مع فريق ينضم إليه بعد نهايته، على أن يخطر النادي الراغب في التفاوض ريال مدريد كتابيًا.
+
+ولم يغلق الملكي باب التجديد، لكنه يريد معرفة المستوى الذي يستطيع المدافع تقديمه حين تُحسم الألقاب، خصوصًا أنه سيبلغ 34 عامًا في مارس.
+
+أما روديغر فيمنح الأولوية للبقاء إذا تلقى عرضًا، وفق ما نشرت «آس»، وهو مستعد للاستمرار عامًا إضافيًا، مع الاستماع إلى عروض أخرى.
+
+وكان النادي قد عاش موقفًا مشابهًا الموسم الماضي، حين أعلن تمديد عقده لعام واحد في 16 يونيو.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','info','["rudiger", "mourinho"]','','','','ريال مدريد ينتظر رؤية مستوى روديغر في الأشهر المقبلة قبل حسم تجديد عقده','[]','{"fr": "Rüdiger libre de négocier, le Real Madrid ne se presse pas", "en": "Rüdiger now free to negotiate as Real Madrid take their time", "resume_fr": "Son contrat expirant le 30 juin 2027, Rüdiger peut négocier avec d''autres clubs depuis le 1er janvier. Selon Defensa Central, le Real veut observer son niveau ces prochains mois avant de décider d''une éventuelle prolongation.", "resume_en": "With his contract expiring on June 30, 2027, Rüdiger can negotiate with other clubs from January 1. According to Defensa Central, Real Madrid want to assess his level over the coming months before deciding on a new extension."}','https://defensacentral.com/uploads/s1/52/36/27/0/rudiger-real-madrid-libre-negociar.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26409,6 +26427,9 @@ INSERT INTO "decisions" VALUES(3893,'2027-01-01T07:00:55','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3894,'2027-01-01T08:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-remonto-6-goles-lewandowski-hace-dos-anos-esta-7-raphinha-marco-21-goles-en-segunda-vuelta-2024-25_348841_102.html','Defensa Central','Mbappé remontó 6 goles a Lewandowski hace dos años y está a 7 de Raphinha: marcó 21 goles en la segunda vuelta de la 2024-25','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de mbappé','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3895,'2027-01-01T08:40:40','WEEK_MODE','https://www.footmercato.net/a6145406604975366386-real-madrid-kylian-mbappe-soffre-une-double-distinction-en-espagne','Foot Mercato','Real Madrid : Kylian Mbappé s’offre une double distinction en Espagne',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3896,'2027-01-01T08:55:42','WEEK_MODE','https://www.footmercato.net/a3353154986824493540-real-madrid-les-premiers-mots-de-la-pepite-jj-gabriel','Foot Mercato','Real Madrid : les premiers mots de la pépite JJ Gabriel','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3897,'2027-01-01T09:01:01','WEEK_MODE','https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','AS','Así convencieron a Mourinho del fichaje de JJ Gabriel','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · José Félix Díaz (fait)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3898,'2027-01-01T09:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Defensa Central','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3899,'2027-01-01T09:01:01','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-ha-perdido-laguna-tenerife-en-sus-ultimas-tres-visitas-movistar-arena-balance-historico-es-11-4_348845_102.html','Defensa Central','El Real Madrid ha perdido ante La Laguna Tenerife en sus últimas tres visitas al Movistar Arena: el balance histórico es 11-4',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26772,6 +26793,7 @@ INSERT INTO "faits" VALUES(267,2408,'2026-12-31T17:55:57','Endrick : fracture à
 INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son total à 78 buts en Ligue des champions avec un doublé à l''Emirates contre Arsenal, un record avant 28 ans.');
 INSERT INTO "faits" VALUES(269,2416,'2027-01-01T02:20:59','En janvier 2027, JJ Gabriel a officiellement signé au Real Madrid pour évoluer avec le Castilla.');
 INSERT INTO "faits" VALUES(270,2422,'2027-01-01T08:55:59','JJ Gabriel, attaquant anglais de 16 ans formé à Manchester United, a rejoint le Real Madrid (officialisé le 31 décembre 2026).');
+INSERT INTO "faits" VALUES(271,2423,'2027-01-01T09:01:30','JJ Gabriel, recruté à Manchester United, commence au Real Madrid le 2 janvier 2027, d''abord avec le Castilla.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -26786,6 +26808,8 @@ INSERT INTO "graphies" VALUES('cristiano-ronaldo','كريستيانو رونال
 INSERT INTO "graphies" VALUES('ronaldo','رونالدو','2027-01-01T08:02:00');
 INSERT INTO "graphies" VALUES('antonio-nusa','أنطونيو نوسا','2027-01-01T08:02:00');
 INSERT INTO "graphies" VALUES('nusa','نوسا','2027-01-01T08:02:00');
+INSERT INTO "graphies" VALUES('jj-gabriel','جي جي غابرييل','2027-01-01T09:01:30');
+INSERT INTO "graphies" VALUES('gabriel','غابرييل','2027-01-01T09:01:30');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -28989,6 +29013,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b36decd7dc5efb273ebe30f','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b370d9385d68a419cf97c35','https://twitter.com/ElMadridistAlaa/status/2138822801926521081','2027-01-01T02:21:09');
 INSERT INTO "liens_x" VALUES('13152308','https://x.com/ElMadridistAlaa/status/2138909344876134547','2027-01-01T08:05:01.816Z');
 INSERT INTO "liens_x" VALUES('13153033','https://x.com/ElMadridistAlaa/status/2138920669320769952','2027-01-01T08:50:01.842Z');
+INSERT INTO "liens_x" VALUES('buffer:6b376b70392b2fb2d3994cc3','https://twitter.com/ElMadridistAlaa/status/2138923586228191603','2027-01-01T09:01:37');
+INSERT INTO "liens_x" VALUES('buffer:6b376b7557624d7ef7a4d66f','https://twitter.com/ElMadridistAlaa/status/2138923612144865661','2027-01-01T09:01:43');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30612,6 +30638,8 @@ INSERT INTO "page_facebook" VALUES(2418,'2027-01-01T06:01:33','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2419,'2027-01-01T08:02:14','1443899325477551_122128825077544862');
 INSERT INTO "page_facebook" VALUES(2421,'2027-01-01T08:02:28','1443899325477551_122128825203544862');
 INSERT INTO "page_facebook" VALUES(2422,'2027-01-01T08:56:00','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2423,'2027-01-01T09:01:47','1443899325477551_122128835829544862');
+INSERT INTO "page_facebook" VALUES(2424,'2027-01-01T09:01:58','1443899325477551_122128835943544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69608,9 +69636,25 @@ INSERT INTO "posts" VALUES(2422,'🔄 ميركاتو | فوت ميركاتو ا�
 «مرحبًا أيها المدريديستا، اليوم أحقق حلمًا. التوقيع لريال مدريد شرف هائل. أعرف ما يمثله هذا الشعار والتاريخ الذي يقف خلفه. شكرًا على دعمكم، والآن جاء دوري لأقدّم كل ما لدي من أجلكم. هلا مدريد ولا شيء غيره».
 
 #جي_جي_غابرييل #ريال_مدريد',NULL,'regroupé','2027-01-01T08:55:59','regroupé','2027-01-01T08:55:59');
+INSERT INTO "posts" VALUES(2423,'🔄 ميركاتو | خوسيه فيليكس دياث - آس | «لاعب مختلف».. هكذا قُدم جي جي غابرييل لمورينيو
+
+قبل شهرين أُبلغ المدرب برغبة النادي في ضمه: «جيد جدًا، لكنه قادر على أن يصبح أفضل بكثير».
+
+يبدأ اللاعب مشواره السبت 2 يناير، ووجهته الأولى الكاستيا. ويريد مورينيو متابعته عن قرب، على أن يصعد تدريجيًا إذا أقنع بمستواه وسلوكه.
+
+في فالديبيباس يريدون ألا يشعر بأي ضغط، رغم أن الأضواء ستلاحقه لا محالة.
+
+#جي_جي_غابرييل #ريال_مدريد',NULL,'immédiat','2027-01-01T09:01:30','buffer:6b376b70392b2fb2d3994cc3','2027-01-01T09:01:37');
+INSERT INTO "posts" VALUES(2424,'🔄 ميركاتو | ديفينسا سنترال | روديغر حر في التفاوض.. وريال مدريد ينتظر
+
+عقد الألماني ينتهي في 30 يونيو، ومن 1 يناير يحق له التفاوض مع أي ناد بشأن الموسم المقبل.
+
+النادي لم يغلق باب التجديد، لكنه يريد رؤية مستواه في مرحلة حسم الألقاب قبل القرار، وهو الذي سيبلغ 34 عامًا في مارس.
+
+وبحسب ما نشرت آس، يمنح روديغر الأولوية للبقاء إذا وصله عرض، مع استعداده للاستماع إلى أندية أخرى.
+
+#روديغر #ريال_مدريد',NULL,'immédiat','2027-01-01T09:01:30','buffer:6b376b7557624d7ef7a4d66f','2027-01-01T09:01:43');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:56:10',0.64,1797589200,0.79,1797688800,0.0447918);
-INSERT INTO "quota_claude" VALUES('2026-12-18T09:01:21',0.65,1797589200,0.79,1797688800,0.0462957);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:15:37',0.65,1797589200,0.79,1797688800,4.30597999999999953e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:20:53',0.65,1797589200,0.79,1797688800,0.0442138);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:31:20',0.66,1797589200,0.79,1797688800,0.0447298);
@@ -71773,6 +71817,10 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T08:40:40',0.03,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:45:38',0.04,1798806600,0.44,1798898400,0.00096828);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:55:42',0.04,1798806600,0.44,1798898400,1.41073999999999991e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:55:59',0.04,1798806600,0.44,1798898400,0.0696448);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:01',0.04,1798806600,0.44,1798898400,0.0164054);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:30',0.04,1798806600,0.44,1798898400,0.0958348);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:34',0.04,1798806600,0.44,1798898400,0.00085111);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:41',0.04,1798806600,0.44,1798898400,0.00090668);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71833,6 +71881,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/jose-alberto-thiago-pit
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/y-volvio-loco-a-los-mas-de-5000-presentes-la-locura-de-mbappe-que-querran-ver-una-y-otra-vez-f202612-v/','2026-12-31T15:41:03',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','2026-12-31T18:05:48',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/de-ganar-la-champions-a-aprender-a-conducir-los-propositos-de-ano-nuevo-del-real-madrid-f202612-v/','2026-12-31T19:36:09',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','2027-01-01T09:01:02',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -78087,4 +78136,7 @@ INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20270101/fed
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-remonto-6-goles-lewandowski-hace-dos-anos-esta-7-raphinha-marco-21-goles-en-segunda-vuelta-2024-25_348841_102.html','Mbappé remontó 6 goles a Lewandowski hace dos años y está a 7 de Raphinha: marcó 21 goles en la segunda vuelta de la 2024-25','2027-01-01T08:01:01');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6145406604975366386-real-madrid-kylian-mbappe-soffre-une-double-distinction-en-espagne','Real Madrid : Kylian Mbappé s’offre une double distinction en Espagne','2027-01-01T08:40:41');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a3353154986824493540-real-madrid-les-premiers-mots-de-la-pepite-jj-gabriel','Real Madrid : les premiers mots de la pépite JJ Gabriel','2027-01-01T08:55:59');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-ha-perdido-laguna-tenerife-en-sus-ultimas-tres-visitas-movistar-arena-balance-historico-es-11-4_348845_102.html','El Real Madrid ha perdido ante La Laguna Tenerife en sus últimas tres visitas al Movistar Arena: el balance histórico es 11-4','2027-01-01T09:01:01');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','Así convencieron a Mourinho del fichaje de JJ Gabriel','2027-01-01T09:01:30');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','2027-01-01T09:01:30');
 COMMIT;
