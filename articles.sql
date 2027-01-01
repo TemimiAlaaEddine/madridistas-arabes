@@ -828,8 +828,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 INSERT INTO "appels_claude" VALUES('2027-01-01T07','sonnet',1,16390,104);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',6,111317,13483);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
-INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',4,89237,7595);
-INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',2,23726,836);
+INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',5,106171,7714);
+INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -972,10 +972,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',14,28,172124,57536,2970,0.2771124);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',15,30,186358,60234,3089,0.2905218);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',8,16,78414,137022,26580,0.8217614);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',5,20,42004,17633,2554,0.00522564);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',6,24,50950,20519,2977,6.10420000000000059e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',3,6,4064,13446,141,0.0556124);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -26436,6 +26436,7 @@ INSERT INTO "decisions" VALUES(3897,'2027-01-01T09:01:01','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3898,'2027-01-01T09:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Defensa Central','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3899,'2027-01-01T09:01:01','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-ha-perdido-laguna-tenerife-en-sus-ultimas-tres-visitas-movistar-arena-balance-historico-es-11-4_348845_102.html','Defensa Central','El Real Madrid ha perdido ante La Laguna Tenerife en sus últimas tres visitas al Movistar Arena: el balance histórico es 11-4',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3900,'2027-01-01T09:20:49','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','Marca','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3901,'2027-01-01T09:31:08','WEEK_MODE','https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html','Relevo','El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27246,6 +27247,7 @@ INSERT INTO "heures_opinions" VALUES('2026-12-31T20:01:36');
 INSERT INTO "heures_opinions" VALUES('2026-12-31T20:45:38');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T08:02:00');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T08:45:33');
+INSERT INTO "heures_opinions" VALUES('2027-01-01T09:31:08');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -69641,7 +69643,7 @@ INSERT INTO "posts" VALUES(2421,'🗞️ مقال مترجم | بورخا ديا
 
 عقد نوسا يمتد إلى 2029، ولايبزيغ لن يتركه يرحل بسهولة ولا بثمن رخيص. وقد أثبت ذلك الصيف الماضي حين اضطر ريال مدريد إلى دفع 125 مليون يورو لضم ديوماندي.
 
-وقيمة النرويجي في صعود متواصل بحسب موقع «ترانسفير ماركت»: من 32 مليون يورو في مايو 2026 إلى 70 مليونًا في تحديث ديسمبر.',NULL,'a_envoyer','2027-01-01T08:02:00',NULL,NULL);
+وقيمة النرويجي في صعود متواصل بحسب موقع «ترانسفير ماركت»: من 32 مليون يورو في مايو 2026 إلى 70 مليونًا في تحديث ديسمبر.',NULL,'file','2027-01-01T08:02:00','13154179','2027-01-01T09:31:17');
 INSERT INTO "posts" VALUES(2422,'🔄 ميركاتو | فوت ميركاتو الفرنسية | جي جي غابرييل: «اليوم أحقق حلمًا»
 
 الموهبة الإنجليزية، 16 عامًا، يوجّه أول رسالة إلى المدريديستا عبر «إنستغرام» بعد الإعلان الرسمي عن انضمامه.
@@ -71843,6 +71845,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:34',0.04,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:41',0.04,1798806600,0.44,1798898400,0.00090668);
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:20:49',0.04,1798806600,0.44,1798898400,0.0133934);
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:21:07',0.04,1798806600,0.44,1798898400,0.0769768);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:31:08',0.05,1798806600,0.44,1798898400,0.0134094);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:31:11',0.05,1798806600,0.44,1798898400,0.00087856);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78162,4 +78166,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-ha-p
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','Así convencieron a Mourinho del fichaje de JJ Gabriel','2027-01-01T09:01:30');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','2027-01-01T09:01:30');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','2027-01-01T09:21:07');
+INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html','El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados','2027-01-01T09:31:08');
 COMMIT;
