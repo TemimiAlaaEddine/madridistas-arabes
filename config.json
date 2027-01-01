@@ -586,7 +586,7 @@
   "modele_photo": "haiku",
   "modele_redaction": "sonnet",
   "brightdata_quota_mois": 5000,
-  "brightdata_seuil_relecture": 0.95,
+  "brightdata_seuil_relecture": 0.8,
   "sites_abonnes": ["nytimes.com/athletic/"],
   "numeros_joueurs": {
     "Thibaut Courtois": 1,
