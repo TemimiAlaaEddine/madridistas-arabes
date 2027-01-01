@@ -611,7 +611,7 @@ def direct_a_lancer(utc=None):
 
 def sauver_direct(message):
     """Pousse direct.json dans le dépôt (sur GitHub) : le passage principal y voit les tweets déjà partis."""
-    pousser(DIRECT, message)
+    pousser(message, DIRECT)
 
 
 def avec_incidents(e, incidents):

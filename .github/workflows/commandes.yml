@@ -38,8 +38,7 @@ jobs:
         run: |
           git config user.name "mise-a-jour"
           git config user.email "actions@users.noreply.github.com"
-          git add suivi_matchs.json
-          git diff --cached --quiet || (git commit -m "Commande du tableau de bord (issue #${{ github.event.issue.number }})" && git pull --rebase && git push)
+          python commun.py --pousser "Commande du tableau de bord (issue #${{ github.event.issue.number }})" suivi_matchs.json
       - name: Résumé et fermeture de l'issue
         env:
           GH_TOKEN: ${{ github.token }}

@@ -527,7 +527,7 @@ def tweet_de_fin(utc, noms=None, mot="نهاية"):
 def sauver(etat, message):
     """Pousse conference.json : le passage principal y voit le registre (doublons, récapitulatif, nouvelles retenues)."""
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    pousser(ETAT, message)
+    pousser(message, ETAT)
 
 
 def recap(utc):

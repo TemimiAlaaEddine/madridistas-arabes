@@ -50,13 +50,13 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python calendrier.py >> rapport.md
-      - name: Calendrier enregistré dans le dépôt
-        run: |
-          git config user.name "mise-a-jour"
-          git config user.email "actions@users.noreply.github.com"
-          git add matchs.json uefa.json
-          git diff --cached --quiet || (git commit -m "Calendrier des 5 prochains matchs" && for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done)
       - name: Issue GitHub
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue create --title "Revue des sources du $(date -u +%Y-%m-%d)" --body-file rapport.md
+      - name: Calendrier enregistré dans le dépôt
+        if: always() # même sans issue : sans lui, aucun direct pour un match ajouté
+        run: |
+          git config user.name "mise-a-jour"
+          git config user.email "actions@users.noreply.github.com"
+          python commun.py --pousser "Calendrier des 5 prochains matchs" matchs.json uefa.json

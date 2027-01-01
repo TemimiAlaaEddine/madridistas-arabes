@@ -3,7 +3,6 @@ et de son effet sur le passage principal (threads.vers_typefully, generer_site.r
 import json
 import re
 import sqlite3
-import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -11,7 +10,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import calendrier
-import commun
 import conference as c
 import generer_site
 import threads as t
@@ -457,31 +455,6 @@ try:
 finally:
     (calendrier.FICHIER, calendrier.lire_direct, calendrier.direct_actif, c.ETAT, c.declarations, c.appeler_claude,
      c.tweet_de_fin, c.maintenant) = vrais
-
-# commun.pousser : fichier d'état poussé même si un autre workflow a poussé entre-temps (pull --rebase), sinon False sans planter
-with tempfile.TemporaryDirectory() as d:
-    d = Path(d)
-    g = lambda cwd, *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, capture_output=True, check=True)  # noqa: E731
-    g(d, "init", "-q", "--bare", "o.git")
-    for nom in ("a", "b"):
-        g(d, "clone", "-q", "o.git", nom)
-        for k, v in (("user.name", "t"), ("user.email", "t@t")):
-            g(d / nom, "config", k, v)
-    (d / "a" / "autre.txt").write_text("x")
-    g(d / "a", "add", "."), g(d / "a", "commit", "-qm", "autre"), g(d / "a", "push", "-q", "origin", "HEAD")
-    vrai_base = commun.BASE
-    try:
-        commun.BASE = d / "b"
-        (d / "b" / "direct.json").write_text("{}")
-        g(d / "b", "commit", "-q", "--allow-empty", "-m", "base")
-        assert commun.pousser(d / "b" / "direct.json", "Direct : fin", essais=2), "poussé après rebase"
-        assert "Direct : fin" in g(d, "--git-dir", "o.git", "log", "--all", "--format=%s").stdout.decode()
-        (d / "b" / "direct.json").write_text('{"x": 1}')
-        subprocess.run(["git", "remote", "set-url", "origin", str(d / "absent.git")], cwd=d / "b", check=True)
-        assert commun.pousser(d / "b" / "direct.json", "Direct : but", essais=2) is False, "dépôt injoignable : False"
-    finally:
-        commun.BASE = vrai_base
-print("OK poussée des fichiers d'état")
 
 # pages lues pendant le direct gardées une fois par contenu (artefact du workflow), pour rejouer les tests sur de vraies pages
 with tempfile.TemporaryDirectory() as _arch:

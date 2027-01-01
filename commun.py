@@ -1,5 +1,5 @@
 """Fonctions communes : collecte RSS, déduplication, base des articles déjà vus, appel à Claude (abonnement,
-via Claude Code en mode `claude -p`), copie texte de la base pour git, identité du site (nom, rubriques, pays).
+via Claude Code en mode `claude -p`), copie texte de la base et sauvegarde dans le dépôt, identité du site (nom, rubriques, pays).
 Utilisé par generer_site.py, couvertures.py, threads.py et connaissance.py."""
 import atexit
 import calendar
@@ -148,26 +148,32 @@ def sauvegarder_base(chemin, dump=DUMP):
     return True
 
 
-def pousser(fichier, message, essais=3):
-    """Commit et push d'un fichier d'état (direct.json, conference.json) : le passage principal y voit les tweets déjà partis.
-    3 essais : un push raté sur le dernier tweet (« fin ») laissait le passage suivant le retweeter."""
-    git = lambda *args: subprocess.run(["git", *args], capture_output=True, timeout=60, check=True, cwd=BASE)
+def pousser(message, *fichiers, prioritaire=False, essais=3):
+    """Enregistre ces fichiers dans le dépôt ; False si c'est impossible. Seul endroit qui le fasse : les directs l'appellent, les
+    workflows passent par « python commun.py --pousser ». Plusieurs essais : un autre envoi passé devant (14 déc.) ou GitHub injoignable
+    3 secondes (18 déc.) a fait perdre l'état d'un passage, et le suivant republie alors ce qu'il avait publié. prioritaire : en cas de
+    conflit, cette version l'emporte."""
+    def git(*args):
+        r = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, cwd=BASE)
+        if r.returncode:
+            raise OSError(f"git {args[0]} : {r.stderr.strip()}")
+        return r.stdout
     try:
-        git("add", fichier.name)
-        git("commit", "-q", "-m", message)
+        git("add", *fichiers)
+        if git("diff", "--cached", "--name-only"):
+            git("commit", "-q", "-m", message)
         for i in range(essais):
+            time.sleep(5 * i)
             try:
-                git("pull", "-q", "--rebase", "--autostash")
+                git("pull", "-q", "--rebase", "--autostash", *(["-X", "theirs"] if prioritaire else []))
                 git("push", "-q")
                 return True
-            except subprocess.SubprocessError:
+            except (OSError, subprocess.SubprocessError) as err:
+                print(f"  ! essai {i + 1} sur {essais} : {err}")
                 subprocess.run(["git", "rebase", "--abort"], capture_output=True, cwd=BASE)  # rebase raté : dépôt remis d'aplomb
-                if i < essais - 1:
-                    time.sleep(5)
     except (OSError, subprocess.SubprocessError) as err:
-        print(f"  ! {fichier.name} non poussé ({err})")
-        return False
-    print(f"  ! {fichier.name} non poussé après {essais} essais")  # le tweet est parti ; seul le partage avec le passage principal tarde
+        print(f"  ! {err}")
+    print(f"  ! pas enregistré dans le dépôt : {message}")
     return False
 
 
@@ -685,3 +691,7 @@ def appeler_json(prompt, modele=None, effort=None, appel=None, consigne="", nom=
             return extraire_json(reponse), reponse
         except ValueError as err2:
             raise ValueError(f"{err2} (après relance) ; réponse : {reponse[:300]}") from err2
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--pousser"]:  # workflows : aucun envoi suivant ne rattrapera celui-ci, donc plus d'essais
+    sys.exit(not pousser(*(a for a in sys.argv[2:] if a != "--prioritaire"), prioritaire="--prioritaire" in sys.argv, essais=6))
