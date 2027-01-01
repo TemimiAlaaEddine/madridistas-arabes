@@ -833,7 +833,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
-INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',8,167602,8712);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',10,211349,11070);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -977,8 +977,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',25,50,328698,88415,6408,4.50709800000000049e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',14,28,170142,209349,40672,1.26118619999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',26,52,342932,91410,6690,4.66937200000000052e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',15,30,185430,220575,42748,1.32838299999999986e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',8,32,66021,29418,4245,0.00866951);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',4,8,4722,19092,188,0.0787362);
@@ -22339,6 +22339,9 @@ INSERT INTO "articles" VALUES(2430,'2027-01-01T12:20:24','actus','ساعة لو�
 ولم يلعب لونين هذا الموسم سوى مباراتين، لكنه ترك فيهما انطباعًا جيدًا. ففي كلاسيكو 25 أكتوبر على ملعب كامب نو عوّض كورتوا المصاب بالإنفلونزا، وقدّم خمسة تصديات حاسمة في الفوز 2-1، ثم تألق مجددًا أمام ريال أفيلا في الكأس.
 
 ويملك الحارس البالغ 27 عامًا سابقة مضيئة، إذ تصدى لركلتي ترجيح أمام مانشستر سيتي في ربع نهائي دوري الأبطال موسم 2023-2024.','Marcos Gómez','ماركوس غوميث','Cadena SER','es','https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Regresa Lunin, una alternativa con garantías','info','["lunin", "courtois", "mourinho"]','','','','إصابة كورتوا قد تمنح لونين ست مباريات في مرمى ريال مدريد خلال 17 يومًا','[{"valeur": "6", "libelle": "مباريات محتملة خلال 17 يومًا"}, {"valeur": "5", "libelle": "تصديات حاسمة في الكلاسيكو"}]','{"fr": "L''heure de Lunin : il pourrait enchaîner six matchs en 17 jours", "en": "Lunin''s moment: he could play six games in 17 days", "resume_fr": "Avec la blessure de Courtois à la cheville droite, Andriy Lunin doit garder le but du Real Madrid, à commencer par la réception de Getafe dimanche. En cas de qualification en Coupe du Roi, il pourrait disputer six matchs en 17 jours.", "resume_en": "With Courtois out with a right ankle sprain, Andriy Lunin is set to take over in goal for Real Madrid, starting at home to Getafe on Sunday. If the team advances in the Copa del Rey, he could play six games in 17 days."}','https://cadenaser.com/resizer/v2/XZDWKBCCWVCSZFDUCEB3K46I2I.jpg?auth=9309a362cfceb1899464ff946d7ad2832da962babc560e99b80497749660f6ee&quality=70&width=1200&height=675&smart=true','[]');
+INSERT INTO "articles" VALUES(2431,'2027-01-01T12:35:00','mercato','أندية إنجليزية تراقب نيكو باز.. وقرار صعب ينتظر الملكي','لاعب وسط كومو وخريج أكاديمية ريال مدريد تحت أنظار كبار الدوري الإنجليزي، والنادي الملكي قد يجد نفسه أمام حسابات معقدة.','قد يجد ريال مدريد نفسه أمام قرار صعب بشأن مستقبل نيكو باز خلال الأشهر المقبلة، وفق ما نُقل عن الصحفي فابريزيو رومانو.
+
+وتتابع أندية من الدوري الإنجليزي الممتاز لاعب وسط كومو، الذي تخرج في أكاديمية النادي الملكي، ومن بينها مانشستر يونايتد وليفربول وأرسنال.','','','Madrid Universal',NULL,'https://madriduniversal.com/fabrizio-romano-reveals-when-real-madrid-will-make-a-decision-on-former-academy-gems-future/','Fabrizio Romano reveals when Real Madrid will make a decision on former academy gem’s future','info','[]','','','','قد يواجه ريال مدريد قرارًا صعبًا بشأن نيكو باز خلال الأشهر المقبلة','[]','{"fr": "Nico Paz surveillé en Angleterre : une décision difficile pourrait attendre le Real Madrid", "en": "English clubs monitor Nico Paz as Real Madrid could face a tough call", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid pourrait devoir prendre une décision difficile au sujet de Nico Paz dans les prochains mois. Manchester United, Liverpool et Arsenal font partie des clubs anglais qui suivent le milieu de Côme, formé au Real.", "resume_en": "According to Fabrizio Romano, Real Madrid could face a difficult decision on Nico Paz in the coming months. Manchester United, Liverpool and Arsenal are among the Premier League clubs monitoring the Como midfielder, a Real academy product."}','','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26488,6 +26491,7 @@ INSERT INTO "decisions" VALUES(3910,'2027-01-01T12:20:48','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3911,'2027-01-01T12:26:03','WEEK_MODE','https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Cadena SER','Regresa Lunin, una alternativa con garantías','info',2,1,2,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3912,'2027-01-01T12:30:55','WEEK_MODE','https://www.footmercato.net/a6026158852039464649-ventes-de-maillots-2026-le-psg-creuse-lecart-lom-sauve-par-la-lavande-bellingham-et-olise-explosent','Foot Mercato','Ventes de maillots 2026 : le PSG creuse l’écart, l’OM sauvé par la lavande, Bellingham et Olise explosent',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3913,'2027-01-01T12:30:55','WEEK_MODE','https://www.public.fr/celine-dion-lena-situations-kylian-mbappe-le-palmares-des-personnalites-qui-ont-marque-2026-reserve-de-sacrees-surprises','Public','Céline Dion, Léna Situations, Kylian Mbappé… Le palmarès des personnalités qui ont marqué 2026 réserve de sacrées surprises',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3914,'2027-01-01T12:56:08','WEEK_MODE','https://madriduniversal.com/fabrizio-romano-reveals-when-real-madrid-will-make-a-decision-on-former-academy-gems-future/','Madrid Universal','Fabrizio Romano reveals when Real Madrid will make a decision on former academy gem’s future','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',5,NULL,NULL,0,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26897,6 +26901,10 @@ INSERT INTO "graphies" VALUES('erling-haaland','إرلينغ هالاند','2027
 INSERT INTO "graphies" VALUES('haaland','هالاند','2027-01-01T12:01:15');
 INSERT INTO "graphies" VALUES('bordalas','بوردالاس','2027-01-01T12:21:00');
 INSERT INTO "graphies" VALUES('satriano','ساتريانو','2027-01-01T12:21:00');
+INSERT INTO "graphies" VALUES('nico-paz','نيكو باز','2027-01-01T12:56:22');
+INSERT INTO "graphies" VALUES('paz','باز','2027-01-01T12:56:22');
+INSERT INTO "graphies" VALUES('fabrizio-romano','فابريزيو رومانو','2027-01-01T12:56:22');
+INSERT INTO "graphies" VALUES('romano','رومانو','2027-01-01T12:56:22');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -29107,6 +29115,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b376b7557624d7ef7a4d66f','https://twitter.
 INSERT INTO "liens_x" VALUES('13154179','https://x.com/ElMadridistAlaa/status/2138932000581193782','2027-01-01T09:35:03.412Z');
 INSERT INTO "liens_x" VALUES('13155484','https://x.com/ElMadridistAlaa/status/2138954642843373851','2027-01-01T11:05:01.722Z');
 INSERT INTO "liens_x" VALUES('buffer:6b379b7085d68a419c2f401c','https://twitter.com/ElMadridistAlaa/status/2138975127366742275','2027-01-01T12:26:25');
+INSERT INTO "liens_x" VALUES('buffer:6b37a277392b2fb2d3afca65','https://twitter.com/ElMadridistAlaa/status/2138982669006282934','2027-01-01T12:56:24');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30737,6 +30746,7 @@ INSERT INTO "page_facebook" VALUES(2426,'2027-01-01T10:05:59','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2428,'2027-01-01T12:01:15','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2429,'2027-01-01T12:21:01','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2430,'2027-01-01T12:26:29','1443899325477551_122128868451544862');
+INSERT INTO "page_facebook" VALUES(2431,'2027-01-01T12:56:31','1443899325477551_122128873797544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69814,15 +69824,14 @@ INSERT INTO "posts" VALUES(2430,'📰 خبر | كادينا سير | ست مبا
 لونين لم يلعب هذا الموسم سوى مباراتين، إحداهما الكلاسيكو في كامب نو، حيث قدّم خمسة تصديات حاسمة في الفوز 2-1.
 
 #لونين #ريال_مدريد',NULL,'immédiat','2027-01-01T12:26:19','buffer:6b379b7085d68a419c2f401c','2027-01-01T12:26:25');
+INSERT INTO "posts" VALUES(2431,'🔄 ميركاتو | فابريزيو رومانو | قرار صعب قد ينتظر ريال مدريد بشأن نيكو باز
+
+مانشستر يونايتد وليفربول وأرسنال من بين الأندية الإنجليزية التي تراقب لاعب وسط كومو.
+
+وقد يجد الملكي نفسه مطالبًا بحسم موقفه من خريج أكاديميته خلال الأشهر المقبلة.
+
+#نيكو_باز #ريال_مدريد',NULL,'immédiat','2027-01-01T12:56:22','buffer:6b37a277392b2fb2d3afca65','2027-01-01T12:56:24');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:07',0.07,1797607200,0.8,1797688800,0.0455298);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:28',0.07,1797607200,0.8,1797688800,0.0744577);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:35:56',0.08,1797607200,0.8,1797688800,0.0445478);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:36:01',0.08,1797607200,0.8,1797688800,0.0485857);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:40:52',0.08,1797607200,0.8,1797688800,0.0447838);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:45:47',0.09,1797607200,0.8,1797688800,0.0458798);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:51:09',0.09,1797607200,0.8,1797688800,0.0448298);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:55:40',0.09,1797607200,0.8,1797688800,0.0441638);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:01:05',0.09,1797607200,0.8,1797688800,0.0512898);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:02:06',0.1,1797607200,0.8,1797688800,0.1496897);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:20:53',0.12,1797607200,0.8,1797688800,0.0467358);
@@ -71975,6 +71984,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:03',0.07,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:19',0.07,1798806600,0.44,1798898400,0.0766828);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:23',0.07,1798806600,0.44,1798898400,0.00125323);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:30:55',0.0,1798824600,0.44,1798898400,1.69414000000000022e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:56:08',0.0,1798824600,0.44,1798898400,0.0162274);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:56:22',0.0,1798824600,0.44,1798898400,0.0671968);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78308,4 +78319,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/getafe/2027/01/01/getafe-
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Regresa Lunin, una alternativa con garantías','2027-01-01T12:26:19');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6026158852039464649-ventes-de-maillots-2026-le-psg-creuse-lecart-lom-sauve-par-la-lavande-bellingham-et-olise-explosent','Ventes de maillots 2026 : le PSG creuse l’écart, l’OM sauvé par la lavande, Bellingham et Olise explosent','2027-01-01T12:30:55');
 INSERT INTO "vus" VALUES('https://www.public.fr/celine-dion-lena-situations-kylian-mbappe-le-palmares-des-personnalites-qui-ont-marque-2026-reserve-de-sacrees-surprises','Céline Dion, Léna Situations, Kylian Mbappé… Le palmarès des personnalités qui ont marqué 2026 réserve de sacrées surprises','2027-01-01T12:30:55');
+INSERT INTO "vus" VALUES('https://madriduniversal.com/fabrizio-romano-reveals-when-real-madrid-will-make-a-decision-on-former-academy-gems-future/','Fabrizio Romano reveals when Real Madrid will make a decision on former academy gem’s future','2027-01-01T12:56:22');
 COMMIT;
