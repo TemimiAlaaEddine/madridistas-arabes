@@ -844,6 +844,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',9,207469,14154);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
 INSERT INTO "appels_claude" VALUES('2027-01-01T18','sonnet',7,141401,11703);
 INSERT INTO "appels_claude" VALUES('2027-01-01T18','haiku',1,11792,332);
+INSERT INTO "appels_claude" VALUES('2027-01-01T19','sonnet',1,18522,344);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -986,7 +987,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',45,90,613378,159756,12080,8.21341800000000121e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',46,92,627612,164042,12424,8.43353200000000136e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',28,56,369544,406651,82574,2.48941039999999969e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',13,52,107887,46932,6545,1.37429699999999984e-02);
@@ -26623,6 +26624,8 @@ INSERT INTO "decisions" VALUES(3934,'2027-01-01T18:06:06','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3935,'2027-01-01T18:25:41','WEEK_MODE','https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/','AS','Turno para Brahim... y Rodrygo','opinion',2,2,2,0,1,2,'PUBLISH','opinion notée 6/10','garde',6,'remplacement d''endrick','11121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3936,'2027-01-01T18:25:41','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html','Marca','Lunin, enero y un dilema ''resuelto''','opinion',2,1,2,1,1,2,'PUBLISH','opinion notée 10/10','garde',10,'intérim de lunin','22222',0,0,NULL);
 INSERT INTO "decisions" VALUES(3937,'2027-01-01T18:35:46','WEEK_MODE','https://t.me/FabrizioRomanoTG/70015','Fabrizio Romano','RT @DAZNBetES : 🚨 💣 ¡BELLINGHAM, DE BLANCO HASTA 2032! Fabrizio Romano desvela que el inglés renovará con el Real Madrid hasta 2032 ⚪ 🔥 ¿Se convertirá en una leyenda del club? 👀 #DAZNBTESPAÑA',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3938,'2027-01-01T19:10:54','WEEK_MODE','https://www.footmercato.net/a4115847244417732993-mbappe-ronaldo-messi-quelle-reussite-pour-les-stars-du-football-devenues-actionnaires-de-clubs','Foot Mercato','Mbappé, Ronaldo, Messi…quelle réussite pour les stars du football devenues actionnaires de clubs ?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3939,'2027-01-01T19:10:54','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-es-equipo-mas-anota-euroliga-pero-cuarto-mas-encaja_348890_102.html','Defensa Central','El Real Madrid es el equipo que más anota de la Euroliga, pero el cuarto que más encaja',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70192,9 +70195,6 @@ INSERT INTO "posts" VALUES(2446,'🔄 ميركاتو | ديلي ميل البر�
 
 #كاريراس #ريال_مدريد',NULL,'regroupé','2027-01-01T18:06:47','regroupé','2027-01-01T18:06:52');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T18:41:14',0.25,1797626400,0.82,1797688800,0.0530418);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:02:37',0.27,1797626400,0.82,1797688800,0.1956377);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:10:54',0.32,1797626400,0.83,1797688800,7.31797999999999893e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:45',0.32,1797626400,0.83,1797688800,0.0540502);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:51',0.33,1797626400,0.83,1797688800,0.0600217);
 INSERT INTO "quota_claude" VALUES('2026-12-18T19:30:58',0.33,1797626400,0.83,1797688800,0.0500722);
@@ -72333,6 +72333,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T18:06:50',0.04,1798843200,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T18:25:39',0.04,1798843200,0.44,1798898400,2.05933999999999978e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T18:25:41',0.04,1798843200,0.44,1798898400,3.86078000000000046e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T18:35:46',0.04,1798843200,0.45,1798898400,0.0197534);
+INSERT INTO "quota_claude" VALUES('2027-01-01T19:10:54',0.05,1798843200,0.45,1798898400,0.0220114);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78693,4 +78694,6 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/liverpool-quer-later
 INSERT INTO "vus" VALUES('https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/','Turno para Brahim... y Rodrygo','2027-01-01T18:25:41');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html','Lunin, enero y un dilema ''resuelto''','2027-01-01T18:25:41');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/70015','RT @DAZNBetES : 🚨 💣 ¡BELLINGHAM, DE BLANCO HASTA 2032! Fabrizio Romano desvela que el inglés renovará con el Real Madrid hasta 2032 ⚪ 🔥 ¿Se convertirá en una leyenda del club? 👀 #DAZNBTESPAÑA','2027-01-01T18:35:46');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4115847244417732993-mbappe-ronaldo-messi-quelle-reussite-pour-les-stars-du-football-devenues-actionnaires-de-clubs','Mbappé, Ronaldo, Messi…quelle réussite pour les stars du football devenues actionnaires de clubs ?','2027-01-01T19:10:54');
+INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-es-equipo-mas-anota-euroliga-pero-cuarto-mas-encaja_348890_102.html','El Real Madrid es el equipo que más anota de la Euroliga, pero el cuarto que más encaja','2027-01-01T19:10:54');
 COMMIT;
