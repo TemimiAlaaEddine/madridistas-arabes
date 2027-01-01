@@ -29293,7 +29293,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b379b7085d68a419c2f401c','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b37a277392b2fb2d3afca65','https://twitter.com/ElMadridistAlaa/status/2138982669006282934','2027-01-01T12:56:24');
 INSERT INTO "liens_x" VALUES('13159142','https://x.com/ElMadridistAlaa/status/2138999944862487014','2027-01-01T14:05:02.576Z');
 INSERT INTO "liens_x" VALUES('13160168','https://x.com/ElMadridistAlaa/status/2139011267042181477','2027-01-01T14:50:01.992Z');
-INSERT INTO "liens_x" VALUES('buffer:6b37c1f85871fb99d577cfd0','https://twitter.com/ElMadridistAlaa/status/2139016502070104502','2027-01-01T15:10:50');
+INSERT INTO "liens_x" VALUES('buffer:6b37ff365491fab35050f385','https://twitter.com/ElMadridistAlaa/status/2139082262234775830','2027-01-01T19:32:08');
 INSERT INTO "liens_x" VALUES('13162943','https://x.com/ElMadridistAlaa/status/2139045241609187400','2027-01-01T17:05:02.197Z');
 INSERT INTO "liens_x" VALUES('buffer:6b37df584ded4d9c910de22f','https://twitter.com/ElMadridistAlaa/status/2139048043060113535','2027-01-01T17:16:10');
 INSERT INTO "liens_x" VALUES('buffer:6b37eb3b85d68a419c557f44','https://twitter.com/ElMadridistAlaa/status/2139060804259287168','2027-01-01T18:06:52');
@@ -70083,13 +70083,13 @@ INSERT INTO "posts" VALUES(2435,'📸 خارج الملعب | قناة ريال 
 وحين سُئل عن أمنيته لعام 2027 أجاب: «الفوز في كل مباراة».
 
 #فالفيردي #ريال_مدريد',NULL,'regroupé','2027-01-01T14:25:49','regroupé','2027-01-01T14:25:50');
-INSERT INTO "posts" VALUES(2436,'🏋️ تدريبات | ريال مدريد | الملكي يبدأ عامه الجديد في المدينة الرياضية
+INSERT INTO "posts" VALUES(2436,'🏋️ تدريبات | ريال مدريد | الملكي ينهي أول مران في 2027
 
-لاعبو مورينيو يخوضون أول حصة تدريبية في السنة، والهدف مباراة خيتافي.
+الحصة بدأت بعمل بدني ثم «الروندو»، وبعدها جزء تكتيكي، وختامها تسديد على المرمى.
 
-المواجهة يوم الأحد في البرنابيو، ضمن الجولة الثامنة عشرة من الليغا.
+أرنولد وهاوسن وكورتوا يواصلون التعافي، والموعد المقبل أمام خيتافي يوم الأحد في البرنابيو.
 
-#ريال_مدريد_خيتافي #الليغا',NULL,'immédiat','2027-01-01T15:10:47','buffer:6b37c1f85871fb99d577cfd0','2027-01-01T15:10:50');
+#ريال_مدريد',NULL,'immédiat','2027-01-01T15:10:47','buffer:6b37ff365491fab35050f385','2027-01-01T19:32:08');
 INSERT INTO "posts" VALUES(2437,'🔄 ميركاتو | ديفينسا سنترال | تامي أبراهام خيار مناسب لتعويض إندريك
 
 مهاجم أستون فيلا لا يكاد يلعب، ومورينيو يعرفه جيدًا من أيام روما، حيث سجل 27 هدفًا في موسمه الأول.
