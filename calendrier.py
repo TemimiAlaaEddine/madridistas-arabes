@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 import feedparser
 
-from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, plat, pousser
+from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, plat, pousser, heure_madrid
 
 URL = "https://www.realmadrid.com/es-ES/futbol/calendario"
 FICHIER = BASE / "matchs.json"
@@ -212,7 +212,6 @@ def match_courant(utc):
 
 def match_en_cours(utc=None):
     """Consigne ajoutée au tri pendant un match du Real Madrid, sinon ""."""
-    from threads import heure_madrid
     m = match_courant(utc or maintenant())
     if not m:
         return ""
@@ -239,7 +238,6 @@ CANULARS = {(12, 28), (4, 1)}  # (mois, jour), chaque année : Santos Inocentes 
 
 def jour_des_canulars(utc=None):
     """La presse publie-t-elle des canulars aujourd'hui, de minuit à minuit à Madrid ?"""
-    from threads import heure_madrid
     local = heure_madrid(utc or maintenant())
     return (local.month, local.day) in CANULARS
 
@@ -721,7 +719,6 @@ elif __name__ == "__main__" and sys.argv[1:2] == ["--direct"]:  # --direct <coup
                      publier="--a-blanc" not in args)
 elif __name__ == "__main__":
     import uefa
-    from threads import heure_madrid
     print("\n## Calendrier (site officiel)\n")
     if panne := uefa.actualiser():
         print(panne + "\n")

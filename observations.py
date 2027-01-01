@@ -29,8 +29,7 @@ from datetime import datetime, timedelta
 import apres_match
 from alertes_match import gh
 from calendrier import fin_match, lire_direct
-from commun import BASE, CONFIG, DB_PATH, ErreurClaude, appeler_json, maintenant, restaurer_base
-from threads import heure_madrid
+from commun import BASE, CONFIG, DB_PATH, ErreurClaude, appeler_json, maintenant, restaurer_base, heure_madrid
 
 OUVERTURE_AVANT = timedelta(hours=24)  # la conférence d'avant-match, la veille, est déjà passée
 DEBUT, FIN = "<!-- coup d'envoi -->", "<!-- question finale -->"  # reconnaissent les messages déjà postés

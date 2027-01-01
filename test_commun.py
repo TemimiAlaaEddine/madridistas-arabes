@@ -5,10 +5,9 @@ import urllib.error
 from pathlib import Path
 
 import commun
-import match
 
 sys.stdout.reconfigure(encoding="utf-8")
-vrais = (commun.lire_page, match.bright_data, commun.DB_PATH)
+vrais = (commun.lire_page, commun.bright_data, commun.DB_PATH)
 appels = []
 
 
@@ -22,7 +21,7 @@ with tempfile.TemporaryDirectory() as d:
     try:
         commun.DB_PATH = Path(d) / "t.db"
         commun._quota_bright[:] = [True]
-        match.bright_data = lambda u: appels.append(u) or "page BD"
+        commun.bright_data = lambda u: appels.append(u) or "page BD"
         commun.lire_page = lambda u: "page simple"
         assert commun.lire_page_secours("u0", une_fois=True) == "page simple" and appels == [], "lecture simple : gratuite"
         commun.lire_page = refus(403)
@@ -47,7 +46,7 @@ with tempfile.TemporaryDirectory() as d:
             assert len(appels) == 2
         def vide(u):
             raise ValueError("réponse vide")
-        commun._quota_bright[:], match.bright_data = [True], vide
+        commun._quota_bright[:], commun.bright_data = [True], vide
         try:  # Bright Data en échec : noté comme essayé (ok = 0), jamais réessayé
             commun.lire_page_secours("u4", une_fois=True)
             raise AssertionError("échec avalé")
@@ -58,6 +57,6 @@ with tempfile.TemporaryDirectory() as d:
         assert dict(con.execute("SELECT lien, ok FROM relus_bright")) == {"u1": 1, "u4": 0}
         con.close()
     finally:
-        commun.lire_page, match.bright_data, commun.DB_PATH = vrais
+        commun.lire_page, commun.bright_data, commun.DB_PATH = vrais
         commun._quota_bright.clear()
 print("test_commun : OK")

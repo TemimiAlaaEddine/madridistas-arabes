@@ -16,9 +16,9 @@ from datetime import datetime, time, timedelta, timezone
 from string import Template
 
 from calendrier import LIVE, POST, PRE, phase_et_match
-from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, milliers, plat, restaurer_base
+from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, milliers, plat, restaurer_base, heure_madrid, heure_montreal, usage_bright_data
 from performance import MIN_POSTS
-from threads import ENVOYES, PARTIS, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
+from threads import ENVOYES, PARTIS, PUBLIES_FB, connexion_posts
 
 SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
@@ -703,9 +703,9 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
 
 
 def tuile_bright_data(bright, madrid):
-    """Tuile du quota gratuit de Bright Data : compteur officiel de l'API (match.usage_bright_data : aujourd'hui, mois, quota,
+    """Tuile du quota gratuit de Bright Data : compteur officiel de l'API (commun.usage_bright_data : aujourd'hui, mois, quota,
     pot commun du compte), projeté en fin de mois comme celui de Typefully ; le direct du match, les conférences et leurs
-    replis le consomment. Au-delà du quota, le compte est suspendu : match.bright_data s'arrête à 90 %."""
+    replis le consomment. Au-delà du quota, le compte est suspendu : commun.bright_data s'arrête à 90 %."""
     if not bright:
         return {"nom": "Quota Bright Data", "valeur": "donnée indisponible", "comparaison": "l'API Bright Data n'a pas répondu",
                 "repere": None, "aide": "g-bright", "cle": "bright"}
@@ -2161,9 +2161,8 @@ def main():
         indispo.append(f"Calendrier du club illisible ({err}) : l'agenda n'a pas les conférences d'avant-match.")
         calendrier_club = None
     try:  # compteur officiel de Bright Data (clé BRIGHTDATA_API_TOKEN du job)
-        import match
-        bright = match.usage_bright_data()
-    except (ImportError, OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError) as err:
+        bright = usage_bright_data()
+    except (OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError) as err:
         print(f"! compteur Bright Data illisible ({err})")
         indispo.append(f"Quota Bright Data : donnée indisponible ({err}).")
         bright = None

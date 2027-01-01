@@ -25,9 +25,9 @@ from pathlib import Path
 
 import fanatique
 import galerie
-from commun import PAR_PROMPT, ErreurClaude, appeler_claude, appeler_json, detail, plat
+from commun import PAR_PROMPT, ErreurClaude, appeler_claude, appeler_json, detail, plat, heure_madrid
 from calendrier import fin_match, lire_matchs
-from threads import CONFIG, LIMITE_LONG, REGLES, heure_madrid, longueur, tags_a_la_fin, typefully_api, typefully_image
+from threads import CONFIG, LIMITE_LONG, REGLES, longueur, tags_a_la_fin, typefully_api, typefully_image
 
 BASE = Path(__file__).parent
 SUIVI = BASE / "suivi_matchs.json"

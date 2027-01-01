@@ -24,11 +24,10 @@ from difflib import SequenceMatcher
 import calendrier
 import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, NOMS_AR, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, NOMS_AR, detail, est_nouvelle, heure_madrid, reglage, SECRETS, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
-SECRETS = BASE / "secrets.json"  # token et chat sur le PC, hors git ; sur GitHub : variables d'environnement
 URL = re.compile(r"https?://\S+")
 
 # partagée par les tweets et les deux résumés du jour
@@ -107,11 +106,6 @@ def longueur(texte):
     texte = URL.sub("x" * 23, texte)
     return sum(1 if ord(c) <= 4351 or 8192 <= ord(c) <= 8205 or 8208 <= ord(c) <= 8223 or 8242 <= ord(c) <= 8247
                else 2 for c in texte)
-
-
-def reglage(cle):
-    local = json.loads(SECRETS.read_text(encoding="utf-8")) if SECRETS.exists() else {}
-    return os.environ.get(cle.upper()) or local.get(cle) or CONFIG.get(cle)
 
 
 LIGNE_TAGS = re.compile(r"(#\w+\s*)+")
@@ -606,24 +600,6 @@ traitent des sujets retenus, même ceux que tu ne cites pas : ["...", [812, 815]
 ARTICLES
 {articles}
 """
-
-
-def heure_madrid(utc):
-    """Heure de Madrid depuis l'heure UTC (sans tzdata, absent de Python sous Windows) : heure d'été européenne du dernier
-    dimanche de mars au dernier dimanche d'octobre, à 1 h UTC."""
-    def dernier_dimanche(mois):
-        d = datetime(utc.year, mois, 31, 1)
-        return d - timedelta(days=(d.weekday() + 1) % 7)
-    return utc + timedelta(hours=2 if dernier_dimanche(3) <= utc < dernier_dimanche(10) else 1)
-
-
-def heure_montreal(utc):
-    """Heure de Montréal depuis l'heure UTC (sans tzdata) : heure d'été du 2e dimanche de mars (2 h locale, 7 h UTC) au
-    1er dimanche de novembre (2 h locale, 6 h UTC). Le quota Typefully est remis à zéro le 1er du mois à minuit, à Montréal."""
-    def dimanche(mois, rang, h):
-        d = datetime(utc.year, mois, 1, h)
-        return d + timedelta(days=(6 - d.weekday()) % 7 + 7 * (rang - 1))
-    return utc - timedelta(hours=4 if dimanche(3, 2, 7) <= utc < dimanche(11, 1, 6) else 5)
 
 
 PROMPT_DIVERS = """Tu prépares pour le compte X « المدريديستا علاء » la rubrique « على هامش اليوم » du {jour} : les petites

@@ -9,14 +9,14 @@ import sys
 
 import commun
 import threads as t
-from commun import DB_PATH, detail, maintenant, restaurer_base
+from commun import DB_PATH, detail, maintenant, restaurer_base, heure_montreal
 
 
 def quota_typefully():
     """(publications du mois, quota, projection à la fin du mois au rythme actuel, alerte à 80 %) d'après l'API Typefully."""
     q = t.typefully_api("").get("publishing_quota") or {}
     utilise, reste = q.get("used", 0), q.get("remaining", 0)
-    total, now = utilise + reste, t.heure_montreal(maintenant())  # le mois du quota suit l'heure de Montréal
+    total, now = utilise + reste, heure_montreal(maintenant())  # le mois du quota suit l'heure de Montréal
     ecoule = max(now.day - 1 + now.hour / 24, 1)  # jours écoulés dans le mois (1 au moins : début de mois trop bruité)
     projection = round(utilise / ecoule * calendar.monthrange(now.year, now.month)[1])
     return utilise, total, projection, bool(total and projection >= 0.8 * total)

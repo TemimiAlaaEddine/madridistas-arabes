@@ -8,6 +8,7 @@ import tempfile
 import urllib.parse
 from pathlib import Path
 
+import commun
 import conference
 import couvertures
 import generer_site as g
@@ -198,7 +199,7 @@ with tempfile.TemporaryDirectory() as tmp:
     t.appeler_claude = lambda prompt, *a: '[{"id": 1, "tweet": "فكرة"}, {"id": 99, "tweet": "x"}]'
     assert t.decouper(con) == 1 and t.decouper(con) == 0  # id inconnu ignoré, pas de second thread
     # Page Facebook : titres en message, lien à part (carte), une seule fois ; articles déjà là au 1er passage ignorés
-    t.SECRETS = Path(tmp) / "aucun.json"  # ignore le secrets.json local (vrais jetons)
+    t.SECRETS = commun.SECRETS = Path(tmp) / "aucun.json"  # ignore le secrets.json local (vrais jetons)
     assert t.vers_page(con) == 0  # inactive sans jeton
     appels = []
     t.CONFIG.update(facebook_page_token="j", facebook_page_id="42")
@@ -1935,15 +1936,14 @@ with tempfile.TemporaryDirectory() as _tmp:
             assert g.texte_complet(_j[0]).startswith("Güler (jugador del Real Madrid, en DAZN)"), "texte de l'entrée, pas la page"
             assert g.declarations_joueurs(_ko + timedelta(hours=6), Path(_tmp) / "j.db") == [], "plus de 5 h après le coup d'envoi"
             # 17 déc. : AS refuse les programmes (403) : relue par Bright Data si le quota du mois le permet, sinon rien d'AS
-            import match as _match
-            _vrais_bd = (commun.quota_bright_ok, _match.bright_data)
+            _vrais_bd = (commun.quota_bright_ok, commun.bright_data)
 
             def _refus_as(u):
                 if u == conference.LISTE_AS:
                     raise urllib.error.HTTPError(u, 403, "Forbidden", None, None)
                 return _pages.get(u, u)
             try:
-                commun.lire_page, _match.bright_data = _refus_as, lambda u: _pages[u]
+                commun.lire_page, commun.bright_data = _refus_as, lambda u: _pages[u]
                 commun.quota_bright_ok = lambda: True
                 _j2 = g.declarations_joueurs(_ko + timedelta(hours=2, minutes=30), Path(_tmp) / "j2.db")
                 assert f"{_as_url}?joueur#b" in {x["lien"] for x in _j2}, "liste d'AS relue par Bright Data"
@@ -1951,21 +1951,21 @@ with tempfile.TemporaryDirectory() as _tmp:
                 _j3 = g.declarations_joueurs(_ko + timedelta(hours=2, minutes=30), Path(_tmp) / "j3.db")
                 assert not any(x["lien"].startswith(_as_url) for x in _j3), "quota bas : pas de Bright Data"
             finally:
-                commun.quota_bright_ok, _match.bright_data = _vrais_bd
+                commun.quota_bright_ok, commun.bright_data = _vrais_bd
                 commun.lire_page = lambda u: _pages.get(u, u)
             # 18 déc. : chaque requête Bright Data journalisée avec le code qui la demande (pas lire_page_secours ni sofascore)
             import contextlib
             import io
-            _vrais_curl = (_match.curl, list(_match._mois_bright))
+            _vrais_curl = (commun.curl, list(commun._mois_bright))
             try:
-                _match.curl, _match._mois_bright[:] = (lambda *a, **k: b"<html>ok</html>"), [0]
+                commun.curl, commun._mois_bright[:] = (lambda *a, **k: b"<html>ok</html>"), [0]
                 commun.lire_page = _refus_as
                 _err = io.StringIO()
                 with contextlib.redirect_stderr(_err):
                     commun.lire_page_secours(conference.LISTE_AS)
                 assert f"[Bright Data] test_generer_site.<module> : {conference.LISTE_AS}" in _err.getvalue(), _err.getvalue()
             finally:
-                _match.curl, _match._mois_bright[:] = _vrais_curl[0], _vrais_curl[1]
+                commun.curl, commun._mois_bright[:] = _vrais_curl[0], _vrais_curl[1]
                 commun.lire_page = lambda u: _pages.get(u, u)
             # photo (3 déc.) : celle du direct, sinon d'un article, seulement si la légende nomme d'abord l'orateur
             assert not g.montre("Real Madrid coach Jose Mourinho before the match", "Camavinga"), "2 déc. : Mourinho pour Camavinga"
@@ -1990,15 +1990,14 @@ with tempfile.TemporaryDirectory() as _tmp:
             commun.lire_page = lambda u: _og
             assert g.photo_article(_cv, "Camavinga", datetime(2026, 12, 2, 18)) == "", "aucune légende ne le montre"
             # page refusée : relue via Bright Data (choix du 3 déc.)
-            import match as _match
-            _vrai_bd = _match.bright_data
+            _vrai_bd = commun.bright_data
             def _refus(u):
                 raise urllib.error.HTTPError(u, 403, "Forbidden", None, None)
-            commun.lire_page, _match.bright_data = _refus, lambda u: _fig
+            commun.lire_page, commun.bright_data = _refus, lambda u: _fig
             try:
                 assert g.photo_article(_cv, "Camavinga", datetime(2026, 12, 2, 18)) == "https://m.es/c.jpg"
             finally:
-                _match.bright_data = _vrai_bd
+                commun.bright_data = _vrai_bd
             # image : la photo choisie si elle existe, sinon rien, jamais la couverture générée
             _vrais_img = (t.telecharger_image, t.typefully_image)
             t.telecharger_image, t.typefully_image = (lambda u, i, lien="": ("a.jpg", b"")), (lambda n, b: "media-" + n)

@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -33,6 +34,7 @@ BASE = Path(__file__).resolve().parent
 CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
 DB_PATH = BASE / "articles.db"
 DUMP = BASE / "articles.sql"  # copie texte de articles.db, versionnée dans git : un passage n'y ajoute que ses lignes
+SECRETS = BASE / "secrets.json"  # token et chat sur le PC, hors git ; sur GitHub : variables d'environnement
 OUT = BASE / "sortie"
 OUT.mkdir(exist_ok=True)
 GABARITS = BASE / "gabarits"  # CSS et JS du site et des couvertures
@@ -61,6 +63,29 @@ def maintenant():
     """Heure UTC, comme le « now » de SQLite auquel les dates de la base sont comparées (sur un PC, l'heure locale
     décalait de plusieurs heures les fenêtres « dernières 24 h »)."""
     return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def heure_madrid(utc):
+    """Heure de Madrid depuis l'heure UTC (sans tzdata, absent de Python sous Windows) : heure d'été européenne du dernier
+    dimanche de mars au dernier dimanche d'octobre, à 1 h UTC."""
+    def dernier_dimanche(mois):
+        d = datetime(utc.year, mois, 31, 1)
+        return d - timedelta(days=(d.weekday() + 1) % 7)
+    return utc + timedelta(hours=2 if dernier_dimanche(3) <= utc < dernier_dimanche(10) else 1)
+
+
+def heure_montreal(utc):
+    """Heure de Montréal depuis l'heure UTC (sans tzdata) : heure d'été du 2e dimanche de mars (2 h locale, 7 h UTC) au
+    1er dimanche de novembre (2 h locale, 6 h UTC). Le quota Typefully est remis à zéro le 1er du mois à minuit, à Montréal."""
+    def dimanche(mois, rang, h):
+        d = datetime(utc.year, mois, 1, h)
+        return d + timedelta(days=(6 - d.weekday()) % 7 + 7 * (rang - 1))
+    return utc - timedelta(hours=4 if dimanche(3, 2, 7) <= utc < dimanche(11, 1, 6) else 5)
+
+
+def reglage(cle):
+    local = json.loads(SECRETS.read_text(encoding="utf-8")) if SECRETS.exists() else {}
+    return os.environ.get(cle.upper()) or local.get(cle) or CONFIG.get(cle)
 
 
 def e(t):
@@ -255,6 +280,49 @@ def lire_page(url):
         return r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")  # ex. presse turque en windows-1254
 
 
+_mois_bright = []
+
+
+def bright_data(url):
+    # dépasser les crédits gratuits suspend le compte (9 déc.) ; compteur lu une fois par processus, un match en coûte ~230
+    if not _mois_bright:
+        try:
+            _mois_bright.append(usage_bright_data()[1])
+        except Exception as err:  # noqa: BLE001 - compteur illisible : on lit quand même (direct), sans plafond ; Bright Data puise alors dans le solde
+            print(f"  ! compteur Bright Data illisible ({err})")
+            _mois_bright.append(0)
+    if _mois_bright[0] >= 0.9 * CONFIG.get("brightdata_quota_mois", 5000):
+        raise ValueError(f"Bright Data : plafond atteint ({_mois_bright[0]} requêtes ce mois-ci), lecture refusée pour {url}")
+    # une ligne par requête, avec le code qui la demande (18 déc. : 2 710 requêtes en décembre, dont une part sans trace)
+    appelant = next((f"{Path(f.filename).stem}.{f.name}" for f in reversed(traceback.extract_stack()[:-1])
+                     if f.name not in ("bright_data", "sofascore", "lire_page_secours", "lu")), "?")
+    print(f"  [Bright Data] {appelant} : {url[:90]}", file=sys.stderr, flush=True)  # stderr : des workflows lisent stdout
+    corps = json.dumps({"zone": "mcp_unlocker", "url": url, "format": "raw"})
+    page = curl("https://api.brightdata.com/request", "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}",
+                "-H", "Content-Type: application/json", "-d", corps, delai=180)
+    if not page.strip():  # page refusée par le site : Bright Data répond 200 avec un corps vide
+        raise ValueError(f"Bright Data : réponse vide pour {url}")
+    return page.decode("utf-8", "replace")
+
+
+def usage_bright_data():
+    """(requêtes d'aujourd'hui, requêtes du mois, quota) de l'offre gratuite de Bright Data, d'après son API (compteur officiel :
+    il compte tous les workflows et les requêtes faites hors du projet). Les 5 000 requêtes par mois (config.json
+    « brightdata_quota_mois ») sont un pot commun au compte : toutes les zones Web Unlocker et SERP comptent, pas seulement
+    mcp_unlocker. Au-delà, le solde passe en négatif et le compte est suspendu (9 déc.) : bright_data s'arrête à 90 %.
+    Le Web Scraper API puise aussi dans ce pot sans apparaître ici : ne pas le réutiliser."""
+    requetes = lambda p: (p or {}).get("reqs_unblocker", 0) + (p or {}).get("reqs_serp", 0)
+    entete = ("-H", f"Authorization: Bearer {reglage('brightdata_api_token')}")
+    jour = mois = 0
+    for z in json.loads(curl("https://api.brightdata.com/zone/get_active_zones", *entete)):
+        if z.get("type") not in ("unblocker", "serp"):
+            continue
+        cout = next(iter(json.loads(curl(f"https://api.brightdata.com/zone/cost?zone={z['name']}", *entete)).values()))
+        jour += requetes(cout.get("back_d0"))  # aujourd'hui
+        mois += requetes(cout.get("back_m0"))  # mois en cours
+    return jour, mois, CONFIG.get("brightdata_quota_mois", 5000)
+
+
 REFUS = (401, 403, 429)  # le site refuse la lecture (325 refus en 4 jours, fin nov. : tous des 403) ; 404, 500, délai : pas de relecture
 _quota_bright = []
 
@@ -264,7 +332,6 @@ def quota_bright_ok():
     Bright Data (compteur officiel, lu une fois par processus) ; vrai s'il est illisible."""
     if not _quota_bright:
         try:
-            from match import usage_bright_data
             _, mois, quota = usage_bright_data()
             now = datetime.now(timezone.utc)
             seuil = CONFIG.get("brightdata_seuil_relecture", 0.8)
@@ -288,8 +355,7 @@ def lire_page_secours(url, une_fois=False, si_quota=False):
         if err.code not in REFUS or (si_quota and not quota_bright_ok()):
             raise
         if not une_fois:
-            import match
-            return match.bright_data(url)
+            return bright_data(url)
         con = sqlite3.connect(DB_PATH, timeout=30)  # appelée depuis plusieurs fils (generer_site.traiter_lot)
         try:
             con.execute("CREATE TABLE IF NOT EXISTS relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER)")
@@ -298,8 +364,7 @@ def lire_page_secours(url, une_fois=False, si_quota=False):
             con.execute("INSERT INTO relus_bright VALUES (?, ?, 0)", (url, maintenant().isoformat(timespec="seconds")))
             con.execute("DELETE FROM relus_bright WHERE date < ?", ((maintenant() - timedelta(days=7)).isoformat(timespec="seconds"),))
             con.commit()
-            import match
-            page = match.bright_data(url)
+            page = bright_data(url)
             con.execute("UPDATE relus_bright SET ok = 1 WHERE lien = ?", (url,))
             con.commit()
             print(f"  page refusée ({err.code}), relue par Bright Data : {url[:70]}")

@@ -9,7 +9,7 @@ from datetime import timedelta
 from statistics import median
 
 import threads as t
-from commun import detail, maintenant, milliers
+from commun import detail, maintenant, milliers, heure_madrid
 
 TRANCHES = ((0, 7, "nuit (0-7 h)"), (7, 12, "matin (7-12 h)"), (12, 18, "après-midi (12-18 h)"), (18, 24, "soir (18-24 h)"))
 MIN_POSTS = 10  # en dessous, une médiane ne dit rien
@@ -26,7 +26,7 @@ def format_post(message):
 
 
 def tranche(utc):
-    h = t.heure_madrid(utc).hour
+    h = heure_madrid(utc).hour
     return next(nom for debut, fin, nom in TRANCHES if debut <= h < fin)
 
 

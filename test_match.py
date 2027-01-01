@@ -1,4 +1,5 @@
 """Vérification rapide, sans réseau : python test_match.py"""
+import commun
 import match as m
 import json
 import sys
@@ -225,20 +226,20 @@ def _api(mois, jour=0):
         url = cmd[-1]
         return _sp.CompletedProcess([], 0, zones if "get_active_zones" in url else json.dumps({"hl_x": couts[url.split("zone=")[1]]}).encode())
     return run
-m.subprocess.run, m.CONFIG = _api(101), {**m.CONFIG, "brightdata_quota_mois": 5000}
+m.subprocess.run, commun.CONFIG = _api(101), {**commun.CONFIG, "brightdata_quota_mois": 5000}
 assert m.quota_bright_data() == (101, 5000) and "ALERTE" not in m.ligne_quota() and "(2 %)" in m.ligne_quota()
 m.subprocess.run = _api(4100)
 assert "ALERTE" in m.ligne_quota(), m.ligne_quota()
 m.subprocess.run = _api(210, 12)  # aujourd'hui (back_d0) en plus du mois, pour la tuile du tableau de bord
 assert m.usage_bright_data() == (12, 210, 5000), m.usage_bright_data()
 m.subprocess.run = _vrai_run
-m._mois_bright[:] = [4500]  # plafond à 90 % : aucune requête envoyée (dépasser suspend le compte)
+commun._mois_bright[:] = [4500]  # plafond à 90 % : aucune requête envoyée (dépasser suspend le compte)
 try:
     m.bright_data("https://example.com")
     raise AssertionError("plafond Bright Data ignoré")
 except ValueError as err:
     assert "plafond" in str(err), err
-m._mois_bright.clear()
+commun._mois_bright.clear()
 print("OK quota Bright Data")
 
 # presse du match : conférences des 48 h d'avant, tout (hors mercato) de 1 h 45 à 24 h après

@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import threads
-from commun import CONFIG, ErreurClaude, appeler_claude, appeler_json, lire_page_secours, maintenant, plat
+from commun import CONFIG, ErreurClaude, appeler_claude, appeler_json, lire_page_secours, maintenant, plat, heure_madrid
 from onze import JOUEURS_AR
 
 # médias qui notent sur 10 en accès libre ou avec le compte Marca ; AS (commentaires), La Galerna (mentions) et L'Équipe
@@ -179,8 +179,8 @@ def publier(con, utc=None):
     """Un seul post par match, le lendemain entre 6 h et midi (Madrid) : Managing Madrid note 3 à 5 h après la fin."""
     from calendrier import dernier_coup_envoi
     utc = utc or maintenant()
-    debut, madrid = dernier_coup_envoi(utc), threads.heure_madrid(utc)
-    if not debut or not 6 <= madrid.hour < 12 or madrid.date() != threads.heure_madrid(debut).date() + timedelta(days=1):
+    debut, madrid = dernier_coup_envoi(utc), heure_madrid(utc)
+    if not debut or not 6 <= madrid.hour < 12 or madrid.date() != heure_madrid(debut).date() + timedelta(days=1):
         return 0
     connexion_notes(con)
     cle = debut.isoformat()

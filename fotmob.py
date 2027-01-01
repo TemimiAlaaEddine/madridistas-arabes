@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timedelta
 
 import galerie
-from threads import heure_madrid
+from commun import heure_madrid
 
 EQUIPE = 8633  # Real Madrid sur FotMob
 SITE = "https://www.fotmob.com"

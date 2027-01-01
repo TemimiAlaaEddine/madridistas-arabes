@@ -15,7 +15,6 @@ import re
 import sqlite3
 import subprocess
 import sys
-import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -28,57 +27,13 @@ from connaissance import sans_accents
 import whoscored
 from couvertures import EDGE
 from calendrier import lire_matchs
-from commun import CONFIG, DB_PATH, curl, plat, restaurer_base
-from threads import reglage
+from commun import DB_PATH, bright_data, plat, restaurer_base, usage_bright_data
 
 DOSSIER = Path(__file__).parent / "matchs"
 SANS_FENETRE = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # lancé par la tâche planifiée : pas de console qui s'ouvre
 WS_EQUIPE, SOFA_EQUIPE = 52, 2829  # Real Madrid sur WhoScored et Sofascore
 ALIAS = {"Vinícius Júnior": {"VINI"}, "Arda Güler": {"ARDA"}}  # noms courts du club dans le nom de ses photos
 LIGNE = re.compile(r"\[(\d{6,8}),\d+,'(\d\d-\d\d-\d\d)','[^']*',\d+,'([^']*)',\d+,\d+,'([^']*)',\d+,'([^']*)'")
-
-
-_mois_bright = []
-
-
-def bright_data(url):
-    # dépasser les crédits gratuits suspend le compte (9 déc.) ; compteur lu une fois par processus, un match en coûte ~230
-    if not _mois_bright:
-        try:
-            _mois_bright.append(usage_bright_data()[1])
-        except Exception as err:  # noqa: BLE001 - compteur illisible : on lit quand même (direct), sans plafond ; Bright Data puise alors dans le solde
-            print(f"  ! compteur Bright Data illisible ({err})")
-            _mois_bright.append(0)
-    if _mois_bright[0] >= 0.9 * CONFIG.get("brightdata_quota_mois", 5000):
-        raise ValueError(f"Bright Data : plafond atteint ({_mois_bright[0]} requêtes ce mois-ci), lecture refusée pour {url}")
-    # une ligne par requête, avec le code qui la demande (18 déc. : 2 710 requêtes en décembre, dont une part sans trace)
-    appelant = next((f"{Path(f.filename).stem}.{f.name}" for f in reversed(traceback.extract_stack()[:-1])
-                     if f.name not in ("bright_data", "sofascore", "lire_page_secours", "lu")), "?")
-    print(f"  [Bright Data] {appelant} : {url[:90]}", file=sys.stderr, flush=True)  # stderr : des workflows lisent stdout
-    corps = json.dumps({"zone": "mcp_unlocker", "url": url, "format": "raw"})
-    page = curl("https://api.brightdata.com/request", "-H", f"Authorization: Bearer {reglage('brightdata_api_token')}",
-                "-H", "Content-Type: application/json", "-d", corps, delai=180)
-    if not page.strip():  # page refusée par le site : Bright Data répond 200 avec un corps vide
-        raise ValueError(f"Bright Data : réponse vide pour {url}")
-    return page.decode("utf-8", "replace")
-
-
-def usage_bright_data():
-    """(requêtes d'aujourd'hui, requêtes du mois, quota) de l'offre gratuite de Bright Data, d'après son API (compteur officiel :
-    il compte tous les workflows et les requêtes faites hors du projet). Les 5 000 requêtes par mois (config.json
-    « brightdata_quota_mois ») sont un pot commun au compte : toutes les zones Web Unlocker et SERP comptent, pas seulement
-    mcp_unlocker. Au-delà, le solde passe en négatif et le compte est suspendu (9 déc.) : bright_data s'arrête à 90 %.
-    Le Web Scraper API puise aussi dans ce pot sans apparaître ici : ne pas le réutiliser."""
-    requetes = lambda p: (p or {}).get("reqs_unblocker", 0) + (p or {}).get("reqs_serp", 0)
-    entete = ("-H", f"Authorization: Bearer {reglage('brightdata_api_token')}")
-    jour = mois = 0
-    for z in json.loads(curl("https://api.brightdata.com/zone/get_active_zones", *entete)):
-        if z.get("type") not in ("unblocker", "serp"):
-            continue
-        cout = next(iter(json.loads(curl(f"https://api.brightdata.com/zone/cost?zone={z['name']}", *entete)).values()))
-        jour += requetes(cout.get("back_d0"))  # aujourd'hui
-        mois += requetes(cout.get("back_m0"))  # mois en cours
-    return jour, mois, CONFIG.get("brightdata_quota_mois", 5000)
 
 
 def quota_bright_data():

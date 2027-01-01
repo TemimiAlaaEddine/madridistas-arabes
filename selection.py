@@ -14,7 +14,7 @@ import math
 from datetime import datetime, timedelta
 
 from calendrier import DUREE, LIVE, POST, PRE
-from commun import CONFIG, JOURNALISTES, NOUVELLE_SQL, STADES, maintenant
+from commun import CONFIG, JOURNALISTES, NOUVELLE_SQL, STADES, maintenant, heure_madrid, heure_montreal
 
 NOTES = ("importance", "originalite", "interet", "urgence")
 
@@ -193,7 +193,6 @@ def leger_seul(con, lien, cree, utc=None):
 def jour_de_match(utc=None):
     """Un match du Real a-t-il lieu aujourd'hui, de minuit à minuit à Madrid ?"""
     from calendrier import dernier_coup_envoi
-    from threads import heure_madrid
     utc = utc or maintenant()
     return any(m and heure_madrid(m).date() == heure_madrid(utc).date() for m in (prochain_coup_envoi(utc), dernier_coup_envoi(utc)))
 
@@ -283,7 +282,6 @@ def au_repos(utc=None):
     d'envoi le sont (veille_du_coup_envoi : place à l'actualité du match). Seule copie de la règle : plan, envoi à Typefully
     (threads) et régie (statut)."""
     from calendrier import phase
-    from threads import heure_madrid
     utc = utc or maintenant()
     return phase(utc) == LIVE or heure_madrid(utc).hour < DEBUT_JOUR or veille_du_coup_envoi(utc) is not None
 
@@ -296,7 +294,6 @@ def plafond_du_moment(con, utc):
     pour un match à 21 h, 31 en attente) ; après, plafond_jour_match « apres » de la fin du match (fin_match) à minuit, compté
     depuis le coup d'envoi. Seule copie du calcul : plan et régie (statut)."""
     from calendrier import dernier_coup_envoi, fin_match, phase
-    from threads import heure_madrid
     phase_, debut = phase(utc), dernier_coup_envoi(utc)
     pas = pas_creneau(phase_, utc - debut if debut else None)
     plafond = CONFIG.get("plafond_opinions", {}).get(phase_)
@@ -478,7 +475,6 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
 def jours_de_match():
     """Dates (heure de Madrid) des matchs connus : matchs.json (à venir) et direct.json (suivis)."""
     from calendrier import lire_direct, lire_matchs
-    from threads import heure_madrid
     try:
         debuts = [m["debut"] for m in lire_matchs()]
     except (OSError, ValueError):
@@ -552,7 +548,6 @@ def planifier(con, utc=None, autres=None, quota=None):
     l'heure fixe traitée, ou None (pendant le match, ou heure fixe déjà traitée). `autres`, `quota` : pour les tests."""
     import calendar
     from calendrier import dernier_coup_envoi, phase
-    from threads import heure_madrid, heure_montreal
     utc = utc or maintenant()
     connexion_plan(con)
     phase_ = phase(utc)

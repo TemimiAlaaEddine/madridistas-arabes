@@ -13,7 +13,7 @@ Le compteur vient d'une seule source : « pena_compteur » dans config.json.
 import json
 from datetime import datetime, timedelta
 
-from commun import BASE, CONFIG, maintenant, plat
+from commun import BASE, CONFIG, maintenant, plat, heure_madrid, heure_montreal
 
 FICHIER_EVENEMENTS = BASE / "evenements_pena.json"
 GROUPE = "https://www.facebook.com/groups/976198346957995/"
@@ -57,7 +57,6 @@ def _heure(locale):
 
 def texte_signature(match, debut_utc, evenement, compteur=None):
     """Signature de recrutement du jour, selon le cas d'événement. Jamais « peña officielle » avant la reconnaissance."""
-    from threads import heure_madrid, heure_montreal  # sans tzdata, absent de Python sous Windows
     compteur = compteur if compteur is not None else CONFIG.get("pena_compteur", {})
     heures = f"Coup d'envoi {_heure(heure_montreal(debut_utc))} à Montréal ({_heure(heure_madrid(debut_utc))} à Madrid)."
     cas = (evenement or {}).get("type")
@@ -80,7 +79,6 @@ def texte_signature(match, debut_utc, evenement, compteur=None):
 def signature_du_jour(con, matchs, utc=None, evenements=None):
     """Signature à ajouter à la prochaine publication Facebook, ou "" si déjà partie aujourd'hui (heure de
     Montréal) ou si aucun match n'est dans la fenêtre. N'écrit rien : noter_signature après publication réussie."""
-    from threads import heure_montreal
     utc = utc or maintenant()
     trouve = prochain_match(matchs, utc)
     if not trouve:
@@ -95,7 +93,6 @@ def signature_du_jour(con, matchs, utc=None, evenements=None):
 
 def noter_signature(con, post, utc=None):
     """Note la signature du jour comme publiée (plafond : une par jour, heure de Montréal)."""
-    from threads import heure_montreal
     utc = utc or maintenant()
     con.execute("CREATE TABLE IF NOT EXISTS pena_signature (jour TEXT PRIMARY KEY, post TEXT)")
     con.execute("INSERT OR IGNORE INTO pena_signature VALUES (?, ?)",

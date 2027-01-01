@@ -468,7 +468,7 @@ assert "<b>1</b> publiées" in _h and 'href="p1"' in _h and "🧠" in _h and "Au
 assert "plafond <b>2/6 en 24 h (semaine)</b>" in s.ecartees_html(_oe, _op, "2/6 en 24 h (semaine)")
 
 from datetime import datetime as _dt
-from threads import heure_montreal as _hm
+from commun import heure_montreal as _hm
 assert _hm(_dt(2026, 12, 1, 4, 59)) == _dt(2026, 11, 30, 23, 59) and _hm(_dt(2026, 7, 1, 4)) == _dt(2026, 7, 1, 0), "UTC-5 l'hiver, UTC-4 l'été"
 assert _hm(_dt(2026, 3, 8, 6, 59)).hour == 1 and _hm(_dt(2026, 3, 8, 7)).hour == 3 and _hm(_dt(2026, 11, 1, 6)).hour == 1, "changements d'heure"
 print("test_statut : OK")
