@@ -840,7 +840,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T14','sonnet',5,98054,8161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T14','haiku',2,23794,1235);
 INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',6,115259,4597);
 INSERT INTO "appels_claude" VALUES('2027-01-01T16','sonnet',2,44988,2200);
-INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',2,48716,8253);
+INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',3,66794,8529);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',1,11962,323);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -984,7 +984,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',37,74,499506,128024,9760,6.59794600000000119e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',38,76,513740,131866,10036,6.7935000000000012e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',23,46,293104,338634,67381,2.0577484);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',11,44,90009,41174,5803,1.20407899999999991e-02);
@@ -26574,6 +26574,7 @@ INSERT INTO "decisions" VALUES(3924,'2027-01-01T15:50:40','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3925,'2027-01-01T16:35:38','WEEK_MODE','https://www.footmercato.net/a6299819100612018616-real-madrid-le-message-touchant-dendrick-apres-sa-blessure','Foot Mercato','Real Madrid : le message touchant d’Endrick après sa blessure','info',1,1,2,1,1,3,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3926,'2027-01-01T17:01:02','WEEK_MODE','https://www.managingmadrid.com/scouting-real-madrid-competition/117184/scouting-getafe-five-things-you-must-know-before-they-face-real-madrid','Managing Madrid','SCOUTING GETAFE: Five things you must know before they face Real Madrid','info',1,1,1,1,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3927,'2027-01-01T17:01:02','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-va-tratar-jj-gabriel-como-mas-ni-privilegios-ni-presion_348889_102.html','Defensa Central','Mourinho va a tratar a JJ Gabriel como a uno más: ni privilegios ni presión','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3928,'2027-01-01T17:05:40','WEEK_MODE','https://trivela.com.br/italia/lesao-endrick-real-madrid-obriga-milan-redefinir-planos-mercado-janeiro/','Trivela','Lesão de Endrick no Real Madrid obriga Milan a redefinir novos alvos no mercado de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29220,6 +29221,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b37a277392b2fb2d3afca65','https://twitter.
 INSERT INTO "liens_x" VALUES('13159142','https://x.com/ElMadridistAlaa/status/2138999944862487014','2027-01-01T14:05:02.576Z');
 INSERT INTO "liens_x" VALUES('13160168','https://x.com/ElMadridistAlaa/status/2139011267042181477','2027-01-01T14:50:01.992Z');
 INSERT INTO "liens_x" VALUES('buffer:6b37c1f85871fb99d577cfd0','https://twitter.com/ElMadridistAlaa/status/2139016502070104502','2027-01-01T15:10:50');
+INSERT INTO "liens_x" VALUES('13162943','https://x.com/ElMadridistAlaa/status/2139045241609187400','2027-01-01T17:05:02.197Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -70069,9 +70071,6 @@ INSERT INTO "posts" VALUES(2441,'📰 خبر | ديفينسا سنترال | ل�
 
 #جي_جي_غابرييل #ريال_مدريد',NULL,'regroupé','2027-01-01T17:01:49','regroupé','2027-01-01T17:01:49');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:02:29',0.13,1797626400,0.81,1797688800,0.1809857);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:02:32',0.15,1797626400,0.81,1797688800,0.0178082);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:02:33',0.15,1797626400,0.81,1797688800,0.0148922);
 INSERT INTO "quota_claude" VALUES('2026-12-18T17:05:47',0.15,1797626400,0.81,1797688800,5.00957999999999958e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T17:06:09',0.16,1797626400,0.81,1797688800,0.0819417);
 INSERT INTO "quota_claude" VALUES('2026-12-18T17:15:48',0.17,1797626400,0.81,1797688800,0.0517978);
@@ -72213,6 +72212,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T16:35:51',0.05,1798824600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:01:02',0.06,1798824600,0.44,1798898400,2.16413999999999981e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:01:49',0.06,1798824600,0.44,1798898400,0.1406088);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:01:52',0.07,1798824600,0.44,1798898400,1.12431999999999983e-03);
+INSERT INTO "quota_claude" VALUES('2027-01-01T17:05:40',0.07,1798824600,0.44,1798898400,0.0195554);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78561,4 +78561,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/andriy
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6299819100612018616-real-madrid-le-message-touchant-dendrick-apres-sa-blessure','Real Madrid : le message touchant d’Endrick après sa blessure','2027-01-01T16:35:51');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/scouting-real-madrid-competition/117184/scouting-getafe-five-things-you-must-know-before-they-face-real-madrid','SCOUTING GETAFE: Five things you must know before they face Real Madrid','2027-01-01T17:01:49');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-va-tratar-jj-gabriel-como-mas-ni-privilegios-ni-presion_348889_102.html','Mourinho va a tratar a JJ Gabriel como a uno más: ni privilegios ni presión','2027-01-01T17:01:49');
+INSERT INTO "vus" VALUES('https://trivela.com.br/italia/lesao-endrick-real-madrid-obriga-milan-redefinir-planos-mercado-janeiro/','Lesão de Endrick no Real Madrid obriga Milan a redefinir novos alvos no mercado de janeiro','2027-01-01T17:05:40');
 COMMIT;
