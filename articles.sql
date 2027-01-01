@@ -826,7 +826,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
 INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',7,103218,2641);
 INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 INSERT INTO "appels_claude" VALUES('2027-01-01T07','sonnet',1,16390,104);
-INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',4,68548,10701);
+INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',6,111317,13483);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -970,8 +970,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',11,22,129422,50040,2006,2.33206199999999974e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',5,10,32550,101090,17167,0.579305);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',12,24,143656,52395,2332,2.47313599999999966e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',6,12,47838,111978,19623,0.6489498);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',3,12,24085,11834,1718,3.46784999999999975e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',3,6,4064,13446,141,0.0556124);
@@ -22273,6 +22273,11 @@ INSERT INTO "articles" VALUES(2421,'2027-01-01T05:15:00','mercato','169 دقيق
 سجل النرويجي، ابن 21 عامًا، ثلاثة أهداف في ست مباريات، رغم احتلال لايبزيغ المركز 26. وأكمل 48 مراوغة و28 انطلاقة نحو منطقة الجزاء، مقابل 17 مراوغة و18 انطلاقة لفينيسيوس، الذي لا يتفوق إلا في السرعة القصوى. وفي نظر دياث، كان على البرازيلي أن يقود الفريق بأهداف ومراوغات أكثر بكثير، خصوصًا بعدما خسر مكانه لديوماندي أمام أرسنال.
 
 لكن لايبزيغ لن يفرّط بنجمه بسهولة، فعقده يمتد إلى 2029، وقيمته السوقية قفزت من 32 مليون يورو في مايو 2026 إلى 70 مليونًا في ديسمبر.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','resume','["vinicius", "diomande"]','','','','يحتاج نوسا إلى 169 دقيقة ليسجل في دوري الأبطال، وفينيسيوس إلى 387','[{"valeur": "169", "libelle": "دقيقة لكل هدف لنوسا أوروبيًا"}, {"valeur": "387", "libelle": "دقيقة لكل هدف لفينيسيوس أوروبيًا"}, {"valeur": "70 م€", "libelle": "القيمة السوقية الحالية لنوسا"}]','{"fr": "Un but toutes les 169 minutes contre 387 : Nusa devance Vinicius en Ligue des champions", "en": "A goal every 169 minutes against 387: Nusa outshines Vinicius in the Champions League", "resume_fr": "Borja Díaz compare Antonio Nusa (Leipzig), lié au Real Madrid, à Vinicius : 3 buts contre 1 en Ligue des champions, et plus de dribbles. Sous contrat jusqu''en 2029, le Norvégien ne sera pas bradé par son club.", "resume_en": "Borja Díaz compares Leipzig''s Antonio Nusa, linked with Real Madrid, with Vinicius: 3 Champions League goals to 1 and more dribbles. Under contract until 2029, the Norwegian will not come cheap."}','https://defensacentral.com/uploads/s1/52/36/09/3/nusa-vinicius-champions.jpeg','[]');
+INSERT INTO "articles" VALUES(2422,'2027-01-01T08:48:30','actus','جي جي غابرييل في أول رسالة: «اليوم أحقق حلمًا»','ابن السادسة عشرة خاطب جماهير ريال مدريد بعد إعلان انضمامه، ووعدها بأن يرد على دعمها بكل ما لديه.','وجّه جي جي غابرييل، المهاجم الإنجليزي البالغ 16 عامًا، أول رسالة إلى جماهير ريال مدريد عبر حسابه على «إنستغرام»، بعد الإعلان الرسمي عن انضمامه يوم الخميس، وفق ما نقلته «فوت ميركاتو» الفرنسية.
+
+وقال اللاعب إنه يحقق حلمًا، واصفًا التوقيع للملكي بأنه «شرف هائل». وأكد أنه يدرك ما يمثله شعار النادي وما يقف خلفه من تاريخ، قبل أن يشكر الجماهير على دعمها ويتعهد بتقديم كل ما لديه من أجلها، خاتمًا رسالته بهتاف «هلا مدريد».
+
+ويُعد غابرييل من أبرز المواهب الإنجليزية في جيله، وكان يتألق في أكاديمية مانشستر يونايتد الذي علّق عليه آمالًا كبيرة، لكنه اختار أن يواصل تطوره في ريال مدريد. ويمثل التعاقد معه ضربة ناجحة لإدارة النادي، التي ظفرت بلاعب لفت الأنظار في سن مبكرة جدًا.','Hanif Ben Berkane','هانيف بن بركان','Foot Mercato','fr','https://www.footmercato.net/a3353154986824493540-real-madrid-les-premiers-mots-de-la-pepite-jj-gabriel','Real Madrid : les premiers mots de la pépite JJ Gabriel','info','[]','','','','جي جي غابرييل لجماهير ريال مدريد: جاء دوري لأقدّم كل ما لدي من أجلكم','[]','{"fr": "JJ Gabriel aux supporters du Real Madrid : « Aujourd''hui, je réalise un rêve »", "en": "JJ Gabriel to Real Madrid fans: \"Today I''m living a dream\"", "resume_fr": "Après l''officialisation de sa signature, JJ Gabriel, attaquant anglais de 16 ans venu de Manchester United, a adressé son premier message aux supporters sur Instagram. Il parle d''un rêve réalisé et d''un immense honneur, et promet de tout donner.", "resume_en": "After his signing was made official, JJ Gabriel, a 16-year-old English forward who came from Manchester United, sent his first message to fans on Instagram. He called it a dream and a huge honour, and promised to give everything."}','https://assets-fr.imgfoot.com/media/cache/1200x675/jj-gabriel-2627.jpg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26403,6 +26408,7 @@ INSERT INTO "decisions" VALUES(3892,'2027-01-01T06:11:04','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3893,'2027-01-01T07:00:55','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20270101/fede-valverde-anos-no-digo-pobres-infancia-prefiero-decir-padres-trabajadores-dt/1003744508569_0.html','El Español','Fede Valverde, 28 años: "No digo que éramos pobres en mi infancia, prefiero decir que mis padres eran muy trabajadores"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3894,'2027-01-01T08:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-remonto-6-goles-lewandowski-hace-dos-anos-esta-7-raphinha-marco-21-goles-en-segunda-vuelta-2024-25_348841_102.html','Defensa Central','Mbappé remontó 6 goles a Lewandowski hace dos años y está a 7 de Raphinha: marcó 21 goles en la segunda vuelta de la 2024-25','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de mbappé','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3895,'2027-01-01T08:40:40','WEEK_MODE','https://www.footmercato.net/a6145406604975366386-real-madrid-kylian-mbappe-soffre-une-double-distinction-en-espagne','Foot Mercato','Real Madrid : Kylian Mbappé s’offre une double distinction en Espagne',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3896,'2027-01-01T08:55:42','WEEK_MODE','https://www.footmercato.net/a3353154986824493540-real-madrid-les-premiers-mots-de-la-pepite-jj-gabriel','Foot Mercato','Real Madrid : les premiers mots de la pépite JJ Gabriel','info',1,1,1,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26765,6 +26771,7 @@ INSERT INTO "faits" VALUES(266,2407,'2026-12-31T17:46:03','Fin décembre 2026 : 
 INSERT INTO "faits" VALUES(267,2408,'2026-12-31T17:55:57','Endrick : fracture à la base du premier métatarsien du pied gauche, opération confirmée par le Real Madrid, absence annoncée de 3 à 5 mois selon Fabrizio Romano (31 décembre 2026).');
 INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son total à 78 buts en Ligue des champions avec un doublé à l''Emirates contre Arsenal, un record avant 28 ans.');
 INSERT INTO "faits" VALUES(269,2416,'2027-01-01T02:20:59','En janvier 2027, JJ Gabriel a officiellement signé au Real Madrid pour évoluer avec le Castilla.');
+INSERT INTO "faits" VALUES(270,2422,'2027-01-01T08:55:59','JJ Gabriel, attaquant anglais de 16 ans formé à Manchester United, a rejoint le Real Madrid (officialisé le 31 décembre 2026).');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -30604,6 +30611,7 @@ INSERT INTO "page_facebook" VALUES(2417,'2027-01-01T05:05:44','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2418,'2027-01-01T06:01:33','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2419,'2027-01-01T08:02:14','1443899325477551_122128825077544862');
 INSERT INTO "page_facebook" VALUES(2421,'2027-01-01T08:02:28','1443899325477551_122128825203544862');
+INSERT INTO "page_facebook" VALUES(2422,'2027-01-01T08:56:00','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69593,8 +69601,14 @@ INSERT INTO "posts" VALUES(2421,'🗞️ مقال مترجم | بورخا ديا
 عقد نوسا يمتد إلى 2029، ولايبزيغ لن يتركه يرحل بسهولة ولا بثمن رخيص. وقد أثبت ذلك الصيف الماضي حين اضطر ريال مدريد إلى دفع 125 مليون يورو لضم ديوماندي.
 
 وقيمة النرويجي في صعود متواصل بحسب موقع «ترانسفير ماركت»: من 32 مليون يورو في مايو 2026 إلى 70 مليونًا في تحديث ديسمبر.',NULL,'a_envoyer','2027-01-01T08:02:00',NULL,NULL);
+INSERT INTO "posts" VALUES(2422,'🔄 ميركاتو | فوت ميركاتو الفرنسية | جي جي غابرييل: «اليوم أحقق حلمًا»
+
+الموهبة الإنجليزية، 16 عامًا، يوجّه أول رسالة إلى المدريديستا عبر «إنستغرام» بعد الإعلان الرسمي عن انضمامه.
+
+«مرحبًا أيها المدريديستا، اليوم أحقق حلمًا. التوقيع لريال مدريد شرف هائل. أعرف ما يمثله هذا الشعار والتاريخ الذي يقف خلفه. شكرًا على دعمكم، والآن جاء دوري لأقدّم كل ما لدي من أجلكم. هلا مدريد ولا شيء غيره».
+
+#جي_جي_غابرييل #ريال_مدريد',NULL,'regroupé','2027-01-01T08:55:59','regroupé','2027-01-01T08:55:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:45:49',0.64,1797589200,0.79,1797688800,4.59257999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:56:10',0.64,1797589200,0.79,1797688800,0.0447918);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:01:21',0.65,1797589200,0.79,1797688800,0.0462957);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:15:37',0.65,1797589200,0.79,1797688800,4.30597999999999953e-02);
@@ -71757,6 +71771,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T08:02:00',0.03,1798806600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:02:05',0.03,1798806600,0.44,1798898400,0.00123418);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:40:40',0.03,1798806600,0.44,1798898400,0.0122454);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:45:38',0.04,1798806600,0.44,1798898400,0.00096828);
+INSERT INTO "quota_claude" VALUES('2027-01-01T08:55:42',0.04,1798806600,0.44,1798898400,1.41073999999999991e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T08:55:59',0.04,1798806600,0.44,1798898400,0.0696448);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78070,4 +78086,5 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69970','⚪️ 👋🏼 
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20270101/fede-valverde-anos-no-digo-pobres-infancia-prefiero-decir-padres-trabajadores-dt/1003744508569_0.html','Fede Valverde, 28 años: "No digo que éramos pobres en mi infancia, prefiero decir que mis padres eran muy trabajadores"','2027-01-01T07:00:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-remonto-6-goles-lewandowski-hace-dos-anos-esta-7-raphinha-marco-21-goles-en-segunda-vuelta-2024-25_348841_102.html','Mbappé remontó 6 goles a Lewandowski hace dos años y está a 7 de Raphinha: marcó 21 goles en la segunda vuelta de la 2024-25','2027-01-01T08:01:01');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a6145406604975366386-real-madrid-kylian-mbappe-soffre-une-double-distinction-en-espagne','Real Madrid : Kylian Mbappé s’offre une double distinction en Espagne','2027-01-01T08:40:41');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a3353154986824493540-real-madrid-les-premiers-mots-de-la-pepite-jj-gabriel','Real Madrid : les premiers mots de la pépite JJ Gabriel','2027-01-01T08:55:59');
 COMMIT;
