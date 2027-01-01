@@ -823,6 +823,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T22','sonnet',1,11917,660);
 INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',4,62006,2617);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
+INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',2,42963,2103);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -965,8 +966,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',2,4,14892,17480,442,7.58372000000000073e-02);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',1,2,658,24719,2166,1.20605800000000012e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',3,6,15550,33194,672,0.141063);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',2,4,1316,50648,4039,2.43121600000000021e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',1,4,7589,4503,577,0.00126539);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
@@ -22236,6 +22237,13 @@ INSERT INTO "articles" VALUES(2416,'2027-01-01T02:13:20','actus','جي جي غا
 وكان هذا المسار جزءًا أساسيًا من المشروع الذي قدّمه النادي الملكي للاعب، أي ألا يقتصر مشواره على الرديف، بل أن يحتك باستمرار بنجوم الفريق الأول في التدريبات.
 
 أما غابرييل فوصف انتقاله إلى ريال مدريد بأنه «حلم تحقق».','','','Fabrizio Romano','it','https://t.me/FabrizioRomanoTG/69968','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “dream come true”.','info','[]','','','','يخطط ريال مدريد لإشراك جي جي غابرييل بانتظام في تدريبات الفريق الأول','[]','{"fr": "JJ Gabriel signe avec le Castilla, avec l''entraînement des pros au programme", "en": "JJ Gabriel signs for Castilla, with first-team training in the plan", "resume_fr": "Selon Fabrizio Romano, JJ Gabriel a officiellement signé avec le Castilla, l''équipe réserve du Real Madrid. Le plan est de l''intégrer régulièrement aux entraînements de l''équipe première, un élément clé du parcours que le club lui a présenté. Le joueur parle d''un « rêve devenu réalité ».", "resume_en": "According to Fabrizio Romano, JJ Gabriel has officially signed for Castilla, Real Madrid''s reserve side. The plan is to include him in regular first-team training, a key part of the pathway the club presented to him. The player called the move a \"dream come true\"."}','https://cdn4.telesco.pe/file/DLaT3dJU84MF__smsPWY8p7JAFTAAr5kumsjdF7LVcx9K7VMxM40I9dL4z6IPMLoxal8CmqyjKvquydU72LzP9yMdxUyzfDqQeOZaLonQp0T5-fuXtx7ZQ_l_0yvbbVqrOIIuu5FdSW80JcIv0A97RzlKxpJwAC2OY55AaB8FFeXQXO56f90A9tb6pUWX8W7JmLtyOvuxIbCanfoo3szWyUfF_0s528MhMdH8m8kK9Ca1g5oWpNgBPnY5HBTw1TP3nT2YSVbiM1gh3Z1_2KqcOj2dMt1TBsQMSdS_ehKjtmCHayQ2Ay9xq3lvOQl3QwHQ7NEy0Lg_eBuF7WHzQiyow.jpg','[]');
+INSERT INTO "articles" VALUES(2417,'2027-01-01T05:00:00','actus','كوكوريا يختار سيارة بسبعة مقاعد وقوة 530 حصانًا','بينما فضّل زملاؤه السيارات الكهربائية والهجينة، ذهب الظهير الإسباني في اتجاه آخر يناسب عائلته الكبيرة.','اختار مارك كوكوريا سيارة BMW X7 M60i ذات محرك V8 وقوة 530 حصانًا، ضمن السيارات المقدمة في إطار الشراكة بين ريال مدريد وBMW إسبانيا، بحسب «إل إسبانيول».
+
+ويبلغ طول السيارة 5.18 أمتار، وتتسع لسبعة ركاب في ثلاثة صفوف، وهو ما يلائم عائلته الكبيرة.
+
+وتميّز الإسباني بخياره عن بقية الفريق، إذ فضّل 15 لاعبًا، منهم بيلينغهام وكورتوا وإبراهيم دياز، السيارات الهجينة القابلة للشحن، فيما اختار آخرون مثل مبابي وفينيسيوس وكامافينغا سيارات كهربائية بالكامل.
+
+وكان كوكوريا قد كشف في برنامج كوميدي أنه يملك «مرسيدس» من الفئة G بقوة 585 حصانًا ومقود على اليمين.','','','El Español','es','https://www.elespanol.com/motor/20270101/marc-cucurella-anos-deja-coche-volante-derecha-lujoso-suv-caballos-filas-asientos/1003744512217_0.html','Marc Cucurella, 28 años, deja atrás su coche con volante a la derecha por un lujoso SUV: 530 caballos y tres filas de asientos','info','["cucurella"]','','','','اختار كوكوريا سيارة بسبعة مقاعد وقوة 530 حصانًا تناسب عائلته الكبيرة','[{"valeur": "530", "libelle": "حصانًا قوة سيارته الجديدة"}, {"valeur": "7", "libelle": "مقاعد في ثلاثة صفوف"}]','{"fr": "Cucurella choisit un SUV à sept places et 530 chevaux", "en": "Cucurella picks a seven-seat, 530-horsepower SUV", "resume_fr": "Dans le cadre du partenariat entre le Real Madrid et BMW Espagne, Marc Cucurella a choisi un X7 M60i de 530 chevaux à trois rangées de sièges, idéal pour sa famille nombreuse. Plusieurs de ses coéquipiers ont préféré des modèles électriques ou hybrides.", "resume_en": "Under Real Madrid''s partnership with BMW Spain, Marc Cucurella chose a 530-horsepower X7 M60i with three rows of seats, well suited to his large family. Several teammates opted for electric or hybrid models instead."}','https://s3.elespanol.com/k/imgp/cms/elespanol/11435358.jpg?p=f:jpeg/c:3600:2028:nowe:190:120/w:1706/h:960&h=q1P5xfyM','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26355,6 +26363,8 @@ INSERT INTO "decisions" VALUES(3882,'2026-12-31T21:31:05','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3883,'2026-12-31T23:01:03','WEEK_MODE','https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','AS','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3884,'2027-01-01T02:20:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69968','Fabrizio Romano','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “d','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3885,'2027-01-01T02:30:47','WEEK_MODE','https://trivela.com.br/sem-categoria/diomande-incrivel-melhor-contratacao-real-madrid-2026-27-konate-mourinho/','Trivela','Diomandé é incrível, mas melhor contratação do Real Madrid para 2026/27 é reforço pouco falado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3886,'2027-01-01T05:05:31','WEEK_MODE','https://www.elespanol.com/motor/20270101/marc-cucurella-anos-deja-coche-volante-derecha-lujoso-suv-caballos-filas-asientos/1003744512217_0.html','El Español','Marc Cucurella, 28 años, deja atrás su coche con volante a la derecha por un lujoso SUV: 530 caballos y tres filas de asientos','info',0,2,1,0,1,3,'PUBLISH','hors du terrain (leger_seul)','garde',2,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3887,'2027-01-01T05:05:31','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/janela-de-inverno-na-europa-veja-as-datas-dos-principais-mercados.ghtml','ge.globo','Janela de inverno na Europa: veja as datas dos principais mercados',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -30534,6 +30544,7 @@ INSERT INTO "page_facebook" VALUES(2411,'2026-12-31T18:06:13','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2412,'2026-12-31T19:31:05','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2413,'2026-12-31T19:36:28','sans : hors du terrain');
 INSERT INTO "page_facebook" VALUES(2416,'2027-01-01T02:21:13','1443899325477551_122128758969544862');
+INSERT INTO "page_facebook" VALUES(2417,'2027-01-01T05:05:44','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69431,12 +69442,14 @@ INSERT INTO "posts" VALUES(2416,'🔄 ميركاتو | فابريزيو روما
 وكان هذا المسار جزءًا أساسيًا مما عرضه عليه ريال مدريد، فيما وصف غابرييل انتقاله بأنه «حلم تحقق».
 
 #جي_جي_غابرييل #ريال_مدريد',NULL,'immédiat','2027-01-01T02:20:59','buffer:6b370d9385d68a419cf97c35','2027-01-01T02:21:09');
+INSERT INTO "posts" VALUES(2417,'📸 خارج الملعب | إل إسبانيول | كوكوريا يختار سيارة تتسع لكل العائلة
+
+سبعة مقاعد في ثلاثة صفوف و530 حصانًا تحت الغطاء، هكذا جاءت BMW X7 M60i التي اختارها الظهير الإسباني ضمن شراكة النادي مع الشركة.
+
+وبينما ذهب كثير من زملائه إلى الكهرباء والهجين، فضّل كوكوريا محرك V8 يصل به من الصفر إلى 100 كلم/س في 4.7 ثوانٍ.
+
+#كوكوريا #ريال_مدريد',NULL,'regroupé','2027-01-01T05:05:44','regroupé','2027-01-01T05:05:44');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T03:51:02',0.11,1797570600,0.71,1797688800,0.0615238);
-INSERT INTO "quota_claude" VALUES('2026-12-18T05:01:09',0.11,1797570600,0.71,1797688800,0.0472418);
-INSERT INTO "quota_claude" VALUES('2026-12-18T05:02:15',0.11,1797570600,0.71,1797688800,0.1827398);
-INSERT INTO "quota_claude" VALUES('2026-12-18T05:02:16',0.13,1797570600,0.71,1797688800,0.0097482);
-INSERT INTO "quota_claude" VALUES('2026-12-18T05:02:19',0.13,1797570600,0.71,1797688800,0.0082722);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:20:46',0.0,1797589200,0.71,1797688800,6.02877999999999955e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:21:10',0.01,1797589200,0.71,1797688800,7.66656999999999894e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T05:31:14',0.01,1797589200,0.71,1797688800,0.0396858);
@@ -71617,6 +71630,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T02:20:59',0.14,1798770600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T02:21:00',0.15,1798770600,0.43,1798898400,0.0145238);
 INSERT INTO "quota_claude" VALUES('2027-01-01T02:21:06',0.15,1798770600,0.43,1798898400,0.00126539);
 INSERT INTO "quota_claude" VALUES('2027-01-01T02:30:46',0.0,1798788600,0.43,1798898400,0.0105074);
+INSERT INTO "quota_claude" VALUES('2027-01-01T05:05:31',0.02,1798788600,0.43,1798898400,0.0652258);
+INSERT INTO "quota_claude" VALUES('2027-01-01T05:05:44',0.02,1798788600,0.43,1798898400,1.22515800000000008e-01);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77920,4 +77935,6 @@ INSERT INTO "vus" VALUES('https://centredevils.co.uk/transfer-news/fabrizio-roma
 INSERT INTO "vus" VALUES('https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año','2026-12-31T23:01:03');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69968','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “dream come true”.','2027-01-01T02:20:59');
 INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/diomande-incrivel-melhor-contratacao-real-madrid-2026-27-konate-mourinho/','Diomandé é incrível, mas melhor contratação do Real Madrid para 2026/27 é reforço pouco falado','2027-01-01T02:30:47');
+INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/janela-de-inverno-na-europa-veja-as-datas-dos-principais-mercados.ghtml','Janela de inverno na Europa: veja as datas dos principais mercados','2027-01-01T05:05:31');
+INSERT INTO "vus" VALUES('https://www.elespanol.com/motor/20270101/marc-cucurella-anos-deja-coche-volante-derecha-lujoso-suv-caballos-filas-asientos/1003744512217_0.html','Marc Cucurella, 28 años, deja atrás su coche con volante a la derecha por un lujoso SUV: 530 caballos y tres filas de asientos','2027-01-01T05:05:44');
 COMMIT;
