@@ -831,7 +831,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',5,106171,7714);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
-INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',2,45571,4259);
+INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -975,8 +975,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',19,38,243294,70921,4035,0.3484394);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',10,20,108990,162316,33007,0.990273);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',20,40,257528,73833,4995,0.3711148);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',11,22,124278,173379,33373,1.0397178);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',7,28,58478,24961,3673,7.41628000000000078e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',4,8,4722,19092,188,0.0787362);
@@ -26457,6 +26457,8 @@ INSERT INTO "decisions" VALUES(3902,'2027-01-01T10:00:55','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3903,'2027-01-01T10:05:43','WEEK_MODE','https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Foot Mercato','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3904,'2027-01-01T10:45:35','WEEK_MODE','https://as.com/futbol/el-enero-de-todos-los-eneros-f202701-n/','AS','El enero de todos los eneros',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3905,'2027-01-01T11:00:53','WEEK_MODE','https://defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','Defensa Central','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · José Félix Díaz (fait) · écarté à la rédaction : doublon : pas de départ de Vinicius en janvier, décision en été, déjà publié (Mourinho, Romano)','garde',5,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3906,'2027-01-01T11:05:37','WEEK_MODE','https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','AS','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','info',0,1,1,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : doublon des vœux du Nouvel An déjà publiés ; le texte fourni ne donne pas la réponse de Bellingham','garde',3,NULL,NULL,0,1,NULL);
+INSERT INTO "decisions" VALUES(3907,'2027-01-01T11:05:37','WEEK_MODE','https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','Trivela','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29066,6 +29068,7 @@ INSERT INTO "liens_x" VALUES('13153033','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b376b70392b2fb2d3994cc3','https://twitter.com/ElMadridistAlaa/status/2138923586228191603','2027-01-01T09:01:37');
 INSERT INTO "liens_x" VALUES('buffer:6b376b7557624d7ef7a4d66f','https://twitter.com/ElMadridistAlaa/status/2138923612144865661','2027-01-01T09:01:43');
 INSERT INTO "liens_x" VALUES('13154179','https://x.com/ElMadridistAlaa/status/2138932000581193782','2027-01-01T09:35:03.412Z');
+INSERT INTO "liens_x" VALUES('13155484','https://x.com/ElMadridistAlaa/status/2138954642843373851','2027-01-01T11:05:01.722Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -69746,7 +69749,6 @@ INSERT INTO "posts" VALUES(2427,'🗞️ مقال مترجم | جوليو بول
 
 واليوم، في الثالثة والعشرين، عاد بين أكثر لاعبي الفريق حسمًا، ويبقى أن يُعرف كيف سيوزع مورينيو الأدوار بين نجومه.',NULL,'file','2027-01-01T11:01:17','13155484','2027-01-01T11:01:26');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T11:02:27',0.01,1797607200,0.79,1797688800,0.1534897);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:15:50',0.03,1797607200,0.79,1797688800,0.0470598);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:30:51',0.03,1797607200,0.79,1797688800,4.61378000000000065e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:46',0.03,1797607200,0.79,1797688800,0.0463738);
@@ -71907,6 +71909,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T10:45:35',0.05,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:00:53',0.05,1798806600,0.44,1798898400,0.0159454);
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:01:17',0.05,1798806600,0.44,1798898400,0.0937848);
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:01:21',0.06,1798806600,0.44,1798898400,0.00131208);
+INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:37',0.06,1798806600,0.44,1798898400,2.26754000000000018e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:43',0.06,1798806600,0.44,1798898400,0.0494448);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71968,6 +71972,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/y-volvio-loco-a-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/','2026-12-31T18:05:48',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/de-ganar-la-champions-a-aprender-a-conducir-los-propositos-de-ano-nuevo-del-real-madrid-f202612-v/','2026-12-31T19:36:09',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','2027-01-01T09:01:02',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','2027-01-01T11:05:38',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -78231,4 +78236,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expert
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','2027-01-01T10:05:59');
 INSERT INTO "vus" VALUES('https://as.com/futbol/el-enero-de-todos-los-eneros-f202701-n/','El enero de todos los eneros','2027-01-01T10:45:35');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','2027-01-01T11:01:17');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro','2027-01-01T11:05:37');
+INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','2027-01-01T11:05:43');
 COMMIT;
