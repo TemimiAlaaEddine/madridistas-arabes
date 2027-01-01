@@ -828,7 +828,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 INSERT INTO "appels_claude" VALUES('2027-01-01T07','sonnet',1,16390,104);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',6,111317,13483);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
-INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',2,44921,4770);
+INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',4,89237,7595);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',2,23726,836);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -972,8 +972,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',13,26,157890,55002,2787,0.263719);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',7,14,63126,124766,23938,0.7447846);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',14,28,172124,57536,2970,0.2771124);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',8,16,78414,137022,26580,0.8217614);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',5,20,42004,17633,2554,0.00522564);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',3,6,4064,13446,141,0.0556124);
@@ -22296,6 +22296,11 @@ INSERT INTO "articles" VALUES(2424,'2027-01-01T09:00:00','actus','روديغر �
 أما روديغر فيمنح الأولوية للبقاء إذا تلقى عرضًا، وفق ما نشرت «آس»، وهو مستعد للاستمرار عامًا إضافيًا، مع الاستماع إلى عروض أخرى.
 
 وكان النادي قد عاش موقفًا مشابهًا الموسم الماضي، حين أعلن تمديد عقده لعام واحد في 16 يونيو.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','info','["rudiger", "mourinho"]','','','','ريال مدريد ينتظر رؤية مستوى روديغر في الأشهر المقبلة قبل حسم تجديد عقده','[]','{"fr": "Rüdiger libre de négocier, le Real Madrid ne se presse pas", "en": "Rüdiger now free to negotiate as Real Madrid take their time", "resume_fr": "Son contrat expirant le 30 juin 2027, Rüdiger peut négocier avec d''autres clubs depuis le 1er janvier. Selon Defensa Central, le Real veut observer son niveau ces prochains mois avant de décider d''une éventuelle prolongation.", "resume_en": "With his contract expiring on June 30, 2027, Rüdiger can negotiate with other clubs from January 1. According to Defensa Central, Real Madrid want to assess his level over the coming months before deciding on a new extension."}','https://defensacentral.com/uploads/s1/52/36/27/0/rudiger-real-madrid-libre-negociar.jpeg','[]');
+INSERT INTO "articles" VALUES(2425,'2027-01-01T09:14:26','actus','31 ديسمبر.. التاريخ الذي يُرهق أطباء ريال مدريد','إصابتا كورتوا وإندريك ليستا أول هدية حزينة يتلقاها الملكي في ليلة رأس السنة. القصة تكررت مرارًا، وأحيانًا أمام أعين الجماهير.','ودّع ريال مدريد عام 2026 بإصابتين ثقيلتين: التواء في الكاحل الأيمن لكورتوا خلال المران المفتوح، وتأكُّد حاجة إندريك إلى الجراحة بعد كسر في مشط القدم اليسرى تعرّض له في اليوم السابق. وبحسب «ماركا»، بات 31 ديسمبر موعدًا متكررًا للأخبار السيئة داخل النادي، وإن كان الحارس البلجيكي قد ألمح إلى إمكانية عودته خلال أسبوعين.
+
+قبل عام بالضبط، أعلن النادي إصابة مبابي بالتواء في الركبة اليسرى، فغاب عن نصف نهائي السوبر الإسباني أمام أتلتيكو، ولازمته المتاعب حتى مطلع مارس تقريبًا. وفي 2024 أثار إندريك القلق إثر ضربة غير مقصودة من أسينسيو في المران المفتوح، لكن الأمر مرّ بسلام.
+
+وفي 2018 أصيب ماركوس يورينتي بتمزق في العضلة الضامة أبعده نحو ثلاثة أسابيع، وفي اليوم نفسه صدر تقرير طبي عن إصابة ماريانو. أما 2017 فشهد عودة بنزيما من العطلة مصابًا في العضلة الخلفية للفخذ الأيمن، بينما افتقد أنشيلوتي سبعة لاعبين في آخر أيام 2021، بينهم مصابون بالإنفلونزا وكورونا.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','info','["courtois", "endrick", "mbappe", "asencio"]','','','','بات 31 ديسمبر موعدًا متكررًا للأخبار السيئة في الجهاز الطبي لريال مدريد','[]','{"fr": "Le 31 décembre, la date qui porte malheur à l''infirmerie du Real Madrid", "en": "December 31, the date that keeps haunting Real Madrid''s medical staff", "resume_fr": "Avec les blessures de Courtois et d''Endrick, le Real Madrid a encore fini l''année sur de mauvaises nouvelles. Marca rappelle des précédents : Mbappé touché au genou il y a un an, Marcos Llorente en 2018 ou Benzema en 2017.", "resume_en": "With Courtois and Endrick injured, Real Madrid ended another year on bad news. Marca recalls earlier cases: Mbappé''s knee sprain a year ago, Marcos Llorente in 2018 and Benzema in 2017."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b376d39e6d49.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26430,6 +26435,7 @@ INSERT INTO "decisions" VALUES(3896,'2027-01-01T08:55:42','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3897,'2027-01-01T09:01:01','WEEK_MODE','https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','AS','Así convencieron a Mourinho del fichaje de JJ Gabriel','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · José Félix Díaz (fait)','garde',4,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3898,'2027-01-01T09:01:01','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Defensa Central','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','info',2,1,2,1,1,3,'PUBLISH','information (importance 2, intérêt 2)','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3899,'2027-01-01T09:01:01','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-ha-perdido-laguna-tenerife-en-sus-ultimas-tres-visitas-movistar-arena-balance-historico-es-11-4_348845_102.html','Defensa Central','El Real Madrid ha perdido ante La Laguna Tenerife en sus últimas tres visitas al Movistar Arena: el balance histórico es 11-4',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3900,'2027-01-01T09:20:49','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','Marca','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26794,6 +26800,7 @@ INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son 
 INSERT INTO "faits" VALUES(269,2416,'2027-01-01T02:20:59','En janvier 2027, JJ Gabriel a officiellement signé au Real Madrid pour évoluer avec le Castilla.');
 INSERT INTO "faits" VALUES(270,2422,'2027-01-01T08:55:59','JJ Gabriel, attaquant anglais de 16 ans formé à Manchester United, a rejoint le Real Madrid (officialisé le 31 décembre 2026).');
 INSERT INTO "faits" VALUES(271,2423,'2027-01-01T09:01:30','JJ Gabriel, recruté à Manchester United, commence au Real Madrid le 2 janvier 2027, d''abord avec le Castilla.');
+INSERT INTO "faits" VALUES(272,2425,'2027-01-01T09:21:07','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement ouvert et la fracture d''Endrick au métatarse gauche, nécessitant une opération, a été confirmée.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -26810,6 +26817,11 @@ INSERT INTO "graphies" VALUES('antonio-nusa','أنطونيو نوسا','2027-01-
 INSERT INTO "graphies" VALUES('nusa','نوسا','2027-01-01T08:02:00');
 INSERT INTO "graphies" VALUES('jj-gabriel','جي جي غابرييل','2027-01-01T09:01:30');
 INSERT INTO "graphies" VALUES('gabriel','غابرييل','2027-01-01T09:01:30');
+INSERT INTO "graphies" VALUES('marcos-llorente','ماركوس يورينتي','2027-01-01T09:21:07');
+INSERT INTO "graphies" VALUES('llorente','يورينتي','2027-01-01T09:21:07');
+INSERT INTO "graphies" VALUES('mariano','ماريانو','2027-01-01T09:21:07');
+INSERT INTO "graphies" VALUES('benzema','بنزيما','2027-01-01T09:21:07');
+INSERT INTO "graphies" VALUES('ancelotti','أنشيلوتي','2027-01-01T09:21:07');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30640,6 +30652,7 @@ INSERT INTO "page_facebook" VALUES(2421,'2027-01-01T08:02:28','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2422,'2027-01-01T08:56:00','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2423,'2027-01-01T09:01:47','1443899325477551_122128835829544862');
 INSERT INTO "page_facebook" VALUES(2424,'2027-01-01T09:01:58','1443899325477551_122128835943544862');
+INSERT INTO "page_facebook" VALUES(2425,'2027-01-01T09:21:08','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69654,9 +69667,16 @@ INSERT INTO "posts" VALUES(2424,'🔄 ميركاتو | ديفينسا سنترا
 وبحسب ما نشرت آس، يمنح روديغر الأولوية للبقاء إذا وصله عرض، مع استعداده للاستماع إلى أندية أخرى.
 
 #روديغر #ريال_مدريد',NULL,'immédiat','2027-01-01T09:01:30','buffer:6b376b7557624d7ef7a4d66f','2027-01-01T09:01:43');
+INSERT INTO "posts" VALUES(2425,'📰 خبر | ماركا | 31 ديسمبر.. يوم لا يحبه أطباء ريال مدريد
+
+إصابة كورتوا وتأكيد حاجة إندريك إلى الجراحة ليستا سابقة، فآخر أيام السنة حمل للملكي أخبارًا سيئة أكثر من مرة.
+
+قبل عام بالضبط أعلن النادي إصابة مبابي في ركبته اليسرى، وفي 2018 تعرّض ماركوس يورينتي لتمزق عضلي خلال آخر مران في السنة.
+
+وفي 2021 اضطر أنشيلوتي إلى التحضير لمواجهة خيتافي دون سبعة لاعبين، وفي 2017 عاد بنزيما من العطلة مصابًا.
+
+#ريال_مدريد',NULL,'regroupé','2027-01-01T09:21:07','regroupé','2027-01-01T09:21:08');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T09:15:37',0.65,1797589200,0.79,1797688800,4.30597999999999953e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T09:20:53',0.65,1797589200,0.79,1797688800,0.0442138);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:31:20',0.66,1797589200,0.79,1797688800,0.0447298);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:40:52',0.66,1797589200,0.79,1797688800,0.0427158);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:51:13',0.66,1797589200,0.79,1797688800,0.0442018);
@@ -71821,6 +71841,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:01',0.04,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:30',0.04,1798806600,0.44,1798898400,0.0958348);
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:34',0.04,1798806600,0.44,1798898400,0.00085111);
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:01:41',0.04,1798806600,0.44,1798898400,0.00090668);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:20:49',0.04,1798806600,0.44,1798898400,0.0133934);
+INSERT INTO "quota_claude" VALUES('2027-01-01T09:21:07',0.04,1798806600,0.44,1798898400,0.0769768);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78139,4 +78161,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a3353154986824493540-real-
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-ha-perdido-laguna-tenerife-en-sus-ultimas-tres-visitas-movistar-arena-balance-historico-es-11-4_348845_102.html','El Real Madrid ha perdido ante La Laguna Tenerife en sus últimas tres visitas al Movistar Arena: el balance histórico es 11-4','2027-01-01T09:01:01');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','Así convencieron a Mourinho del fichaje de JJ Gabriel','2027-01-01T09:01:30');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/antonio-rudiger-ya-es-libre-negociar-con-otros-clubes-plan-real-madrid-futuro-aleman_348872_102.html','Antonio Rüdiger ya es libre para negociar con otros clubes: el plan del Real Madrid para el futuro del alemán','2027-01-01T09:01:30');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','2027-01-01T09:21:07');
 COMMIT;
