@@ -845,7 +845,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
 INSERT INTO "appels_claude" VALUES('2027-01-01T18','sonnet',7,141401,11703);
 INSERT INTO "appels_claude" VALUES('2027-01-01T18','haiku',1,11792,332);
 INSERT INTO "appels_claude" VALUES('2027-01-01T19','sonnet',2,36879,452);
-INSERT INTO "appels_claude" VALUES('2027-01-01T20','sonnet',3,58413,10564);
+INSERT INTO "appels_claude" VALUES('2027-01-01T20','sonnet',4,76972,10877);
 INSERT INTO "appels_claude" VALUES('2027-01-01T20','haiku',1,11910,389);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -989,7 +989,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',48,96,656080,172285,12602,8.80960000000000076e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',49,98,670314,176608,12915,9.02809400000000095e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',29,58,370202,438292,93021,2.72051419999999977e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',14,56,115383,51342,6934,1.48948299999999977e-02);
@@ -26644,6 +26644,7 @@ INSERT INTO "decisions" VALUES(3938,'2027-01-01T19:10:54','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3939,'2027-01-01T19:10:54','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-es-equipo-mas-anota-euroliga-pero-cuarto-mas-encaja_348890_102.html','Defensa Central','El Real Madrid es el equipo que más anota de la Euroliga, pero el cuarto que más encaja',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3940,'2027-01-01T19:25:39','WEEK_MODE','https://www.footmercato.net/a2099223341609631871-lac-milan-lance-les-negociations-pour-amad-diallo','Foot Mercato','L’AC Milan lance les négociations pour Amad Diallo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3941,'2027-01-01T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Defensa Central','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport des recrues','21111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3942,'2027-01-01T20:30:54','WEEK_MODE','https://tribuna.com/es/news/2027-01-01-el-ac-milan-podria-cambiar-su-objetivo-de-enero-a-amad-diallo-tras-la-lesion-de-endrick-i/','Tribuna','El AC Milan podría cambiar su objetivo de enero a Amad Diallo tras la lesión de Endrick — informes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -70332,8 +70333,6 @@ INSERT INTO "posts" VALUES(2449,'🗞️ مقال مترجم | كارلوس إي
 
 وفي نظره، يفرض لاعب تشيلسي السابق نفسه الظهير الأيسر الأول، تاركًا كاريراس وميندي خلفه، ويعد بأن يصبح أخيرًا مرجع الفريق للحقبة المقبلة.',NULL,'a_envoyer','2027-01-01T20:02:01',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T20:16:08',0.36,1797626400,0.83,1797688800,0.0018667);
-INSERT INTO "quota_claude" VALUES('2026-12-18T20:25:51',0.36,1797626400,0.83,1797688800,5.55661999999999961e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:40:43',0.0,1797644400,0.83,1797688800,0.0532382);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:41:24',0.01,1797644400,0.83,1797688800,1.1339769999999999e-01);
 INSERT INTO "quota_claude" VALUES('2026-12-18T21:02:00',0.01,1797644400,0.84,1797688800,0.1463477);
@@ -72468,6 +72467,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T20:01:00',0.11,1798843200,0.45,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T20:01:02',0.11,1798843200,0.45,1798898400,0.0289158);
 INSERT INTO "quota_claude" VALUES('2027-01-01T20:02:01',0.11,1798843200,0.45,1798898400,2.31103800000000025e-01);
 INSERT INTO "quota_claude" VALUES('2027-01-01T20:02:05',0.12,1798843200,0.46,1798898400,0.00115186);
+INSERT INTO "quota_claude" VALUES('2027-01-01T20:30:54',0.16,1798843200,0.46,1798898400,2.18493999999999979e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78832,4 +78832,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a4115847244417732993-mbapp
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-es-equipo-mas-anota-euroliga-pero-cuarto-mas-encaja_348890_102.html','El Real Madrid es el equipo que más anota de la Euroliga, pero el cuarto que más encaja','2027-01-01T19:10:54');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2099223341609631871-lac-milan-lance-les-negociations-pour-amad-diallo','L’AC Milan lance les négociations pour Amad Diallo','2027-01-01T19:25:39');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','2027-01-01T20:01:02');
+INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2027-01-01-el-ac-milan-podria-cambiar-su-objetivo-de-enero-a-amad-diallo-tras-la-lesion-de-endrick-i/','El AC Milan podría cambiar su objetivo de enero a Amad Diallo tras la lesión de Endrick — informes','2027-01-01T20:30:54');
 COMMIT;
