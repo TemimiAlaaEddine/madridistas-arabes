@@ -151,7 +151,8 @@ _b.executemany("INSERT INTO posts VALUES (?, '📰 x', ?, ?, ?, ?)", [(1, "immé
 d = s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
 assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["valeur"] == "1", d["kpi"]
 _ag = {a["id"]: dict(a["rangs"])["Aujourd'hui"] for a in d["agents"] if a["id"] in ("editeur_x", "controleur")}
-assert _ag["editeur_x"].startswith("1 tweet envoyé") and _ag["controleur"].startswith("2 tweets contrôlés"), _ag
+assert "gardé" not in dict(next(a for a in d["agents"] if a["id"] == "editeur_x")["rangs"])["Hier"]  # rien de gardé : pas de mention
+assert _ag["editeur_x"] == "1 tweet envoyé, dont 1 publié(s) tout de suite · 1 gardé pour « على هامش اليوم »" and _ag["controleur"].startswith("2 tweets contrôlés"), _ag
 
 # 4. API indisponibles : la page le dit au lieu d'afficher des zéros
 d, html = rendre([], None, None, github_ok=False, indispo=["Quota Typefully : donnée indisponible, l'API Typefully a répondu « 401 »."])

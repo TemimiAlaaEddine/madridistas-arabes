@@ -364,6 +364,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
     dernier_rangement = json.loads(rangement.read_text(encoding="utf-8")) if rangement.exists() else None  # écrit par faits.py
     th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)  # contrôlés, regroupés compris
     ph, pa = deux(*SERIES["Tweets X"])
+    gardes = lambda n: f" · {pluriel(n, 'gardé')} pour « على هامش اليوم »" if n else ""  # noqa: E731
     imm = compter(con, "posts", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
     bh, ba = deux("posts", "date", "statut LIKE 'bloqu%'")
 
@@ -446,7 +447,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'tweet')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
-              [("Hier", pluriel(ph, "tweet", "envoyé")), ("Aujourd'hui", pluriel(pa, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
+              [("Hier", pluriel(ph, "tweet", "envoyé") + gardes(th - ph)), ("Aujourd'hui", pluriel(pa, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite" + gardes(ta - pa))],
               panne("Typefully"), actif=pa > 0),
         (plan := plan_opinions(con, utc, madrid, perdues)),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
