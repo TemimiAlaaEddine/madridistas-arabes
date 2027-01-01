@@ -833,6 +833,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',2,44532,3257);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -975,8 +976,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',20,40,257528,73833,4995,0.3711148);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',11,22,124278,173379,33373,1.0397178);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',21,42,271762,76597,5372,3.87368200000000051e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',12,24,139566,185621,36253,1.1190186);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',7,28,58478,24961,3673,7.41628000000000078e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',4,8,4722,19092,188,0.0787362);
@@ -22316,6 +22317,13 @@ INSERT INTO "articles" VALUES(2427,'2027-01-01T10:00:00','tactique','بيلين�
 ويتفق معه خافيير هيرايث على أن بيلينغهام كسب ثقله داخل الملعب، ويرى أن الفريق يجب أن يُبنى عليه وعلى مبابي. كما أشاد باندماج يان ديوماندي السريع، ولم يستبعد أن يستعيد فينيسيوس ذلك الوزن. أما ميغيل أنخيل تشازاري فيتوقع أن ينهي مبابي الموسم بأهداف أكثر بحكم طبيعة لعبه، لكنه يعدّ بيلينغهام أساسيًا لفهم هذا الفريق، باحترافيته وصلته بالجماهير وعودته إلى أفضل مستوياته بعد فترات من التذبذب.
 
 ويعود هيرايث إلى البدايات: بعد رحيل بنزيما طلب أنشيلوتي التعاقد مع هاري كين، لكن الصفقة لم تتم، فمنح بيلينغهام حرية أكبر لاقتحام منطقة الجزاء، وفاز الإنجليزي في موسمه الأول بالليغا ودوري الأبطال.','Julio Pulido','جوليو بوليدو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-bellingham-es-futbolista-debe-liderar-nueva-era-real-madrid_348873_102.html','Los expertos en fútbol coinciden: Bellingham es el futbolista que debe liderar la nueva era del Real Madrid','resume','["bellingham", "mbappe", "diomande", "vinicius", "mourinho"]','كادينا سير','Alexis Rodríguez','','في بعض مباريات هذا الموسم كان بيلينغهام أكثر حسمًا من مبابي','[]','{"fr": "Bellingham a été plus décisif que Mbappé dans certains matchs, selon Julio Pulido", "en": "Bellingham has outshone Mbappé in some matches, says Julio Pulido", "source": "Julio Pulido (Cadena SER)"}','https://defensacentral.com/uploads/s1/52/36/29/0/bellingham-real-madrid-expertos-lider.jpeg','[]');
+INSERT INTO "articles" VALUES(2428,'2027-01-01T12:00:00','mercato','نوسا على رادار ريال مدريد.. وديوماندي يعرفه جيدًا','جناح لايبزيغ النرويجي قد يكون ورقة الملكي الخفية إذا رحل فينيسيوس. وبينه وبين ديوماندي موسم كامل من اللعب معًا.','يظهر أنطونيو نوسا، جناح لايبزيغ البالغ 21 عامًا، ضمن الأسماء التي يفكر فيها فلورنتينو بيريز لإنعاش هجوم ريال مدريد إذا رحل فينيسيوس، بحسب ما نقلته «ديفينسا سنترال» عن ميغيل «لاتيغو» سيرانو. وقد يكون النرويجي خيارًا بديلًا إذا تعثرت صفقات كبرى مثل إرلينغ هالاند أو مايكل أوليسي.
+
+ويعرف ديوماندي اللاعب جيدًا، إذ خاضا معًا 33 مباراة في لايبزيغ، وتقاسما الملعب 1829 دقيقة في موسم 2025/2026، وصنع له خلالها هدفين.
+
+وسجل نوسا 10 أهداف وقدم 10 تمريرات حاسمة في 23 مباراة، ولفت أنظار كبار أوروبا. وقد يقود أرسنال سباق ضمه بعدما صرف النظر عن فينيسيوس.
+
+أما البرازيلي، الذي جدد عقده في أغسطس حتى 2032، فبات بديلًا مع مورينيو، ويبدو أن محيطه يتحرك لطلب الانتقال. لكن النادي لا يفكر في رحيله خلال يناير، ويؤجل القرار النهائي إلى ما بعد نهاية الموسم.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','info','["diomande", "vinicius", "florentino", "mourinho"]','','','','نوسا ضمن الأسماء التي يفكر فيها فلورنتينو بيريز إذا رحل فينيسيوس','[{"valeur": "33", "libelle": "مباراة جمعت ديوماندي ونوسا"}, {"valeur": "1829", "libelle": "دقيقة لعباها معًا الموسم الماضي"}, {"valeur": "10", "libelle": "أهداف لنوسا في 23 مباراة"}]','{"fr": "Nusa, une piste du Real Madrid que Diomande connaît bien", "en": "Nusa, a Real Madrid option Diomande knows well", "source": "Miguel ''Látigo'' Serrano", "resume_fr": "Selon Miguel « Látigo » Serrano, Antonio Nusa (Leipzig, 21 ans) figure parmi les options de Florentino Pérez en cas de départ de Vinicius. Diomande a joué 33 matchs avec lui à Leipzig. Le club n''envisage pas de départ du Brésilien en janvier.", "resume_en": "According to Miguel ''Látigo'' Serrano, Leipzig''s 21-year-old Antonio Nusa is among Florentino Pérez''s options if Vinicius leaves. Diomande played 33 games with him at Leipzig. The club is not considering a January exit for the Brazilian."}','https://defensacentral.com/uploads/s1/52/35/53/7/antonio-nusa-yan-diomande.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26459,6 +26467,7 @@ INSERT INTO "decisions" VALUES(3904,'2027-01-01T10:45:35','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3905,'2027-01-01T11:00:53','WEEK_MODE','https://defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','Defensa Central','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · José Félix Díaz (fait) · écarté à la rédaction : doublon : pas de départ de Vinicius en janvier, décision en été, déjà publié (Mourinho, Romano)','garde',5,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3906,'2027-01-01T11:05:37','WEEK_MODE','https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','AS','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','info',0,1,1,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : doublon des vœux du Nouvel An déjà publiés ; le texte fourni ne donne pas la réponse de Bellingham','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3907,'2027-01-01T11:05:37','WEEK_MODE','https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','Trivela','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3908,'2027-01-01T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Defensa Central','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26825,6 +26834,7 @@ INSERT INTO "faits" VALUES(270,2422,'2027-01-01T08:55:59','JJ Gabriel, attaquant
 INSERT INTO "faits" VALUES(271,2423,'2027-01-01T09:01:30','JJ Gabriel, recruté à Manchester United, commence au Real Madrid le 2 janvier 2027, d''abord avec le Castilla.');
 INSERT INTO "faits" VALUES(272,2425,'2027-01-01T09:21:07','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement ouvert et la fracture d''Endrick au métatarse gauche, nécessitant une opération, a été confirmée.');
 INSERT INTO "faits" VALUES(273,2426,'2027-01-01T10:05:59','Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche et doit être opéré (annonce du Real Madrid, fin décembre 2026).');
+INSERT INTO "faits" VALUES(274,2428,'2027-01-01T12:01:15','Ligue des champions 2026-27, 3e journée de la phase de ligue : Real Madrid 4-1 Leipzig au Bernabéu.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -26860,6 +26870,10 @@ INSERT INTO "graphies" VALUES('harry-kane','هاري كين','2027-01-01T11:01:1
 INSERT INTO "graphies" VALUES('kane','كين','2027-01-01T11:01:17');
 INSERT INTO "graphies" VALUES('karim-benzema','بنزيما','2027-01-01T11:01:17');
 INSERT INTO "graphies" VALUES('carlo-ancelotti','أنشيلوتي','2027-01-01T11:01:17');
+INSERT INTO "graphies" VALUES('latigo-serrano','لاتيغو سيرانو','2027-01-01T12:01:15');
+INSERT INTO "graphies" VALUES('serrano','سيرانو','2027-01-01T12:01:15');
+INSERT INTO "graphies" VALUES('erling-haaland','إرلينغ هالاند','2027-01-01T12:01:15');
+INSERT INTO "graphies" VALUES('haaland','هالاند','2027-01-01T12:01:15');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30696,6 +30710,7 @@ INSERT INTO "page_facebook" VALUES(2423,'2027-01-01T09:01:47','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2424,'2027-01-01T09:01:58','1443899325477551_122128835943544862');
 INSERT INTO "page_facebook" VALUES(2425,'2027-01-01T09:21:08','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2426,'2027-01-01T10:05:59','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2428,'2027-01-01T12:01:15','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69748,12 +69763,16 @@ INSERT INTO "posts" VALUES(2427,'🗞️ مقال مترجم | جوليو بول
 عندها منح المدرب بيلينغهام حرية أكبر لدخول منطقة الجزاء. كان يصل إليها في دورتموند، لكنه صار في مدريد أقرب كثيرًا إلى المرمى، وتوّج في عامه الأول بالليغا ودوري الأبطال.
 
 واليوم، في الثالثة والعشرين، عاد بين أكثر لاعبي الفريق حسمًا، ويبقى أن يُعرف كيف سيوزع مورينيو الأدوار بين نجومه.',NULL,'file','2027-01-01T11:01:17','13155484','2027-01-01T11:01:26');
+INSERT INTO "posts" VALUES(2428,'🔄 ميركاتو | لاتيغو سيرانو | نوسا ضمن خيارات ريال مدريد إذا رحل فينيسيوس
+
+جناح لايبزيغ البالغ 21 عامًا ليس غريبًا على ديوماندي: لعبا معًا 33 مباراة، وصنع له الإيفواري هدفين.
+
+وقد يكون النرويجي ورقة بديلة لدى فلورنتينو بيريز إذا تعثرت صفقات كبرى مثل هالاند أو أوليسي، في وقت قد يقود فيه أرسنال سباق ضمه.
+
+أما فينيسيوس فلا يفكر النادي في رحيله خلال يناير، والقرار النهائي مؤجل إلى ما بعد نهاية الموسم.
+
+#نوسا #ريال_مدريد',NULL,'regroupé','2027-01-01T12:01:15','regroupé','2027-01-01T12:01:15');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T11:15:50',0.03,1797607200,0.79,1797688800,0.0470598);
-INSERT INTO "quota_claude" VALUES('2026-12-18T11:30:51',0.03,1797607200,0.79,1797688800,4.61378000000000065e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:46',0.03,1797607200,0.79,1797688800,0.0463738);
-INSERT INTO "quota_claude" VALUES('2026-12-18T11:35:52',0.04,1797607200,0.79,1797688800,0.0539897);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:01:14',0.04,1797607200,0.79,1797688800,0.0469958);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:05:48',0.04,1797607200,0.79,1797688800,0.0460338);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:05:55',0.05,1797607200,0.79,1797688800,0.0542797);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:15:57',0.05,1797607200,0.79,1797688800,0.0454598);
@@ -71911,6 +71930,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T11:01:17',0.05,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:01:21',0.06,1798806600,0.44,1798898400,0.00131208);
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:37',0.06,1798806600,0.44,1798898400,2.26754000000000018e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:43',0.06,1798806600,0.44,1798898400,0.0494448);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:00:57',0.06,1798806600,0.44,1798898400,0.0162534);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:01:15',0.06,1798806600,0.44,1798898400,0.0793008);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78238,4 +78259,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/el-enero-de-todos-los-eneros-f20
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','2027-01-01T11:01:17');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro','2027-01-01T11:05:37');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','2027-01-01T11:05:43');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','2027-01-01T12:01:15');
 COMMIT;
