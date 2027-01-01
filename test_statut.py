@@ -584,6 +584,24 @@ Vues médianes par post : 87. Interactions médianes par post : 3.
 
 Vues médianes par post (semaine) : 210. Interactions médianes : 2.
 
+| Section | Posts | Vues (médiane) | Interactions (médiane) |
+|---|---|---|---|
+| actus | 200 | 33 | 0 |
+
+| Journal source | Posts | Vues (médiane) | Interactions (médiane) |
+|---|---|---|---|
+| Defensa Central | 173 | 41.5 | 0 |
+
+| Source à type égal | Posts | Écart de vues |
+|---|---|---|
+| Trivela | 10 | +120 % |
+| AS | 64 | -3 % |
+| La Galerna | 19 | -45 % |
+
+| Heure de Madrid | Posts | Vues (médiane) | Interactions (médiane) |
+|---|---|---|---|
+| soir (18-24 h) | 166 | 38.5 | 0 |
+
 **Les 5 posts les plus vus (28 jours)**
 - 5 000 vues, 90 interactions (Nouvelle) : [Le tweet](https://x.com/i/status/42)
 """
@@ -639,6 +657,15 @@ try:
 finally:
     s.api = _api_vraie
 assert _erreur_gh is None and _sante_gh["numero"] == _bilan_gh["numero"] == 12 and len(_bilan_gh["tendance"]) == 2, (_erreur_gh, _bilan_gh)
+# écart de vues par source, à type égal : seul ce tableau est lu ; sans bilan, carte inchangée
+assert _bilan["x"]["sources"] == {"Trivela": 120, "AS": -3, "La Galerna": -45} and _bilan["facebook"]["sources"] == {}, _bilan["x"]["sources"]
+_b = sqlite3.connect(":memory:")
+_b.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT, journal TEXT)")
+_b.executemany("INSERT INTO articles (date, section, journal) VALUES (?, 'actus', ?)", [(s.iso(UTC), j) for j in ("AS", "La Galerna", "COPE")])
+for _bs, _attendu in ((_bilan, ["<em>normal</em>", "<em>−45 %</em>", "<em>–</em>", "moins de 10 tweets"]), (None, [])):
+    _h = s.graphiques(s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(),
+                                sante=SANTE_OK, bilan_semaine=_bs)["graphes"])
+    assert all(x in _h for x in _attendu) and ("<em>" in _h) == bool(_bs), _h[-1500:]
 print("test_statut bilan : OK")
 
 # carte Match : compte à rebours seulement avant un match à heure fixée, temps en cours, raté gardé ouvert sur téléphone

@@ -17,6 +17,7 @@ from string import Template
 
 from calendrier import LIVE, POST, PRE, phase_et_match
 from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, milliers, plat, restaurer_base
+from performance import MIN_POSTS
 from threads import ENVOYES, PARTIS, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
@@ -27,6 +28,7 @@ JOURNAUX = {"marca": "Marca", "as": "AS"}
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 PUBLIENT = [("mise_a_jour.yml", "Mise à jour du site et threads"), ("suivi_direct.yml", "Suivi du match en direct"),
             ("conference_direct.yml", "Conférence de presse en direct"), ("apres_match.yml", "Analyse d'après-match")]
+ECART_NORMAL = 25  # % : en dessous, l'écart de vues d'une source ne veut rien dire (environ 35 vues par tweet)
 SILENCE_MAX = 40  # min sans passage avant l'alerte « panne » (les passages tournent toutes les ~6 à 10 min)
 
 
@@ -113,10 +115,12 @@ def _bilan_section(texte):
     medianes = re.search(r"Vues médianes par post(?: \(semaine\))? : ([\d\s.,]+)\. Interactions médianes(?: par post)? : ([\d\s.,]+)\.", texte)
     abonnes = re.search(r"^(?:\| )?Abonnés(?: :| \|) (\d[\d\s]*?)(?:\.| \|)", texte, re.M)  # « | Abonnés | » : bilans d'avant 2027
     top = re.search(r"^- (.+? interactions)\b.*? : \[(.*)\]\((https?://[^)]*)\)$", texte, re.M)
+    table = re.search(r"^\| Source à type égal \|.*\n\|[-|]+\n((?:\|.*\n?)*)", texte, re.M)  # stats_api.sources_a_type_egal
+    sources = {nom: int(v) for nom, v in re.findall(r"^\| (.+?) \| \d+ \| ([+-]\d+) % \|", table[1] if table else "", re.M)}
     note = next((masquer(l.strip()) for l in texte.splitlines()
                  if l.strip().startswith(("⚠️", "❌", "Jeton ou Page absent", "Aucun post lu"))), "")
     return {"lignes": lignes, "abonnes": abonnes.group(1) if abonnes else "", "medianes": (medianes.group(1), medianes.group(2)) if medianes else None,
-            "top": (top.group(2), top.group(3), top.group(1)) if top else None, "note": note}
+            "top": (top.group(2), top.group(3), top.group(1)) if top else None, "note": note, "sources": sources}
 
 
 def bilan_issue(corps):
@@ -686,6 +690,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         "heure": madrid.hour,
         "rubriques": [(RUBRIQUES.get(s, s), n) for s, n in lignes(con, "SELECT section, count(*) FROM articles WHERE date >= ? GROUP BY 1 ORDER BY 2 DESC", semaine)],
         "journaux": lignes(con, "SELECT journal, count(*) FROM articles WHERE date >= ? GROUP BY 1 ORDER BY 2 DESC LIMIT 8", semaine),
+        "ecarts": {nom: "normal" if abs(v) <= ECART_NORMAL else f"{v:+d} %".replace("-", "−")
+                   for nom, v in (bilan_semaine["x"]["sources"] if bilan_semaine else {}).items()},
     }
     return {"genere": iso(utc) + "Z", "genere_txt": hm(utc), "dernier_passage": dernier,
             "dernier_txt": hm(datetime.fromisoformat(dernier.rstrip("Z"))) if dernier else "donnée indisponible",
@@ -1033,11 +1039,14 @@ def colonnes(etiquettes, series, pas, resume, vide, premier=1, empilees=()):
             f'<tbody>{corps}</tbody></table></div></details>')
 
 
-def barres(rangs, vide):
+def barres(rangs, vide, notes=None):
+    """Barres horizontales ; notes : {nom: texte}, en colonne de plus (« – » si le nom n'y est pas)."""
     if not rangs:
         return f'<p class="vide">{e(vide)}</p>'
     m = max(n for _, n in rangs) or 1
-    return ('<ul class="barres">' + "".join(f'<li><span>{e(str(l))}</span><i style="--p:{n / m * 100:.0f}%"></i><b>{n}</b></li>' for l, n in rangs)
+    colonne = lambda l: f'<em>{e(notes.get(l, "–"))}</em>' if notes else ""  # noqa: E731
+    return (f'<ul class="barres{" avec-notes" if notes else ""}">'
+            + "".join(f'<li><span>{e(str(l))}</span><i style="--p:{n / m * 100:.0f}%"></i><b>{n}</b>{colonne(l)}</li>' for l, n in rangs)
             + "</ul>")
 
 
@@ -1062,7 +1071,10 @@ def graphiques(g):
             + '</section><section class="carte"><h2>Rubriques <small>articles collectés, 7 jours</small></h2>'
             + barres(g["rubriques"], "Aucun article rédigé ces 7 derniers jours.")
             + '</section><section class="carte"><h2>Sources les plus reprises <small>articles collectés par journal, 7 jours</small></h2>'
-            + barres(g["journaux"], "Aucun article rédigé ces 7 derniers jours.") + "</section></div>")
+            + barres(g["journaux"], "Aucun article rédigé ces 7 derniers jours.", g["ecarts"])
+            + ('<p class="aide">À droite : vues par tweet sur X, comparées aux tweets du même type (opinion ou nouvelle), toutes sources confondues. '
+               f"« normal » : à {ECART_NORMAL} % près. « – » : moins de {MIN_POSTS} tweets, trop peu pour conclure. Mis à jour le lundi, sur 28 jours.</p>"
+               if g["ecarts"] else "") + "</section></div>")
 
 
 PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
@@ -1998,7 +2010,8 @@ td.a-relire{color:var(--ambre);font-weight:600}
 .barres{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .barres li{display:grid;grid-template-columns:minmax(90px,38%) 1fr 36px;gap:8px;align-items:center;font-size:14px}
 .barres span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.barres i{height:14px;width:var(--p);min-width:2px;background:var(--bleu);border-radius:4px}.barres b{text-align:end}
+.barres i{height:14px;width:var(--p);min-width:2px;background:var(--bleu);border-radius:4px}.barres b{text-align:end}.barres em{text-align:end;font-style:normal;color:var(--doux);white-space:nowrap}
+.barres.avec-notes li{grid-template-columns:minmax(90px,38%) 1fr 36px 64px}
 .titre-daily{font-size:20px;margin-top:8px}
 .equipe h2{margin-bottom:10px}.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
 .fiche{padding:18px 20px}.fiche:target{outline:2px solid var(--or)}

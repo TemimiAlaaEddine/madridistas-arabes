@@ -8,6 +8,7 @@ import re
 import sqlite3
 import sys
 from datetime import timedelta
+from statistics import median
 
 import performance
 import stats_x
@@ -99,6 +100,22 @@ def classer(ps, con):
     return ps
 
 
+def sources_a_type_egal(ps):
+    """Tableau « source | posts | écart de vues » : chaque tweet d'article est comparé à la médiane de son type (une opinion est plus vue
+    qu'une nouvelle : 44 contre 29 fin décembre), sinon une source paraît bonne parce qu'elle donne surtout des opinions. Relu par la régie."""
+    types, sources = {}, {}
+    for p in ps:
+        if p["journal"] != "—":
+            types.setdefault(p["type"], []).append(p["vues"])
+    reperes = {genre: median(v) for genre, v in types.items() if len(v) >= performance.MIN_POSTS}
+    for p in ps:
+        if p["journal"] != "—" and reperes.get(p["type"]):
+            sources.setdefault(p["journal"], []).append(p["vues"] / reperes[p["type"]])
+    return ["| Source à type égal | Posts | Écart de vues |", "|---|---|---|"] + [
+        f"| {nom} | {len(v)} | {(median(v) - 1) * 100:+.0f} % |" for nom, v in sorted(sources.items(), key=lambda s: -median(s[1]))
+        if len(v) >= performance.MIN_POSTS]
+
+
 def bilan(maintenant_utc=None, con=None, lire=None):
     """Section « Bilan X (API) » de l'issue du lundi : semaine contre semaine d'avant, classements sur 28 jours.
     Buffer en panne ou sans clé : signalé, l'issue du lundi part quand même."""
@@ -128,6 +145,7 @@ def bilan(maintenant_utc=None, con=None, lire=None):
     for cle, titre in (("type", "Type"), ("etiquette", "Étiquette"), ("section", "Section"),
                        ("journal", "Journal source"), ("tranche", "Heure de Madrid")):
         lignes += performance.classement(ps, cle, titre) + [""]
+    lignes += sources_a_type_egal(ps) + [""]
     lignes.append("**Les 5 posts les plus vus (28 jours)**")
     for p in sorted(ps, key=lambda p: -p["vues"])[:5]:
         lignes.append(f"- {milliers(p['vues'])} vues, {milliers(p['interactions'])} interactions ({p['type']}) : "

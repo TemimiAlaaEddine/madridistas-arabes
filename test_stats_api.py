@@ -51,6 +51,11 @@ con.execute("INSERT INTO posts VALUES (1, '42')")
 texte = stats_api.bilan(FIN, con=con, lire=lambda depuis: lus)
 assert "2 posts lus dans Buffer" in texte and "| Nouvelle | 1 |" in texte and "| Vues | 700 | 0 |" in texte, texte
 assert "matin (7-12 h) | 2 |" in texte and "heure inconnue" not in texte, texte
+# à type égal : B ne donne que des opinions, aussi vues que celles de A -> écart nul malgré une médiane brute plus haute ; C trop maigre
+_p = lambda j, genre, vues, n: [{"journal": j, "type": genre, "vues": vues}] * n  # noqa: E731
+_t = stats_api.sources_a_type_egal(_p("A", "Opinion", 40, 10) + _p("A", "Nouvelle", 20, 30) + _p("B", "Opinion", 40, 12) + _p("C", "Opinion", 90, 9)
+                                   + _p("D", "Nouvelle", 10, 10) + _p("—", "Autre", 500, 20))
+assert _t[2:] == ["| A | 40 | +0 % |", "| B | 12 | +0 % |", "| D | 10 | -50 % |"], _t
 print("OK bilan")
 
 
