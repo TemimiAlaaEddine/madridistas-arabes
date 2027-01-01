@@ -1,6 +1,6 @@
 """Alertes des ratés du jour de match (passage principal, après chaque passage) : chaque étape « ratée » de la carte « Match »
 du tableau de bord qui se rattrape (elle a un bouton : direct de conférence pas lancé 30 min après la fin du match, direct du
-match muet, analyse en échec) ouvre une issue GitHub, une seule fois : l'utilisateur la reçoit par e-mail et dans l'application
+match muet, tweets joueurs ou analyse en échec) ouvre une issue GitHub, une seule fois : l'utilisateur la reçoit par e-mail et dans l'application
 GitHub, avec le lien du bouton. Rattrapée, l'issue se ferme seule. Demande du 29 nov. : le 28, l'utilisateur a remarqué lui-même,
 37 min après la fin du match, que la conférence n'était pas sortie.
 
@@ -38,7 +38,11 @@ def rates(carte, proprietaire=None):
 
 
 def gh(*args):
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    """Sortie de la commande ; refus : OSError avec la raison de GitHub, sans la commande, qui contient tout le texte à poster."""
+    r = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise OSError(f"gh {' '.join(args[:2])} : {r.stderr.strip()}")
+    return r.stdout
 
 
 def synchroniser(attendues, existantes, ouvrir, fermer):
@@ -67,6 +71,6 @@ if __name__ == "__main__":
             lambda t, c: gh("issue", "create", "--title", t, "--body", c),
             lambda n: gh("issue", "close", str(n), "--comment",
                          "✅ L'étape n'est plus en échec sur la carte « Match » : rattrapée, ou la carte est passée au match suivant."))
-    except (subprocess.CalledProcessError, OSError, ValueError) as err:
+    except (OSError, ValueError) as err:
         sys.exit(f"! alertes du jour de match impossibles ({err})")
     print(f"Alertes du jour de match : {len(attendues)} raté(s) à rattraper, {len(ouvertes)} issue(s) ouverte(s), {len(fermees)} fermée(s)")

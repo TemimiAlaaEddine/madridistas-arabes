@@ -164,12 +164,13 @@ try:
         a.joindre = lambda post, chemins: {**post, "media_ids": chemins}
         a.horaires = lambda m, n, t: ["8h", "10h", "12h"][:n]
         a.typefully_api = lambda chemin, corps=None, methode=None: _envois.append((chemin, corps, methode)) or {"id": len(_envois)}
-        _liens = a.analyser(celta)
-        assert _liens.count("typefully.com/?d=") == 3, _liens
+        assert (_r := a.analyser(celta)) == ("3 tweets programmés dans Typefully de 8 h à midi", [1, 2, 3]), _r
         assert [(c["publish_at"], c["platforms"]["x"]["posts"][0]["media_ids"]) for _, c, _m in _envois] == [
             ("8h", ["matchs/x/xg.png"]), ("10h", ["matchs/x/photos/club-1.jpg"]), ("12h", [])], _envois
         assert all(c["draft_title"].endswith("(2026-11-21)") for _, c, _m in _envois), "titres sans numéro"
         assert ["⚠️ sans image" in c["draft_title"] for _, c, _m in _envois] == [False, False, True]
+        a.horaires = lambda m, n, t: [None] * n
+        assert "à publier à la main" in a.analyser(celta)[0] and "publish_at" not in _envois[-1][1], "rattrapée après 8 h : rien ne part seul"
         _envois.clear()
         def _panne_au_troisieme(chemin, corps=None, methode=None):
             _envois.append((chemin, methode))
@@ -259,7 +260,7 @@ import match
 import observations
 
 _m = {"match": "Real Madrid vs Celta de Vigo", "debut": "2099-11-21T20:00:00", "heure_fixee": True}
-_gh, _depots, _prompts, _panne_stats = [], [], [], [True]
+_gh, _depots, _prompts, _panne_stats, _refus = [], [], [], [True], ["⭐ x: سدد 98765 مرة"]
 _fil = {"number": 7, "author": {"login": "moi"}, "body": "", "createdAt": "2099-11-21T10:00:00Z",
         "comments": [{"author": {"login": "moi"}, "body": "J'ai aimé Güler", "createdAt": "2099-11-21T20:30:00Z"},
                      {"author": {"login": "inconnu"}, "body": "INTRUS", "createdAt": "2099-11-21T20:31:00Z"}]}
@@ -269,6 +270,11 @@ def _faux_gh(*args):
     _gh.append(args)
     if args[:2] == ("issue", "list"):
         return json.dumps([{"number": 7, "title": observations.titre(_m), "author": {"login": "moi"}}])
+    if args[:2] == ("issue", "comment"):
+        if args[4] in _refus:
+            _refus.remove(args[4])
+            raise OSError("gh issue comment : HTTP 502")
+        _fil["comments"].append({"author": {"login": "github-actions"}, "body": args[4], "createdAt": "2099-11-21T23:25:00Z"})
     return json.dumps(_fil) if args[:2] == ("issue", "view") else ""
 
 
@@ -316,20 +322,25 @@ with tempfile.TemporaryDirectory() as _tmp:
         assert not _prompts and not _postes() and not _depots
 
         _panne_stats[0] = False
-        a.passage(datetime(2099, 11, 21, 23, 25))  # tweets joueurs dans le fil, l'analyse attend son heure
-        assert _suivi()["joueurs"]["fait"] and _suivi()["joueurs"]["essais"] == 2 and not _suivi()["fait"] and not _depots, _suivi()
+        a.passage(datetime(2099, 11, 21, 23, 25))  # tweets joueurs dans le fil ; GitHub refuse le dernier : étape en échec, avec la raison
+        assert not _suivi()["joueurs"]["fait"] and "HTTP 502" in _suivi()["joueurs"]["resultat"], _suivi()
         assert _postes() == ["⭐ غولر: تقييمه 8.4", "⛔ chiffres à vérifier : 98765", "⭐ x: سدد 98765 مرة"], _postes()
         assert "J'ai aimé Güler" in _prompts[0][0] and "INTRUS" not in _prompts[0][0], "seul l'auteur du fil est lu"
 
         _gh.clear(), _prompts.clear()
+        a.passage(datetime(2099, 11, 21, 23, 40))  # essai suivant : seul le tweet refusé repart, sans appel à Claude ; l'analyse attend son heure
+        assert _postes() == ["⛔ chiffres à vérifier : 98765", "⭐ x: سدد 98765 مرة"] and not _prompts, (_postes(), _prompts)
+        assert _suivi()["joueurs"]["fait"] and _suivi()["joueurs"]["essais"] == 3 and not _suivi()["fait"] and not _depots, _suivi()
+
+        _gh.clear()
         a.passage(datetime(2099, 11, 22, 1, 0))  # analyse : un brouillon programmé par tweet, notes gardées, fil fermé
         assert "⭐ غولر" in _prompts[0][0] and "J'ai aimé Güler" in _prompts[0][0], "l'analyse lit les tweets joueurs et le fil"
         assert [(c["publish_at"], c["platforms"]["x"]["posts"][0]) for _, c in _depots] == [
             ("2099-11-22T08:00:00+01:00", {"text": "أ", "media_ids": ["xg.png"]}),
             ("2099-11-22T10:00:00+01:00", {"text": "ب", "media_ids": ["club-1.jpg"]}),
             ("2099-11-22T12:00:00+01:00", {"text": "ج", "media_ids": ["01.jpg"]})], _depots
-        assert _suivi()["fait"] and _suivi()["resultat"].count("typefully.com/?d=") == 3 and _suivi()["notes"] == [["Arda Güler", 8.4, 90]], _suivi()
-        assert _postes() == ["أ", "ب", "ج"] and _gh[-1][:3] == ("issue", "close", "7"), _gh
+        assert _suivi()["fait"] and _suivi()["brouillons"] == [1, 2, 3] and _suivi()["notes"] == [["Arda Güler", 8.4, 90]], _suivi()
+        assert _postes() == ["أ", "ب", "ج"] and _gh[-1][:3] == ("issue", "close", "7") and _suivi()["resultat"] in _gh[-1][-1], _gh
 
         _gh.clear(), _prompts.clear()
         a.passage(datetime(2099, 11, 22, 2, 0))  # tout est fait : rien ne repart

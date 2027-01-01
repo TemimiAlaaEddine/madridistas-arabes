@@ -80,14 +80,14 @@ try:
     premier = apres_match.tweets_du_fichier((o.BASE / "scripts" / "2026-12-17-joueurs-avila.md").read_text(encoding="utf-8"))[0][0]
     r = o.poster_joueurs(M, o.BASE / "scripts" / "2026-12-17-joueurs-avila.md")  # un commentaire par texte, fil laissé ouvert
     apres_match.reference_chiffres, apres_match.alerte_chiffres = vrais_ref
-    assert r.endswith("tweets joueurs dans le fil") and all(a[1] != "close" for a in appels[n:]), r
+    assert r.endswith("tweets joueurs postés dans le fil du match, à publier dans l'ordre") and all(a[1] != "close" for a in appels[n:]), r
     commentaires = [a for a in appels[n:] if a[1] == "comment"]
     assert [a[-1] for a in commentaires[:2]] == ["⛔ chiffres à vérifier : 99", premier], "alerte à part, juste avant son tweet"
     appels.remove(commentaires[0])
-    o.fermer(M)  # scripts/2026-12-17-analyse-real-avila-1-3.md, puis fermeture
+    o.fermer(M, "5 tweets ici ou là")  # scripts/2026-12-17-analyse-real-avila-1-3.md, puis fermeture
     postes = [a[-1] for a in appels[n:] if a[1] == "comment"]
     analyse = [p for p in postes if not p.startswith("⭐")]
-    assert "close" in appels[-1] and analyse[0].startswith("🧠") and len(analyse) > 1, appels[n:]
+    assert "close" in appels[-1] and "5 tweets ici ou là" in appels[-1][-1] and analyse[0].startswith("🧠") and len(analyse) > 1, appels[n:]
     assert postes[-len(analyse):] == analyse == apres_match.textes_publies(o.BASE / "scripts" / "2026-12-17-analyse-real-avila-1-3.md"), \
         "un commentaire par tweet de l'analyse, après les tweets joueurs"
     assert not any("[photo" in p or "[graphique" in p for p in postes), postes
@@ -102,7 +102,7 @@ try:
         raise AssertionError("aurait dû attendre")
     except ValueError:
         pass
-    o.fermer(M)  # jamais bloquant
+    o.fermer(M, "x")  # jamais bloquant
 finally:
     o.gh, o.fin_match, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere = vrais
     apres_match.fin_match = o.fin_match
@@ -122,7 +122,7 @@ try:
         (o.BASE / "scripts").mkdir()
         f = o.BASE / "scripts" / "2026-12-17-analyse-avila.md"
         f.write_text("# x\n\nمقابل 4 لريال.", encoding="utf-8")
-        suivi = {apres_match.cle(M): {"fait": True, "resultat": "https://typefully.com/?d=12&a=3"}}
+        suivi = {apres_match.cle(M): {"fait": True, "brouillons": [12]}}
         apres_match.charger = lambda: ([M], suivi)
         etat = ["scheduled"]
         threads.typefully_api = lambda chemin, corps=None, methode=None: envois.append((chemin, corps, methode)) or {
@@ -137,10 +137,10 @@ try:
         assert reponse != o.corriger(o.titre(M), "merci") and envois[-1][2] is None, "rien compris : rien envoyé"
         etat[0] = "published"
         assert "déjà published" in o.corriger(o.titre(M), "x"), "publiée : X fait foi"
-        suivi[apres_match.cle(M)]["fait"] = False
+        suivi[apres_match.cle(M)] = {"fait": False, "essais": 1, "resultat": "! délai"}
         assert o.corriger(o.titre(M), "observation") is None, "avant l'analyse : une observation"
         # analyse en plusieurs tweets : chaque brouillon encore ouvert suit la remarque, les publiés sont signalés
-        suivi[apres_match.cle(M)] = {"fait": True, "resultat": "https://typefully.com/?d=12&a=3 https://typefully.com/?d=13&a=3 https://typefully.com/?d=14&a=3"}
+        suivi[apres_match.cle(M)] = {"fait": True, "brouillons": [12, 13, 14]}
         textes = {12: "مقابل 4 لريال.", 13: "هدف لريال الثاني.", 14: "لريال قديم."}
         statuts = {12: "scheduled", 13: "draft", 14: "published"}
         envois.clear()

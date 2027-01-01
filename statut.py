@@ -1441,29 +1441,22 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     relance = {"lien": ("Journal de l'après-match", f"{GH}/actions/workflows/apres_match.yml"),
                "bouton": commande("Relancer", "Relancer : analyse", f"match: {cle}")}
 
-    def conso_de(e):  # consommation (apres_match.noter_depense) ; coût estimé au tarif API, pas facturé
-        c = e.get("claude")
-        return f" · Claude : {c.get('lus', 0) // 1000} k tokens lus, {c.get('tours', 0)} tours, ~{c.get('cout_usd', 0)} $" if c else ""
-    j = s.get("joueurs") or {}
-    if j.get("fait"):
-        apres.append(etape("ok", "Tweets joueurs", f"{masquer(j['resultat'])} dans Typefully, à relire et publier dans l'ordre" + conso_de(j)))
-    elif j.get("essais"):
-        apres.append(etape("rate", "Tweets joueurs", f"{j['essais']} essai(s) : {masquer(j.get('resultat', ''))[:120]}{conso_de(j)}",
-                           "Relancer (essais remis à zéro).", **relance))
-    elif not s.get("fait"):  # analyse faite sans cette étape : match d'avant le 19 déc.
-        apres.append(etape("avenir", "Tweets joueurs", f"écrits vers {hmm(apres_match.moment_joueurs(m))}, en brouillon Typefully"))
-    conso = conso_de(s)
-    if s.get("fait"):
-        apres.append(etape("ok", "Analyse", "en brouillon dans Typefully, à relire et publier" + conso))
-    elif s.get("essais"):
-        apres.append(etape("rate", "Analyse", f"{s['essais']} essai(s) : {masquer(s.get('resultat', ''))[:120]}{conso}",
-                           "Relancer l'analyse (essais remis à zéro).", **relance))
-    elif k - timedelta(hours=24) <= utc < analyse:  # fil ouvert 24 h avant (observations.py), lu juste avant l'analyse
-        apres.append(etape("avenir", "Analyse", f"écrite vers {hmm(analyse)}, en brouillon Typefully",
-                           f"Tes questions avant le match, tes observations pendant, ta réponse après : dans le fil, avant {hmm(analyse)}.",
-                           bouton=("Ouvrir le fil du match", f"{GH}/issues?q=" + quote(f'is:issue in:title "Observations : {cle}"'))))
-    else:
-        apres.append(etape("avenir", "Analyse", f"écrite vers {hmm(analyse)}, en brouillon Typefully"))
+    def ecriture(nom, e, prevu, **fil):
+        """Étape suivie par apres_match.py : faite, avec le résultat qu'elle a noté ; en échec, à relancer ; sinon à venir."""
+        c = e.get("claude")  # apres_match.noter_depense ; coût estimé au tarif API, pas facturé
+        conso = f" · Claude : {c.get('lus', 0) // 1000} k tokens lus, {c.get('tours', 0)} tours, ~{c.get('cout_usd', 0)} $" if c else ""
+        if e.get("fait"):
+            return etape("ok", nom, masquer(e["resultat"]) + conso)
+        if e.get("essais"):
+            return etape("rate", nom, f"{e['essais']} essai(s) : {masquer(e.get('resultat', ''))[:120]}{conso}",
+                         "Relancer (essais remis à zéro).", **relance)
+        return etape("avenir", nom, prevu, **fil)
+    apres.append(ecriture("Tweets joueurs", s.get("joueurs") or {}, f"écrits vers {hmm(apres_match.moment_joueurs(m))}, {apres_match.OU_JOUEURS}"))
+    fil = {}
+    if k - timedelta(hours=24) <= utc < analyse:  # fil ouvert 24 h avant (observations.py), lu juste avant l'analyse
+        fil = {"action": f"Tes questions avant le match, tes observations pendant, ta réponse après : dans le fil, avant {hmm(analyse)}.",
+               "bouton": ("Ouvrir le fil du match", f"{GH}/issues?q=" + quote(f'is:issue in:title "Observations : {cle}"'))}
+    apres.append(ecriture("Analyse", s, f"écrite vers {hmm(analyse)}, tweets {apres_match.OU_ANALYSE}", **fil))
     mtl = heure_montreal(k)
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
             "debut": iso(k) + "Z" if m.get("heure_fixee") else None,  # heure provisoire : pas de compte à rebours
@@ -1520,8 +1513,8 @@ def agenda(utc, matchs=None, calendrier_club=None):
             evts += [(k - timedelta(hours=72), f"Liste des convoqués cherchée ({m['match']})"),
                      (k, f"Coup d'envoi et direct : {m['match']}" + ("" if m.get("heure_fixee") else " (heure pas encore fixée)")),
                      (k + timedelta(hours=2, minutes=10), "Conférence d'après-match : direct lancé à la fin du match"),
-                     (apres_match.moment_joueurs(m), "Tweets joueurs (brouillons Typefully)"),
-                     (apres_match.moment(m), "Analyse d'après-match (brouillon Typefully)")]
+                     (apres_match.moment_joueurs(m), f"Tweets joueurs ({apres_match.OU_JOUEURS})"),
+                     (apres_match.moment(m), f"Analyse d'après-match (tweets {apres_match.OU_ANALYSE})")]
     try:
         for h in conferences(calendrier_club, utc) if calendrier_club else []:
             evts += [(h - timedelta(hours=1, minutes=30), "Conférence d'avant-match : direct lancé au plus tard ici (dès qu'un direct écrit de Marca ou d'AS ouvre)"),

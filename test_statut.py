@@ -276,8 +276,8 @@ _m = [{"match": "Real Madrid vs Alavés", "debut": "2026-11-28T20:00:00", "heure
       {"match": "Real Sociedad vs Real Madrid", "debut": "2026-12-02T18:00:00", "heure_fixee": True}]
 _sessions = [{"journal": "Marca", "debut": "2026-11-28T22:10:00", "tweets": ["a", "b"], "fini": True}]
 _direct = {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "but:2", "rouge:3", "var:4", "changement:5+6", "fin"], "fin_a": "2026-11-28T21:55:37"}}
-_suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "resultat": "https://typefully.com/?d=1",
-          "joueurs": {"fait": True, "essais": 1, "resultat": "5 tweets joueurs en brouillon"}}}
+_suivi = {"Real Madrid vs Alavés | 2026-11-28": {"fait": True, "essais": 1, "resultat": "4 tweets ici",
+          "joueurs": {"fait": True, "essais": 1, "resultat": "5 tweets joueurs là"}}}
 _c = s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)
 _etat = {x["nom"]: (x["etat"], x["detail"]) for p in ("avant", "pendant", "apres") for x in _c[p]}
 assert _c["match"] == "Real Madrid vs Alavés" and _c["quand"] == "samedi 28/11 à 21:00", _c
@@ -288,8 +288,7 @@ assert _etat["Fin du match"] == ("ok", "à 22:55")
 assert _etat["Conférence d'après-match"] == ("ok", "2 déclarations (Marca), direct à 23:10")
 assert _etat["Récapitulatif d'après-match"] == ("ok", "Marca, publié à 23:40, 44 min après la fin du match"), _etat["Récapitulatif d'après-match"]
 assert _etat["Déclarations des joueurs"] == ("ok", "1 tweet") and _etat["Déclarations de l'adversaire"] == ("ok", "3 tweets")
-assert _etat["Analyse"] == ("ok", "en brouillon dans Typefully, à relire et publier")
-assert _etat["Tweets joueurs"] == ("ok", "5 tweets joueurs en brouillon dans Typefully, à relire et publier dans l'ordre")
+assert _etat["Analyse"] == ("ok", "4 tweets ici") and _etat["Tweets joueurs"] == ("ok", "5 tweets joueurs là"), "le résultat noté par l'étape, tel quel"
 # rien d'envoyé avant le match : « aucune trouvée », ou celles que la rédaction a écartées, avec la raison (13 déc.)
 _adv = lambda: s.etape_adversaire(c10, _m[0], datetime(2026, 11, 26, 20), datetime(2026, 11, 28, 20))["detail"]  # noqa: E731
 assert _adv() == "aucune trouvée", _adv()
@@ -322,6 +321,19 @@ _al = am.rates(_carte, "proprio")
 assert len(_al) == 1 and _al[0][0] == "Raté : Conférence d'après-match — Real Madrid vs Alavés (samedi 28/11 à 21:00)", _al
 assert _al[0][1].startswith("@proprio **Conférence d'après-match**") and "Relancer%20%3A%20conf%C3%A9rence" in _al[0][1]
 assert am.rates(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m)) == [], "tout va bien : aucune alerte"
+# tweets joueurs refusés par GitHub : alerte avec la raison et le bouton (1er janv. : l'étape se disait faite)
+_refus = {"Real Madrid vs Alavés | 2026-11-28": {"fait": False, "essais": 0, "joueurs": {"fait": False, "essais": 1, "resultat": "! HTTP 502"}}}
+_al = am.rates(s.carte_match(c10, datetime(2026, 11, 28, 22, 40), _sessions, _direct, _refus, _m))
+assert len(_al) == 1 and "Tweets joueurs" in _al[0][0] and "HTTP 502" in _al[0][1] and "Relancer%20%3A%20analyse" in _al[0][1], _al
+_run = am.subprocess.run
+am.subprocess.run = lambda cmd, **_: am.subprocess.CompletedProcess(cmd, 1, "", "HTTP 502\n")
+try:
+    am.gh("issue", "comment", "7", "--body", "tout le tweet")
+    raise AssertionError("refus de GitHub passé sous silence")
+except OSError as err:
+    assert str(err) == "gh issue comment : HTTP 502", err
+finally:
+    am.subprocess.run = _run
 # conférence d'avant-match : ratée 22 h avant le coup d'envoi sans déclaration du direct lui-même (5 déc. : seul le tweet
 # hérité de Terzic, carte « ok ») ; une issue part, avec le lien des conférences du club
 _herite = [{"journal": None, "debut": "2026-12-01T13:31:00", "tweets": ["🎙️ x"], "herites": 1, "fini": True}]
@@ -348,6 +360,7 @@ assert [x["etat"] for x in _c["apres"] if x["nom"] == "Conférence d'après-matc
 # agenda : direct, coup d'envoi, conférences, analyse, revue du lundi, quota
 _ag = [q for _, q in s.agenda(datetime(2026, 12, 1, 12, 0), _m)]
 assert "Direct du match lancé" not in _ag and "Coup d'envoi et direct : Real Sociedad vs Real Madrid" in _ag, _ag
+assert "Tweets joueurs (postés dans le fil du match, à publier dans l'ordre)" in _ag, _ag
 assert "Quota Typefully remis à zéro" not in _ag and len(s.agenda(datetime(2026, 11, 29, 6, 0), [])) == 2, "revue du lundi et quota"
 _html = s.match_html(s.carte_match(c10, datetime(2026, 11, 29, 1, 0), _sessions, _direct, _suivi, _m),
                      s.agenda(datetime(2026, 12, 1, 12, 0), _m))

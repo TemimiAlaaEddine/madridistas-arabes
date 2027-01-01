@@ -32,6 +32,8 @@ from threads import CONFIG, LIMITE_LONG, REGLES, longueur, tags_a_la_fin, typefu
 BASE = Path(__file__).parent
 SUIVI = BASE / "suivi_matchs.json"
 FENETRE = timedelta(hours=4)  # tweets de l'analyse publiés de 8 h à midi, heure de Madrid (choix du 21 déc.)
+# où vont les textes, dit ici seulement : résultat des étapes, carte et agenda de la régie
+OU_JOUEURS, OU_ANALYSE = "postés dans le fil du match, à publier dans l'ordre", "programmés dans Typefully de 8 h à midi"
 ATTENTE = timedelta(hours=5)  # après le coup d'envoi, prolongation comprise : conférences et premières chroniques parues (choix du 14 déc. ; 49 des 64 articles de la nuit, 0 à 2 h 30)
 ESSAIS = 3
 ESPACEMENT = timedelta(minutes=30)  # entre deux essais : le workflow principal peut relancer l'analyse toutes les 5 min
@@ -484,8 +486,8 @@ def horaires(m, n, maintenant):
 
 
 def analyser(m, observations=None):
-    """Liens des brouillons Typefully de l'analyse, un par tweet (avec les observations de l'utilisateur s'il en a donné avant,
-    sinon sans ; programmés le lendemain de 8 h à midi, voir horaires), ou ValueError avec la raison de l'échec."""
+    """(résultat en une phrase, numéros des brouillons Typefully de l'analyse, un par tweet), avec les observations de l'utilisateur
+    s'il en a donné avant, sinon sans ; programmés le lendemain de 8 h à midi, voir horaires. ValueError avec la raison de l'échec."""
     adversaire, donnees, photos = lancer_match(m)
     chemin = BASE / "scripts" / f"{date_madrid(m)}-analyse-{adversaire}.md"
     texte = rediger_analyse(m, donnees, observations)
@@ -493,9 +495,10 @@ def analyser(m, observations=None):
     textes = textes_publies(chemin)
     images = [i for _, i in tweets_du_fichier(chemin.read_text(encoding="utf-8"))]
     ref = reference_chiffres(m, textes)
+    heures = horaires(m, len(textes), datetime.now(timezone.utc))
     faits = []
     try:
-        for texte, visuel, quand in zip(textes, images, horaires(m, len(textes), datetime.now(timezone.utc))):
+        for texte, visuel, quand in zip(textes, images, heures):
             post = joindre({"text": texte}, visuel[:1])
             sans_image = "" if post.get("media_ids") else "⚠️ sans image | "  # aucun visuel, ou refusé par Typefully
             corps = {"draft_title": f"{alerte_chiffres(texte, ref)}{sans_image}تحليل {m['match']} ({date_madrid(m)})",
@@ -512,7 +515,7 @@ def analyser(m, observations=None):
             except OSError:
                 print(f"! brouillon {d} à supprimer à la main dans Typefully")
         raise
-    return " ".join(f"https://typefully.com/?d={d}&a={CONFIG['typefully_social_set']}" for d in faits)
+    return f"{len(faits)} tweets {OU_ANALYSE if heures[0] else 'en brouillon dans Typefully, sans date : à publier à la main'}", faits
 
 
 def joindre(post, chemins):
@@ -534,7 +537,8 @@ def ecrire_joueurs(m, observations=None):
     ErreurClaude : rien d'écrit, nouvel essai plus tard."""
     adversaire, donnees, _ = lancer_match(m)
     chemin = BASE / "scripts" / f"{date_madrid(m)}-joueurs-{adversaire}.md"
-    chemin.write_text(rediger_joueurs(m, donnees, observations), encoding="utf-8")
+    if not chemin.exists():  # déjà écrit, refusé par GitHub à l'essai d'avant : le même texte est posté, sans nouvel appel à Claude
+        chemin.write_text(rediger_joueurs(m, donnees, observations), encoding="utf-8")
     return chemin
 
 
@@ -630,7 +634,8 @@ def passage(utc=None):
         s["dernier"] = utc.isoformat(timespec="minutes")
         avant = depense()
         try:
-            s["resultat"], s["fait"] = analyser(m, observations_du_match(m, s["essais"] >= ESSAIS)), True
+            s["resultat"], s["brouillons"] = analyser(m, observations_du_match(m, s["essais"] >= ESSAIS))
+            s["fait"] = True
         except (OSError, ValueError, KeyError, ErreurClaude, subprocess.SubprocessError) as err:
             s["resultat"] = f"! {err} {detail(err)}".strip()
         noter_depense(s, avant)
@@ -641,7 +646,7 @@ def passage(utc=None):
         enregistrer(suivi)
         if s["fait"]:
             import observations
-            observations.fermer(m)
+            observations.fermer(m, s["resultat"])
 
 
 if __name__ == "__main__":

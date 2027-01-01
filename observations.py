@@ -22,7 +22,6 @@ import json
 import os
 import re
 import sqlite3
-import subprocess
 import sys
 from datetime import datetime, timedelta
 
@@ -173,25 +172,24 @@ def lire(m):
 def poster_joueurs(m, chemin):
     """Les tweets joueurs dans le fil, un commentaire par texte, copiables sur téléphone ; le fil reste ouvert pour l'analyse.
     Seule destination des tweets joueurs (choix du 20 déc.) ; un chiffre absent des données est signalé dans un commentaire à
-    part, juste avant le tweet, pour ne pas être copié avec lui. Jamais bloquant : le texte reste dans scripts/."""
-    try:
-        fil = trouver(m)
-        if not fil:
-            return "pas de fil du match : tweets joueurs seulement dans scripts/"
-        tweets = [t for t, _ in apres_match.tweets_du_fichier(chemin.read_text(encoding="utf-8"))]
-        ref = apres_match.reference_chiffres(m, tweets)
-        for t in tweets:
-            alerte = apres_match.alerte_chiffres(t, ref).removesuffix(" | ")
-            if alerte:
-                gh("issue", "comment", str(fil["number"]), "--body", alerte)
-            gh("issue", "comment", str(fil["number"]), "--body", t)
-        return f"{len(tweets)} tweets joueurs dans le fil"
-    except (subprocess.CalledProcessError, OSError, ValueError) as err:
-        return f"! tweets joueurs pas postés dans le fil ({err})"
+    part, juste avant le tweet, pour ne pas être copié avec lui. Refus de GitHub : OSError, et l'essai suivant ne poste que les
+    tweets qui manquent."""
+    fil = trouver(m)
+    if not fil:
+        return "pas de fil du match : tweets joueurs seulement dans scripts/"
+    tweets = [t for t, _ in apres_match.tweets_du_fichier(chemin.read_text(encoding="utf-8"))]
+    ref = apres_match.reference_chiffres(m, tweets)
+    deja = {c["body"].strip() for c in fil["comments"]}
+    for t in (t for t in tweets if t not in deja):
+        alerte = apres_match.alerte_chiffres(t, ref).removesuffix(" | ")
+        if alerte:
+            gh("issue", "comment", str(fil["number"]), "--body", alerte)
+        gh("issue", "comment", str(fil["number"]), "--body", t)
+    return f"{len(tweets)} tweets joueurs {apres_match.OU_JOUEURS}"
 
 
-def fermer(m):
-    """Ferme le fil une fois l'analyse écrite ; jamais bloquant, elle est déjà déposée."""
+def fermer(m, resultat):
+    """Ferme le fil une fois l'analyse écrite, avec son résultat ; jamais bloquant, elle est déjà déposée."""
     try:
         fil = trouver(m)
         if fil:
@@ -200,9 +198,9 @@ def fermer(m):
                 for texte in apres_match.textes_publies(f):  # un commentaire par tweet, rien d'autre : copié d'un appui long
                     gh("issue", "comment", str(fil["number"]), "--body", texte)
             gh("issue", "close", str(fil["number"]), "--comment",
-               "✅ Analyse écrite (ci-dessus, un commentaire par tweet ; en brouillons dans Typefully avec les images, de 8 h à midi). "
+               f"✅ Analyse écrite : {resultat} (ci-dessus, un commentaire par tweet ; images dans Typefully). "
                "Avant leur publication, une remarque écrite ici corrige les brouillons (« لريال → للريال », « coupe la phrase sur… »).")
-    except (subprocess.CalledProcessError, OSError, ValueError) as err:
+    except (OSError, ValueError) as err:
         print(f"! fil des observations pas fermé ({err})")
 
 
@@ -236,9 +234,8 @@ def a_corriger(titre_fil):
     """(match, numéros des brouillons Typefully de son analyse) pour le fil de ce titre, ou None : analyse pas encore écrite."""
     matchs, suivi = apres_match.charger()
     m = next((m for m in matchs if titre(m) == titre_fil), None)
-    s = suivi.get(apres_match.cle(m), {}) if m else {}
-    trouves = re.findall(r"[?&]d=(\d+)", s.get("resultat") or "") if s.get("fait") else []
-    return (m, [int(n) for n in trouves]) if trouves else None
+    numeros = suivi.get(apres_match.cle(m), {}).get("brouillons") if m else None
+    return (m, numeros) if numeros else None
 
 
 SEPARATEUR = "\n\n=====\n\n"
@@ -324,5 +321,5 @@ if __name__ == "__main__":
             print(m and lire(m) or "Aucune observation pour ce match.")
         else:
             passage(maintenant())
-    except (subprocess.CalledProcessError, OSError, ValueError) as err:
+    except (OSError, ValueError) as err:
         sys.exit(f"! fil des observations impossible ({err})")
