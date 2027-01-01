@@ -840,7 +840,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T14','sonnet',5,98054,8161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T14','haiku',2,23794,1235);
 INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',6,115259,4597);
 INSERT INTO "appels_claude" VALUES('2027-01-01T16','sonnet',2,44988,2200);
-INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',7,160310,13458);
+INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',9,207469,14154);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -984,8 +984,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',40,80,542208,139488,10553,7.17862800000000134e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',25,50,323680,365476,71793,2.212302);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',41,82,556442,143367,10931,7.38586200000000081e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',26,52,338968,379230,72111,2.2720308);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',12,48,98963,44068,6213,1.29145299999999987e-02);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',8,16,11534,38703,604,0.1620374);
@@ -26591,6 +26591,7 @@ INSERT INTO "decisions" VALUES(3927,'2027-01-01T17:01:02','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3928,'2027-01-01T17:05:40','WEEK_MODE','https://trivela.com.br/italia/lesao-endrick-real-madrid-obriga-milan-redefinir-planos-mercado-janeiro/','Trivela','Lesão de Endrick no Real Madrid obriga Milan a redefinir novos alvos no mercado de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3929,'2027-01-01T17:15:43','WEEK_MODE','https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','AS','Sin Trent ante el Getafe','info',2,2,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3930,'2027-01-01T17:40:39','WEEK_MODE','https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','AS','Locura en la Vila de Gràcia','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3931,'2027-01-01T17:51:07','WEEK_MODE','https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','AS','El Getafe llega al Bernabéu sin refuerzos','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : يخص خيتافي وسوق أندية أخرى، بلا تصريح عن ريال مدريد (autre club)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -72250,6 +72251,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T17:16:02',0.07,1798824600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:16:06',0.07,1798824600,0.44,1798898400,8.73740000000000128e-04);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:40:39',0.0,1798843200,0.44,1798898400,0.0193854);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:40:54',0.0,1798843200,0.44,1798898400,0.0782668);
+INSERT INTO "quota_claude" VALUES('2027-01-01T17:51:07',0.01,1798843200,0.44,1798898400,2.07234000000000029e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T17:51:14',0.01,1798843200,0.44,1798898400,0.0597288);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72314,6 +72317,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-convenciero
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','2027-01-01T11:05:38',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','2027-01-01T13:16:02',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','2027-01-01T17:15:45',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','2027-01-01T17:51:08',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -78602,4 +78606,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourin
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/lesao-endrick-real-madrid-obriga-milan-redefinir-planos-mercado-janeiro/','Lesão de Endrick no Real Madrid obriga Milan a redefinir novos alvos no mercado de janeiro','2027-01-01T17:05:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','Sin Trent ante el Getafe','2027-01-01T17:16:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','Locura en la Vila de Gràcia','2027-01-01T17:40:54');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','El Getafe llega al Bernabéu sin refuerzos','2027-01-01T17:51:14');
 COMMIT;
