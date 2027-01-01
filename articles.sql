@@ -826,7 +826,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
 INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',7,103218,2641);
 INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 INSERT INTO "appels_claude" VALUES('2027-01-01T07','sonnet',1,16390,104);
-INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',3,51955,10562);
+INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',4,68548,10701);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',1,11935,552);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -970,7 +970,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',10,20,115188,47683,1867,2.20960799999999985e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',11,22,129422,50040,2006,2.33206199999999974e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',5,10,32550,101090,17167,0.579305);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',2,8,15107,8916,1129,0.00249957);
@@ -26402,6 +26402,7 @@ INSERT INTO "decisions" VALUES(3891,'2027-01-01T06:01:18','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3892,'2027-01-01T06:11:04','WEEK_MODE','https://t.me/FabrizioRomanoTG/69970','Fabrizio Romano','⚪️ 👋🏼 JJ Gabriel’s message to Real Madrid fans.','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : رسالة جي جي غابرييل غير واردة في النص، ولا جديد بعد خبر توقيعه المنشور / Message absent du texte, rien de neuf après la ','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3893,'2027-01-01T07:00:55','WEEK_MODE','https://www.elespanol.com/deportes/futbol/20270101/fede-valverde-anos-no-digo-pobres-infancia-prefiero-decir-padres-trabajadores-dt/1003744508569_0.html','El Español','Fede Valverde, 28 años: "No digo que éramos pobres en mi infancia, prefiero decir que mis padres eran muy trabajadores"',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3894,'2027-01-01T08:01:01','WEEK_MODE','https://defensacentral.com/actualidad/mbappe-remonto-6-goles-lewandowski-hace-dos-anos-esta-7-raphinha-marco-21-goles-en-segunda-vuelta-2024-25_348841_102.html','Defensa Central','Mbappé remontó 6 goles a Lewandowski hace dos años y está a 7 de Raphinha: marcó 21 goles en la segunda vuelta de la 2024-25','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'apport de mbappé','12121',0,0,NULL);
+INSERT INTO "decisions" VALUES(3895,'2027-01-01T08:40:40','WEEK_MODE','https://www.footmercato.net/a6145406604975366386-real-madrid-kylian-mbappe-soffre-une-double-distinction-en-espagne','Foot Mercato','Real Madrid : Kylian Mbappé s’offre une double distinction en Espagne',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69591,12 +69592,6 @@ INSERT INTO "posts" VALUES(2421,'🗞️ مقال مترجم | بورخا ديا
 
 وقيمة النرويجي في صعود متواصل بحسب موقع «ترانسفير ماركت»: من 32 مليون يورو في مايو 2026 إلى 70 مليونًا في تحديث ديسمبر.',NULL,'a_envoyer','2027-01-01T08:02:00',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:10:51',0.58,1797589200,0.78,1797688800,4.36157999999999962e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:11:19',0.58,1797589200,0.78,1797688800,0.0805997);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:15:40',0.59,1797589200,0.78,1797688800,0.0420038);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:15:45',0.59,1797589200,0.78,1797688800,0.0514117);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:20:57',0.61,1797589200,0.78,1797688800,0.0435618);
-INSERT INTO "quota_claude" VALUES('2026-12-18T08:35:44',0.64,1797589200,0.79,1797688800,4.26237999999999964e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:45:49',0.64,1797589200,0.79,1797688800,4.59257999999999957e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T08:56:10',0.64,1797589200,0.79,1797688800,0.0447918);
 INSERT INTO "quota_claude" VALUES('2026-12-18T09:01:21',0.65,1797589200,0.79,1797688800,0.0462957);
@@ -71758,6 +71753,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T08:00:59',0.02,1798806600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:01:01',0.02,1798806600,0.43,1798898400,0.0221238);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:02:00',0.03,1798806600,0.43,1798898400,0.2199218);
 INSERT INTO "quota_claude" VALUES('2027-01-01T08:02:05',0.03,1798806600,0.44,1798898400,0.00123418);
+INSERT INTO "quota_claude" VALUES('2027-01-01T08:40:40',0.03,1798806600,0.44,1798898400,0.0122454);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78070,4 +78066,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/liverpool-valora
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69970','⚪️ 👋🏼 JJ Gabriel’s message to Real Madrid fans.','2027-01-01T06:11:07');
 INSERT INTO "vus" VALUES('https://www.elespanol.com/deportes/futbol/20270101/fede-valverde-anos-no-digo-pobres-infancia-prefiero-decir-padres-trabajadores-dt/1003744508569_0.html','Fede Valverde, 28 años: "No digo que éramos pobres en mi infancia, prefiero decir que mis padres eran muy trabajadores"','2027-01-01T07:00:55');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/mbappe-remonto-6-goles-lewandowski-hace-dos-anos-esta-7-raphinha-marco-21-goles-en-segunda-vuelta-2024-25_348841_102.html','Mbappé remontó 6 goles a Lewandowski hace dos años y está a 7 de Raphinha: marcó 21 goles en la segunda vuelta de la 2024-25','2027-01-01T08:01:01');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6145406604975366386-real-madrid-kylian-mbappe-soffre-une-double-distinction-en-espagne','Real Madrid : Kylian Mbappé s’offre une double distinction en Espagne','2027-01-01T08:40:41');
 COMMIT;
