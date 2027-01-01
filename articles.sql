@@ -833,7 +833,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
-INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',3,61697,3451);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',5,105464,5505);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -976,8 +976,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',22,44,285996,79526,5566,4.02451600000000075e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',12,24,139566,185621,36253,1.1190186);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',23,46,300230,82364,5786,4.17431000000000052e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',13,26,154854,197024,38087,1.18450339999999987e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',7,28,58478,24961,3673,7.41628000000000078e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',4,8,4722,19092,188,0.0787362);
@@ -22324,6 +22324,13 @@ INSERT INTO "articles" VALUES(2428,'2027-01-01T12:00:00','mercato','نوسا ع�
 وسجل نوسا 10 أهداف وقدم 10 تمريرات حاسمة في 23 مباراة، ولفت أنظار كبار أوروبا. وقد يقود أرسنال سباق ضمه بعدما صرف النظر عن فينيسيوس.
 
 أما البرازيلي، الذي جدد عقده في أغسطس حتى 2032، فبات بديلًا مع مورينيو، ويبدو أن محيطه يتحرك لطلب الانتقال. لكن النادي لا يفكر في رحيله خلال يناير، ويؤجل القرار النهائي إلى ما بعد نهاية الموسم.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','info','["diomande", "vinicius", "florentino", "mourinho"]','','','','نوسا ضمن الأسماء التي يفكر فيها فلورنتينو بيريز إذا رحل فينيسيوس','[{"valeur": "33", "libelle": "مباراة جمعت ديوماندي ونوسا"}, {"valeur": "1829", "libelle": "دقيقة لعباها معًا الموسم الماضي"}, {"valeur": "10", "libelle": "أهداف لنوسا في 23 مباراة"}]','{"fr": "Nusa, une piste du Real Madrid que Diomande connaît bien", "en": "Nusa, a Real Madrid option Diomande knows well", "source": "Miguel ''Látigo'' Serrano", "resume_fr": "Selon Miguel « Látigo » Serrano, Antonio Nusa (Leipzig, 21 ans) figure parmi les options de Florentino Pérez en cas de départ de Vinicius. Diomande a joué 33 matchs avec lui à Leipzig. Le club n''envisage pas de départ du Brésilien en janvier.", "resume_en": "According to Miguel ''Látigo'' Serrano, Leipzig''s 21-year-old Antonio Nusa is among Florentino Pérez''s options if Vinicius leaves. Diomande played 33 games with him at Leipzig. The club is not considering a January exit for the Brazilian."}','https://defensacentral.com/uploads/s1/52/35/53/7/antonio-nusa-yan-diomande.jpeg','[]');
+INSERT INTO "articles" VALUES(2429,'2027-01-01T12:13:24','actus','300 مشجع لخيتافي يحجزون كل مقاعدهم في البرنابيو','نفدت حصة الضيوف قبل أكثر من أربعة أيام على المباراة، وجماهير خيتافي تحلم بتكرار ما حدث الموسم الماضي.','لن يكون خيتافي وحيدًا أمام ريال مدريد يوم الأحد، إذ نفدت كل التذاكر المخصصة لجماهيره في ملعب سانتياغو برنابيو، بحسب «ماركا».
+
+وينتظر أن يساند فريق المدرب بوردالاس نحو 300 مشجع من المدرجات، بعدما رُفعت لافتة «نفدت التذاكر» في منطقة الضيوف قبل أكثر من أربعة أيام على الموعد. ويأمل هؤلاء في إنجاز جديد يشبه ما حققه فريقهم الموسم الماضي بهدف ساتريانو.
+
+وهي أول مباراة لخيتافي في 2027، ويدخلها بعد أيام من الراحة وبمعنويات مرتفعة إثر نهايته الجيدة لعام 2026.
+
+في المقابل، لا يريد فريق مورينيو أن يفلت منه برشلونة في الليغا، فأي تعثر أمام خيتافي سيعقّد كثيرًا فرصه في المنافسة على اللقب.','JUANCAR NAVACERRADA','خوانكار نافاثيرادا','Marca','es','https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','info','["mourinho"]','','','','جماهير خيتافي تشتري كل تذاكر الضيوف لمواجهة ريال مدريد في البرنابيو','[]','{"fr": "Getafe ne sera pas seul au Bernabéu : ses supporters ont pris toutes leurs places", "en": "Getafe won''t be alone at the Bernabéu as their fans sell out the away section", "resume_fr": "Environ 300 supporters de Getafe seront au Bernabéu dimanche : toutes les places visiteurs sont vendues. Le Real Madrid, qui ne veut pas laisser filer le Barça en Liga, verrait un faux pas compliquer nettement sa course au titre.", "resume_en": "Around 300 Getafe fans will be at the Bernabéu on Sunday after selling out the away allocation. Real Madrid want to keep pace with Barça in LaLiga, and a slip would seriously complicate their title bid."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b37982084701.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26469,6 +26476,7 @@ INSERT INTO "decisions" VALUES(3906,'2027-01-01T11:05:37','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3907,'2027-01-01T11:05:37','WEEK_MODE','https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','Trivela','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3908,'2027-01-01T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Defensa Central','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3909,'2027-01-01T12:10:40','WEEK_MODE','https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Trivela','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3910,'2027-01-01T12:20:48','WEEK_MODE','https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','Marca','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','info',0,1,0,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 0)','garde',2,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26875,6 +26883,8 @@ INSERT INTO "graphies" VALUES('latigo-serrano','لاتيغو سيرانو','2027
 INSERT INTO "graphies" VALUES('serrano','سيرانو','2027-01-01T12:01:15');
 INSERT INTO "graphies" VALUES('erling-haaland','إرلينغ هالاند','2027-01-01T12:01:15');
 INSERT INTO "graphies" VALUES('haaland','هالاند','2027-01-01T12:01:15');
+INSERT INTO "graphies" VALUES('bordalas','بوردالاس','2027-01-01T12:21:00');
+INSERT INTO "graphies" VALUES('satriano','ساتريانو','2027-01-01T12:21:00');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30712,6 +30722,7 @@ INSERT INTO "page_facebook" VALUES(2424,'2027-01-01T09:01:58','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2425,'2027-01-01T09:21:08','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2426,'2027-01-01T10:05:59','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2428,'2027-01-01T12:01:15','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2429,'2027-01-01T12:21:01','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69773,10 +69784,14 @@ INSERT INTO "posts" VALUES(2428,'🔄 ميركاتو | لاتيغو سيرانو
 أما فينيسيوس فلا يفكر النادي في رحيله خلال يناير، والقرار النهائي مؤجل إلى ما بعد نهاية الموسم.
 
 #نوسا #ريال_مدريد',NULL,'regroupé','2027-01-01T12:01:15','regroupé','2027-01-01T12:01:15');
+INSERT INTO "posts" VALUES(2429,'📰 خبر | ماركا | جماهير خيتافي تنفد تذاكرها في البرنابيو
+
+نحو 300 مشجع سيساندون فريق بوردالاس يوم الأحد، ونفدت حصتهم قبل أكثر من أربعة أيام على المباراة.
+
+ويحلم هؤلاء بإنجاز جديد كالذي تحقق الموسم الماضي بهدف ساتريانو، فيما لا يحتمل ريال مدريد تعثرًا قد يعقّد كثيرًا سباقه مع برشلونة على الليغا.
+
+#ريال_مدريد_خيتافي #الليغا',NULL,'regroupé','2027-01-01T12:21:00','regroupé','2027-01-01T12:21:01');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:15:57',0.05,1797607200,0.79,1797688800,0.0454598);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:16:24',0.05,1797607200,0.79,1797688800,0.0867737);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:20:54',0.06,1797607200,0.79,1797688800,4.52758000000000049e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:21:02',0.06,1797607200,0.79,1797688800,0.0547857);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:07',0.07,1797607200,0.8,1797688800,0.0455298);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:28',0.07,1797607200,0.8,1797688800,0.0744577);
@@ -71932,6 +71947,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:43',0.06,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:00:57',0.06,1798806600,0.44,1798898400,0.0162534);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:01:15',0.06,1798806600,0.44,1798898400,0.0793008);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:10:40',0.06,1798806600,0.44,1798898400,0.0150834);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:20:48',0.06,1798806600,0.44,1798898400,0.0149794);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:21:00',0.06,1798806600,0.44,1798898400,0.0654848);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78261,4 +78278,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/europa/vini-jr-endrick-novelas-
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','2027-01-01T11:05:43');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','2027-01-01T12:01:15');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos','2027-01-01T12:10:40');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','2027-01-01T12:21:00');
 COMMIT;
