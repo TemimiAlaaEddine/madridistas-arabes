@@ -1788,19 +1788,18 @@ assert not g.a_reessayer({**bloque, "publie": None})
 # page du club pas encore publiée : pas de date (entraînement du 7 déc., lu vide, jamais relu) : relue, quel que soit son titre
 assert g.a_reessayer({"officiel": True, "titre": "El Real Madrid prepara el partido", "texte": "", "publie": None})
 assert g.a_reessayer({"officiel": True, "titre": "Noticias del Real Madrid | Web Oficial", "texte": "", "publie": None})
-# séance du club : page provisoire relue jusqu'au vrai compte rendu, au plus 6 h ; une fois le vrai titre là, rédigée
+# séance du club : page provisoire relue jusqu'au vrai compte rendu, jamais publiée avant (1er janv. : provisoire après 6 h 30)
 _s = {"officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-05-12-2026",
-      "titre": "El equipo se está entrenando", "texte": "x" * 300, "publie": recent}
-assert g.a_reessayer(_s) and g.a_reessayer({**_s, "publie": (commun.maintenant() - timedelta(hours=5)).isoformat(timespec="seconds")})
-assert not g.a_reessayer({**_s, "publie": (commun.maintenant() - timedelta(hours=7)).isoformat(timespec="seconds")})
+      "titre": "El equipo se está entrenando", "texte": "x" * 300, "publie": recent, "galerie": ["https://x/1.jpg"]}
+assert g.a_reessayer(_s) and g.a_reessayer({**_s, "publie": vieux})
 assert not g.a_reessayer({**_s, "titre": "Último entrenamiento antes del partido contra el Athletic Club"})
+assert g.a_reessayer({**_s, "titre": "Sesión en marcha", "publie": vieux, "galerie": []})  # autre titre provisoire : pas de galerie, pas de tweet
 assert not g.a_reessayer({**_s, "lien": "https://www.realmadrid.com/es-ES/noticias/club/comunicados/x"})  # pas une séance
 # vrai titre mais galerie en cours de remplissage (8 déc. : 3 photos tweetées sur 11) : relue tant que modifiée depuis < 30 min
 _vrai = {**_s, "titre": "Último entrenamiento antes de viajar a Londres"}
 assert g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=10)})
 assert not g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=40)})
-assert not g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=10),
-                          "publie": (commun.maintenant() - timedelta(hours=7)).isoformat(timespec="seconds")})  # 6 h : publiée
+assert g.a_reessayer({**_vrai, "modifie": commun.maintenant() - timedelta(minutes=10), "publie": vieux})  # séance tardive : même attente
 # conférence sur le site du club : page créée avant et complétée pendant ; attend d'être longue et stable depuis 15 min
 _conf = {"officiel": True, "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-20-11-2026",
          "texte": "x" * 6000, "publie": recent, "modifie": commun.maintenant() - timedelta(minutes=20)}
