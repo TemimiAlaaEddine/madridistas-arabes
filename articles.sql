@@ -821,7 +821,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T20','haiku',2,23772,585);
 INSERT INTO "appels_claude" VALUES('2026-12-31T21','sonnet',3,62349,508);
 INSERT INTO "appels_claude" VALUES('2026-12-31T22','sonnet',1,11917,660);
 INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
-INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',3,45770,2509);
+INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',4,62006,2617);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -965,7 +965,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',1,2,658,15480,334,6.53298000000000073e-02);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',2,4,14892,17480,442,7.58372000000000073e-02);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',1,2,658,24719,2166,1.20605800000000012e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',1,4,7589,4503,577,0.00126539);
@@ -26353,6 +26353,7 @@ INSERT INTO "decisions" VALUES(3881,'2026-12-31T21:10:48','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3882,'2026-12-31T21:31:05','WEEK_MODE','https://centredevils.co.uk/transfer-news/fabrizio-romano-confirms-manchester-united-make-contact-to-sign-real-madrid-star/','centredevils','Fabrizio Romano confirms Manchester United make contact to sign Real Madrid star',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3883,'2026-12-31T23:01:03','WEEK_MODE','https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','AS','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3884,'2027-01-01T02:20:44','WEEK_MODE','https://t.me/FabrizioRomanoTG/69968','Fabrizio Romano','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “d','info',1,1,2,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',4,NULL,NULL,0,0,1);
+INSERT INTO "decisions" VALUES(3885,'2027-01-01T02:30:47','WEEK_MODE','https://trivela.com.br/sem-categoria/diomande-incrivel-melhor-contratacao-real-madrid-2026-27-konate-mourinho/','Trivela','Diomandé é incrível, mas melhor contratação do Real Madrid para 2026/27 é reforço pouco falado',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71614,6 +71615,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T02:20:44',0.14,1798770600,0.42,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T02:20:59',0.14,1798770600,0.43,1798898400,1.20605800000000012e-01);
 INSERT INTO "quota_claude" VALUES('2027-01-01T02:21:00',0.15,1798770600,0.43,1798898400,0.0145238);
 INSERT INTO "quota_claude" VALUES('2027-01-01T02:21:06',0.15,1798770600,0.43,1798898400,0.00126539);
+INSERT INTO "quota_claude" VALUES('2027-01-01T02:30:46',0.0,1798788600,0.43,1798898400,0.0105074);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77916,4 +77918,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/espanha/real-madrid-anuncia-joi
 INSERT INTO "vus" VALUES('https://centredevils.co.uk/transfer-news/fabrizio-romano-confirms-manchester-united-make-contact-to-sign-real-madrid-star/','Fabrizio Romano confirms Manchester United make contact to sign Real Madrid star','2026-12-31T21:31:05');
 INSERT INTO "vus" VALUES('https://as.com/us/videos/malas-noticias-para-el-real-madrid-courtois-se-lesiona-en-el-ultimo-entrenamiento-del-ano-f202612-v/','¡Malas noticias para el Real Madrid! Courtois se lesiona en el último entrenamiento del año','2026-12-31T23:01:03');
 INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69968','🚨 JJ Gabriel officially signed for Real Madrid youth team Castilla but the plan is to include him into regular first team training. Key part of the pathway presented by Real Madrid, called by JJ as “dream come true”.','2027-01-01T02:20:59');
+INSERT INTO "vus" VALUES('https://trivela.com.br/sem-categoria/diomande-incrivel-melhor-contratacao-real-madrid-2026-27-konate-mourinho/','Diomandé é incrível, mas melhor contratação do Real Madrid para 2026/27 é reforço pouco falado','2027-01-01T02:30:47');
 COMMIT;
