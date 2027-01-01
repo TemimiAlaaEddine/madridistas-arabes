@@ -26701,6 +26701,7 @@ INSERT INTO "faits" VALUES(265,2406,'2026-12-31T17:41:34','Le 31 décembre 2026,
 INSERT INTO "faits" VALUES(266,2407,'2026-12-31T17:46:03','Fin décembre 2026 : JJ Gabriel (16 ans), venu de Manchester United, rejoint l''académie du Real Madrid, sous réserve de l''autorisation internationale.');
 INSERT INTO "faits" VALUES(267,2408,'2026-12-31T17:55:57','Endrick : fracture à la base du premier métatarsien du pied gauche, opération confirmée par le Real Madrid, absence annoncée de 3 à 5 mois selon Fabrizio Romano (31 décembre 2026).');
 INSERT INTO "faits" VALUES(268,2415,'2026-12-31T20:01:36','Mbappé a porté son total à 78 buts en Ligue des champions avec un doublé à l''Emirates contre Arsenal, un record avant 28 ans.');
+CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
