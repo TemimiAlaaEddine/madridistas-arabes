@@ -840,7 +840,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T14','sonnet',5,98054,8161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T14','haiku',2,23794,1235);
 INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',6,115259,4597);
 INSERT INTO "appels_claude" VALUES('2027-01-01T16','sonnet',2,44988,2200);
-INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',5,113221,11014);
+INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',7,160310,13458);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -984,8 +984,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',39,78,527974,135616,10306,6.98477400000000137e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',24,48,308392,351785,69596,2.1340352);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',40,80,542208,139488,10553,7.17862800000000134e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',25,50,323680,365476,71793,2.212302);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',12,48,98963,44068,6213,1.29145299999999987e-02);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',8,16,11534,38703,604,0.1620374);
@@ -22416,6 +22416,13 @@ INSERT INTO "articles" VALUES(2442,'2027-01-01T17:11:45','actus','إجهاد أ�
 ولن يخاطر الجهاز الفني باللاعبين، فإصابتاهما خفيفتان، وعينهما على مباراة أوروبا في الكأس يوم الأربعاء 6 يناير، وخصوصًا لقاء ليفانتي في الليغا يوم السبت 9.
 
 أما كورتوا فيستهدف العودة في كأس السوبر الإسباني، وسيحرس لونين المرمى بدءًا من مباراة خيتافي، ومعه ميستري بديلًا. وينتظر إندريك جراحة وشيكة تتحدد بعدها مدة غيابه، المقدرة مبدئيًا بين ثلاثة وخمسة أشهر.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','Sin Trent ante el Getafe','info','["trent", "huijsen", "courtois", "lunin", "endrick", "mourinho"]','','','','فرص أرنولد في اللحاق بمواجهة خيتافي ضئيلة للغاية بسبب إجهاد في ساقه اليمنى','[]','{"fr": "Trent très incertain, voire quasiment forfait, contre Getafe", "en": "Trent has very little chance of facing Getafe", "resume_fr": "Selon AS, la surcharge à la jambe droite de Trent gêne plus que prévu et ses chances de jouer contre Getafe sont très faibles. Huijsen, en fin de convalescence, manquera aussi le match. Les deux visent la Coupe contre l''Europa et surtout Levante en Liga.", "resume_en": "According to AS, Trent''s right-leg overload is more troublesome than expected and he has very little chance of facing Getafe. Huijsen, nearing recovery, will also miss out. Both are eyeing the cup tie against Europa and especially Levante in LaLiga."}','https://img.asmedia.epimg.net/resizer/v2/BXNJVP2USVAP7EVCTTNA2VWA4U.JPG?auth=cfcd988687ab1f42b83808288025c6ab3528dc99e3f227dd3c0f517eec66b0d0&width=1472&height=828&focal=2281%2C414','[]');
+INSERT INTO "articles" VALUES(2443,'2027-01-01T17:34:28','actus','تذاكر بأكثر من 1500 يورو لرؤية ريال مدريد','ملعب صغير لا يتسع حتى لأعضاء النادي المضيف، وشرفات الجيران المطلة عليه دخلت سوق البيع.','تجاوز سعر إعادة بيع تذاكر مباراة أوروبا الكتالوني وريال مدريد، المقررة في 6 يناير، حاجز 1500 يورو، بحسب «آس». ووصل سعر متابعة اللقاء من الشرفات المطلة على ملعب «نو ساردينيا» إلى 800 يورو.
+
+الأزمة سببها ضيق المدرجات، إذ لن يدخل الملعب سوى 3420 متفرجًا، بينما يملك النادي أكثر من 4000 عضو، انضم نحو 600 منهم خلال الأسابيع الأخيرة. ويخسر الملعب 10% من سعته لتركيب تقنية الفيديو وإفساح المجال لكاميرات البث.
+
+ورغم الطلب الهائل، أبقى أوروبا على أسعاره الشعبية بين 25 و40 يورو، وتوعّد بإلغاء التذاكر المعاد بيعها ومعاقبة الأعضاء المبلّغ عنهم. كما قرر عدم بيع تذاكر لجماهير ريال مدريد لأسباب أمنية، ولمنح الأولوية لأهل النادي.
+
+ويعيش حي غراسيا على وقع ما وصفه النادي بـ«مباراة القرن»، بعدما أقصى رايو فاليكانو وملقة من الكأس.','Marc Bernad Suelves','مارك برنات سويلفس','AS','es','https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','Locura en la Vila de Gràcia','info','[]','','','','تجاوز سعر إعادة بيع تذاكر مباراة أوروبا وريال مدريد حاجز 1500 يورو','[{"valeur": "+1500 €", "libelle": "سعر تذاكر في السوق الموازية"}, {"valeur": "800 €", "libelle": "لمتابعة المباراة من شرفة"}, {"valeur": "3420", "libelle": "متفرجًا فقط سيدخلون الملعب"}]','{"fr": "Europa-Real Madrid : des billets revendus à plus de 1 500 euros", "en": "Europa vs Real Madrid: tickets resold for more than €1,500", "resume_fr": "Selon AS, des billets pour Europa-Real Madrid, le 6 janvier, sont revendus à plus de 1 500 euros et des balcons donnant sur le stade jusqu''à 800 euros. Seules 3 420 personnes pourront entrer, alors que le club catalan compte plus de 4 000 membres. Il promet d''annuler les billets revendus.", "resume_en": "According to AS, tickets for Europa vs Real Madrid on January 6 are being resold for more than €1,500, and balconies overlooking the ground for up to €800. Only 3,420 people will get in, while the Catalan club has over 4,000 members. It says resold tickets will be cancelled."}','https://img.asmedia.epimg.net/resizer/v2/VPC7BB3ALVPYRIZWXJPX6RITHU.jpg?auth=fb58e712e894a55407663e7bffbf877dc35274b6f4e9f4d63f1c737683cc305b&width=1472&height=828&smart=true','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26583,6 +26590,7 @@ INSERT INTO "decisions" VALUES(3926,'2027-01-01T17:01:02','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3927,'2027-01-01T17:01:02','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/mourinho-va-tratar-jj-gabriel-como-mas-ni-privilegios-ni-presion_348889_102.html','Defensa Central','Mourinho va a tratar a JJ Gabriel como a uno más: ni privilegios ni presión','info',1,1,2,0,1,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3928,'2027-01-01T17:05:40','WEEK_MODE','https://trivela.com.br/italia/lesao-endrick-real-madrid-obriga-milan-redefinir-planos-mercado-janeiro/','Trivela','Lesão de Endrick no Real Madrid obriga Milan a redefinir novos alvos no mercado de janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3929,'2027-01-01T17:15:43','WEEK_MODE','https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','AS','Sin Trent ante el Getafe','info',2,2,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3930,'2027-01-01T17:40:39','WEEK_MODE','https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','AS','Locura en la Vila de Gràcia','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27013,6 +27021,8 @@ INSERT INTO "graphies" VALUES('carlos-higueras-carrasco','كارلوس إيغي�
 INSERT INTO "graphies" VALUES('carrasco','كاراسكو','2027-01-01T17:01:49');
 INSERT INTO "graphies" VALUES('jose-bordalas','بوردالاس','2027-01-01T17:01:49');
 INSERT INTO "graphies" VALUES('sergio-mestre','ميستري','2027-01-01T17:16:02');
+INSERT INTO "graphies" VALUES('alex-cano','أليكس كانو','2027-01-01T17:40:54');
+INSERT INTO "graphies" VALUES('cano','كانو','2027-01-01T17:40:54');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30871,6 +30881,7 @@ INSERT INTO "page_facebook" VALUES(2438,'2027-01-01T16:35:52','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2440,'2027-01-01T17:01:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2441,'2027-01-01T17:01:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2442,'2027-01-01T17:16:15','1443899325477551_122128942593544862');
+INSERT INTO "page_facebook" VALUES(2443,'2027-01-01T17:40:54','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -70088,10 +70099,16 @@ INSERT INTO "posts" VALUES(2442,'🏥 إصابة | آس | أرنولد بعيد 
 والغياب ينتظر هاوسن أيضًا، وهو في المرحلة الأخيرة من تعافيه من التواء في الركبة اليمنى. ولن يخاطر الفريق بهما، وعينهما على مباراة أوروبا في الكأس، وخصوصًا لقاء ليفانتي في الليغا.
 
 #أرنولد #ريال_مدريد',NULL,'immédiat','2027-01-01T17:16:02','buffer:6b37df584ded4d9c910de22f','2027-01-01T17:16:10');
+INSERT INTO "posts" VALUES(2443,'📰 خبر | آس | أكثر من 1500 يورو لتذكرة أمام ريال مدريد
+
+حتى الشرفات المطلة على ملعب أوروبا الكتالوني تُعرض للإيجار يوم 6 يناير، بسعر يصل إلى 800 يورو.
+
+الملعب لن يستقبل سوى 3420 متفرجًا، بينما يتجاوز عدد أعضاء النادي 4000، ولن تُباع أي تذكرة لجماهير الملكي.
+
+النادي أبقى أسعاره بين 25 و40 يورو، وتوعّد بإلغاء التذاكر المعاد بيعها ومعاقبة الأعضاء المبلّغ عنهم.
+
+#أوروبا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2027-01-01T17:40:54','regroupé','2027-01-01T17:40:54');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:20:53',0.17,1797626400,0.81,1797688800,0.0501318);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:21:15',0.18,1797626400,0.81,1797688800,0.0779177);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:40:53',0.18,1797626400,0.81,1797688800,0.0529778);
 INSERT INTO "quota_claude" VALUES('2026-12-18T17:51:26',0.19,1797626400,0.81,1797688800,0.0515958);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:13',0.19,1797626400,0.82,1797688800,5.46758000000000035e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:43',0.2,1797626400,0.82,1797688800,9.58777000000000101e-02);
@@ -72231,6 +72248,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T17:05:40',0.07,1798824600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:15:43',0.07,1798824600,0.44,1798898400,0.0191274);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:16:02',0.07,1798824600,0.44,1798898400,0.0762868);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:16:06',0.07,1798824600,0.44,1798898400,8.73740000000000128e-04);
+INSERT INTO "quota_claude" VALUES('2027-01-01T17:40:39',0.0,1798843200,0.44,1798898400,0.0193854);
+INSERT INTO "quota_claude" VALUES('2027-01-01T17:40:54',0.0,1798843200,0.44,1798898400,0.0782668);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78582,4 +78601,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/scouting-real-madrid-co
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/mourinho-va-tratar-jj-gabriel-como-mas-ni-privilegios-ni-presion_348889_102.html','Mourinho va a tratar a JJ Gabriel como a uno más: ni privilegios ni presión','2027-01-01T17:01:49');
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/lesao-endrick-real-madrid-obriga-milan-redefinir-planos-mercado-janeiro/','Lesão de Endrick no Real Madrid obriga Milan a redefinir novos alvos no mercado de janeiro','2027-01-01T17:05:40');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','Sin Trent ante el Getafe','2027-01-01T17:16:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','Locura en la Vila de Gràcia','2027-01-01T17:40:54');
 COMMIT;
