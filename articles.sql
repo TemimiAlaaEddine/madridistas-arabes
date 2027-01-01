@@ -845,6 +845,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
 INSERT INTO "appels_claude" VALUES('2027-01-01T18','sonnet',7,141401,11703);
 INSERT INTO "appels_claude" VALUES('2027-01-01T18','haiku',1,11792,332);
 INSERT INTO "appels_claude" VALUES('2027-01-01T19','sonnet',2,36879,452);
+INSERT INTO "appels_claude" VALUES('2027-01-01T20','sonnet',3,58413,10564);
+INSERT INTO "appels_claude" VALUES('2027-01-01T20','haiku',1,11910,389);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -987,11 +989,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',47,94,641846,168163,12532,8.62344600000000127e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',28,56,369544,406651,82574,2.48941039999999969e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',48,96,656080,172285,12602,8.80960000000000076e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',29,58,370202,438292,93021,2.72051419999999977e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',13,52,107887,46932,6545,1.37429699999999984e-02);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',9,18,12192,48110,695,0.2006452);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',14,56,115383,51342,6934,1.48948299999999977e-02);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',10,20,12850,55204,742,0.229561);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22447,14 +22449,27 @@ INSERT INTO "articles" VALUES(2446,'2027-01-01T18:00:00','mercato','ليفربو
 وكان كاريراس قد وصل إلى ريال مدريد من بنفيكا مقابل 50 مليون يورو، وبحسب صحيفة «سبورت» فإن مورينيو لا ينوي التخلي عنه في يناير. أما بالدي (23 عامًا) فيفضّل ليفربول إذا قرر مغادرة برشلونة، وفق الصحيفة نفسها.
 
 وقد يمنح التعاقد مع كاريراس ليفربول ميزة إضافية، إذ يُحتسب لاعبًا تكوّن محليًا في إنجلترا، ما يسهّل على النادي ترتيب قائمته.','Axel Clody','أكسل كلودي','Trivela','br','https://trivela.com.br/inglaterra/liverpool-quer-laterais-barcelona-real-madrid-em-meio-decepcao-com-kerkez/','Liverpool quer laterais de Barcelona e Real Madrid em meio à decepção com Kerkez','info','["carreras", "mourinho"]','','','','ليفربول مهتم فعليًا بكاريراس، لكن التعاقد معه في يناير مستبعد','[]','{"fr": "Liverpool s''intéresse à Carreras, mais un départ en janvier est improbable", "en": "Liverpool are interested in Carreras, but a January move is unlikely", "source": "Daily Mail", "resume_fr": "Selon le Daily Mail, Liverpool s''intéresse réellement à Álvaro Carreras et à Alejandro Balde, sur fond d''inquiétudes autour de Kerkez. Une arrivée en janvier paraît improbable et, d''après Sport, Mourinho ne compte pas libérer Carreras cet hiver.", "resume_en": "According to the Daily Mail, Liverpool''s interest in Álvaro Carreras and Alejandro Balde is real amid concerns over Kerkez. A January move looks unlikely and, according to Sport, Mourinho does not plan to let Carreras go this winter."}','https://trivela.com.br/thumbor/byufFi1YyCVxbB0jVt3NiYJNbrg=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F09%2FMilos-Kerkez-Liverpool.jpg','[]');
+INSERT INTO "articles" VALUES(2447,'2027-01-01T18:20:48','tactique','لونين ويناير.. إصابة كورتوا تحسم معضلة مورينيو مؤقتًا','المدرب الذي رفض قبل أسابيع أن يضمن للأوكراني حراسة المرمى في الكأس وجد الأمر محسومًا. لكن تاريخه مع حراس الكأس لا يبشّر لونين كثيرًا.','شهر يناير يعود ليكون شهر لونين. فالتواء كاحل كورتوا الأيمن، الذي جاء أقوى من المتوقع وسيبعده ثلاثة أسابيع على الأقل، يمنح الأوكراني المرمى في الليغا ودوري الأبطال والكأس، كما يكتب ميغيل أنخيل لارا في «ماركا». وكان مورينيو قد حذّر قبل أسابيع: «لا أستطيع أن أضمن أن لونين سيكون الحارس في الكأس».
+
+ويرى لارا أن الملكي يتطلع إلى هذه البطولة بشغف، وهو المتأخر بثماني نقاط عن برشلونة وأمامه طريق شديد الصعوبة في دوري الأبطال. ويلعب لونين على أرض مألوفة نسبيًا، إذ خاض 13 مباراة كأس مع الفريق، 8 منها في يناير.
+
+لكنه يذكّر بأن مورينيو، في فترته الأولى، كان يعيد المرمى إلى حارس الليغا حين تبدأ المواجهات الخطرة. حدث ذلك مع كاسياس على حساب أدان، ثم مع دييغو لوبيز بعدما ساءت علاقة المدرب بقائد الفريق. وفي نظر الكاتب، مرت 14 سنة، لكن فكرة البرتغالي لا تبدو مختلفة.','MIGUEL ANGEL LARA','ميغيل أنخيل لارا','Marca','es','https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html','Lunin, enero y un dilema ''resuelto''','resume','["lunin", "courtois", "mourinho"]','','','','يناير يعود شهر لونين، لكن تاريخ مورينيو في الكأس يميل إلى حارس الليغا','[{"valeur": "13", "libelle": "مباراة كأس للونين مع الملكي"}, {"valeur": "8", "libelle": "منها أقيمت في شهر يناير"}, {"valeur": "77", "libelle": "مباراة لونين المقبلة أمام خيتافي"}]','{"fr": "Lunin et janvier : la blessure de Courtois règle pour l''instant le dilemme de Mourinho", "en": "Lunin and January: Courtois''s injury settles Mourinho''s dilemma for now"}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b3120081624f.jpeg','[]');
+INSERT INTO "articles" VALUES(2448,'2027-01-01T18:20:08','tactique','رُبّ ضارة نافعة.. دور إبراهيم ورودريغو قد حان','إصابة إندريك تترك فراغًا على الجهة اليمنى من الهجوم، وهناك لاعبان ينتظران فرصتهما، أحدهما يستعيد ذكرى ليلة مؤلمة أمام خيتافي نفسه.','من كان يتخيل أن يودّع ريال مدريد العام أمام 5 آلاف طفل في فالديبيباس بإصابتين، واحدة جدية لكورتوا وأخرى خطيرة لإندريك؟ هكذا يبدأ توماس رونسيرو مقاله في «آس»، مستعيدًا عبارة فيلم «فورست غامب» عن الحياة التي تشبه علبة الشوكولاتة. وفي رأيه، هذا بالضبط سبب رفض مورينيو رحيل البرازيلي إلى ميلان.
+
+لكن الكاتب يتمسك بأن رُبّ ضارة نافعة. فإندريك كان يلعب، في مساحته المحدودة لدى المدرب، على اليمين أكثر من مركز رأس الحربة، وهذا يفتح الباب أمام إبراهيم دياز، الذي يؤدي دائمًا بمستوى رفيع ويستحق في نظره فرصة أكبر.
+
+أما المستفيد الأكبر بحسبه فهو رودريغو، بعد عشرة أشهر بالتمام على إصابته أمام خيتافي، ضيف البرنابيو الأحد. ويرى رونسيرو أن البرازيلي تدرب بانضباط وإيمان بالعودة أفضل مما كان، وأن دوره قد حان ليصبح مهاجمًا يصنع الفارق.','Tomás Roncero','توماس رونسيرو','AS','es','https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/','Turno para Brahim... y Rodrygo','resume','["rodrygo", "brahim", "endrick", "mourinho", "courtois"]','','','','إصابة إندريك تمنح إبراهيم مساحة أكبر، والمستفيد الأكبر منها هو رودريغو','[]','{"fr": "À quelque chose malheur est bon : l''heure de Brahim et Rodrygo a sonné", "en": "A blessing in disguise: it''s time for Brahim and Rodrygo"}','https://img.asmedia.epimg.net/resizer/v2/42EPX5OKPNDF5L22VKOSWC6ZTA.jpg?auth=fde7ef1d463801a0e6820ffcce10939a5d42cda3d03843480f454b1e04d9ce85&width=1472&height=828&focal=1168%2C665','[]');
+INSERT INTO "articles" VALUES(2449,'2027-01-01T20:00:00','tactique','كوكوريا يحسم الرواق الأيسر بـ5.58 كرات مستردة','بعد بداية مترددة تناوب فيها على المركز مع كاريراس، صار الظهير الإسباني لا يُمس، وأرقامه تشرح السبب.','5.58 كرات يستردها كوكوريا في كل مباراة بالليغا، رقم يضعه بين أفضل تسعة مدافعين في المسابقة بحسب كارلوس إيغيراس كاراسكو في «ديفينسا سنترال». ويأتي ذلك وريال مدريد، المتأخر بثماني نقاط عن برشلونة، يعوّل على صلابته الدفاعية في النصف الثاني بعدما استقبل 14 هدفًا فقط.
+
+ويشير الكاتب إلى أن الوافد الصيفي، الذي جاء بدفع من مورينيو، تجاوز تردد البداية وثبّت نفسه على اليسار. فقد كسب 64 التحامًا بنسبة نجاح 62%، وبلغت تدخلاته 44، منها 28 ناجحة، ولم يغب سوى عن مباراتي أوساسونا وريال أفيلا.
+
+وفي نظره، جاء كوكوريا ليقود مركزًا افتقد الزعامة منذ مارسيلو، في ظل الإصابات التي لم ترحم ميندي. ويذهب إلى أنه يفرض نفسه أكثر فأكثر صاحب القميص الأول في هذا المركز، متقدمًا على كاريراس وميندي، ويعد بأن يكون مرجع الفريق للحقبة المقبلة.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','resume','["cucurella", "carreras", "mendy", "mourinho"]','','','','كوكوريا يفرض نفسه الظهير الأيسر الأول ويترك كاريراس وميندي خلفه','[{"valeur": "5,58", "libelle": "كرة مستردة في المباراة بالليغا"}, {"valeur": "62%", "libelle": "نسبة الفوز في الالتحامات"}, {"valeur": "64", "libelle": "التحامًا ناجحًا هذا الموسم"}]','{"fr": "Cucurella s''impose à gauche avec 5,58 ballons récupérés par match", "en": "Cucurella takes over the left flank with 5.58 recoveries per game"}','https://defensacentral.com/uploads/s1/52/36/37/0/marc-cucurella-real-madrid.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
-INSERT INTO "attente_opinions" VALUES('https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/','2027-01-01T18:25:41','{"cle": "https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/", "titre": "Turno para Brahim... y Rodrygo", "resume": "Por cosas como esta es por lo que el portugués se negaba a dejar ir a Endrick al Milan. El infortunio te aborda a la vuelta de la esquina cuando menos lo esperas.", "source": "AS - Opinion", "lien": "https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/", "auteur": "Tomás Roncero", "texte_flux": "Por cosas como esta es por lo que el portugués se negaba a dejar ir a Endrick al Milan. El infortunio te aborda a la vuelta de la esquina cuando menos lo esperas.", "rubriques": ["Real Madrid", "Endrick", "Brahim Díaz", "Rodrygo Goes"], "image": "https://img.asmedia.epimg.net/resizer/v2/42EPX5OKPNDF5L22VKOSWC6ZTA.jpg?auth=fde7ef1d463801a0e6820ffcce10939a5d42cda3d03843480f454b1e04d9ce85&width=1472&height=828&focal=1168%2C665", "extrait": false, "pays": "es", "autorise": false, "opinion": true, "officiel": false, "publie": "2027-01-01T18:20:08", "type": "opinion", "_tri": {"id": 1, "type": "opinion", "importance": 2, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "sujet": "remplacement d''endrick", "canal": "AS - Opinion", "grille": {"id": 1, "these": 1, "matiere": 1, "angle": 1, "actualite": 2, "apport": 1}}, "modifie": "2027-01-01 18:20:08", "galerie": [], "texte_lu": "Por cosas como esta es por lo que el portugués se negaba a dejar ir a Endrick al Milan. El infortunio te aborda a la vuelta de la esquina cuando menos lo esperas.\nYa nos avisó Tom Hanks en Forrest Gump: “Life is like a box of chocolates. You never know what you’re gonna get” (“La vida es como una caja de bombones, nunca sabes lo que te va a tocar”). El fútbol es como la vida. Quién iba a imaginar que íbamos a despedir el año ante 5.000 niños en Valdebebas con una lesión seria de Courtois y una grave de Endrick, que se rompió un dedo del pie en el primer entrenamiento celebrado por la tropa de Mou tras el descanso navideño. Por cosas como esta es por lo que el portugués se negaba a dejar ir a Endrick al Milan. El infortunio te aborda a la vuelta de la esquina cuando menos lo esperas. Pero para eso el refranero siempre sale al rescate: “No hay mal que por bien no venga”.\nEse ‘bien’ tiene dos nombres propios: Brahim y Rodrygo. Dado que Endrick jugaba, en lo poco que tenía de share el brasileño en la televisión de plasma de Mou, más por la derecha que de nueve puro, ahora ese hueco deja más opciones a Brahim. El malagueño siempre cumple con notable alto y ahora tendrá más oportunidades para reivindicarse. El chaval se lo merece con creces.\nY más beneficiado aún sale Rodrygo. Hoy justo se cumplirán diez meses de su desgraciada lesión precisamente ante el Getafe, el rival que este domingo visita el Bernabéu. El héroe de las eliminatorias de la 14 ante Chelsea y City ha sabido entrenar con disciplina y mucha fe en regresar mejor incluso de cómo se fue. Rodrygo es muy fuerte mentalmente y ha superado sus bajones del pasado. Ahora sólo piensa en volver a disfrutar con ese talento inagotable que tiene hasta convertirse en un delantero diferencial. Rodry, es tu turno.\nNoticias relacionadas\n¡Lleva el deporte contigo! Descarga la App de AS para recibir alertas al instante y configura en MiZona qué quieres leer, sigue a tus equipos y consulta sus partidos. Descárgala aquí."}');
-INSERT INTO "attente_opinions" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html','2027-01-01T18:25:41','{"cle": "https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html", "titre": "Lunin, enero y un dilema ''resuelto''", "resume": "La lesión de Courtois devuelve al meta ucraniano a la titularidad en ''su'' mes  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html", "auteur": "MIGUEL ANGEL LARA", "texte_flux": "La lesión de Courtois devuelve al meta ucraniano a la titularidad en ''su'' mes  Leer", "rubriques": ["Real Madrid", "Andriy Lunin"], "image": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b3120081624f.jpeg", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2027-01-01T18:20:48", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "importance": 2, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true, "sujet": "intérim de lunin", "canal": "Marca - Real Madrid", "grille": {"id": 2, "these": 2, "matiere": 2, "angle": 2, "actualite": 2, "apport": 2}}, "modifie": "2027-01-01 18:20:30", "galerie": [], "texte_lu": "La lesión de Courtois devuelve al meta ucraniano a la titularidad en ''su'' mes\n\"Respeto mucho la Copa\". Es una máxima en la hoja de ruta de Mourinho. Tiene golpes duros en su camino. El más duro, en 2015, cuando el Bradford remontó un 0-2 en Stamford Bridge para eliminar a su Chelsea (2-4). En la previa, Mou había lanzado un aguijonazo al Madrid y Ancelotti, eliminado poco antes en Copa por el Atlético de Madrid: \"El otro día, un entrenador de un equipo grande fue eliminado de la Copa y dijo «es algo bueno, muy bueno, es perfecto para nosotros; ahora podemos centrarnos en las otras competiciones». Si pierdo contra el Bradford no diré eso. Diré que es una desgracia\". Y así fue: \"Esta derrota es una vergüenza\".\nCon el Barcelona a ocho puntos y la Champions con la dificultad extrema que supone, la Copa es un torneo al que el Madrid mira con ganas. En la primera etapa de Mourinho la ganó en su estreno. Al Barcelona, en Mestalla. Fue un cambio de plano en el dominio que exhibía el equipo de Guardiola.\nLa primera parada copera del Madrid fue en Ávila. Ante un rival de Segunda RFEF, Mourinho rotó de manera profunda. Algo similar se espera que suceda el día de Reyes en el campo del Europa. Eso supone la aparición bajo palos de Andriy Lunin. El portero ucraniano suma 180 minutos en lo que va de temporada: los del Camp Nou, al ponerse enfermo Courtois antes de viajar, y los de Ávila.\nEnero y la Copa conforman un escenario en el que Lunin ha jugado con el Madrid trece partidos de Copa, ocho de ellos en enero. Courtois siete, solo dos en enero. Fue ante Villarreal y Atlético de Madrid en 2023, cuando la Liga ya estaba lejos y Ancelotti marcó la Copa en rojo, la que el Madrid ganó a Osasuna en la final.\nSi se echa la vista a qué hizo Mou en su primera etapa en el Madrid, lo que se ve no era un paisaje halagüeño para Lunin. Porque el entrenador portugués, cuando aparecieron las eliminatorias de riesgo, dio la portería al que era su titular en la Liga. “No puedo garantizar que Lunin vaya a ser el portero en Copa”, avisó semanas atrás. Pero en el entrenamiento del último día del año todo ese planteamiento cambió de manera radical.\nLa lesión que sufrió Thibaut Courtois en el tobillo derecho se convirtió en un esguince más fuerte de lo esperado. Serán al menos tres semanas las que el meta belga, pieza esencial en este Madrid, vaya a estar alejado. Enero vuelve a ser el mes de Lunin. Con solo los partidos ante Barcelona y Ávila en lo que va de campaña, el ucraniano será el primer portero en un tramo hasta febrero en el que el Madrid tiene que enfrentarse en Liga a Getafe, Levante, Málaga, Betis y Rayo Vallecano, en la Champions —ya clasificado para octavos— a LASK Linz y Shakhtar, y en la Copa al Europa y, si pasa, la eliminatoria de cuartos. Se espera que Courtois ya pueda estar recuperado a finales de mes.\nCon Sergio Mestre y Javi Navarro ahora como escoltas, Lunin regresa al primer plano. La temporada pasada jugó seis partidos de Liga, todos a raíz de que Courtois se lesionara en el estadio del Manchester City, un problema muscular que dejó al Madrid sin su guardián en los cuartos de la Champions, en los que cayó ante el Bayern.\nCapitán\nEn total fueron doce los partidos que el ucraniano jugó la temporada pasada. En dos de ellos —la victoria en Talavera en la Copa y la derrota en Mallorca en Palma— saltó al campo con el brazalete de capitán. Porque Lunin lleva en el Madrid seis temporadas seguidas. Es el quinto en el ranking de capitanes tras Valverde, Vinicius, Courtois y Rodrygo.\nEl partido ante el Getafe será el número 77 bajo los palos del Madrid. De ellos, 44 han sido en Liga. Y será el tercer partido ante el Getafe, un equipo que nunca ha sido capaz de marcarle: 0-1 (2022) y 0-2 (2024)\nLa Copa\nLunin jugará el día de Reyes ante el Europa y el posible partido de cuartos. A partir de entonces... Para ser campeón en 2011, el entrenador luso solo dio a Adán la vuelta de octavos en campo del Levante. La ida había acabado 8-0. La entrada en la Copa, ante un Murcia que estaba en Segunda, fue entera para Casillas (0-0 y 5-1).\nLa defensa del título, ganado por el Madrid en 2011 después de no tocarlo desde 1993, acabó en cuartos de final, en un duelo a ida y vuelta con el Barcelona: 1-2 en Chamartín y 2-2 en el Camp Nou. Mou le dio a Adán los dos partidos de la primera ronda (Ponferradina), pero a partir de ahí (Málaga, la mejor versión de su historia, y Barcelona) todo fue para Iker.\nEn su tercera temporada y cierre de la primera etapa, el Madrid volvió a la final de Copa. La perdió en el Bernabéu ante el Atlético de Madrid, con el gol de Miranda. A esas alturas, la relación de Mourinho con Casillas estaba dinamitada. El entrenador luso había sentado a Iker en La Rosaleda y abierto un camino sin retorno.\nEn esa edición de la Copa, el Madrid empleó a tres porteros. La primera ronda (Alcoyano) fue para Adán. Como la ida de octavos ante el Celta, la derrota por 2-1 en Balaídos. La vuelta (4-0) la jugó Casillas. Al Madrid le tocó en cuartos el Valencia. Con Iker, ganó la ida (2-0) y en la vuelta pasó con un empate a uno. Ese día, una patada en la mano de Arbeloa lesionó a Casillas.\nEl Madrid se movió rápido y fichó a Diego López. Con él, eliminó al Barcelona en semifinales (1-1 y 1-3) y jugó la final. El 5 de abril, a más de un mes de la final, Casillas regresaba a una lista tras superar una lesión que le hizo pasar por el quirófano. Pero Iker había jugado el 23 de enero de 2013 su último partido con Mourinho. El derbi que resolvió la Copa fue para Diego López, que lo jugó todo desde que fue inscrito por el Madrid.\nHan pasado 14 años, un mundo. Pero la idea de Mou no parece haber cambiado."}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 INSERT INTO "cartes_notes" VALUES(1771,'{"debut": "2026-12-17T20:00:00", "score": [1, 3], "medias": ["ماركا", "ديفينسا سنترال"], "lignes": [[["لونين", ["6", "7"], "6.5"]], [["دمفريز", ["6", "6.5"], "6.3"], ["ميليتاو", ["5", "6.5"], "5.8"], ["تشواميني", ["5", "6"], "5.5"], ["كاريراس", ["5", "6.5"], "5.8"], ["روديغر", ["5", "6"], "5.5"]], [["أرنولد", ["6", "6.5"], "6.3"], ["تياغو بيتارش", ["6", "7"], "6.5"], ["إندريك", ["7", "6.5"], "6.8"], ["إبراهيم دياز", ["6", "7"], "6.5"], ["فينيسيوس", ["6", "6.5"], "6.3"], ["برناردو سيلفا", ["6", "6"], "6"]], [["إسبي", ["7", "7"], "7"]]], "texte": "📊 تقييمات اللاعبين | ريال أفيلا سي إف 1-3 ريال مدريد\n\nإسبي الأعلى تقييمًا في الصحافة\n\nأكبر خلاف حول ميليتاو: 6.5 في ديفينسا سنترال و5 في ماركا\n\n#ريال_أفيلا_سي_إف_ريال_مدريد #كأس_الملك"}');
 INSERT INTO "cartes_notes" VALUES(1895,'{"debut": "2026-12-20T20:00:00", "score": [0, 3], "medias": ["ماركا", "ديفينسا سنترال"], "lignes": [[["كورتوا", ["7", "7.5"], "7.3"]], [["فالفيردي", ["5", "6"], "5.5"], ["كوناتي", ["6", "6.5"], "6.3"], ["روديغر", ["6", "6.5"], "6.3"], ["كوكوريا", ["6", "6.5"], "6.3"]], [["كامافينغا", ["4", "5"], "4.5"], ["تشواميني", ["5", "6"], "5.5"], ["أردا غولر", ["6", "7"], "6.5"], ["بيلينغهام", ["6", "7"], "6.5"], ["ديوماندي", ["7", "7.5"], "7.3"], ["برناردو سيلفا", ["6", "7"], "6.5"]], [["مبابي", ["8", "7.5"], "7.8"]]], "texte": "📊 تقييمات اللاعبين | ديبورتيفو لاكورونيا 0-3 ريال مدريد\n\nمبابي الأعلى تقييمًا في الصحافة\n\n#ديبورتيفو_لاكورونيا_ريال_مدريد #الليغا"}');
@@ -22684,6 +22699,7 @@ INSERT INTO "creneaux" VALUES('2027-01-01 09h (3 h)','2027-01-01T08:01:01','WEEK
 INSERT INTO "creneaux" VALUES('2027-01-01 12h (3 h)','2027-01-01T11:00:53','WEEK_MODE',947,0,16,1,1);
 INSERT INTO "creneaux" VALUES('2027-01-01 15h (3 h)','2027-01-01T14:00:51','WEEK_MODE',946,0,12,2,2);
 INSERT INTO "creneaux" VALUES('2027-01-01 18h (3 h)','2027-01-01T17:01:02','WEEK_MODE',943,0,8,1,1);
+INSERT INTO "creneaux" VALUES('2027-01-01 21h (3 h)','2027-01-01T20:01:02','WEEK_MODE',942,0,4,3,3);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT, bascule INTEGER, leger INTEGER, seule INTEGER);
@@ -26627,6 +26643,7 @@ INSERT INTO "decisions" VALUES(3937,'2027-01-01T18:35:46','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3938,'2027-01-01T19:10:54','WEEK_MODE','https://www.footmercato.net/a4115847244417732993-mbappe-ronaldo-messi-quelle-reussite-pour-les-stars-du-football-devenues-actionnaires-de-clubs','Foot Mercato','Mbappé, Ronaldo, Messi…quelle réussite pour les stars du football devenues actionnaires de clubs ?',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3939,'2027-01-01T19:10:54','WEEK_MODE','https://defensacentral.com/baloncesto/real-madrid-es-equipo-mas-anota-euroliga-pero-cuarto-mas-encaja_348890_102.html','Defensa Central','El Real Madrid es el equipo que más anota de la Euroliga, pero el cuarto que más encaja',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3940,'2027-01-01T19:25:39','WEEK_MODE','https://www.footmercato.net/a2099223341609631871-lac-milan-lance-les-negociations-pour-amad-diallo','Foot Mercato','L’AC Milan lance les négociations pour Amad Diallo',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3941,'2027-01-01T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Defensa Central','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport des recrues','21111',0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26999,6 +27016,8 @@ INSERT INTO "faits" VALUES(275,2430,'2027-01-01T12:26:19','Courtois, victime d''
 INSERT INTO "faits" VALUES(276,2437,'2027-01-01T15:31:04','Endrick souffre d''une fracture au pied gauche qui nécessite une opération ; El País prévoit une absence de trois à cinq mois (annoncé vers le 1er janvier 2027).');
 INSERT INTO "faits" VALUES(277,2438,'2027-01-01T16:35:51','Au 1er janvier 2027, Endrick est blessé et absent pour plusieurs mois.');
 INSERT INTO "faits" VALUES(278,2441,'2027-01-01T17:01:49','Le 31 décembre 2026, le Real Madrid a officialisé l''accord avec Manchester United pour recruter l''attaquant JJ Gabriel, 16 ans.');
+INSERT INTO "faits" VALUES(279,2447,'2027-01-01T20:02:01','Courtois, touché à la cheville droite à l''entraînement le 31 décembre 2026, sera absent au moins trois semaines.');
+INSERT INTO "faits" VALUES(280,2448,'2027-01-01T20:02:01','Endrick s''est fracturé le pied lors du premier entraînement après la trêve de Noël, le 31 décembre 2026.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -27077,6 +27096,12 @@ INSERT INTO "graphies" VALUES('alejandro-balde','أليخاندرو بالدي',
 INSERT INTO "graphies" VALUES('balde','بالدي','2027-01-01T18:06:47');
 INSERT INTO "graphies" VALUES('kostas-tsimikas','كوستاس تسيميكاس','2027-01-01T18:06:47');
 INSERT INTO "graphies" VALUES('tsimikas','تسيميكاس','2027-01-01T18:06:47');
+INSERT INTO "graphies" VALUES('pep-guardiola','غوارديولا','2027-01-01T20:02:01');
+INSERT INTO "graphies" VALUES('iker-casillas','إيكر كاسياس','2027-01-01T20:02:01');
+INSERT INTO "graphies" VALUES('casillas','كاسياس','2027-01-01T20:02:01');
+INSERT INTO "graphies" VALUES('antonio-adan','أدان','2027-01-01T20:02:01');
+INSERT INTO "graphies" VALUES('miranda','ميراندا','2027-01-01T20:02:01');
+INSERT INTO "graphies" VALUES('alvaro-arbeloa','أربيلوا','2027-01-01T20:02:01');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -27506,6 +27531,7 @@ INSERT INTO "heures_opinions" VALUES('2027-01-01T11:01:18');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T14:01:24');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T14:45:58');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T17:01:49');
+INSERT INTO "heures_opinions" VALUES('2027-01-01T20:02:02');
 CREATE TABLE heures_tirage (debut TEXT PRIMARY KEY);
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
@@ -31903,6 +31929,9 @@ INSERT INTO "plan_opinions" VALUES(936,'https://defensacentral.com/real-madrid-n
 INSERT INTO "plan_opinions" VALUES(937,'https://turkish-football.com/arda-gulers-curious-home-and-away-split-ahead-of-real-madrids-getafe-clash/','2027-01-01 15h (3 h)','choisie',7,'Arda Güler’s Curious Home-and-Away Split Ahead of Real Madrid’s Getafe Clash');
 INSERT INTO "plan_opinions" VALUES(938,'https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-vinicius-ni-bellingham-diomande-es-mejor-interpreta-presion-exige-mourinho_348875_102.html','2027-01-01 15h (3 h)','choisie',8,'Ni Mbappé, ni Vinicius ni Bellingham: Diomande es el que mejor interpreta la presión que exige Mourinho');
 INSERT INTO "plan_opinions" VALUES(939,'https://defensacentral.com/real-madrid-noticias/andriy-lunin-encaja-gol-cada-75-minutos-jugados-con-real-madrid-courtois-cada-92_348852_102.html','2027-01-01 18h (3 h)','choisie',7,'Andriy Lunin encaja un gol cada 75 minutos jugados con el Real Madrid, Courtois cada 92');
+INSERT INTO "plan_opinions" VALUES(940,'https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html','2027-01-01 21h (3 h)','choisie',10,'Lunin, enero y un dilema ''resuelto''');
+INSERT INTO "plan_opinions" VALUES(941,'https://as.com/opinion/turno-para-brahim-y-rodrygo-f202701-n/','2027-01-01 21h (3 h)','choisie',6,'Turno para Brahim... y Rodrygo');
+INSERT INTO "plan_opinions" VALUES(942,'https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','2027-01-01 21h (3 h)','choisie',6,'Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -70217,15 +70246,91 @@ INSERT INTO "posts" VALUES(2446,'🔄 ميركاتو | ديلي ميل البر�
 التعاقد مع أي منهما في يناير مستبعد، ومورينيو لا ينوي التخلي عن كاريراس هذا الشهر، وفق سبورت.
 
 #كاريراس #ريال_مدريد',NULL,'regroupé','2027-01-01T18:06:47','regroupé','2027-01-01T18:06:52');
+INSERT INTO "posts" VALUES(2447,'🗞️ مقال مترجم | ميغيل أنخيل لارا - ماركا | يناير يعود شهر لونين.. والمعضلة محسومة
+
+إصابة كورتوا تعيد الأوكراني إلى التشكيلة الأساسية.
+لكن ماذا يحدث حين تشتد مباريات الكأس؟
+
+يقول مورينيو إنه يحترم الكأس كثيرًا، وله معها ضربات موجعة. أقساها عام 2015، حين قلب برادفورد تأخره 0-2 في ستامفورد بريدج وأقصى تشيلسي بنتيجة 4-2.
+
+قبلها وخز مورينيو ريال مدريد وأنشيلوتي، الخارج حينها من الكأس أمام أتلتيكو، وقال إنه لو خسر أمام برادفورد فسيعدّ ذلك مصيبة لا أمرًا جيدًا. وبعد الخسارة قال: «هذه الهزيمة عار».
+
+ومع تأخر الملكي بثماني نقاط عن برشلونة وصعوبة دوري الأبطال الشديدة، باتت الكأس بطولة يتطلع إليها بشغف. وقد فاز بها مورينيو في موسمه الأول على حساب برشلونة في ميستايا، فغيّر مشهد هيمنة فريق غوارديولا.
+
+أمام أفيلا من الدرجة الرابعة أجرى المدرب مداورة واسعة، وينتظر شيء مشابه يوم 6 يناير في ملعب يوروبا. لونين لم يلعب هذا الموسم سوى 180 دقيقة: في كامب نو حين مرض كورتوا قبل السفر، وأمام أفيلا.
+
+الكأس ويناير يناسبان الأوكراني: خاض 13 مباراة كأس مع الملكي، 8 منها في يناير. أما كورتوا فلعب 7، بينها اثنتان فقط في يناير 2023، حين ابتعدت الليغا وركّز أنشيلوتي على الكأس التي توّج بها أمام أوساسونا.
+
+قبل أسابيع حذّر مورينيو: «لا أستطيع أن أضمن أن لونين سيكون الحارس في الكأس». لكن مران آخر أيام السنة قلب الحسابات، فالتواء كاحل كورتوا الأيمن جاء أقوى من المتوقع وسيبعده ثلاثة أسابيع على الأقل.
+
+وحتى فبراير سيكون لونين الحارس الأول أمام:
+▪️ خيتافي وليفانتي ومالقة وبيتيس ورايو فاليكانو في الليغا
+▪️ لاسك لينز وشاختار في دوري الأبطال، بعد ضمان التأهل إلى ثمن النهائي
+▪️ يوروبا في الكأس، ثم ربع النهائي إن تأهل الفريق
+
+ومن المنتظر أن يتعافى البلجيكي أواخر الشهر. ويقف خلف لونين الآن ميستري ونافارو.
+
+الموسم الماضي لعب الأوكراني 12 مباراة، منها 6 في الليغا جاءت كلها بعد إصابة كورتوا العضلية في ملعب مانشستر سيتي، وهي الإصابة التي حرمت الفريق منه في ربع نهائي دوري الأبطال أمام بايرن.
+
+وحمل شارة القيادة في مباراتين، أمام تالافيرا وفي مايوركا. فهو في موسمه السادس تواليًا، والخامس في ترتيب القادة بعد فالفيردي وفينيسيوس وكورتوا ورودريغو.
+
+مباراة خيتافي ستكون رقم 77 له مع الملكي، منها 44 في الليغا. وهي الثالثة أمام خصم لم يسجل في مرماه قط: 0-1 عام 2022 و0-2 عام 2024.
+
+غير أن تجربة مورينيو الأولى لا تطمئن. في لقب 2011 لم يمنح أدان سوى إياب ثمن النهائي أمام ليفانتي، بعد الفوز 8-0 ذهابًا، بينما لعب كاسياس مواجهتي مورسيا كاملتين.
+
+وفي الموسم التالي لعب أدان مباراتي الدور الأول أمام بونفيرادينا، ثم ذهبت مواجهتا مالقا وبرشلونة كلها لإيكر. وانتهى المشوار في ربع النهائي أمام الغريم: 1-2 و2-2.
+
+وفي الموسم الثالث خسر الملكي النهائي في البرنابيو أمام أتلتيكو بهدف ميراندا، وكانت علاقة مورينيو بكاسياس قد تحطمت بعدما أجلسه على الدكة في لا روزاليدا.
+
+استخدم المدرب يومها ثلاثة حراس. أدان لعب أمام ألكويانو وذهاب سيلتا الذي خسره 2-1، وكاسياس لعب الإياب (4-0) ومواجهتي فالنسيا، حتى أصابت ركلة من أربيلوا يده.
+
+سارع النادي إلى ضم دييغو لوبيز، فأقصى معه برشلونة (1-1 و3-1) ولعب النهائي. عاد كاسياس إلى القائمة في 5 أبريل، لكن مباراته الأخيرة مع مورينيو كانت في 23 يناير 2013.
+
+مرت 14 سنة، وفي نظر لارا لا تبدو فكرة مورينيو قد تغيرت.',NULL,'file','2027-01-01T20:02:01','13167366','2027-01-01T20:02:10');
+INSERT INTO "posts" VALUES(2448,'🗞️ مقال مترجم | توماس رونسيرو - آس | رُبّ ضارة نافعة.. جاء دور إبراهيم ورودريغو
+
+إصابة إندريك تفتح الطريق أمام لاعبين.
+وأحدهما أكبر المستفيدين.
+
+يستعيد رونسيرو عبارة «فورست غامب»: «الحياة مثل علبة شوكولاتة، لا تعرف أبدًا ما ستحصل عليه». وكرة القدم كالحياة في نظره.
+
+فمن كان يتوقع أن ينتهي العام أمام 5 آلاف طفل في فالديبيباس بإصابة جدية لكورتوا وأخرى خطيرة لإندريك، الذي كُسر إصبع قدمه في أول مران بعد عطلة الميلاد؟
+
+ويرى أن لهذا السبب تحديدًا رفض مورينيو السماح برحيل البرازيلي إلى ميلان، فسوء الحظ يباغتك حين لا تنتظره.
+
+إندريك كان يلعب، في الحيز الضئيل الذي منحه له المدرب، على اليمين أكثر من رأس الحربة الصريح. وفراغه يمنح إبراهيم دياز خيارات أوسع.
+
+ابن مالقا يقدم دائمًا أداءً رفيعًا، وستتاح له الآن فرص أكثر لإثبات نفسه، وهو يستحقها وزيادة بحسب رونسيرو.
+
+المستفيد الأكبر هو رودريغو. تمر اليوم عشرة أشهر على إصابته أمام خيتافي، الخصم الذي يزور البرنابيو الأحد.
+
+بطل الأدوار الإقصائية أمام تشيلسي ومانشستر سيتي في طريق اللقب الرابع عشر تدرب بانضباط، مؤمنًا بأنه سيعود أفضل مما كان.
+
+ويصفه رونسيرو بأنه قوي ذهنيًا وتجاوز تعثرات الماضي، ولا يفكر الآن إلا في الاستمتاع بموهبته حتى يصبح مهاجمًا يصنع الفارق. رودري، إنه دورك.',NULL,'a_envoyer','2027-01-01T20:02:01',NULL,NULL);
+INSERT INTO "posts" VALUES(2449,'🗞️ مقال مترجم | كارلوس إيغيراس كاراسكو - ديفينسا سنترال | كوكوريا.. 5.58 كرات مستردة في المباراة
+
+بدأ الموسم مترددًا ويتناوب مع كاريراس.
+واليوم لا يُمس في الرواق الأيسر.
+
+يدخل ريال مدريد النصف الثاني متأخرًا بثماني نقاط عن برشلونة (43 مقابل 51)، بعدما أهدر 11 نقطة في 18 مباراة. ورهانه على دفاع لم يستقبل سوى 14 هدفًا.
+
+وهنا يبرز كوكوريا، أحد تعزيزات الصيف التي جاءت بدفع من مورينيو. معدل استرداده للكرة يضعه بين أفضل تسعة مدافعين في الليغا.
+
+ويضاف إلى ذلك صلابته في المواجهات المباشرة:
+▪️ 64 التحامًا ناجحًا بنسبة 62%
+▪️ المركز 12 بين أفضل لاعبي الليغا دفاعيًا، و15 على المستوى العام
+▪️ 44 تدخلًا، منها 28 ناجحة
+
+هذا النشاط في الضغط يعكس تأثير الدولي الإسباني، الذي لم يغب إلا عن مباراتي أوساسونا وريال أفيلا.
+
+ويرى إيغيراس كاراسكو أن شدته في استعادة الكرة وموثوقيته في الالتحام وشراسته في الاحتواء تظهر بوضوح مع الملكي.
+
+وبعقد يمتد حتى 2032، جاء ليقود مركزًا افتقد الزعامة في السنوات الأخيرة. كان مارسيلو آخر قادته، ثم عاقبت الإصابات ميندي بلا رحمة، وإن بقي ضمن الفريق.
+
+عمله هذا الموسم جعله من أبرز أظهرة الليغا في التدخلات والكرات المتنازع عليها، بما يعوّض وزيادة أي خطأ عابر في الخروج بالكرة.
+
+وفي نظره، يفرض لاعب تشيلسي السابق نفسه الظهير الأيسر الأول، تاركًا كاريراس وميندي خلفه، ويعد بأن يصبح أخيرًا مرجع الفريق للحقبة المقبلة.',NULL,'a_envoyer','2027-01-01T20:02:01',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:45',0.32,1797626400,0.83,1797688800,0.0540502);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:25:51',0.33,1797626400,0.83,1797688800,0.0600217);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:30:58',0.33,1797626400,0.83,1797688800,0.0500722);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:41:00',0.33,1797626400,0.83,1797688800,0.0501002);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:45:55',0.34,1797626400,0.83,1797688800,0.0537462);
-INSERT INTO "quota_claude" VALUES('2026-12-18T19:46:03',0.34,1797626400,0.83,1797688800,0.0567977);
-INSERT INTO "quota_claude" VALUES('2026-12-18T20:01:09',0.34,1797626400,0.83,1797688800,0.0528282);
-INSERT INTO "quota_claude" VALUES('2026-12-18T20:01:35',0.35,1797626400,0.83,1797688800,0.0909797);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:16:08',0.36,1797626400,0.83,1797688800,0.0018667);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:25:51',0.36,1797626400,0.83,1797688800,5.55661999999999961e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T20:40:43',0.0,1797644400,0.83,1797688800,0.0532382);
@@ -72358,6 +72463,10 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T18:25:41',0.04,1798843200,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T18:35:46',0.04,1798843200,0.45,1798898400,0.0197534);
 INSERT INTO "quota_claude" VALUES('2027-01-01T19:10:54',0.05,1798843200,0.45,1798898400,0.0220114);
 INSERT INTO "quota_claude" VALUES('2027-01-01T19:25:39',0.05,1798843200,0.45,1798898400,0.0189914);
+INSERT INTO "quota_claude" VALUES('2027-01-01T20:01:00',0.11,1798843200,0.45,1798898400,1.86153999999999972e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T20:01:02',0.11,1798843200,0.45,1798898400,0.0289158);
+INSERT INTO "quota_claude" VALUES('2027-01-01T20:02:01',0.11,1798843200,0.45,1798898400,2.31103800000000025e-01);
+INSERT INTO "quota_claude" VALUES('2027-01-01T20:02:05',0.12,1798843200,0.46,1798898400,0.00115186);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78721,4 +78830,5 @@ INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/70015','RT @DAZNBetES : 
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a4115847244417732993-mbappe-ronaldo-messi-quelle-reussite-pour-les-stars-du-football-devenues-actionnaires-de-clubs','Mbappé, Ronaldo, Messi…quelle réussite pour les stars du football devenues actionnaires de clubs ?','2027-01-01T19:10:54');
 INSERT INTO "vus" VALUES('https://defensacentral.com/baloncesto/real-madrid-es-equipo-mas-anota-euroliga-pero-cuarto-mas-encaja_348890_102.html','El Real Madrid es el equipo que más anota de la Euroliga, pero el cuarto que más encaja','2027-01-01T19:10:54');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a2099223341609631871-lac-milan-lance-les-negociations-pour-amad-diallo','L’AC Milan lance les négociations pour Amad Diallo','2027-01-01T19:25:39');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','2027-01-01T20:01:02');
 COMMIT;
