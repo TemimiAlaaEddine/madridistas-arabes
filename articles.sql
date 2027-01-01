@@ -842,7 +842,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',6,115259,4597);
 INSERT INTO "appels_claude" VALUES('2027-01-01T16','sonnet',2,44988,2200);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',9,207469,14154);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
-INSERT INTO "appels_claude" VALUES('2027-01-01T18','sonnet',2,46735,3535);
+INSERT INTO "appels_claude" VALUES('2027-01-01T18','sonnet',4,94444,11230);
+INSERT INTO "appels_claude" VALUES('2027-01-01T18','haiku',1,11792,332);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -985,10 +986,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',42,84,570676,147229,11189,7.58041600000000093e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',27,54,354256,392577,75388,2.3597216);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',43,86,584910,151338,11698,7.80995000000000105e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',28,56,369544,406651,82574,2.48941039999999969e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',12,48,98963,44068,6213,1.29145299999999987e-02);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',13,52,107887,46932,6545,1.37429699999999984e-02);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',8,16,11534,38703,604,0.1620374);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22431,6 +22432,20 @@ INSERT INTO "articles" VALUES(2444,'2027-01-01T18:00:00','actus','من مارس�
 وفي ولاية مورينيو الأولى، وصل إيمانويل أديبايور معارًا دون مقابل، ثم جاء في يناير 2013 الحارس دييغو لوبيز مقابل 3.5 مليون يورو، وكذلك كاسيميرو لتدعيم الكاستيا.
 
 أما إبراهيم دياز، القادم من مانشستر سيتي عام 2019 بنحو 20 مليون يورو، فكان آخر صفقة كبيرة ضمها فلورنتينو بيريز للفريق الأول مباشرة في الشتاء، قبل أن يصل رينير عام 2020.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/marcelo-brahim-siete-fichajes-invierno-real-madrid-hicieron-historia-en-bernabeu_348884_102.html','De Marcelo a Brahim: siete fichajes de invierno del Real Madrid que hicieron historia en el Bernabéu','info','["brahim", "mourinho", "florentino", "pitarch", "endrick", "vinicius"]','','','','ريال مدريد لا يخطط لتحركات جديدة في يناير، رغم نجاح صفقات شتوية سابقة','[{"valeur": "20 م€", "libelle": "صفقة إبراهيم دياز تقريبًا"}, {"valeur": "12 م€", "libelle": "ثمن التعاقد مع هيغواين"}, {"valeur": "3.5 م€", "libelle": "ثمن التعاقد مع دييغو لوبيز"}]','{"fr": "De Marcelo à Brahim Díaz : les recrues hivernales qui ont marqué le Real Madrid", "en": "From Marcelo to Brahim Díaz: the winter signings that marked Real Madrid''s history", "resume_fr": "Selon Defensa Central, le Real Madrid ne prévoit pas d''autre mouvement en janvier que le prêt de Thiago Pitarch au Racing Santander. Son histoire compte pourtant des recrues hivernales réussies, comme Marcelo, Higuaín, Casemiro ou Brahim Díaz.", "resume_en": "According to Defensa Central, Real Madrid plan no January moves beyond loaning Thiago Pitarch to Racing Santander. Yet the club''s history includes successful winter signings such as Marcelo, Higuaín, Casemiro and Brahim Díaz."}','https://defensacentral.com/uploads/s1/52/36/51/0/marcelo-vieira-brahim-diaz.jpeg','[]');
+INSERT INTO "articles" VALUES(2445,'2027-01-01T17:58:05','actus','سبعة غيابات محتملة تنتظر مورينيو في أول مباريات 2027','ودّع ريال مدريد العام بثلاثة غائبين فقط، وقد يستأنف المنافسة الأحد أمام خيتافي بأكثر من ضعف هذا العدد.','قد يخوض ريال مدريد أولى مبارياته في 2027، الأحد أمام خيتافي، من دون سبعة لاعبين، في ظل استمرار غياب أرنولد عن المران الجماعي، بحسب «ماركا».
+
+الغياب مؤكد لأسينسيو وهاوسن وإندريك وكورتوا، ومعهم تياغو بيتارش الذي خرج من حسابات مورينيو حتى نهاية الموسم بعد إعارته إلى راسينغ. أما رودريغو فيواصل العمل من أجل عودة تقترب أكثر.
+
+ويتعافى أرنولد من إجهاد عضلي، ويوم السبت حاسم لمعرفة إن كان سيعود إلى تدريبات المجموعة. لكن المرجح ألا يغامر به المدرب، تمهيدًا لإشراكه أساسيًا أمام أوروبا في كأس الملك.
+
+وسواء دخل رودريغو قائمة خيتافي أم لا، فإن عودته ستكون تدريجية للغاية بعد 10 أشهر بلا منافسة. وباستثناء هاوسن الذي لن تتأخر عودته كثيرًا، تبدو بقية الغيابات أطول، خصوصًا أسينسيو، وإندريك الذي ينتظر الخضوع لعملية جراحية.','J. L. CALDERÓN','ج. ل. كالديرون','Marca','es','https://www.marca.com/futbol/real-madrid/2027/01/01/trent-sigue-entrenarse-mou-le-disparan-bajas.html','Trent sigue sin entrenarse y a Mou se le disparan las bajas','info','["trent", "mourinho", "rodrygo", "huijsen", "asencio", "endrick", "courtois", "pitarch"]','','','','قد يخوض ريال مدريد أولى مبارياته في 2027 من دون سبعة لاعبين','[{"valeur": "7", "libelle": "غيابات محتملة أمام خيتافي"}, {"valeur": "3", "libelle": "غائبين فقط في ختام العام"}, {"valeur": "10", "libelle": "أشهر بلا منافسة لرودريغو"}]','{"fr": "Sept absences possibles pour Mourinho face à Getafe", "en": "Mourinho could be without seven players against Getafe", "resume_fr": "Selon Marca, le Real Madrid pourrait reprendre dimanche contre Getafe sans sept joueurs, Trent ne s''entraînant toujours pas avec le groupe. Asencio, Huijsen, Endrick, Courtois et Pitarch sont forfaits, Rodrygo poursuit son retour. Samedi sera décisif pour Trent.", "resume_en": "According to Marca, Real Madrid could be without seven players against Getafe on Sunday, with Trent still not training with the group. Asencio, Huijsen, Endrick, Courtois and Pitarch are out, while Rodrygo continues his comeback. Saturday will be key for Trent."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b37e423ca053.jpeg','[]');
+INSERT INTO "articles" VALUES(2446,'2027-01-01T18:00:00','mercato','ليفربول يضع عينه على كاريراس.. لكن يناير مستبعد','القلق من مستوى الظهير الأيسر يدفع النادي الإنجليزي نحو مدافع ريال مدريد، ومعه اسم من برشلونة.','يهتم ليفربول فعليًا بألفارو كاريراس، ظهير ريال مدريد الأيسر، وبأليخاندرو بالدي لاعب برشلونة، وفق صحيفة «ديلي ميل» البريطانية، وإن كان التعاقد مع أي منهما في يناير مستبعدًا.
+
+ويأتي الاهتمام وسط قلق من مستوى ميلوش كيركيز، الذي ضمه النادي من بورنموث مقابل 40 مليون جنيه إسترليني، ولم يقدم أي تمريرة حاسمة هذا الموسم. ولم يقنع بديله كوستاس تسيميكاس أيضًا.
+
+وكان كاريراس قد وصل إلى ريال مدريد من بنفيكا مقابل 50 مليون يورو، وبحسب صحيفة «سبورت» فإن مورينيو لا ينوي التخلي عنه في يناير. أما بالدي (23 عامًا) فيفضّل ليفربول إذا قرر مغادرة برشلونة، وفق الصحيفة نفسها.
+
+وقد يمنح التعاقد مع كاريراس ليفربول ميزة إضافية، إذ يُحتسب لاعبًا تكوّن محليًا في إنجلترا، ما يسهّل على النادي ترتيب قائمته.','Axel Clody','أكسل كلودي','Trivela','br','https://trivela.com.br/inglaterra/liverpool-quer-laterais-barcelona-real-madrid-em-meio-decepcao-com-kerkez/','Liverpool quer laterais de Barcelona e Real Madrid em meio à decepção com Kerkez','info','["carreras", "mourinho"]','','','','ليفربول مهتم فعليًا بكاريراس، لكن التعاقد معه في يناير مستبعد','[]','{"fr": "Liverpool s''intéresse à Carreras, mais un départ en janvier est improbable", "en": "Liverpool are interested in Carreras, but a January move is unlikely", "source": "Daily Mail", "resume_fr": "Selon le Daily Mail, Liverpool s''intéresse réellement à Álvaro Carreras et à Alejandro Balde, sur fond d''inquiétudes autour de Kerkez. Une arrivée en janvier paraît improbable et, d''après Sport, Mourinho ne compte pas libérer Carreras cet hiver.", "resume_en": "According to the Daily Mail, Liverpool''s interest in Álvaro Carreras and Alejandro Balde is real amid concerns over Kerkez. A January move looks unlikely and, according to Sport, Mourinho does not plan to let Carreras go this winter."}','https://trivela.com.br/thumbor/byufFi1YyCVxbB0jVt3NiYJNbrg=/1200x630/smart/https%3A%2F%2Fmedia.trivela.com.br%2Fmain%2F2026%2F09%2FMilos-Kerkez-Liverpool.jpg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26601,6 +26616,8 @@ INSERT INTO "decisions" VALUES(3929,'2027-01-01T17:15:43','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3930,'2027-01-01T17:40:39','WEEK_MODE','https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','AS','Locura en la Vila de Gràcia','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3931,'2027-01-01T17:51:07','WEEK_MODE','https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','AS','El Getafe llega al Bernabéu sin refuerzos','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : يخص خيتافي وسوق أندية أخرى، بلا تصريح عن ريال مدريد (autre club)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3932,'2027-01-01T18:00:57','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/marcelo-brahim-siete-fichajes-invierno-real-madrid-hicieron-historia-en-bernabeu_348884_102.html','Defensa Central','De Marcelo a Brahim: siete fichajes de invierno del Real Madrid que hicieron historia en el Bernabéu','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3933,'2027-01-01T18:06:06','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/01/trent-sigue-entrenarse-mou-le-disparan-bajas.html','Marca','Trent sigue sin entrenarse y a Mou se le disparan las bajas','info',2,1,2,1,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3934,'2027-01-01T18:06:06','WEEK_MODE','https://trivela.com.br/inglaterra/liverpool-quer-laterais-barcelona-real-madrid-em-meio-decepcao-com-kerkez/','Trivela','Liverpool quer laterais de Barcelona e Real Madrid em meio à decepção com Kerkez','info',1,2,1,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27044,6 +27061,12 @@ INSERT INTO "graphies" VALUES('diego-lopez','دييغو لوبيز','2027-01-01T
 INSERT INTO "graphies" VALUES('lopez','لوبيز','2027-01-01T18:01:16');
 INSERT INTO "graphies" VALUES('casemiro','كاسيميرو','2027-01-01T18:01:16');
 INSERT INTO "graphies" VALUES('reinier-jesus','رينير','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('milos-kerkez','ميلوش كيركيز','2027-01-01T18:06:47');
+INSERT INTO "graphies" VALUES('kerkez','كيركيز','2027-01-01T18:06:47');
+INSERT INTO "graphies" VALUES('alejandro-balde','أليخاندرو بالدي','2027-01-01T18:06:47');
+INSERT INTO "graphies" VALUES('balde','بالدي','2027-01-01T18:06:47');
+INSERT INTO "graphies" VALUES('kostas-tsimikas','كوستاس تسيميكاس','2027-01-01T18:06:47');
+INSERT INTO "graphies" VALUES('tsimikas','تسيميكاس','2027-01-01T18:06:47');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -29263,6 +29286,7 @@ INSERT INTO "liens_x" VALUES('13160168','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b37c1f85871fb99d577cfd0','https://twitter.com/ElMadridistAlaa/status/2139016502070104502','2027-01-01T15:10:50');
 INSERT INTO "liens_x" VALUES('13162943','https://x.com/ElMadridistAlaa/status/2139045241609187400','2027-01-01T17:05:02.197Z');
 INSERT INTO "liens_x" VALUES('buffer:6b37df584ded4d9c910de22f','https://twitter.com/ElMadridistAlaa/status/2139048043060113535','2027-01-01T17:16:10');
+INSERT INTO "liens_x" VALUES('buffer:6b37eb3b85d68a419c557f44','https://twitter.com/ElMadridistAlaa/status/2139060804259287168','2027-01-01T18:06:52');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30904,6 +30928,8 @@ INSERT INTO "page_facebook" VALUES(2441,'2027-01-01T17:01:57','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2442,'2027-01-01T17:16:15','1443899325477551_122128942593544862');
 INSERT INTO "page_facebook" VALUES(2443,'2027-01-01T17:40:54','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2444,'2027-01-01T18:01:17','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2445,'2027-01-01T18:06:59','1443899325477551_122128954983544862');
+INSERT INTO "page_facebook" VALUES(2446,'2027-01-01T18:07:14','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -70143,10 +70169,23 @@ INSERT INTO "posts" VALUES(2444,'🔄 ميركاتو | ديفينسا سنترا
 ▪️ إبراهيم دياز (2019): نحو 20 مليون يورو
 
 #ريال_مدريد',NULL,'regroupé','2027-01-01T18:01:16','regroupé','2027-01-01T18:01:17');
+INSERT INTO "posts" VALUES(2445,'🏋️ تدريبات | ماركا | سبعة غيابات تهدد مورينيو أمام خيتافي
+
+أرنولد ما زال خارج المران الجماعي بسبب إجهاد عضلي، ويوم السبت حاسم لمعرفة موقفه.
+
+الغياب مؤكد لأسينسيو وهاوسن وإندريك وكورتوا وتياغو بيتارش المعار إلى راسينغ، وقد ينضم إليهم أرنولد ورودريغو. وكان الفريق قد ودّع العام بثلاثة غائبين فقط.
+
+المرجح ألا يغامر مورينيو بأرنولد، تمهيدًا لإشراكه أساسيًا أمام أوروبا في كأس الملك. أما رودريغو فستكون عودته تدريجية جدًا بعد 10 أشهر بلا منافسة.
+
+#ريال_مدريد_خيتافي #الليغا',NULL,'immédiat','2027-01-01T18:06:47','buffer:6b37eb3b85d68a419c557f44','2027-01-01T18:06:52');
+INSERT INTO "posts" VALUES(2446,'🔄 ميركاتو | ديلي ميل البريطانية | ليفربول مهتم بضم كاريراس
+
+النادي الإنجليزي قلق من مستوى ظهيره الأيسر كيركيز، ويضع أيضًا أليخاندرو بالدي لاعب برشلونة ضمن اهتماماته.
+
+التعاقد مع أي منهما في يناير مستبعد، ومورينيو لا ينوي التخلي عن كاريراس هذا الشهر، وفق سبورت.
+
+#كاريراس #ريال_مدريد',NULL,'regroupé','2027-01-01T18:06:47','regroupé','2027-01-01T18:06:52');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:43',0.2,1797626400,0.82,1797688800,9.58777000000000101e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T18:05:46',0.21,1797626400,0.82,1797688800,0.0503078);
-INSERT INTO "quota_claude" VALUES('2026-12-18T18:05:51',0.22,1797626400,0.82,1797688800,0.0508117);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:10:52',0.22,1797626400,0.82,1797688800,0.0523278);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:10:56',0.23,1797626400,0.82,1797688800,5.71136999999999964e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:26:17',0.23,1797626400,0.82,1797688800,0.0494598);
@@ -72287,6 +72326,9 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T17:51:07',0.01,1798843200,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:51:14',0.01,1798843200,0.44,1798898400,0.0597288);
 INSERT INTO "quota_claude" VALUES('2027-01-01T18:00:57',0.01,1798843200,0.44,1798898400,1.94553999999999976e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T18:01:16',0.01,1798843200,0.44,1798898400,8.76907999999999854e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T18:06:06',0.03,1798843200,0.44,1798898400,0.0229534);
+INSERT INTO "quota_claude" VALUES('2027-01-01T18:06:47',0.03,1798843200,0.44,1798898400,0.1296888);
+INSERT INTO "quota_claude" VALUES('2027-01-01T18:06:50',0.04,1798843200,0.44,1798898400,8.28440000000000057e-04);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78642,4 +78684,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','Locura en la Vila de Gràcia','2027-01-01T17:40:54');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','El Getafe llega al Bernabéu sin refuerzos','2027-01-01T17:51:14');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/marcelo-brahim-siete-fichajes-invierno-real-madrid-hicieron-historia-en-bernabeu_348884_102.html','De Marcelo a Brahim: siete fichajes de invierno del Real Madrid que hicieron historia en el Bernabéu','2027-01-01T18:01:16');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/trent-sigue-entrenarse-mou-le-disparan-bajas.html','Trent sigue sin entrenarse y a Mou se le disparan las bajas','2027-01-01T18:06:47');
+INSERT INTO "vus" VALUES('https://trivela.com.br/inglaterra/liverpool-quer-laterais-barcelona-real-madrid-em-meio-decepcao-com-kerkez/','Liverpool quer laterais de Barcelona e Real Madrid em meio à decepção com Kerkez','2027-01-01T18:06:47');
 COMMIT;
