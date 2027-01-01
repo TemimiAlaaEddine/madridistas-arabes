@@ -209,6 +209,12 @@ def pluriel(n, mot, participe=""):
     return f"{n} {mot}{s}" + (f" {participe}{s}" if participe else "")
 
 
+def accorder(n, nom):
+    """Nom de série (SERIES, au pluriel) accordé avec son nombre : « 1 tweet X », « 3 articles collectés »."""
+    nom = nom[0].lower() + nom[1:]
+    return f"{n} {nom if n > 1 else re.sub(r's\b', '', nom)}"
+
+
 # marche à suivre affichée sur la fiche d'un agent « Bloqué » ou « T'attend »
 MARCHES = {
     "collecteur": "Le système réessaie à chaque passage. Si rien n'est repéré pendant des heures, la revue du lundi dira quels flux ne répondent plus.",
@@ -241,9 +247,11 @@ def agent(id_, emoji, nom, role, equipe, rangs, blocages=(), attente=(), actif=T
             "blocages": list(blocages) + list(attente), "etat": etat, "marche": marche, "lien": lien}
 
 
+GARDES = "Gardés pour « \u2068على هامش اليوم\u2069 »"  # arabe isolé : sinon le nombre qui suit change de place
 SERIES = {  # nom : (table, colonne de date, condition)
     "Articles collectés": ("articles", "date", "1"),
     "Tweets X": ("posts", "coalesce(envoye, date)", PARTIS),
+    GARDES: ("posts", "coalesce(envoye, date)", f"{ENVOYES} AND NOT ({PARTIS})"),  # empilés sur les tweets dans les graphiques
     "Posts Facebook": ("page_facebook", "date", PUBLIES_FB),
 }
 
@@ -364,7 +372,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
     dernier_rangement = json.loads(rangement.read_text(encoding="utf-8")) if rangement.exists() else None  # écrit par faits.py
     th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)  # contrôlés, regroupés compris
     ph, pa = deux(*SERIES["Tweets X"])
-    gardes = lambda n: f" · {pluriel(n, 'gardé')} pour « على هامش اليوم »" if n else ""  # noqa: E731
+    gardes = lambda n: f" · {accorder(n, GARDES)}" if n else ""  # noqa: E731
+    gardes_h, gardes_a = map(gardes, deux(*SERIES[GARDES]))
     imm = compter(con, "posts", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
     bh, ba = deux("posts", "date", "statut LIKE 'bloqu%'")
 
@@ -447,7 +456,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'tweet')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
-              [("Hier", pluriel(ph, "tweet", "envoyé") + gardes(th - ph)), ("Aujourd'hui", pluriel(pa, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite" + gardes(ta - pa))],
+              [("Hier", pluriel(ph, "tweet", "envoyé") + gardes_h), ("Aujourd'hui", pluriel(pa, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite" + gardes_a)],
               panne("Typefully"), actif=pa > 0),
         (plan := plan_opinions(con, utc, madrid, perdues)),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
@@ -605,12 +614,14 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
 
     # --- chiffres : aujourd'hui jusqu'à maintenant, face à hier à la même heure et aux 7 jours précédents
     kpi = []
-    for nom, (table, col, cond), cle in zip(("Articles collectés", "Tweets X", "Posts Facebook"), SERIES.values(), ("articles", "posts", "facebook")):
+    for nom, cle in (("Articles collectés", "articles"), ("Tweets X", "posts"), ("Posts Facebook", "facebook")):
+        table, col, cond = SERIES[nom]
         val = compter(con, table, col, j0, utc, cond)
         prec = [compter(con, table, col, j0 - timedelta(days=k), utc - timedelta(days=k), cond) for k in range(1, 8)]
         med = sorted(prec)[3]
         kpi.append({"nom": nom, "valeur": str(val), "comparaison": f"hier à la même heure : {prec[0]} · habituel : {med}",
-                    "evolution": val - prec[0], "repere": repere(val, med), "aide": None, "cle": cle})
+                    "evolution": val - prec[0], "repere": repere(val, med), "aide": None, "cle": cle,
+                    "detail": accorder(aa, "Articles collectés") + gardes_a if cle == "posts" else None})  # peu de tweets : presse calme ou panne ?
     if github_ok:
         okh = sum(p.get("conclusion") == "success" for p in p_hier_meme)
         kpi.append({"nom": "Passages réussis", "valeur": f"{len(p_auj) - len(rates)}/{len(p_auj)}" if p_auj else "0",
@@ -954,19 +965,38 @@ def ecartees_html(ecartees, publiees=(), plafond=None):
             + '<p class="aide">Rien à faire, sauf si une opinion écartée méritait d’être publiée : lance /script sur son lien.</p></section>')
 
 
-def colonnes(etiquettes, series, pas, resume, vide, premier=1):
+def colonnes(etiquettes, series, pas, resume, vide, premier=1, empilee=None):
     """Graphique en colonnes groupées, en HTML ; le script ajoute les valeurs au survol, au toucher et aux flèches, et change la
-    légende en boutons de série. Le tableau des chiffres sert de version accessible. premier : couleur de la première série."""
+    légende en boutons de série. Le tableau des chiffres sert de version accessible. premier : couleur de la première série.
+    empilee : nom de la série posée sur la précédente, dans sa teinte claire."""
     valeurs = [x for v in series.values() for x in v if x is not None]
     if not any(valeurs):
         return f'<p class="vide">{e(vide)}</p>'
-    m = max(valeurs)
+    piles, cles, n = [], {}, premier - 1  # piles : noms des séries de chaque barre ; cles : classe de couleur de chaque série
+    for nom in series:
+        if nom == empilee:
+            piles[-1].append(nom)
+            cles[nom] = f"s{n}b"
+        else:
+            n += 1
+            piles.append([nom])
+            cles[nom] = f"s{n}"
+    m = max(sum(series[nom][k] or 0 for nom in p) for p in piles for k in range(len(etiquettes)))
+
+    def barre(nom, k):
+        v = series[nom][k]
+        if v is None:
+            return '<i class="futur"></i>'
+        return f'<i class="{cles[nom]}" data-v="{v}" style="height:{v / m * 100:.1f}%">{f"<b>{milliers(v)}</b>" if len(etiquettes) <= 4 else ""}</i>'
+
+    def pile(p, k):
+        barres_ = "".join(barre(nom, k) for nom in p)
+        return f'<span class="tas">{barres_}</span>' if len(p) > 1 else barres_
+
     cols = "".join(
-        f'<div class="col" data-nom="{e(lab)}"><div class="pile">' + "".join(
-            f'<i class="s{i}" data-v="{v[k]}" style="height:{v[k] / m * 100:.1f}%">{f"<b>{milliers(v[k])}</b>" if len(etiquettes) <= 4 else ""}</i>' if v[k] is not None
-            else '<i class="futur"></i>' for i, (nom, v) in enumerate(series.items(), premier))
+        f'<div class="col" data-nom="{e(lab)}"><div class="pile">' + "".join(pile(p, k) for p in piles)
         + f'</div><small>{e(lab) if k % pas == 0 else ""}</small></div>' for k, lab in enumerate(etiquettes))
-    legende = "".join(f'<span data-serie="s{i}"><i class="s{i}"></i>{e(nom)}</span>' for i, nom in enumerate(series, premier))
+    legende = "".join(f'<span data-serie="{c}"><i class="{c}"></i>{e(nom)}</span>' for nom, c in cles.items())
     tete = "".join(f"<th>{e(lab)}</th>" for lab in etiquettes)
     corps = "".join(f"<tr><th>{e(nom)}</th>" + "".join(f"<td>{'' if x is None else milliers(x)}</td>" for x in v) + "</tr>" for nom, v in series.items())
     return (f'<p class="resume">{e(resume)}</p><div class="graphe"><div class="legende-g"{" hidden" if len(series) == 1 else ""}>{legende}</div>'
@@ -987,15 +1017,15 @@ def graphiques(g):
     h = g["heure"]
     tot = {nom: sum(x or 0 for x in v) for nom, v in g["par_heure"].items()}
     pointe = max(range(24), key=lambda k: sum(v[k] or 0 for v in g["par_heure"].values()))
-    resume_h = (f"Aujourd'hui jusqu'à {h} h : " + ", ".join(f"{n} {nom[0].lower() + nom[1:]}" for nom, n in tot.items())
+    resume_h = (f"Aujourd'hui jusqu'à {h} h : " + ", ".join(accorder(n, nom) for nom, n in tot.items())
                 + (f". Heure la plus chargée : {pointe} h." if any(tot.values()) else "."))
     tot14 = {nom: sum(v) for nom, v in g["par_jour"].items()}
-    resume_j = "Sur 14 jours : " + ", ".join(f"{n} {nom[0].lower() + nom[1:]}" for nom, n in tot14.items()) + "."
+    resume_j = "Sur 14 jours : " + ", ".join(accorder(n, nom) for nom, n in tot14.items()) + "."
     return ('<div class="graphes">'
             '<section class="carte"><h2>Aujourd\'hui, heure par heure <small>heure de Madrid</small></h2>'
-            + colonnes([f"{k} h" for k in range(24)], g["par_heure"], 3, resume_h, "Rien de collecté ni publié depuis minuit (heure de Madrid).")
+            + colonnes([f"{k} h" for k in range(24)], g["par_heure"], 3, resume_h, "Rien de collecté ni publié depuis minuit (heure de Madrid).", empilee=GARDES)
             + '</section><section class="carte"><h2>14 derniers jours</h2>'
-            + colonnes(g["jours"], g["par_jour"], 2, resume_j, "Aucune donnée sur 14 jours : base vide ou illisible.")
+            + colonnes(g["jours"], g["par_jour"], 2, resume_j, "Aucune donnée sur 14 jours : base vide ou illisible.", empilee=GARDES)
             + '</section><section class="carte"><h2>Rubriques <small>articles collectés, 7 jours</small></h2>'
             + barres(g["rubriques"], "Aucun article rédigé ces 7 derniers jours.")
             + '</section><section class="carte"><h2>Sources les plus reprises <small>articles collectés par journal, 7 jours</small></h2>'
@@ -1699,7 +1729,7 @@ def page(d):
         evolution = "" if ev is None else f'<span class="repere r-evolution">{f"{'▲' if ev > 0 else '▼'} {ev:+d} sur hier" if ev else "= comme hier"}</span>'
         serie = d["graphes"]["par_jour"].get(k["nom"])
         return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span>{valeur}<span class="reperes">{evolution}{rep}</span>'
-                f'{courbe(serie) if serie else ""}{"".join(jauge(*x) for x in k.get("jauges", ()))}<span class="delta">{e(k["comparaison"])}</span></div>')
+                f'{courbe(serie) if serie else ""}{"".join(jauge(*x) for x in k.get("jauges", ()))}{f'<span class="delta">{e(k["detail"])}</span>' if k.get("detail") else ""}<span class="delta">{e(k["comparaison"])}</span></div>')
 
     def tuiles(*cles):
         return f'<div class="kpis">{"".join(tuile(k) for k in kpi if k["cle"] in cles)}</div>'
@@ -1913,11 +1943,13 @@ border-inline-start:3px solid var(--c);transition:transform .15s}.noeud:hover,.n
 .legende-g button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--bord);border-radius:999px;background:var(--fond);color:var(--texte);font:inherit;font-weight:600;cursor:pointer}
 .legende-g button[aria-pressed=false]{background:none;color:var(--doux);text-decoration:line-through}.legende-g button[aria-pressed=false] i{opacity:.3}
 .legende-g i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s2b{background:color-mix(in srgb,var(--s2) 42%,var(--carte))}
 .graphe{position:relative}.colonnes{position:relative;display:flex;gap:2px;height:210px;touch-action:pan-y;margin-top:10px;padding-top:16px;border-bottom:1px solid var(--bord)}
 .colonnes .max{position:absolute;top:-4px;left:0;font-size:11px;color:var(--doux)}
 .col{flex:1;display:flex;flex-direction:column;min-width:0}
 .pile{flex:1;display:flex;align-items:flex-end;gap:1px}.pile i{flex:1;min-height:0;border-radius:3px 3px 0 0;transition:height .25s}.pile i[hidden]{display:none}.col.vise{background:color-mix(in srgb,var(--texte) 9%,transparent);border-radius:6px 6px 0 0}
+.tas{flex:1;height:100%;display:flex;flex-direction:column-reverse}.pile .tas i{flex:none}.pile .tas .futur{flex:1;height:auto}
+.tas i:has(+i:not([hidden])){border-radius:0}.tas:not(:has(i:not([hidden]))){display:none}
 .pile i.futur{height:100%;background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--bord) 3px 4px);opacity:.5}
 .colonnes.peu{gap:14px;height:150px;padding-top:22px}.peu .max{display:none}.peu .pile{justify-content:center}.peu .pile i{position:relative;max-width:56px}.peu .pile b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 12px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.peu .col small{text-align:center}
 .bulle{position:absolute;z-index:5;top:0;pointer-events:none;padding:8px 12px;border-radius:12px;background:#0b1738;color:#fff;font-size:13px;line-height:1.6;white-space:nowrap;box-shadow:0 0 0 1px #33457e,0 8px 24px rgba(0,0,0,.3)}
@@ -2022,7 +2054,7 @@ const b=document.createElement('button');b.type='button';b.dataset.serie=s.datas
 b.onclick=()=>{const c=b.dataset.serie;masquees.has(c)?masquees.delete(c):masquees.add(c);
 if(boutons.every(x=>masquees.has(x.dataset.serie)))masquees.clear();dessins.forEach(f=>f());};return b;}).filter(Boolean);
 if(boutons.length){const dessiner=()=>{cacher();boutons.forEach(b=>b.setAttribute('aria-pressed',!masquees.has(b.dataset.serie)));
-const m=Math.max(1,...tous('[data-v]',z).filter(i=>!masquees.has(i.classList[0])).map(i=>+i.dataset.v));z.querySelector('.max').textContent=m;
+const m=Math.max(1,...tous('.pile>*',z).map(p=>(p.matches('.tas')?[...p.children]:[p]).reduce((t,i)=>t+(masquees.has(i.classList[0])?0:+i.dataset.v||0),0)));z.querySelector('.max').textContent=m;
 cols.forEach(c=>tous('.pile i',c).forEach((i,n)=>{i.hidden=masquees.has(boutons[n].dataset.serie);if(i.dataset.v)i.style.height=i.dataset.v/m*100+'%';}));};
 dessins.push(dessiner);dessiner();}});
 const R=document.querySelector('[data-debut]');
