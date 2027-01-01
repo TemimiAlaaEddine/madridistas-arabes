@@ -150,11 +150,35 @@ _b.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, env
 _b.executemany("INSERT INTO posts VALUES (?, '📰 x', ?, ?, ?, ?)", [(1, "immédiat", s.iso(UTC), "buffer:1", s.iso(UTC)), (2, "regroupé", s.iso(UTC), "regroupé", s.iso(UTC))])
 d = s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
 assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["valeur"] == "1", d["kpi"]
-assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["detail"] == "0 article collecté · 1 gardé pour « \u2068على هامش اليوم\u2069 »"
-assert sum(d["graphes"]["par_jour"][s.GARDES]) == 1 and sum(d["graphes"]["par_jour"]["Tweets X"]) == 1
+assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["details"][1] == "0 article collecté · 1 gardé pour « \u2068على هامش اليوم\u2069 »"
+assert sum(d["graphes"]["par_jour"][s.GARDES]) == 1 and sum(d["graphes"]["par_jour"]["Tweets d'articles"]) == 1
 _ag = {a["id"]: dict(a["rangs"])["Aujourd'hui"] for a in d["agents"] if a["id"] in ("editeur_x", "controleur")}
 assert "gardé" not in dict(next(a for a in d["agents"] if a["id"] == "editeur_x")["rangs"])["Hier"]  # rien de gardé : pas de mention
 assert _ag["editeur_x"] == "1 tweet envoyé, dont 1 publié(s) tout de suite · 1 gardé pour « \u2068على هامش اليوم\u2069 »" and _ag["controleur"].startswith("2 tweets contrôlés"), _ag
+
+# 3 quater. total sur X : articles + autres (liens_x hors articles, direct, conférences), un relais par Typefully compté une seule fois
+_b.execute("CREATE TABLE liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
+_b.executemany("INSERT INTO liens_x VALUES (?, '', ?)", [("buffer:1", s.iso(UTC)), ("77", s.iso(UTC) + ".123Z"), ("78", s.iso(UTC) + ".123Z")])
+_dir = {s.iso(UTC): {"cles": ["début", "fin"], "reperes": [[s.iso(UTC), "début", "0-0"], [s.iso(UTC), "fin", "0-0"]], "relais": [{}]},
+        "2026-10-01T20:00:00": {"cles": ["début"]}}
+s.noter_autres_tweets(_b, _dir, [{"debut": s.iso(UTC), "tweets": ["a", "b"], "annonce": True, "tweet_fin": True}])
+assert s.compter(_b, *s.SERIES[s.AUTRES][:2], UTC, UTC + timedelta(seconds=1)) == 2 + 1 + 4
+import conference as _cf, calendrier as _cal
+_lus, _cf.lire_etat, _cal.lire_direct = (_cf.lire_etat, _cal.lire_direct), lambda: [], lambda: {}
+try:
+    d = s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+finally:
+    _cf.lire_etat, _cal.lire_direct = _lus
+_k = next(k for k in d["kpi"] if k["nom"] == "Tweets X")
+assert _k["valeur"] == "3" and _k["details"][0].startswith("1 d'articles · 2 autres"), _k
+_b.execute("INSERT INTO posts VALUES (3, '📰 y', 'file', ?, '9', ?)", (s.iso(UTC + timedelta(minutes=5)), s.iso(UTC)))  # programmé : pas encore parti
+_cf.lire_etat, _cal.lire_direct = lambda: [], lambda: {}
+try:
+    d = s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+finally:
+    _cf.lire_etat, _cal.lire_direct = _lus
+_k = next(k for k in d["kpi"] if k["nom"] == "Tweets X")
+assert _k["valeur"] == "3" and _k["details"][0].startswith("1 d'articles · 2 autres"), _k
 
 # 4. API indisponibles : la page le dit au lieu d'afficher des zéros
 d, html = rendre([], None, None, github_ok=False, indispo=["Quota Typefully : donnée indisponible, l'API Typefully a répondu « 401 »."])
@@ -636,7 +660,7 @@ assert 'class="s2" data-v="12345"' in _h and _h.count("data-v") == 1 and "futur"
 assert "r-hausse" in s.ecart("+12%") and "r-baisse" in s.ecart("-9%") and "r-evolution" in s.ecart("0%") and "r-evolution" in s.ecart("+0%") and s.ecart("") == ""
 assert "r-hausse" in _html_bilan and "r-baisse" in _html_bilan
 # série empilée : même barre que la précédente, sa teinte claire, échelle sur la somme ; les suivantes gardent leur couleur
-_h = s.colonnes(["a"] * 5, {"Articles": [5] * 5, "Tweets": [6] * 5, "Gardés": [4] * 4 + [None], "FB": [1] * 5}, 1, "r", "v", empilee="Gardés")
+_h = s.colonnes(["a"] * 5, {"Articles": [5] * 5, "Tweets": [6] * 5, "Gardés": [4] * 4 + [None], "FB": [1] * 5}, 1, "r", "v", empilees=("Gardés",))
 assert '<span class="tas"><i class="s2" data-v="6" style="height:60.0%"></i><i class="s2b" data-v="4" style="height:40.0%"></i></span><i class="s3"' in _h, _h
 assert _h.count('class="tas"') == 5 and 'data-serie="s2b"' in _h and "<th>Gardés</th>" in _h and '<span class="max">10</span>' in _h
 assert "tas" not in s.colonnes(["a", "b"], {"Vues": [1, 2]}, 1, "r", "v")

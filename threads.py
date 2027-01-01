@@ -896,33 +896,23 @@ def unes_du_jour(con, utc=None):
 TYPEFULLY = "https://api.typefully.com/v2/social-sets/{}/"
 
 
-def liens_x(con, max_appels=30):
-    """Adresse sur X de chaque publication Typefully des 3 derniers jours (tweets des articles, résumés du jour, unes), relevée une fois
-    publiée : elle servira à croiser l'export des statistiques de X (Premium) avec la base. Table liens_x."""
+def liens_x(con):
+    """Adresse et date sur X de toutes les publications Typefully (articles, unes, résumés, mais aussi vidéos, finances, analyses, que la
+    base ne connaît pas autrement) ; celles de Buffer sont notées à la publication (publier_x). Table liens_x : statistiques de X et
+    total des tweets de la régie."""
     con.execute("CREATE TABLE IF NOT EXISTS liens_x (typefully TEXT PRIMARY KEY, url TEXT, date TEXT)")
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         return 0
-    connexion_posts(con)
-    ids = [r[0] for r in con.execute(f"SELECT typefully FROM posts WHERE {ENVOYES} AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-3 days')")]
-    for table, colonne in (("resumes", "typefully"), ("unes", "x")):
-        if con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
-            ids += [r[0] for r in con.execute(f"SELECT {colonne} FROM {table} WHERE jour >= date('now', '-3 days')"
-                                              f" AND {colonne} IS NOT NULL AND {colonne} NOT IN ('sans', 'vide')")]
-    deja = {r[0] for r in con.execute("SELECT typefully FROM liens_x")}
-    n = 0
-    # brouillons Typefully seuls (identifiant numérique) : « buffer:… » a son adresse notée à la publication (publier_x),
-    # « regroupé » n'est pas un brouillon (« drafts/regroupé » plantait et bloquait le relevé, 6 déc.)
-    for i in [i for i in dict.fromkeys(ids) if i not in deja and str(i).isdigit()][:max_appels]:
-        try:
-            d = typefully_api(f"drafts/{i}")
-        except (OSError, ValueError) as err:  # sans gravité : repris au prochain passage
-            print(f"  ! Typefully : adresse X du brouillon {i} illisible ({err})")
-            break
-        if d.get("status") == "published" and d.get("x_published_url"):
-            con.execute("INSERT INTO liens_x VALUES (?, ?, ?)", (i, d["x_published_url"], d.get("published_at") or ""))
-            n += 1
+    try:
+        # shortcut: 50 dernières publications (2 jours), paginer si les passages s'arrêtent plus longtemps
+        publies = typefully_api("drafts?status=published&order_by=-published_at&limit=50").get("results", [])
+    except (OSError, ValueError) as err:  # sans gravité : repris au prochain passage
+        print(f"  ! Typefully : adresses X illisibles ({err})")
+        return 0
+    n = con.executemany("INSERT OR IGNORE INTO liens_x VALUES (?, ?, ?)", [
+        (str(d["id"]), d["x_published_url"], d.get("published_at") or "") for d in publies if d.get("x_published_url")]).rowcount
     con.commit()
-    return n
+    return max(n, 0)  # -1 : rien à insérer
 
 
 def typefully_api(chemin, corps=None, methode=None):

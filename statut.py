@@ -248,12 +248,34 @@ def agent(id_, emoji, nom, role, equipe, rangs, blocages=(), attente=(), actif=T
 
 
 GARDES = "Gardés pour « \u2068على هامش اليوم\u2069 »"  # arabe isolé : sinon le nombre qui suit change de place
+AUTRES = "Autres tweets"
 SERIES = {  # nom : (table, colonne de date, condition)
     "Articles collectés": ("articles", "date", "1"),
-    "Tweets X": ("posts", "coalesce(envoye, date)", PARTIS),
+    "Tweets d'articles": ("posts", "coalesce(envoye, date)", PARTIS),
     GARDES: ("posts", "coalesce(envoye, date)", f"{ENVOYES} AND NOT ({PARTIS})"),  # empilés sur les tweets dans les graphiques
+    AUTRES: ("autres_tweets", "date", "1"),  # noter_autres_tweets
     "Posts Facebook": ("page_facebook", "date", PUBLIES_FB),
 }
+
+
+
+def noter_autres_tweets(con, direct=None, sessions=None):
+    """Table temporaire autres_tweets (date) : tout ce qui est parti sur X sans venir d'un article. liens_x (unes, résumés, vidéos,
+    finances, analyses), plus le direct du match et les conférences, tenus à part. Un tweet de ces deux-là relayé par Typefully
+    est déjà dans liens_x : retiré de leur compte. Un tweet écrit à la main dans X n'est connu nulle part."""
+    import conference
+    from calendrier import lire_direct
+    dates = [d for d, in lignes(con, f"SELECT substr(date, 1, 19) FROM liens_x WHERE typefully NOT IN (SELECT typefully FROM posts WHERE {PARTIS})")]
+    for debut, s in (lire_direct() if direct is None else direct).items():
+        moments = [r[0] for r in s.get("reperes", [])] or [debut] * len(s.get("cles", []))
+        dates += moments[len(s.get("relais", [])):]
+    for s in conference.lire_etat() if sessions is None else sessions:  # heure de chaque tweet inconnue : celle du début
+        n = len(conference.propres(s)) + bool(s.get("annonce")) + bool(s.get("tweet_fin")) - len(s.get("relais", []))
+        dates += [s["debut"]] * n
+    con.execute("DROP TABLE IF EXISTS temp.autres_tweets")
+    con.execute("CREATE TEMP TABLE autres_tweets (date TEXT)")
+    con.executemany("INSERT INTO autres_tweets VALUES (?)", [(d,) for d in dates])
+
 
 # règle du Contrôleur (statut « bloqué : … ») → explication en clair
 REGLES = [("conférence", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
@@ -371,7 +393,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
     fh, fa = deux("faits", "date")
     dernier_rangement = json.loads(rangement.read_text(encoding="utf-8")) if rangement.exists() else None  # écrit par faits.py
     th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)  # contrôlés, regroupés compris
-    ph, pa = deux(*SERIES["Tweets X"])
+    ph, pa = deux(*SERIES["Tweets d'articles"])
+    noter_autres_tweets(con)
     gardes = lambda n: f" · {accorder(n, GARDES)}" if n else ""  # noqa: E731
     gardes_h, gardes_a = map(gardes, deux(*SERIES[GARDES]))
     imm = compter(con, "posts", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
@@ -614,14 +637,16 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
 
     # --- chiffres : aujourd'hui jusqu'à maintenant, face à hier à la même heure et aux 7 jours précédents
     kpi = []
-    for nom, cle in (("Articles collectés", "articles"), ("Tweets X", "posts"), ("Posts Facebook", "facebook")):
-        table, col, cond = SERIES[nom]
-        val = compter(con, table, col, j0, utc, cond)
-        prec = [compter(con, table, col, j0 - timedelta(days=k), utc - timedelta(days=k), cond) for k in range(1, 8)]
+    for nom, cle, series in (("Articles collectés", "articles", ["Articles collectés"]), ("Tweets X", "posts", ["Tweets d'articles", AUTRES]),
+                             ("Posts Facebook", "facebook", ["Posts Facebook"])):
+        val, *prec = [sum(compter(con, t, c, j0 - timedelta(days=k), utc - timedelta(days=k), w) for t, c, w in map(SERIES.get, series))
+                      for k in range(8)]
         med = sorted(prec)[3]
+        autres = compter(con, *SERIES[AUTRES][:2], j0, utc)  # même période que val : un tweet programmé plus tard n'est pas encore parti
         kpi.append({"nom": nom, "valeur": str(val), "comparaison": f"hier à la même heure : {prec[0]} · habituel : {med}",
-                    "evolution": val - prec[0], "repere": repere(val, med), "aide": None, "cle": cle,
-                    "detail": accorder(aa, "Articles collectés") + gardes_a if cle == "posts" else None})  # peu de tweets : presse calme ou panne ?
+                    "evolution": val - prec[0], "repere": repere(val, med), "aide": None, "cle": cle, "series": series,
+                    "details": [f"{val - autres} d'articles · {pluriel(autres, 'autre')} (unes, résumés, vidéos, match…)",
+                                accorder(aa, "Articles collectés") + gardes_a] if cle == "posts" else []})  # peu de tweets : presse calme ou panne ?
     if github_ok:
         okh = sum(p.get("conclusion") == "success" for p in p_hier_meme)
         kpi.append({"nom": "Passages réussis", "valeur": f"{len(p_auj) - len(rates)}/{len(p_auj)}" if p_auj else "0",
@@ -965,18 +990,18 @@ def ecartees_html(ecartees, publiees=(), plafond=None):
             + '<p class="aide">Rien à faire, sauf si une opinion écartée méritait d’être publiée : lance /script sur son lien.</p></section>')
 
 
-def colonnes(etiquettes, series, pas, resume, vide, premier=1, empilee=None):
+def colonnes(etiquettes, series, pas, resume, vide, premier=1, empilees=()):
     """Graphique en colonnes groupées, en HTML ; le script ajoute les valeurs au survol, au toucher et aux flèches, et change la
     légende en boutons de série. Le tableau des chiffres sert de version accessible. premier : couleur de la première série.
-    empilee : nom de la série posée sur la précédente, dans sa teinte claire."""
+    empilees : séries posées sur la précédente au lieu d'avoir leur barre (couleurs s2b, s2c)."""
     valeurs = [x for v in series.values() for x in v if x is not None]
     if not any(valeurs):
         return f'<p class="vide">{e(vide)}</p>'
     piles, cles, n = [], {}, premier - 1  # piles : noms des séries de chaque barre ; cles : classe de couleur de chaque série
     for nom in series:
-        if nom == empilee:
+        if nom in empilees:
             piles[-1].append(nom)
-            cles[nom] = f"s{n}b"
+            cles[nom] = f"s{n}{' bc'[len(piles[-1]) - 1]}"
         else:
             n += 1
             piles.append([nom])
@@ -1023,9 +1048,9 @@ def graphiques(g):
     resume_j = "Sur 14 jours : " + ", ".join(accorder(n, nom) for nom, n in tot14.items()) + "."
     return ('<div class="graphes">'
             '<section class="carte"><h2>Aujourd\'hui, heure par heure <small>heure de Madrid</small></h2>'
-            + colonnes([f"{k} h" for k in range(24)], g["par_heure"], 3, resume_h, "Rien de collecté ni publié depuis minuit (heure de Madrid).", empilee=GARDES)
+            + colonnes([f"{k} h" for k in range(24)], g["par_heure"], 3, resume_h, "Rien de collecté ni publié depuis minuit (heure de Madrid).", empilees=(GARDES, AUTRES))
             + '</section><section class="carte"><h2>14 derniers jours</h2>'
-            + colonnes(g["jours"], g["par_jour"], 2, resume_j, "Aucune donnée sur 14 jours : base vide ou illisible.", empilee=GARDES)
+            + colonnes(g["jours"], g["par_jour"], 2, resume_j, "Aucune donnée sur 14 jours : base vide ou illisible.", empilees=(GARDES, AUTRES))
             + '</section><section class="carte"><h2>Rubriques <small>articles collectés, 7 jours</small></h2>'
             + barres(g["rubriques"], "Aucun article rédigé ces 7 derniers jours.")
             + '</section><section class="carte"><h2>Sources les plus reprises <small>articles collectés par journal, 7 jours</small></h2>'
@@ -1727,9 +1752,9 @@ def page(d):
         valeur = f'<strong>{gros[0]}<small>{e(k["valeur"][gros.end():])}</small></strong>' if gros else f'<strong class="muet">{e(k["valeur"])}</strong>'
         ev = k.get("evolution")
         evolution = "" if ev is None else f'<span class="repere r-evolution">{f"{'▲' if ev > 0 else '▼'} {ev:+d} sur hier" if ev else "= comme hier"}</span>'
-        serie = d["graphes"]["par_jour"].get(k["nom"])
+        serie = [sum(v) for v in zip(*(d["graphes"]["par_jour"][s] for s in k.get("series", ())))]
         return (f'<div class="kpi"><span class="kpi-nom">{e(k["nom"])} {aide}</span>{valeur}<span class="reperes">{evolution}{rep}</span>'
-                f'{courbe(serie) if serie else ""}{"".join(jauge(*x) for x in k.get("jauges", ()))}{f'<span class="delta">{e(k["detail"])}</span>' if k.get("detail") else ""}<span class="delta">{e(k["comparaison"])}</span></div>')
+                f'{courbe(serie) if serie else ""}{"".join(jauge(*x) for x in k.get("jauges", ()))}{"".join(f'<span class="delta">{e(x)}</span>' for x in k.get("details", ()))}<span class="delta">{e(k["comparaison"])}</span></div>')
 
     def tuiles(*cles):
         return f'<div class="kpis">{"".join(tuile(k) for k in kpi if k["cle"] in cles)}</div>'
@@ -1943,13 +1968,13 @@ border-inline-start:3px solid var(--c);transition:transform .15s}.noeud:hover,.n
 .legende-g button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--bord);border-radius:999px;background:var(--fond);color:var(--texte);font:inherit;font-weight:600;cursor:pointer}
 .legende-g button[aria-pressed=false]{background:none;color:var(--doux);text-decoration:line-through}.legende-g button[aria-pressed=false] i{opacity:.3}
 .legende-g i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s2b{background:color-mix(in srgb,var(--s2) 42%,var(--carte))}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s2b{background:color-mix(in srgb,var(--s2) 42%,var(--carte))}.s2c{background:light-dark(#0f8a7e,#2fb9a8)}
 .graphe{position:relative}.colonnes{position:relative;display:flex;gap:2px;height:210px;touch-action:pan-y;margin-top:10px;padding-top:16px;border-bottom:1px solid var(--bord)}
 .colonnes .max{position:absolute;top:-4px;left:0;font-size:11px;color:var(--doux)}
 .col{flex:1;display:flex;flex-direction:column;min-width:0}
 .pile{flex:1;display:flex;align-items:flex-end;gap:1px}.pile i{flex:1;min-height:0;border-radius:3px 3px 0 0;transition:height .25s}.pile i[hidden]{display:none}.col.vise{background:color-mix(in srgb,var(--texte) 9%,transparent);border-radius:6px 6px 0 0}
 .tas{flex:1;height:100%;display:flex;flex-direction:column-reverse}.pile .tas i{flex:none}.pile .tas .futur{flex:1;height:auto}
-.tas i:has(+i:not([hidden])){border-radius:0}.tas:not(:has(i:not([hidden]))){display:none}
+.tas i:has(~i:not([hidden])){border-radius:0}.tas:not(:has(i:not([hidden]))){display:none}
 .pile i.futur{height:100%;background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--bord) 3px 4px);opacity:.5}
 .colonnes.peu{gap:14px;height:150px;padding-top:22px}.peu .max{display:none}.peu .pile{justify-content:center}.peu .pile i{position:relative;max-width:56px}.peu .pile b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 12px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.peu .col small{text-align:center}
 .bulle{position:absolute;z-index:5;top:0;pointer-events:none;padding:8px 12px;border-radius:12px;background:#0b1738;color:#fff;font-size:13px;line-height:1.6;white-space:nowrap;box-shadow:0 0 0 1px #33457e,0 8px 24px rgba(0,0,0,.3)}

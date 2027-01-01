@@ -96,7 +96,7 @@ Les articles déjà traités sont dans `articles.db`. Dans git, elle est gardée
 
 **Retirer une publication** : `python threads.py --retirer <numéro d'article>` supprime le post de la Page Facebook (numéro enregistré pour les posts publiés depuis le 17 novembre 2026) et affiche l'adresse du thread X, à supprimer à la main sur X.
 
-**Adresses X** : à chaque passage, l'adresse sur X des publications des 3 derniers jours (threads, résumés du jour, unes) est relevée dans Typefully une fois qu'elles sont publiées (table `liens_x`) ; celle d'un post parti par Buffer est notée dès sa publication. `stats_x.py` s'en sert pour relier l'export des statistiques de X à la base.
+**Adresses X** : à chaque passage, l'adresse sur X des 50 dernières publications de Typefully (articles, unes, mais aussi vidéos, finances, analyses) est relevée en une requête (table `liens_x`) ; celle d'un post parti par Buffer est notée dès sa publication. `stats_x.py` s'en sert pour relier l'export des statistiques de X à la base. La régie s'en sert pour le total des tweets (`noter_autres_tweets` y ajoute le direct du match et les conférences).
 
 **Alertes** : chaque envoi (Page Facebook, Typefully, résumé du jour, unes, rédaction par Claude) est suivi d'un passage à l'autre (table `echecs`). Quand l'un échoue 3 passages de suite, le workflow ouvre une issue GitHub « Alerte : envoi en échec » avec la dernière erreur. Une même panne n'est signalée qu'une fois, puis de nouveau si elle revient après avoir été réparée. Une une pas encore sortie (erreur 404 de kiosko.net) ne compte pas comme une panne. Un échec de Buffer n'en est pas une non plus : Typefully publie à sa place (« relais », compté dans la tuile Buffer de la régie).
 

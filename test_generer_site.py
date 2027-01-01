@@ -1485,33 +1485,26 @@ assert "Post du 2026-11-17 08:00 UTC : ⚜️ Titre" in texte and "- [c2] 2026-1
 assert moderation.afficher([]) == "Aucun commentaire en attente de réponse."
 print("OK /moderation")
 
-# adresses X : relevées une fois publiées (threads envoyés, résumés, unes), une seule fois, ni brouillon bloqué ni une sans le Real
+# adresses X : toutes les publications de Typefully, connues de la base ou non, une seule fois ; panne sans gravité
 con = sqlite3.connect(":memory:")
-t.connexion_posts(con)
-maintenant_iso = t.maintenant().isoformat(timespec="seconds")
-con.executemany("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (?, '', ?, ?, ?)",
-                [(1, "immédiat", maintenant_iso, "11"), (2, "bloqué : test", maintenant_iso, "12"), (3, "file", maintenant_iso, "13"),
-                 (4, "regroupé", maintenant_iso, "regroupé")])  # pas un brouillon : jamais demandé à Typefully
-con.execute("CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT)")
-con.execute("INSERT INTO resumes VALUES (date('now'), '21')")
-con.execute("CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT)")
-con.executemany("INSERT INTO unes VALUES (date('now'), ?, '[]', ?, NULL)", [("marca", "31"), ("as", "sans")])
-lus = []
-def brouillon(chemin, corps=None):
-    lus.append(chemin)
-    i = chemin.split("/")[1]
-    return {"status": "scheduled"} if i == "13" else {"status": "published", "x_published_url": f"https://x.com/a/status/{i}"}
+publies = {"results": [{"id": 11, "x_published_url": "https://x.com/a/status/11", "published_at": "2027-01-01T10:00:00Z"},
+                       {"id": 12, "x_published_url": None, "published_at": "2027-01-01T10:05:00Z"}]}  # adresse pas encore connue
+def panne(chemin):
+    raise OSError("HTTP 500")
 vrai = (t.typefully_api, t.reglage)
-t.typefully_api, t.reglage = brouillon, (lambda cle: "k")
+t.typefully_api, t.reglage = (lambda chemin: publies), (lambda cle: "k")
 t.CONFIG["typefully_social_set"] = t.CONFIG.get("typefully_social_set") or 1
 try:
-    assert t.liens_x(con) == 3 and sorted(lus) == ["drafts/11", "drafts/13", "drafts/21", "drafts/31"]
-    lus.clear()
-    assert t.liens_x(con) == 0 and lus == ["drafts/13"]  # seul le thread encore en file est redemandé
+    assert t.liens_x(con) == 1 and t.liens_x(con) == 0
+    publies["results"][1]["x_published_url"] = "https://x.com/a/status/12"
+    assert t.liens_x(con) == 1
+    publies["results"] = []
+    assert t.liens_x(con) == 0
+    t.typefully_api = panne
+    assert t.liens_x(con) == 0
 finally:
     t.typefully_api, t.reglage = vrai
-assert dict(con.execute("SELECT typefully, url FROM liens_x")) == {"11": "https://x.com/a/status/11", "21": "https://x.com/a/status/21",
-                                                                    "31": "https://x.com/a/status/31"}
+assert dict(con.execute("SELECT typefully, url FROM liens_x")) == {"11": "https://x.com/a/status/11", "12": "https://x.com/a/status/12"}
 con.close()
 print("OK adresses X")
 
