@@ -22466,6 +22466,7 @@ INSERT INTO "creneaux" VALUES('2026-12-31 12h (3 h)','2026-12-31T11:01:26','WEEK
 INSERT INTO "creneaux" VALUES('2026-12-31 15h (3 h)','2026-12-31T14:01:15','WEEK_MODE',300,0,300,3,3);
 INSERT INTO "creneaux" VALUES('2026-12-31 18h (3 h)','2026-12-31T17:01:06','WEEK_MODE',296,0,296,2,2);
 INSERT INTO "creneaux" VALUES('2026-12-31 21h (3 h)','2026-12-31T20:01:02','WEEK_MODE',293,0,293,2,2);
+INSERT INTO "creneaux" VALUES('2027-01-01 06h (3 h)','2027-01-01T05:00:53','WEEK_MODE',950,0,23,0,0);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
         fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT, bascule INTEGER, leger INTEGER, seule INTEGER);
