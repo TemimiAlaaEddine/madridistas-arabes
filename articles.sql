@@ -836,7 +836,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',10,211349,11070);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
 INSERT INTO "appels_claude" VALUES('2027-01-01T13','sonnet',8,138373,4908);
-INSERT INTO "appels_claude" VALUES('2027-01-01T14','sonnet',1,28347,5490);
+INSERT INTO "appels_claude" VALUES('2027-01-01T14','sonnet',3,52051,5730);
 INSERT INTO "appels_claude" VALUES('2027-01-01T14','haiku',1,11914,460);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -980,11 +980,11 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',30,60,399868,103978,8033,5.3634880000000007e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',31,62,414102,107347,8226,5.53182200000000068e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',18,36,231294,258919,51481,1.57368739999999984e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',9,36,73519,33830,4705,0.00985729);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',6,12,8128,28676,510,0.1206408);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',7,14,10876,32025,557,0.1347856);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26518,6 +26518,7 @@ INSERT INTO "decisions" VALUES(3916,'2027-01-01T13:00:58','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3917,'2027-01-01T13:16:01','WEEK_MODE','https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','AS','El Bernabéu Infinito está cerca','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3918,'2027-01-01T13:20:41','WEEK_MODE','https://www.defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','Defensa Central','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','info',2,1,2,1,1,2,'PUBLISH','information (importance 2, intérêt 2) · José Félix Díaz (accord) · écarté à la rédaction : doublon : pas de départ en janvier et décision à l''été déjà publiés (Romano sur Arsenal, position de Mourinho)','garde',5,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3919,'2027-01-01T13:55:33','WEEK_MODE','https://turkish-football.com/arda-gulers-curious-home-and-away-split-ahead-of-real-madrids-getafe-clash/','Turkish Football','Arda Güler’s Curious Home-and-Away Split Ahead of Real Madrid’s Getafe Clash','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 7/10','garde',7,'rendement de güler','11221',0,0,NULL);
+INSERT INTO "decisions" VALUES(3920,'2027-01-01T14:16:06','WEEK_MODE','https://www.vi.nl/video/mourinho-moet-met-real-madrid-een-antwoord-vinden-op-barcelona','Voetbal International','Mourinho moet met Real Madrid een antwoord vinden op Barcelona','opinion',1,1,1,0,1,3,'IGNORE','opinion notée 2/10 (seuil 4)','garde',2,'course au titre','10010',0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69914,7 +69915,6 @@ INSERT INTO "posts" VALUES(2434,'🗞️ مقال مترجم | أليكسيس ر
 
 ستكون هناك مباريات يدور فيها الحديث عن مراوغاته أو أهدافه، لكن فهم ما يمنحه للملكي يقتضي مراقبته أيضًا حين يفقد الفريق الكرة: ما إن يرفع المنافس رأسه للخروج بها حتى يكون ديوماندي في طريقه إليه.',NULL,'a_envoyer','2027-01-01T14:01:23',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T14:06:03',0.17,1797607200,0.8,1797688800,0.0492938);
 INSERT INTO "quota_claude" VALUES('2026-12-18T14:36:08',0.17,1797607200,0.8,1797688800,0.0467698);
 INSERT INTO "quota_claude" VALUES('2026-12-18T14:50:53',0.18,1797607200,0.8,1797688800,0.0486498);
 INSERT INTO "quota_claude" VALUES('2026-12-18T14:55:49',0.18,1797607200,0.8,1797688800,0.0458538);
@@ -72069,6 +72069,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T13:55:31',0.02,1798824600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T13:55:33',0.02,1798824600,0.44,1798898400,0.0160628);
 INSERT INTO "quota_claude" VALUES('2027-01-01T14:01:23',0.02,1798824600,0.44,1798898400,0.1086608);
 INSERT INTO "quota_claude" VALUES('2027-01-01T14:01:28',0.03,1798824600,0.44,1798898400,0.00118778);
+INSERT INTO "quota_claude" VALUES('2027-01-01T14:16:03',0.03,1798824600,0.44,1798898400,0.0168334);
+INSERT INTO "quota_claude" VALUES('2027-01-01T14:16:06',0.03,1798824600,0.44,1798898400,1.4144799999999999e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78409,4 +78411,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a9193093931211890427-lac-m
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','El Bernabéu Infinito está cerca','2027-01-01T13:16:19');
 INSERT INTO "vus" VALUES('https://www.defensacentral.com/actualidad/jose-felix-diaz-niega-salida-vinicius-arsenal-en-enero-ni-real-madrid-quiere-salga-cedido-ni-quiere-irse-su-futuro-se-resolvera-en-verano_348874_102.html','José Félix Díaz niega la salida de Vinicius al Arsenal en enero: "Ni el Real Madrid quiere que salga cedido ni él quiere irse, su futuro se resolverá en verano"','2027-01-01T13:20:49');
 INSERT INTO "vus" VALUES('https://turkish-football.com/arda-gulers-curious-home-and-away-split-ahead-of-real-madrids-getafe-clash/','Arda Güler’s Curious Home-and-Away Split Ahead of Real Madrid’s Getafe Clash','2027-01-01T13:55:33');
+INSERT INTO "vus" VALUES('https://www.vi.nl/video/mourinho-moet-met-real-madrid-een-antwoord-vinden-op-barcelona','Mourinho moet met Real Madrid een antwoord vinden op Barcelona','2027-01-01T14:16:06');
 COMMIT;
