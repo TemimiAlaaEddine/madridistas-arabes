@@ -847,7 +847,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T18','haiku',1,11792,332);
 INSERT INTO "appels_claude" VALUES('2027-01-01T19','sonnet',2,36879,452);
 INSERT INTO "appels_claude" VALUES('2027-01-01T20','sonnet',4,76972,10877);
 INSERT INTO "appels_claude" VALUES('2027-01-01T20','haiku',2,23740,769);
-INSERT INTO "appels_claude" VALUES('2027-01-01T21','sonnet',3,64866,1851);
+INSERT INTO "appels_claude" VALUES('2027-01-01T21','sonnet',4,83514,1961);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -990,7 +990,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',51,102,698782,185108,13271,9.43224200000000068e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',52,104,713016,189520,13381,0.9633996);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',30,60,370860,465526,94516,2.84447);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',15,60,124326,54225,7314,1.5751259999999996e-02);
@@ -26651,6 +26651,7 @@ INSERT INTO "decisions" VALUES(3941,'2027-01-01T20:01:02','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3942,'2027-01-01T20:30:54','WEEK_MODE','https://tribuna.com/es/news/2027-01-01-el-ac-milan-podria-cambiar-su-objetivo-de-enero-a-amad-diallo-tras-la-lesion-de-endrick-i/','Tribuna','El AC Milan podría cambiar su objetivo de enero a Amad Diallo tras la lesión de Endrick — informes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3943,'2027-01-01T21:01:01','WEEK_MODE','https://www.public.fr/clan-beckham-blake-lively-mbappe-les-brouilles-et-scandales-qui-ont-secoue-2026','Public','Clan Beckham, Blake Lively, Mbappé… les brouilles et scandales qui ont secoué 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3944,'2027-01-01T21:05:46','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-de-arthur-sales','Real Madrid CF (site officiel)','Comunicado Oficial fallecimiento de Arthur Sales','info',0,2,1,1,1,1,'PUBLISH','site du club','garde',2,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3945,'2027-01-01T21:10:40','WEEK_MODE','https://trivela.com.br/italia/sem-endrick-milan-tera-lidar-fiasco-recorde-440-milhoes-cinco-gols/','Trivela','Sem Endrick, Milan terá de lidar com ‘fiasco’ recorde de R$ 440 milhões e só cinco gols',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -72489,6 +72490,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T20:45:42',0.17,1798843200,0.46,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T21:01:01',0.17,1798843200,0.46,1798898400,0.0197394);
 INSERT INTO "quota_claude" VALUES('2027-01-01T21:05:46',0.17,1798843200,0.46,1798898400,0.0206754);
 INSERT INTO "quota_claude" VALUES('2027-01-01T21:05:57',0.17,1798843200,0.46,1798898400,0.1239558);
+INSERT INTO "quota_claude" VALUES('2027-01-01T21:10:40',0.17,1798843200,0.46,1798898400,0.0201754);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78856,4 +78858,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/marc-cucurella-r
 INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2027-01-01-el-ac-milan-podria-cambiar-su-objetivo-de-enero-a-amad-diallo-tras-la-lesion-de-endrick-i/','El AC Milan podría cambiar su objetivo de enero a Amad Diallo tras la lesión de Endrick — informes','2027-01-01T20:30:54');
 INSERT INTO "vus" VALUES('https://www.public.fr/clan-beckham-blake-lively-mbappe-les-brouilles-et-scandales-qui-ont-secoue-2026','Clan Beckham, Blake Lively, Mbappé… les brouilles et scandales qui ont secoué 2026','2027-01-01T21:01:01');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-de-arthur-sales','Comunicado Oficial fallecimiento de Arthur Sales','2027-01-01T21:05:57');
+INSERT INTO "vus" VALUES('https://trivela.com.br/italia/sem-endrick-milan-tera-lidar-fiasco-recorde-440-milhoes-cinco-gols/','Sem Endrick, Milan terá de lidar com ‘fiasco’ recorde de R$ 440 milhões e só cinco gols','2027-01-01T21:10:40');
 COMMIT;
