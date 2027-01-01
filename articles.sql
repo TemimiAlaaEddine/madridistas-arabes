@@ -824,7 +824,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',4,62006,2617);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
 INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',7,103218,2641);
-INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',2,42861,2691);
+INSERT INTO "appels_claude" VALUES('2027-01-01T06','sonnet',4,84739,3260);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -967,8 +967,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',7,14,72486,41299,1365,0.1861226);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',3,6,16604,61965,6481,0.3143424);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',8,16,86720,43379,1692,1.99139999999999983e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',4,8,31892,72237,6723,0.3593832);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',1,4,7589,4503,577,0.00126539);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',2,4,3406,8050,94,0.0334886);
@@ -26382,6 +26382,7 @@ INSERT INTO "decisions" VALUES(3888,'2027-01-01T05:15:40','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3889,'2027-01-01T05:20:49','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Defensa Central','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'avenir de vinicius','12111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3890,'2027-01-01T05:50:45','WEEK_MODE','https://madriduniversal.com/here-we-go-real-madrid-secure-jj-gabriel-signing-from-manchester-united/','Madrid Universal','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3891,'2027-01-01T06:01:18','WEEK_MODE','https://defensacentral.com/actualidad/liverpool-valora-fichar-dumfries-recuperar-alexander-arnold-si-frimpong-se-marcha_348871_102.html','Defensa Central','El Liverpool valora fichar a Dumfries o recuperar a Alexander Arnold si Frimpong se marcha','info',1,2,2,0,0,3,'PUBLISH','information (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3892,'2027-01-01T06:11:04','WEEK_MODE','https://t.me/FabrizioRomanoTG/69970','Fabrizio Romano','⚪️ 👋🏼 JJ Gabriel’s message to Real Madrid fans.','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : رسالة جي جي غابرييل غير واردة في النص، ولا جديد بعد خبر توقيعه المنشور / Message absent du texte, rien de neuf après la ','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71663,6 +71664,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T05:20:49',0.02,1798788600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:50:45',0.02,1798788600,0.43,1798898400,0.0102554);
 INSERT INTO "quota_claude" VALUES('2027-01-01T06:01:18',0.02,1798788600,0.43,1798898400,1.1989399999999999e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T06:01:33',0.03,1798788600,0.43,1798898400,0.0712208);
+INSERT INTO "quota_claude" VALUES('2027-01-01T06:11:04',0.03,1798788600,0.43,1798898400,1.30173999999999984e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T06:11:07',0.03,1798788600,0.43,1798898400,0.0450408);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77972,4 +77975,5 @@ INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-ana
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','2027-01-01T05:20:49');
 INSERT INTO "vus" VALUES('https://madriduniversal.com/here-we-go-real-madrid-secure-jj-gabriel-signing-from-manchester-united/','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United','2027-01-01T05:50:45');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/liverpool-valora-fichar-dumfries-recuperar-alexander-arnold-si-frimpong-se-marcha_348871_102.html','El Liverpool valora fichar a Dumfries o recuperar a Alexander Arnold si Frimpong se marcha','2027-01-01T06:01:33');
+INSERT INTO "vus" VALUES('https://t.me/FabrizioRomanoTG/69970','⚪️ 👋🏼 JJ Gabriel’s message to Real Madrid fans.','2027-01-01T06:11:07');
 COMMIT;
