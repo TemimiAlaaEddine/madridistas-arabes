@@ -30,6 +30,7 @@ from html.parser import HTMLParser
 
 import notes
 import threads
+from onze import JOUEURS_AR
 from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase, suivre_match
 from commun import (BASE, CONFIG, DOUBLON, JOURNALISTES, NIVEAU_1, SECTIONS, STADES, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
                     lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
@@ -210,7 +211,7 @@ Chaque article de la liste porte une ligne « Type » (opinion, info ou conferen
 - Auteur indiqué : recopie exactement ce nom et translittère ce nom-là, jamais celui d'un autre article de la liste. Auteur « inconnu » : cherche la signature dans le texte ; sinon, laisse "auteur" vide.
 - L'auteur est toujours une personne : un article signé seulement par le journal, une agence (EFE, Europa Press, AFP, Reuters) ou une mention comme « Redacción » laisse "auteur" et "auteur_ar" vides (le site citera seulement le journal).
 - Si l'article rapporte surtout l'avis d'un commentateur (radio, télévision, podcast, entretien) plutôt que celui de son auteur, mets ce commentateur dans "auteur"/"auteur_ar", présente l'avis comme le sien, et indique en "via" le média où il s'est exprimé, en arabe (ex. : راديو ماركا). Sinon laisse "via" vide.
-- Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... »), écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweet (dans le tweet, suivi de la nationalité du média quand la règle des tweets la demande).
+- Quand une graphie arabe est donnée entre parenthèses après le journal ou l'auteur (« en arabe : ... ») ou sur la ligne « Noms déjà écrits », écris ce nom exactement ainsi partout : "auteur_ar", titre, chapeau, texte et tweet (dans le tweet, suivi de la nationalité du média quand la règle des tweets la demande).
 
 6. "personnes" : les personnes dont parle l'article, la principale en premier, uniquement parmi ces clés : {personnes}
 
@@ -224,6 +225,8 @@ Chaque article de la liste porte une ligne « Type » (opinion, info ou conferen
 
 11. "tweet" : le tweet tiré de l'article (ton texte arabe et, pour une opinion, le texte source, plus complet), selon les règles du tweet plus bas.
 
+12. "noms" : les personnes que nomme ton texte ou ton tweet, sauf l'auteur et les noms dont la graphie est fixée dans les règles du tweet : {{"nom latin": "nom arabe"}}, prénom et nom si le texte source les donne, l'arabe exactement comme tu l'as écrit. Sinon {{}}.
+
 STYLE (titre, chapeau, texte et tweet)
 {style}
 
@@ -232,7 +235,7 @@ RÈGLES DU TWEET
 
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
-[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "...", "source": ""}}, "faits": []}}]
+[{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "...", "source": ""}}, "faits": [], "noms": {{"Erling Haaland": "إرلينغ هالاند"}}}}]
 Chaque article de la liste a une entrée dans ta réponse : rédigé, ou écarté avec sa raison ({{"id": 2, "ecarte": "..."}})."""
 
 DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (entre crochets : le journaliste qui l'a annoncé)
@@ -282,16 +285,28 @@ def auteur_reel(nom, journal_nom):
 
 
 def noms_arabes(con):
-    """Graphie arabe de référence d'un journaliste ou d'un média, par slug de son nom latin : celle de "noms_ar" dans
-    config.json, sinon la plus fréquente en base. Sans elle, le même nom changeait d'un article à l'autre
+    """Graphie arabe de référence d'une personne ou d'un média, par slug de son nom latin : celle de "noms_ar" dans
+    config.json, sinon la plus fréquente en base pour un auteur, sinon la première écrite (carnet « graphies »). Sans elle, le même nom changeait d'un article à l'autre
     (Kiyan Sobhani : سبحاني، صوباني، سوبهاني)."""
     votes = defaultdict(Counter)
     for auteur, ar in con.execute("SELECT auteur, auteur_ar FROM articles WHERE auteur != '' ORDER BY id"):
         if re.search(r"[؀-ۿ]", ar or ""):  # pas les noms restés en lettres latines
             votes[slug(auteur)][ar] += 1
-    noms = {k: v.most_common(1)[0][0] for k, v in votes.items()}
+    noms = dict(con.execute("SELECT nom, ar FROM graphies").fetchall())
+    noms.update({k: v.most_common(1)[0][0] for k, v in votes.items()})
     noms.update({slug(k): v for k, v in CONFIG.get("noms_ar", {}).items()})
     return noms
+
+
+def noms_cites(texte, noms):
+    """[« Michael Olise = مايكل أوليسي »] : personnes du texte source déjà écrites en arabe. Sans celles que fixent les règles
+    (effectif du Real, "noms_ar", PERSONNES : « José Mourinho » a signé un article, sa graphie complète gênerait « مورينيو »)."""
+    fixes = {slug(n) for n in [*CONFIG.get("noms_ar", {}), *JOUEURS_AR]}
+    familles = {n.rsplit("-", 1)[-1] for n in fixes}
+    entier = f"-{slug(texte)}-"
+    mots = {slug(m) for m in re.findall(r"[^\W\d_]{4,}", texte) if m[0].isupper()}  # majuscule : « blanco » n'est pas Blanco
+    return [f"{n.replace('-', ' ').title()} = {ar}" for n, ar in noms.items() if n not in fixes and n.rsplit("-", 1)[-1] not in PERSONNES
+            and (f"-{n}-" in entier if "-" in n else n in mots and n not in familles)]
 
 
 def construire_prompt(items, deja=(), noms=None):
@@ -305,6 +320,7 @@ def construire_prompt(items, deja=(), noms=None):
                      + (f"Journaliste : {it['_tri']['journaliste']}\n" if it.get("type") == "info" and niveau_journaliste(it.get("_tri") or {}) and it["_tri"].get("journaliste") not in (None, journal(it)) else "")
                      + (f"Groupe : {it['groupe']}\n" if it.get("groupe") else "")
                      + (f"Adversaire : {it['adversaire']}\n" if it.get("adversaire") else "")
+                     + (f"Noms déjà écrits : {' ; '.join(cites)}\n" if noms and (cites := noms_cites(f"{it['titre']}\n{it['texte']}", noms)) else "")
                      + f"Titre : {it['titre']}\nTexte :\n{it['texte']}")
     deja = "\n".join(f"- {t}" for t in deja) or "(aucune)"
     return DONNEES.format(deja=deja, articles="\n\n".join(blocs), match=contexte_du_jour())
@@ -595,6 +611,8 @@ def connexion(chemin=DB):
         citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT)""")
     # faits durables notés par Claude à la rédaction, contrôlés et rangés chaque jour dans connaissance.md (faits.py)
     con.execute("CREATE TABLE IF NOT EXISTS faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT)")
+    # carnet des noms : première graphie arabe écrite pour une personne citée, redonnée à Claude ensuite (Olise en avait 4, 31 déc.)
+    con.execute("CREATE TABLE IF NOT EXISTS graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT)")
     for colonne in ("via", "rapporteur", "sujet", "citation", "chiffres", "titres_fb", "image", "galerie"):  # bases créées avant l'ajout de ces colonnes
         try:
             con.execute(f"ALTER TABLE articles ADD COLUMN {colonne} TEXT")
@@ -622,6 +640,18 @@ def noter_faits(con, article_id, faits, now):
             continue
         con.execute("INSERT INTO faits (article_id, date, fait) VALUES (?,?,?)", (article_id, now, f))
         connus.append(nf)
+
+
+def noter_noms(con, r, now):
+    """Garde la première graphie de chaque personne citée, si elle est bien dans le texte publié."""
+    ecrit = f"{r['titre']} {r['texte']} {r.get('tweet')}"
+    for latin, ar in (r["noms"].items() if isinstance(r.get("noms"), dict) else ()):
+        ar = str(ar).strip()
+        if re.search("[a-z]", plat(latin)) and re.fullmatch(r"[\u0600-\u06ff\s'’.-]{3,40}", ar) and ar.split()[-1] in ecrit:
+            cles = {slug(latin): ar}
+            if " " in latin.strip() and " " in ar:  # le nom de famille aussi : souvent seul dans une brève
+                cles.setdefault(slug(latin.split()[-1]), ar.split()[-1])
+            con.executemany("INSERT OR IGNORE INTO graphies VALUES (?,?,?)", [(k, v, now) for k, v in cles.items()])
 
 
 SEANCE_CLUB = "/primer-equipo/entrenamientos/"  # pages des séances sur le site du club
@@ -694,6 +724,7 @@ def enregistrer(reponses, items, chemin=DB):
         n += cur.rowcount
         if cur.rowcount:
             noter_faits(con, cur.lastrowid, r.get("faits"), now)
+            noter_noms(con, r, now)
         if cur.rowcount:  # tweet absent, mal formé ou trop long : threads.decouper le réécrira
             threads.connexion_posts(con)
             threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": auteur_ar, "auteur": auteur, "journal": journal(it),

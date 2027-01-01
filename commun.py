@@ -309,6 +309,8 @@ def lire_page_secours(url, une_fois=False, si_quota=False):
 
 
 JOURNALISTES = {nom: int(n) for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom in noms}  # {nom: niveau}
+# graphies arabes fixées hors effectif du Real (onze.NOMS_EFFECTIF), pour les consignes : y inscrire un nom dont la graphie varie
+NOMS_AR = "، ".join(f"{nom.split(' - ')[0]} = {ar}" for nom, ar in CONFIG.get("noms_ar", {}).items())
 NIVEAU_1 = [nom for nom, niveau in JOURNALISTES.items() if niveau == 1]
 # seule définition du doublon : tri et rédaction (generer_site), contrôle avant envoi (threads)
 DOUBLON = ("Un doublon redonne le même fait ou les mêmes propos. Sur un transfert ou un contrat, qui l'annonce fait partie de la nouvelle : "

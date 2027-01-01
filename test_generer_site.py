@@ -1758,6 +1758,24 @@ with tempfile.TemporaryDirectory() as d:
     g.enregistrer([{"id": 1, "titre": "عنوان آخر", "texte": "ن", "auteur_ar": "كيان سوبهاني"}], src[3:], db)  # autre graphie de Claude
     assert con.execute("SELECT auteur_ar FROM articles ORDER BY id DESC").fetchone()[0] == "كيان سبحاني"
     con.close()
+# carnet : la première graphie d'une personne citée est gardée, puis redonnée à Claude ; une graphie absente du texte ne l'est pas
+with tempfile.TemporaryDirectory() as d:
+    db = Path(d) / "a.db"
+    for i, (ar, texte) in enumerate((("فلوريان فيرتز", "فيرتز"), ("فلوريان فيرتس", "فيرتس"), ("فلوريان", "ن"))):
+        g.enregistrer([{"id": 1, "titre": f"عنوان {i}", "texte": texte, "noms": {"Florian Wirtz" if i < 2 else "Jan Absent": ar, "عربي": "عربي"}}],
+                      [{"lien": f"https://a.es/{i}", "titre": "T", "auteur": "", "source": "AS"}], db)
+    con = g.connexion(db)
+    assert [tuple(l) for l in con.execute("SELECT nom, ar FROM graphies")] == [("florian-wirtz", "فلوريان فيرتز"), ("wirtz", "فيرتز")]
+    pr = g.construire_prompt([{"source": "AS", "auteur": "", "titre": "T", "texte": "El Madrid sigue a Wirtz"}], noms=g.noms_arabes(con))
+    assert "Noms déjà écrits : Wirtz = فيرتز\nTitre" in pr
+    con.close()
+_n = {"blanco": "ا", "david-bernabeu": "ب", "jose-mourinho": "ت", "olise": "ج", "michael-olise": "د", "rodri": "خ"}
+_c = lambda t: [x.split(" = ")[0] for x in g.noms_cites(t, _n)]
+assert _c("el equipo blanco") == [] and _c("Marca Blanco") == ["Blanco"]
+assert _c("El Bernabéu") == [] and _c("firma David Bernabéu") == ["David Bernabeu"]  # le stade n'est pas l'auteur
+assert _c("Michael Olise, José Mourinho y Rodri") == ["Rodri"]  # Olise et Mourinho : fixés ailleurs
+# 31 déc. : « فابريتسيو رومانو » sur son canal, « فابريزيو » quand un autre média le citait
+assert all(f"{n} = {g.CONFIG['noms_ar'][n]}" in g.threads.REGLES for n in [*commun.JOURNALISTES, "Michael Olise"])  # Olise : 4 graphies
 print("OK noms arabes")
 
 # page refusée et flux trop court : l'article récent attend le passage suivant (ni rédigé, ni marqué comme vu)

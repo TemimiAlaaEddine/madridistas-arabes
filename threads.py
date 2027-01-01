@@ -24,7 +24,7 @@ from difflib import SequenceMatcher
 import calendrier
 import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, NOMS_AR, detail, est_nouvelle, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -91,7 +91,7 @@ Sans source (ligne 1 avec un seul « | », aucun média cité) : conférence de 
 
 8. Jamais : de lien, de numérotation (« 1/3 »), de hashtag ailleurs que sur la dernière ligne, d'intertitre « ## », d'émoji en dehors de ceux prévus ici, de point d'exclamation, d'exagération, ni de fait ou d'avis absent du texte.
 
-9. Noms des joueurs du Real, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : NOMS_EFFECTIF.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NATIONALITE", NATIONALITE)
+9. Noms, partout (titre, texte, tweet, hashtag), toujours dans cette graphie, même si la source en emploie une autre : joueurs du Real : NOMS_EFFECTIF ; autres joueurs, journalistes et médias : NOMS_AR.""".replace("NOMS_EFFECTIF", NOMS_EFFECTIF).replace("NOMS_AR", NOMS_AR).replace("NATIONALITE", NATIONALITE)
 
 PROMPT = """Tu prépares des tweets X (Twitter) en arabe pour le compte « المدريديستا علاء », à partir d'articles déjà rédigés pour son site.
 
