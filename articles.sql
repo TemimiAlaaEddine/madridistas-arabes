@@ -830,7 +830,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',6,111317,13483);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',5,106171,7714);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
-INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',2,23168,272);
+INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',4,67329,3114);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -973,8 +973,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',16,32,200592,62860,3314,0.3047032);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',8,16,78414,137022,26580,0.8217614);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',17,34,214826,65524,3625,3.1989660000000003e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',9,18,93702,148993,29111,0.8964882);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',6,24,50950,20519,2977,6.10420000000000059e-03);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',4,8,4722,19092,188,0.0787362);
@@ -22302,6 +22302,13 @@ INSERT INTO "articles" VALUES(2425,'2027-01-01T09:14:26','actus','31 ديسمب�
 قبل عام بالضبط، أعلن النادي إصابة مبابي بالتواء في الركبة اليسرى، فغاب عن نصف نهائي السوبر الإسباني أمام أتلتيكو، ولازمته المتاعب حتى مطلع مارس تقريبًا. وفي 2024 أثار إندريك القلق إثر ضربة غير مقصودة من أسينسيو في المران المفتوح، لكن الأمر مرّ بسلام.
 
 وفي 2018 أصيب ماركوس يورينتي بتمزق في العضلة الضامة أبعده نحو ثلاثة أسابيع، وفي اليوم نفسه صدر تقرير طبي عن إصابة ماريانو. أما 2017 فشهد عودة بنزيما من العطلة مصابًا في العضلة الخلفية للفخذ الأيمن، بينما افتقد أنشيلوتي سبعة لاعبين في آخر أيام 2021، بينهم مصابون بالإنفلونزا وكورونا.','JUAN IGNACIO GARCÍA-OCHOA','خوان إغناسيو غارسيا-أوتشوا','Marca','es','https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','info','["courtois", "endrick", "mbappe", "asencio"]','','','','بات 31 ديسمبر موعدًا متكررًا للأخبار السيئة في الجهاز الطبي لريال مدريد','[]','{"fr": "Le 31 décembre, la date qui porte malheur à l''infirmerie du Real Madrid", "en": "December 31, the date that keeps haunting Real Madrid''s medical staff", "resume_fr": "Avec les blessures de Courtois et d''Endrick, le Real Madrid a encore fini l''année sur de mauvaises nouvelles. Marca rappelle des précédents : Mbappé touché au genou il y a un an, Marcos Llorente en 2018 ou Benzema en 2017.", "resume_en": "With Courtois and Endrick injured, Real Madrid ended another year on bad news. Marca recalls earlier cases: Mbappé''s knee sprain a year ago, Marcos Llorente in 2018 and Benzema in 2017."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b376d39e6d49.jpeg','[]');
+INSERT INTO "articles" VALUES(2426,'2027-01-01T10:03:52','actus','ميلان لا يصرف النظر عن إندريك رغم إصابته الخطيرة','الكسر أنهى حديث الرحيل في يناير، لكنّ الصيف قد يعيد الملف إلى الطاولة بشروط أفضل للنادي الإيطالي.','قد يعود ميلان في الصيف المقبل لمحاولة ضم إندريك، رغم الإصابة الخطيرة التي تعرّض لها المهاجم البرازيلي، بحسب «لاغازيتا ديلو سبورت» الإيطالية. فالنادي اللومباردي يرى في صاحب العشرين عامًا استثمارًا مهمًا للسنوات المقبلة.
+
+وكان ميلان مستعدًا خلال الأسابيع الماضية لدفع ما يقارب 80 مليون يورو، مع إمكانية إدراج بند لإعادة الشراء. وكان إندريك، الذي لم يحصل على الدقائق التي كان يأملها مع مورينيو، قد فتح الباب علنًا أمام الرحيل هذا الشتاء، رغم رغبة المدرب في بقائه.
+
+لكنّ الفحوص كشفت عن كسر في قاعدة المشط الأول بالقدم اليسرى سيخضع بسببه لعملية جراحية، وتحدثت الصحافة الإسبانية عن غياب يقارب خمسة أشهر.
+
+وقد تتيح الإصابة لميلان التفاوض صيفًا في ظروف أفضل، إذ يُحتمل أن تتراجع قيمة اللاعب بعد ابتعاده الطويل. أما هذا الشتاء، فقد يتجه فريق المدرب روبن أموريم نحو أماد ديالو.','Hanif Ben Berkane','هانيف بن بركان','Foot Mercato','fr','https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','info','["endrick", "mourinho"]','','','','قد يعود ميلان في الصيف المقبل لمحاولة ضم إندريك رغم إصابته الخطيرة','[{"valeur": "80 م€", "libelle": "كان ميلان مستعدًا لدفعها"}, {"valeur": "5 أشهر", "libelle": "مدة الغياب المتوقعة لإندريك"}]','{"fr": "L''AC Milan ne lâche pas Endrick malgré sa grave blessure", "en": "AC Milan are not giving up on Endrick despite his serious injury", "source": "La Gazzetta dello Sport", "resume_fr": "Selon la Gazzetta dello Sport, l''AC Milan pourrait revenir à la charge pour Endrick l''été prochain. Le Brésilien, touché par une fracture au pied gauche, doit être opéré. Le club italien était disposé à débourser près de 80 millions d''euros.", "resume_en": "According to La Gazzetta dello Sport, AC Milan could return for Endrick next summer. The Brazilian has a fractured left foot and will undergo surgery. The Italian club had been prepared to pay close to €80 million."}','https://assets-fr.imgfoot.com/media/cache/1200x675/maxsportsfrthree249062-1920x1080.jpg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26440,6 +26447,7 @@ INSERT INTO "decisions" VALUES(3899,'2027-01-01T09:01:01','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3900,'2027-01-01T09:20:49','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','Marca','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','info',0,2,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3901,'2027-01-01T09:31:08','WEEK_MODE','https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html','Relevo','El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3902,'2027-01-01T10:00:55','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-bellingham-es-futbolista-debe-liderar-nueva-era-real-madrid_348873_102.html','Defensa Central','Los expertos en fútbol coinciden: Bellingham es el futbolista que debe liderar la nueva era del Real Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de mbappé','11111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3903,'2027-01-01T10:05:43','WEEK_MODE','https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Foot Mercato','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26805,6 +26813,7 @@ INSERT INTO "faits" VALUES(269,2416,'2027-01-01T02:20:59','En janvier 2027, JJ G
 INSERT INTO "faits" VALUES(270,2422,'2027-01-01T08:55:59','JJ Gabriel, attaquant anglais de 16 ans formé à Manchester United, a rejoint le Real Madrid (officialisé le 31 décembre 2026).');
 INSERT INTO "faits" VALUES(271,2423,'2027-01-01T09:01:30','JJ Gabriel, recruté à Manchester United, commence au Real Madrid le 2 janvier 2027, d''abord avec le Castilla.');
 INSERT INTO "faits" VALUES(272,2425,'2027-01-01T09:21:07','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement ouvert et la fracture d''Endrick au métatarse gauche, nécessitant une opération, a été confirmée.');
+INSERT INTO "faits" VALUES(273,2426,'2027-01-01T10:05:59','Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche et doit être opéré (annonce du Real Madrid, fin décembre 2026).');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -26826,6 +26835,12 @@ INSERT INTO "graphies" VALUES('llorente','يورينتي','2027-01-01T09:21:07')
 INSERT INTO "graphies" VALUES('mariano','ماريانو','2027-01-01T09:21:07');
 INSERT INTO "graphies" VALUES('benzema','بنزيما','2027-01-01T09:21:07');
 INSERT INTO "graphies" VALUES('ancelotti','أنشيلوتي','2027-01-01T09:21:07');
+INSERT INTO "graphies" VALUES('ruben-amorim','روبن أموريم','2027-01-01T10:05:59');
+INSERT INTO "graphies" VALUES('amorim','أموريم','2027-01-01T10:05:59');
+INSERT INTO "graphies" VALUES('amad-diallo','أماد ديالو','2027-01-01T10:05:59');
+INSERT INTO "graphies" VALUES('diallo','ديالو','2027-01-01T10:05:59');
+INSERT INTO "graphies" VALUES('la-gazzetta-dello-sport','لاغازيتا ديلو سبورت','2027-01-01T10:05:59');
+INSERT INTO "graphies" VALUES('sport','سبورت','2027-01-01T10:05:59');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30659,6 +30674,7 @@ INSERT INTO "page_facebook" VALUES(2422,'2027-01-01T08:56:00','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2423,'2027-01-01T09:01:47','1443899325477551_122128835829544862');
 INSERT INTO "page_facebook" VALUES(2424,'2027-01-01T09:01:58','1443899325477551_122128835943544862');
 INSERT INTO "page_facebook" VALUES(2425,'2027-01-01T09:21:08','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2426,'2027-01-01T10:05:59','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69682,11 +69698,14 @@ INSERT INTO "posts" VALUES(2425,'📰 خبر | ماركا | 31 ديسمبر.. ي
 وفي 2021 اضطر أنشيلوتي إلى التحضير لمواجهة خيتافي دون سبعة لاعبين، وفي 2017 عاد بنزيما من العطلة مصابًا.
 
 #ريال_مدريد',NULL,'regroupé','2027-01-01T09:21:07','regroupé','2027-01-01T09:21:08');
+INSERT INTO "posts" VALUES(2426,'🔄 ميركاتو | لاغازيتا ديلو سبورت الإيطالية | ميلان لا يستسلم في ملف إندريك
+
+الإصابة أغلقت باب يناير، لكنّ النادي الإيطالي قد يعود لطلب المهاجم البرازيلي في الصيف المقبل.
+
+وكان ميلان مستعدًا لدفع نحو 80 مليون يورو، مع إمكانية إدراج بند لإعادة الشراء. وقد يجد نفسه صيفًا أمام ظروف أفضل للتفاوض، إذا تراجعت قيمة اللاعب بعد غيابه الطويل.
+
+#إندريك #ريال_مدريد',NULL,'regroupé','2027-01-01T10:05:59','regroupé','2027-01-01T10:05:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:01:30',0.68,1797589200,0.79,1797688800,0.0451478);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:01:47',0.68,1797589200,0.79,1797688800,6.60417000000000087e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:05:49',0.69,1797589200,0.79,1797688800,0.0444438);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:06:02',0.69,1797589200,0.79,1797688800,0.0560237);
 INSERT INTO "quota_claude" VALUES('2026-12-18T10:11:11',0.69,1797589200,0.79,1797688800,0.0444338);
 INSERT INTO "quota_claude" VALUES('2026-12-18T10:25:50',0.0,1797607200,0.79,1797688800,0.0457358);
 INSERT INTO "quota_claude" VALUES('2026-12-18T10:25:55',0.0,1797607200,0.79,1797688800,0.0496157);
@@ -71847,6 +71866,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T09:31:08',0.05,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T09:31:11',0.05,1798806600,0.44,1798898400,0.00087856);
 INSERT INTO "quota_claude" VALUES('2027-01-01T10:00:53',0.05,1798806600,0.44,1798898400,0.0141814);
 INSERT INTO "quota_claude" VALUES('2027-01-01T10:00:55',0.05,1798806600,0.44,1798898400,0.0231238);
+INSERT INTO "quota_claude" VALUES('2027-01-01T10:05:43',0.05,1798806600,0.44,1798898400,1.5193400000000001e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T10:05:59',0.05,1798806600,0.44,1798898400,7.47268000000000098e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78168,4 +78189,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/antoni
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/maldicion-nochevieja-real-madrid-mbappe-doblete-endrick-rotura-llorente.html','La maldición de la Nochevieja en el Real Madrid: Mbappé, el ''doblete'' de Endrick, la rotura de Llorente...','2027-01-01T09:21:07');
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html','El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados','2027-01-01T09:31:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-bellingham-es-futbolista-debe-liderar-nueva-era-real-madrid_348873_102.html','Los expertos en fútbol coinciden: Bellingham es el futbolista que debe liderar la nueva era del Real Madrid','2027-01-01T10:00:55');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','2027-01-01T10:05:59');
 COMMIT;
