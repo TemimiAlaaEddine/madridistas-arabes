@@ -833,7 +833,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
-INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',2,44532,3257);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',3,61697,3451);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -976,7 +976,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',21,42,271762,76597,5372,3.87368200000000051e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',22,44,285996,79526,5566,4.02451600000000075e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',12,24,139566,185621,36253,1.1190186);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',7,28,58478,24961,3673,7.41628000000000078e-03);
@@ -26468,6 +26468,7 @@ INSERT INTO "decisions" VALUES(3905,'2027-01-01T11:00:53','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3906,'2027-01-01T11:05:37','WEEK_MODE','https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','AS','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','info',0,1,1,0,1,2,'PUBLISH','hors du terrain (leger_seul) · écarté à la rédaction : doublon des vœux du Nouvel An déjà publiés ; le texte fourni ne donne pas la réponse de Bellingham','garde',3,NULL,NULL,0,1,NULL);
 INSERT INTO "decisions" VALUES(3907,'2027-01-01T11:05:37','WEEK_MODE','https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','Trivela','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3908,'2027-01-01T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Defensa Central','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3909,'2027-01-01T12:10:40','WEEK_MODE','https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Trivela','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69773,8 +69774,6 @@ INSERT INTO "posts" VALUES(2428,'🔄 ميركاتو | لاتيغو سيرانو
 
 #نوسا #ريال_مدريد',NULL,'regroupé','2027-01-01T12:01:15','regroupé','2027-01-01T12:01:15');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:05:48',0.04,1797607200,0.79,1797688800,0.0460338);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:05:55',0.05,1797607200,0.79,1797688800,0.0542797);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:15:57',0.05,1797607200,0.79,1797688800,0.0454598);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:16:24',0.05,1797607200,0.79,1797688800,0.0867737);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:20:54',0.06,1797607200,0.79,1797688800,4.52758000000000049e-02);
@@ -71932,6 +71931,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:37',0.06,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T11:05:43',0.06,1798806600,0.44,1798898400,0.0494448);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:00:57',0.06,1798806600,0.44,1798898400,0.0162534);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:01:15',0.06,1798806600,0.44,1798898400,0.0793008);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:10:40',0.06,1798806600,0.44,1798898400,0.0150834);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78260,4 +78260,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/jose-felix-diaz-
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/vini-jr-endrick-novelas-mercado-da-bola-acompanhar-janeiro-2027/','De Vini Jr a Endrick: 13 novelas do mercado da bola para acompanhar em janeiro','2027-01-01T11:05:37');
 INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños','2027-01-01T11:05:43');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','2027-01-01T12:01:15');
+INSERT INTO "vus" VALUES('https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos','2027-01-01T12:10:40');
 COMMIT;
