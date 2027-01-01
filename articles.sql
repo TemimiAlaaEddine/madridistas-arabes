@@ -835,7 +835,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',10,211349,11070);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
-INSERT INTO "appels_claude" VALUES('2027-01-01T13','sonnet',2,24090,708);
+INSERT INTO "appels_claude" VALUES('2027-01-01T13','sonnet',4,69532,3218);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -978,8 +978,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',27,54,357166,94601,7222,4.86448600000000064e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',15,30,185430,220575,42748,1.32838299999999986e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',28,56,371400,97652,7416,0.50202);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',16,32,200718,233440,45064,1.4045358);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',8,32,66021,29418,4245,0.00866951);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',5,10,5380,25095,364,0.104578);
@@ -22343,6 +22343,13 @@ INSERT INTO "articles" VALUES(2430,'2027-01-01T12:20:24','actus','ساعة لو�
 INSERT INTO "articles" VALUES(2431,'2027-01-01T12:35:00','mercato','أندية إنجليزية تراقب نيكو باز.. وقرار صعب ينتظر الملكي','لاعب وسط كومو وخريج أكاديمية ريال مدريد تحت أنظار كبار الدوري الإنجليزي، والنادي الملكي قد يجد نفسه أمام حسابات معقدة.','قد يجد ريال مدريد نفسه أمام قرار صعب بشأن مستقبل نيكو باز خلال الأشهر المقبلة، وفق ما نُقل عن الصحفي فابريزيو رومانو.
 
 وتتابع أندية من الدوري الإنجليزي الممتاز لاعب وسط كومو، الذي تخرج في أكاديمية النادي الملكي، ومن بينها مانشستر يونايتد وليفربول وأرسنال.','','','Madrid Universal',NULL,'https://madriduniversal.com/fabrizio-romano-reveals-when-real-madrid-will-make-a-decision-on-former-academy-gems-future/','Fabrizio Romano reveals when Real Madrid will make a decision on former academy gem’s future','info','[]','','','','قد يواجه ريال مدريد قرارًا صعبًا بشأن نيكو باز خلال الأشهر المقبلة','[]','{"fr": "Nico Paz surveillé en Angleterre : une décision difficile pourrait attendre le Real Madrid", "en": "English clubs monitor Nico Paz as Real Madrid could face a tough call", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid pourrait devoir prendre une décision difficile au sujet de Nico Paz dans les prochains mois. Manchester United, Liverpool et Arsenal font partie des clubs anglais qui suivent le milieu de Côme, formé au Real.", "resume_en": "According to Fabrizio Romano, Real Madrid could face a difficult decision on Nico Paz in the coming months. Manchester United, Liverpool and Arsenal are among the Premier League clubs monitoring the Como midfielder, a Real academy product."}','','[]');
+INSERT INTO "articles" VALUES(2432,'2027-01-01T13:12:51','club','برنابيو بلا حدود.. ريال مدريد يمهل نفسه خمس سنوات','مقعد في الملعب من صالون المنزل: فكرة يعمل عليها النادي مع أبل، لكن سعر النظارة ما زال العقبة الأولى.','يسرّع ريال مدريد مشروع «البرنابيو اللانهائي» لمتابعة المباريات في العالم الافتراضي، ويتوقع أن يصبح واقعًا خلال نحو خمس سنوات، بحسب «آس». والهدف أن يختار المشجع مقعده ويعيش المباراة من منزله بنظارة واقع افتراضي بزاوية 360 درجة.
+
+ويستند المشروع إلى التحالف الرسمي مع أبل في نوفمبر 2025، الذي أثمر فيلمًا وثائقيًا غامرًا لنظارة «أبل فيجن برو»، صُوّر بأكثر من 30 كاميرا خلال مواجهة يوفنتوس في دوري الأبطال. ومنذ 15 يوليو يستطيع زوار جولة البرنابيو تجربة هذه التقنية.
+
+ويريد النادي أن يكون أول من يبيع هذه التجربة في كل مباراة، ليصل إلى ملايين من أنصاره قد لا يزورون الملعب أبدًا.
+
+أما العقبة الأولى فهي سعر النظارة الذي لا يزال قرب 3500 يورو. ويرى فلورنتينو بيريز أنها ستصبح أخف وأسهل اقتناءً، كما حدث مع الهواتف المحمولة التي كانت كبيرة وثقيلة في بدايتها.','Marco Ruiz','ماركو رويث','AS','es','https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','El Bernabéu Infinito está cerca','info','["florentino"]','','','','ريال مدريد يريد أن يعيش المشجع أجواء البرنابيو كاملة من صالون منزله','[{"valeur": "500 مليون", "libelle": "مشجع لريال مدريد حول العالم"}, {"valeur": "€3500", "libelle": "سعر النظارة التقريبي حاليًا"}, {"valeur": "30 مليار $", "libelle": "استثمار أبل المقدّر في النظارة"}]','{"fr": "Le Real Madrid se donne environ cinq ans pour créer un Bernabéu sans limite de places", "en": "Real Madrid gives itself about five years to create a Bernabéu with no capacity limit", "resume_fr": "Avec Apple, le Real Madrid veut permettre aux supporters de suivre chaque match depuis chez eux avec un casque de réalité virtuelle, comme s''ils étaient au Bernabéu. Le projet pourrait devenir réalité d''ici environ cinq ans. Le prix du casque, près de 3 500 euros, reste le principal obstacle.", "resume_en": "Working with Apple, Real Madrid wants fans to follow every match from home through a virtual reality headset, as if they were at the Bernabéu. The project could become reality in about five years. The headset''s price, around 3,500 euros, remains the main hurdle."}','https://img.asmedia.epimg.net/resizer/v2/6KBC6EYHKRG3ZAX3F4GDRGWHPQ.jpg?auth=5417f1fc27bbbf4dc9233c18e0cf7212c108da0c244abde988dbb541fb8827e8&width=1472&height=828&smart=true','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26496,6 +26503,7 @@ INSERT INTO "decisions" VALUES(3913,'2027-01-01T12:30:55','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3914,'2027-01-01T12:56:08','WEEK_MODE','https://madriduniversal.com/fabrizio-romano-reveals-when-real-madrid-will-make-a-decision-on-former-academy-gems-future/','Madrid Universal','Fabrizio Romano reveals when Real Madrid will make a decision on former academy gem’s future','info',1,2,2,0,1,2,'PUBLISH','information (importance 1, intérêt 2) · Fabrizio Romano (fait)','garde',5,NULL,NULL,0,0,1);
 INSERT INTO "decisions" VALUES(3915,'2027-01-01T13:00:58','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-vinicius-ni-bellingham-diomande-es-mejor-interpreta-presion-exige-mourinho_348875_102.html','Defensa Central','Ni Mbappé, ni Vinicius ni Bellingham: Diomande es el que mejor interpreta la presión que exige Mourinho','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport des recrues','21212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3916,'2027-01-01T13:00:58','WEEK_MODE','https://www.footmercato.net/a9193093931211890427-lac-milan-a-trouve-son-plan-b-apres-la-blessure-dendrick','Foot Mercato','L’AC Milan a trouvé son plan B après la blessure d’Endrick',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3917,'2027-01-01T13:16:01','WEEK_MODE','https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','AS','El Bernabéu Infinito está cerca','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26909,6 +26917,8 @@ INSERT INTO "graphies" VALUES('nico-paz','نيكو باز','2027-01-01T12:56:22'
 INSERT INTO "graphies" VALUES('paz','باز','2027-01-01T12:56:22');
 INSERT INTO "graphies" VALUES('fabrizio-romano','فابريزيو رومانو','2027-01-01T12:56:22');
 INSERT INTO "graphies" VALUES('romano','رومانو','2027-01-01T12:56:22');
+INSERT INTO "graphies" VALUES('florentino-perez','فلورنتينو بيريز','2027-01-01T13:16:19');
+INSERT INTO "graphies" VALUES('perez','بيريز','2027-01-01T13:16:19');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30751,6 +30761,7 @@ INSERT INTO "page_facebook" VALUES(2428,'2027-01-01T12:01:15','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2429,'2027-01-01T12:21:01','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2430,'2027-01-01T12:26:29','1443899325477551_122128868451544862');
 INSERT INTO "page_facebook" VALUES(2431,'2027-01-01T12:56:31','1443899325477551_122128873797544862');
+INSERT INTO "page_facebook" VALUES(2432,'2027-01-01T13:16:19','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69835,9 +69846,16 @@ INSERT INTO "posts" VALUES(2431,'🔄 ميركاتو | فابريزيو روما
 وقد يجد الملكي نفسه مطالبًا بحسم موقفه من خريج أكاديميته خلال الأشهر المقبلة.
 
 #نيكو_باز #ريال_مدريد',NULL,'immédiat','2027-01-01T12:56:22','buffer:6b37a277392b2fb2d3afca65','2027-01-01T12:56:24');
+INSERT INTO "posts" VALUES(2432,'🏟️ برنابيو | آس | مقعدك في البرنابيو من صالون بيتك
+
+ريال مدريد يسرّع مشروع «البرنابيو اللانهائي» مع أبل، والتقدير أن يصبح واقعًا خلال نحو خمس سنوات.
+
+الفكرة أن يختار المشجع مقعده ويتابع أي مباراة بنظارة واقع افتراضي بزاوية 360 درجة، ويريد النادي أن يكون أول من يبيع هذه التجربة.
+
+العقبة الأولى هي سعر النظارة، نحو 3500 يورو حاليًا. ويرى فلورنتينو بيريز أنها ستصبح أخف وأسهل اقتناءً كما حدث مع الهواتف المحمولة.
+
+#ريال_مدريد',NULL,'regroupé','2027-01-01T13:16:19','regroupé','2027-01-01T13:16:19');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T13:01:05',0.09,1797607200,0.8,1797688800,0.0512898);
-INSERT INTO "quota_claude" VALUES('2026-12-18T13:02:06',0.1,1797607200,0.8,1797688800,0.1496897);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:20:53',0.12,1797607200,0.8,1797688800,0.0467358);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:21:15',0.12,1797607200,0.8,1797688800,7.88116999999999845e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T13:31:02',0.13,1797607200,0.8,1797688800,0.0487878);
@@ -71992,6 +72010,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T12:56:08',0.0,1798824600,0.44,1798
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:56:22',0.0,1798824600,0.44,1798898400,0.0671968);
 INSERT INTO "quota_claude" VALUES('2027-01-01T13:00:56',0.0,1798824600,0.44,1798898400,1.95113999999999981e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T13:00:58',0.01,1798824600,0.44,1798898400,2.58417999999999981e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T13:16:01',0.01,1798824600,0.44,1798898400,1.55713999999999991e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T13:16:19',0.02,1798824600,0.44,1798898400,7.61527999999999927e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72054,6 +72074,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/internacional/pase-13-a
 INSERT INTO "relus_bright" VALUES('https://as.com/us/videos/de-ganar-la-champions-a-aprender-a-conducir-los-propositos-de-ano-nuevo-del-real-madrid-f202612-v/','2026-12-31T19:36:09',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asi-convencieron-a-mourinho-del-fichaje-de-jj-gabriel-f202701-n/','2027-01-01T09:01:02',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/','2027-01-01T11:05:38',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','2027-01-01T13:16:02',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -78328,4 +78349,5 @@ INSERT INTO "vus" VALUES('https://www.public.fr/celine-dion-lena-situations-kyli
 INSERT INTO "vus" VALUES('https://madriduniversal.com/fabrizio-romano-reveals-when-real-madrid-will-make-a-decision-on-former-academy-gems-future/','Fabrizio Romano reveals when Real Madrid will make a decision on former academy gem’s future','2027-01-01T12:56:22');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/ni-mbappe-ni-vinicius-ni-bellingham-diomande-es-mejor-interpreta-presion-exige-mourinho_348875_102.html','Ni Mbappé, ni Vinicius ni Bellingham: Diomande es el que mejor interpreta la presión que exige Mourinho','2027-01-01T13:00:58');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a9193093931211890427-lac-milan-a-trouve-son-plan-b-apres-la-blessure-dendrick','L’AC Milan a trouvé son plan B après la blessure d’Endrick','2027-01-01T13:00:58');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','El Bernabéu Infinito está cerca','2027-01-01T13:16:19');
 COMMIT;
