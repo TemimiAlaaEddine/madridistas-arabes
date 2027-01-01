@@ -72712,6 +72712,8 @@ INSERT INTO "unes" VALUES('2026-12-31','marca','[]','sans','sans');
 INSERT INTO "unes" VALUES('2026-12-31','as','[]','sans','sans');
 INSERT INTO "unes" VALUES('2027-01-01','marca','[{"es": "AMARGA NOCHEVIEJA: Courtois se lesiona y estará al menos tres semanas ausente", "ar": "ليلة رأس سنة مريرة: كورتوا يتعرض للإصابة وسيغيب ثلاثة أسابيع على الأقل", "fr": "Réveillon amer : Courtois se blesse et sera absent au moins trois semaines", "en": "Bitter New Year''s Eve: Courtois gets injured and will be out for at least three weeks"}, {"es": "Endrick también cae", "ar": "إندريك يسقط مصابًا أيضًا", "fr": "Endrick tombe lui aussi", "en": "Endrick goes down too"}, {"es": "El club hace oficial el fichaje de JJ Gabriel para la cantera", "ar": "النادي يعلن رسميًا التعاقد مع جيه جيه غابرييل لفرق الناشئين", "fr": "Le club officialise la signature de JJ Gabriel pour son centre de formation", "en": "The club makes JJ Gabriel''s signing for the academy official"}]','13143733','122128723065544862');
 INSERT INTO "unes" VALUES('2027-01-01','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2027-01-02','marca',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2027-01-02','as',NULL,NULL,NULL);
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
