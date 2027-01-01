@@ -833,7 +833,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
-INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',5,105464,5505);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',7,150220,8419);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -976,10 +977,10 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',23,46,300230,82364,5786,4.17431000000000052e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',13,26,154854,197024,38087,1.18450339999999987e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',24,48,314464,85269,6115,4.33768400000000053e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',14,28,170142,209349,40672,1.26118619999999981e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',7,28,58478,24961,3673,7.41628000000000078e-03);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',8,32,66021,29418,4245,0.00866951);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',4,8,4722,19092,188,0.0787362);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
@@ -22331,6 +22332,13 @@ INSERT INTO "articles" VALUES(2429,'2027-01-01T12:13:24','actus','300 مشجع �
 وهي أول مباراة لخيتافي في 2027، ويدخلها بعد أيام من الراحة وبمعنويات مرتفعة إثر نهايته الجيدة لعام 2026.
 
 في المقابل، لا يريد فريق مورينيو أن يفلت منه برشلونة في الليغا، فأي تعثر أمام خيتافي سيعقّد كثيرًا فرصه في المنافسة على اللقب.','JUANCAR NAVACERRADA','خوانكار نافاثيرادا','Marca','es','https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','info','["mourinho"]','','','','جماهير خيتافي تشتري كل تذاكر الضيوف لمواجهة ريال مدريد في البرنابيو','[]','{"fr": "Getafe ne sera pas seul au Bernabéu : ses supporters ont pris toutes leurs places", "en": "Getafe won''t be alone at the Bernabéu as their fans sell out the away section", "resume_fr": "Environ 300 supporters de Getafe seront au Bernabéu dimanche : toutes les places visiteurs sont vendues. Le Real Madrid, qui ne veut pas laisser filer le Barça en Liga, verrait un faux pas compliquer nettement sa course au titre.", "resume_en": "Around 300 Getafe fans will be at the Bernabéu on Sunday after selling out the away allocation. Real Madrid want to keep pace with Barça in LaLiga, and a slip would seriously complicate their title bid."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b37982084701.jpeg','[]');
+INSERT INTO "articles" VALUES(2430,'2027-01-01T12:20:24','actus','ساعة لونين: إصابة كورتوا تفتح أمامه مرمى الملكي','بعد مباراتين فقط هذا الموسم، ينتظر الحارس الأوكراني جدول مزدحم قد يحمل له ست مباريات في 17 يومًا.','يستعد أندريه لونين لحراسة مرمى ريال مدريد في مستهل 2027، بعدما أصيب تيبو كورتوا بالتواء في الكاحل الأيمن خلال آخر مران في العام، ويبدو أنه سيغيب بين ثلاثة وأربعة أسابيع، بحسب «كادينا سير».
+
+ويبدأ الأوكراني مهمته الأحد أمام خيتافي في البرنابيو، ثم يزور الفريق نادي أوروبا في ثمن نهائي كأس الملك، قبل مواجهتي ليفانتي ومالقة في الليغا ولقاء لاسك في دوري الأبطال. وإذا تأهل الملكي في الكأس، فقد يخوض لونين ست مباريات في 17 يومًا. أما مشاركته أمام بيتيس وشاختار دونيتسك ورايو فاييكانو فتتوقف على تعافي كورتوا.
+
+ولم يلعب لونين هذا الموسم سوى مباراتين، لكنه ترك فيهما انطباعًا جيدًا. ففي كلاسيكو 25 أكتوبر على ملعب كامب نو عوّض كورتوا المصاب بالإنفلونزا، وقدّم خمسة تصديات حاسمة في الفوز 2-1، ثم تألق مجددًا أمام ريال أفيلا في الكأس.
+
+ويملك الحارس البالغ 27 عامًا سابقة مضيئة، إذ تصدى لركلتي ترجيح أمام مانشستر سيتي في ربع نهائي دوري الأبطال موسم 2023-2024.','Marcos Gómez','ماركوس غوميث','Cadena SER','es','https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Regresa Lunin, una alternativa con garantías','info','["lunin", "courtois", "mourinho"]','','','','إصابة كورتوا قد تمنح لونين ست مباريات في مرمى ريال مدريد خلال 17 يومًا','[{"valeur": "6", "libelle": "مباريات محتملة خلال 17 يومًا"}, {"valeur": "5", "libelle": "تصديات حاسمة في الكلاسيكو"}]','{"fr": "L''heure de Lunin : il pourrait enchaîner six matchs en 17 jours", "en": "Lunin''s moment: he could play six games in 17 days", "resume_fr": "Avec la blessure de Courtois à la cheville droite, Andriy Lunin doit garder le but du Real Madrid, à commencer par la réception de Getafe dimanche. En cas de qualification en Coupe du Roi, il pourrait disputer six matchs en 17 jours.", "resume_en": "With Courtois out with a right ankle sprain, Andriy Lunin is set to take over in goal for Real Madrid, starting at home to Getafe on Sunday. If the team advances in the Copa del Rey, he could play six games in 17 days."}','https://cadenaser.com/resizer/v2/XZDWKBCCWVCSZFDUCEB3K46I2I.jpg?auth=9309a362cfceb1899464ff946d7ad2832da962babc560e99b80497749660f6ee&quality=70&width=1200&height=675&smart=true','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26477,6 +26485,7 @@ INSERT INTO "decisions" VALUES(3907,'2027-01-01T11:05:37','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3908,'2027-01-01T12:00:57','WEEK_MODE','https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Defensa Central','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','info',0,1,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3909,'2027-01-01T12:10:40','WEEK_MODE','https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Trivela','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3910,'2027-01-01T12:20:48','WEEK_MODE','https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','Marca','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','info',0,1,0,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 0)','garde',2,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3911,'2027-01-01T12:26:03','WEEK_MODE','https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Cadena SER','Regresa Lunin, una alternativa con garantías','info',2,1,2,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -26844,6 +26853,7 @@ INSERT INTO "faits" VALUES(271,2423,'2027-01-01T09:01:30','JJ Gabriel, recruté 
 INSERT INTO "faits" VALUES(272,2425,'2027-01-01T09:21:07','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement ouvert et la fracture d''Endrick au métatarse gauche, nécessitant une opération, a été confirmée.');
 INSERT INTO "faits" VALUES(273,2426,'2027-01-01T10:05:59','Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche et doit être opéré (annonce du Real Madrid, fin décembre 2026).');
 INSERT INTO "faits" VALUES(274,2428,'2027-01-01T12:01:15','Ligue des champions 2026-27, 3e journée de la phase de ligue : Real Madrid 4-1 Leipzig au Bernabéu.');
+INSERT INTO "faits" VALUES(275,2430,'2027-01-01T12:26:19','Courtois, victime d''une entorse à la cheville droite au dernier entraînement de 2026, devrait manquer trois à quatre semaines.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -29094,6 +29104,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b376b70392b2fb2d3994cc3','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b376b7557624d7ef7a4d66f','https://twitter.com/ElMadridistAlaa/status/2138923612144865661','2027-01-01T09:01:43');
 INSERT INTO "liens_x" VALUES('13154179','https://x.com/ElMadridistAlaa/status/2138932000581193782','2027-01-01T09:35:03.412Z');
 INSERT INTO "liens_x" VALUES('13155484','https://x.com/ElMadridistAlaa/status/2138954642843373851','2027-01-01T11:05:01.722Z');
+INSERT INTO "liens_x" VALUES('buffer:6b379b7085d68a419c2f401c','https://twitter.com/ElMadridistAlaa/status/2138975127366742275','2027-01-01T12:26:25');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30723,6 +30734,7 @@ INSERT INTO "page_facebook" VALUES(2425,'2027-01-01T09:21:08','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2426,'2027-01-01T10:05:59','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2428,'2027-01-01T12:01:15','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2429,'2027-01-01T12:21:01','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2430,'2027-01-01T12:26:29','1443899325477551_122128868451544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69791,8 +69803,16 @@ INSERT INTO "posts" VALUES(2429,'📰 خبر | ماركا | جماهير خيت�
 ويحلم هؤلاء بإنجاز جديد كالذي تحقق الموسم الماضي بهدف ساتريانو، فيما لا يحتمل ريال مدريد تعثرًا قد يعقّد كثيرًا سباقه مع برشلونة على الليغا.
 
 #ريال_مدريد_خيتافي #الليغا',NULL,'regroupé','2027-01-01T12:21:00','regroupé','2027-01-01T12:21:01');
+INSERT INTO "posts" VALUES(2430,'📰 خبر | كادينا سير | ست مباريات في 17 يومًا قد تنتظر لونين
+
+إصابة كورتوا في الكاحل الأيمن تفتح المرمى أمام الأوكراني، والبداية الأحد أمام خيتافي في البرنابيو.
+
+بعدها تأتي زيارة أوروبا في كأس الملك، ثم ليفانتي ومالقة في الليغا ولاسك في دوري الأبطال، ويكتمل العدد ستًا إذا تأهل الفريق في الكأس.
+
+لونين لم يلعب هذا الموسم سوى مباراتين، إحداهما الكلاسيكو في كامب نو، حيث قدّم خمسة تصديات حاسمة في الفوز 2-1.
+
+#لونين #ريال_مدريد',NULL,'immédiat','2027-01-01T12:26:19','buffer:6b379b7085d68a419c2f401c','2027-01-01T12:26:25');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T12:21:02',0.06,1797607200,0.79,1797688800,0.0547857);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:07',0.07,1797607200,0.8,1797688800,0.0455298);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:31:28',0.07,1797607200,0.8,1797688800,0.0744577);
 INSERT INTO "quota_claude" VALUES('2026-12-18T12:35:56',0.08,1797607200,0.8,1797688800,0.0445478);
@@ -71949,6 +71969,9 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T12:01:15',0.06,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:10:40',0.06,1798806600,0.44,1798898400,0.0150834);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:20:48',0.06,1798806600,0.44,1798898400,0.0149794);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:21:00',0.06,1798806600,0.44,1798898400,0.0654848);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:03',0.07,1798806600,0.44,1798898400,1.63374000000000019e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:19',0.07,1798806600,0.44,1798898400,0.0766828);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:23',0.07,1798806600,0.44,1798898400,0.00125323);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78279,4 +78302,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/videos/el-proposito-de-bellingha
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-jugo-33-partidos-con-antonio-nusa-en-leipzig-asistio-en-dos-ocasiones_348847_102.html','Yan Diomande jugó 33 partidos con Antonio Nusa en el Leipzig y le asistió en dos ocasiones','2027-01-01T12:01:15');
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos','2027-01-01T12:10:40');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','2027-01-01T12:21:00');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Regresa Lunin, una alternativa con garantías','2027-01-01T12:26:19');
 COMMIT;
