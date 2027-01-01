@@ -842,6 +842,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T15','sonnet',6,115259,4597);
 INSERT INTO "appels_claude" VALUES('2027-01-01T16','sonnet',2,44988,2200);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','sonnet',9,207469,14154);
 INSERT INTO "appels_claude" VALUES('2027-01-01T17','haiku',2,23814,733);
+INSERT INTO "appels_claude" VALUES('2027-01-01T18','sonnet',2,46735,3535);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -984,8 +985,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',41,82,556442,143367,10931,7.38586200000000081e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',26,52,338968,379230,72111,2.2720308);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',42,84,570676,147229,11189,7.58041600000000093e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',27,54,354256,392577,75388,2.3597216);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',12,48,98963,44068,6213,1.29145299999999987e-02);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',8,16,11534,38703,604,0.1620374);
@@ -22423,6 +22424,13 @@ INSERT INTO "articles" VALUES(2443,'2027-01-01T17:34:28','actus','تذاكر ب�
 ورغم الطلب الهائل، أبقى أوروبا على أسعاره الشعبية بين 25 و40 يورو، وتوعّد بإلغاء التذاكر المعاد بيعها ومعاقبة الأعضاء المبلّغ عنهم. كما قرر عدم بيع تذاكر لجماهير ريال مدريد لأسباب أمنية، ولمنح الأولوية لأهل النادي.
 
 ويعيش حي غراسيا على وقع ما وصفه النادي بـ«مباراة القرن»، بعدما أقصى رايو فاليكانو وملقة من الكأس.','Marc Bernad Suelves','مارك برنات سويلفس','AS','es','https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','Locura en la Vila de Gràcia','info','[]','','','','تجاوز سعر إعادة بيع تذاكر مباراة أوروبا وريال مدريد حاجز 1500 يورو','[{"valeur": "+1500 €", "libelle": "سعر تذاكر في السوق الموازية"}, {"valeur": "800 €", "libelle": "لمتابعة المباراة من شرفة"}, {"valeur": "3420", "libelle": "متفرجًا فقط سيدخلون الملعب"}]','{"fr": "Europa-Real Madrid : des billets revendus à plus de 1 500 euros", "en": "Europa vs Real Madrid: tickets resold for more than €1,500", "resume_fr": "Selon AS, des billets pour Europa-Real Madrid, le 6 janvier, sont revendus à plus de 1 500 euros et des balcons donnant sur le stade jusqu''à 800 euros. Seules 3 420 personnes pourront entrer, alors que le club catalan compte plus de 4 000 membres. Il promet d''annuler les billets revendus.", "resume_en": "According to AS, tickets for Europa vs Real Madrid on January 6 are being resold for more than €1,500, and balconies overlooking the ground for up to €800. Only 3,420 people will get in, while the Catalan club has over 4,000 members. It says resold tickets will be cancelled."}','https://img.asmedia.epimg.net/resizer/v2/VPC7BB3ALVPYRIZWXJPX6RITHU.jpg?auth=fb58e712e894a55407663e7bffbf877dc35274b6f4e9f4d63f1c737683cc305b&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2444,'2027-01-01T18:00:00','actus','من مارسيلو إلى إبراهيم دياز.. صفقات شتوية صنعت التاريخ','ريال مدريد لا ينوي التحرك كثيرًا هذا الشتاء، لكنّ تاريخه يحمل أسماء وصلت في يناير وتركت بصمتها.','لا يخطط ريال مدريد لأي تحرك جديد في سوق يناير 2027 سوى إعارة تياغو بيتارش إلى راسينغ سانتاندير حتى يونيو، بحسب «ديفينسا سنترال»، إذ يرى مورينيو أن قائمته الحالية تكفيه، ولن يُفتح الآن ملفا إندريك وفينيسيوس إلا في حال حدوث مفاجأة.
+
+لكنّ الشتاء منح النادي صفقات ناجحة. فقد ضم كريستيان بانوتشي عام 1997 بطلب من فابيو كابيلو، ثم مارسيلو وغونزالو هيغواين عام 2007 مقابل 6.5 و12 مليون يورو.
+
+وفي ولاية مورينيو الأولى، وصل إيمانويل أديبايور معارًا دون مقابل، ثم جاء في يناير 2013 الحارس دييغو لوبيز مقابل 3.5 مليون يورو، وكذلك كاسيميرو لتدعيم الكاستيا.
+
+أما إبراهيم دياز، القادم من مانشستر سيتي عام 2019 بنحو 20 مليون يورو، فكان آخر صفقة كبيرة ضمها فلورنتينو بيريز للفريق الأول مباشرة في الشتاء، قبل أن يصل رينير عام 2020.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/marcelo-brahim-siete-fichajes-invierno-real-madrid-hicieron-historia-en-bernabeu_348884_102.html','De Marcelo a Brahim: siete fichajes de invierno del Real Madrid que hicieron historia en el Bernabéu','info','["brahim", "mourinho", "florentino", "pitarch", "endrick", "vinicius"]','','','','ريال مدريد لا يخطط لتحركات جديدة في يناير، رغم نجاح صفقات شتوية سابقة','[{"valeur": "20 م€", "libelle": "صفقة إبراهيم دياز تقريبًا"}, {"valeur": "12 م€", "libelle": "ثمن التعاقد مع هيغواين"}, {"valeur": "3.5 م€", "libelle": "ثمن التعاقد مع دييغو لوبيز"}]','{"fr": "De Marcelo à Brahim Díaz : les recrues hivernales qui ont marqué le Real Madrid", "en": "From Marcelo to Brahim Díaz: the winter signings that marked Real Madrid''s history", "resume_fr": "Selon Defensa Central, le Real Madrid ne prévoit pas d''autre mouvement en janvier que le prêt de Thiago Pitarch au Racing Santander. Son histoire compte pourtant des recrues hivernales réussies, comme Marcelo, Higuaín, Casemiro ou Brahim Díaz.", "resume_en": "According to Defensa Central, Real Madrid plan no January moves beyond loaning Thiago Pitarch to Racing Santander. Yet the club''s history includes successful winter signings such as Marcelo, Higuaín, Casemiro and Brahim Díaz."}','https://defensacentral.com/uploads/s1/52/36/51/0/marcelo-vieira-brahim-diaz.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26592,6 +26600,7 @@ INSERT INTO "decisions" VALUES(3928,'2027-01-01T17:05:40','WEEK_MODE','https://t
 INSERT INTO "decisions" VALUES(3929,'2027-01-01T17:15:43','WEEK_MODE','https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','AS','Sin Trent ante el Getafe','info',2,2,2,2,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3930,'2027-01-01T17:40:39','WEEK_MODE','https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','AS','Locura en la Vila de Gràcia','info',1,2,1,0,1,2,'IGNORE','information secondaire (importance 1, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3931,'2027-01-01T17:51:07','WEEK_MODE','https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','AS','El Getafe llega al Bernabéu sin refuerzos','info',0,1,1,0,1,2,'IGNORE','information secondaire (importance 0, intérêt 1) · écarté à la rédaction : يخص خيتافي وسوق أندية أخرى، بلا تصريح عن ريال مدريد (autre club)','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3932,'2027-01-01T18:00:57','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/marcelo-brahim-siete-fichajes-invierno-real-madrid-hicieron-historia-en-bernabeu_348884_102.html','Defensa Central','De Marcelo a Brahim: siete fichajes de invierno del Real Madrid que hicieron historia en el Bernabéu','info',0,2,1,0,1,3,'IGNORE','information secondaire (importance 0, intérêt 1)','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27024,6 +27033,17 @@ INSERT INTO "graphies" VALUES('jose-bordalas','بوردالاس','2027-01-01T17:
 INSERT INTO "graphies" VALUES('sergio-mestre','ميستري','2027-01-01T17:16:02');
 INSERT INTO "graphies" VALUES('alex-cano','أليكس كانو','2027-01-01T17:40:54');
 INSERT INTO "graphies" VALUES('cano','كانو','2027-01-01T17:40:54');
+INSERT INTO "graphies" VALUES('christian-panucci','كريستيان بانوتشي','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('panucci','بانوتشي','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('fabio-capello','فابيو كابيلو','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('capello','كابيلو','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('marcelo-vieira','مارسيلو','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('gonzalo-higuain','غونزالو هيغواين','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('higuain','هيغواين','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('diego-lopez','دييغو لوبيز','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('lopez','لوبيز','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('casemiro','كاسيميرو','2027-01-01T18:01:16');
+INSERT INTO "graphies" VALUES('reinier-jesus','رينير','2027-01-01T18:01:16');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -30883,6 +30903,7 @@ INSERT INTO "page_facebook" VALUES(2440,'2027-01-01T17:01:57','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2441,'2027-01-01T17:01:57','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2442,'2027-01-01T17:16:15','1443899325477551_122128942593544862');
 INSERT INTO "page_facebook" VALUES(2443,'2027-01-01T17:40:54','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2444,'2027-01-01T18:01:17','sans : petite nouvelle');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -70109,9 +70130,20 @@ INSERT INTO "posts" VALUES(2443,'📰 خبر | آس | أكثر من 1500 يور�
 النادي أبقى أسعاره بين 25 و40 يورو، وتوعّد بإلغاء التذاكر المعاد بيعها ومعاقبة الأعضاء المبلّغ عنهم.
 
 #أوروبا_ريال_مدريد #كأس_الملك',NULL,'regroupé','2027-01-01T17:40:54','regroupé','2027-01-01T17:40:54');
+INSERT INTO "posts" VALUES(2444,'🔄 ميركاتو | ديفينسا سنترال | صفقات يناير التي صنعت تاريخًا في ريال مدريد
+
+النادي لا يخطط لتحركات جديدة هذا الشتاء بعد إعارة بيتارش، لكنّ ماضيه مع يناير يحمل أسماء لامعة.
+
+▪️ بانوتشي (1997): طلبه كابيلو وتألق سريعًا
+▪️ مارسيلو (2007): 6.5 مليون يورو، ووصل لاحقًا إلى شارة القيادة
+▪️ هيغواين (2007): 12 مليون يورو
+▪️ أديبايور: إعارة مجانية في ولاية مورينيو الأولى
+▪️ دييغو لوبيز (2013): 3.5 مليون يورو
+▪️ كاسيميرو (2013): بدأ مع الكاستيا
+▪️ إبراهيم دياز (2019): نحو 20 مليون يورو
+
+#ريال_مدريد',NULL,'regroupé','2027-01-01T18:01:16','regroupé','2027-01-01T18:01:17');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T17:51:26',0.19,1797626400,0.81,1797688800,0.0515958);
-INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:13',0.19,1797626400,0.82,1797688800,5.46758000000000035e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:01:43',0.2,1797626400,0.82,1797688800,9.58777000000000101e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:05:46',0.21,1797626400,0.82,1797688800,0.0503078);
 INSERT INTO "quota_claude" VALUES('2026-12-18T18:05:51',0.22,1797626400,0.82,1797688800,0.0508117);
@@ -72253,6 +72285,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T17:40:39',0.0,1798843200,0.44,1798
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:40:54',0.0,1798843200,0.44,1798898400,0.0782668);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:51:07',0.01,1798843200,0.44,1798898400,2.07234000000000029e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T17:51:14',0.01,1798843200,0.44,1798898400,0.0597288);
+INSERT INTO "quota_claude" VALUES('2027-01-01T18:00:57',0.01,1798843200,0.44,1798898400,1.94553999999999976e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T18:01:16',0.01,1798843200,0.44,1798898400,8.76907999999999854e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78607,4 +78641,5 @@ INSERT INTO "vus" VALUES('https://trivela.com.br/italia/lesao-endrick-real-madri
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','Sin Trent ante el Getafe','2027-01-01T17:16:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/copa_del_rey/locura-en-la-vila-de-gracia-f202701-n/','Locura en la Vila de Gràcia','2027-01-01T17:40:54');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','El Getafe llega al Bernabéu sin refuerzos','2027-01-01T17:51:14');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/marcelo-brahim-siete-fichajes-invierno-real-madrid-hicieron-historia-en-bernabeu_348884_102.html','De Marcelo a Brahim: siete fichajes de invierno del Real Madrid que hicieron historia en el Bernabéu','2027-01-01T18:01:16');
 COMMIT;
