@@ -594,11 +594,12 @@ un sujet traité par plusieurs articles ne compte qu'une fois. Varie les médias
 autre journal que les sujets déjà retenus, pour que le résumé ne cite pas toujours le même.
 Un seul tweet long en arabe (X Premium) :
 - Début : « 📌 حصاد ريال مدريد | » suivi de la date en arabe (ex. 17 نوفمبر), une ligne vide, une phrase qui annonce les sujets.
-- Puis un paragraphe par sujet, séparés par une ligne vide : « ▪️ » puis le fait ou l'avis en une ou deux phrases courtes, et la
+- Puis un paragraphe par sujet, du plus important au moins important, séparés par une ligne vide : « ▪️ » puis le fait ou l'avis en une ou deux phrases courtes, et la
   source entre parenthèses en fin de paragraphe : (ماركا) pour une information, (اسم الكاتب - ماركا) pour une opinion signée. {nationalite}
 - Dernière ligne : « #ريال_مدريد ».
 Pas de lien, aucun autre émoji ni hashtag, pas de point d'exclamation, aucun fait absent des articles.
-Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul tweet, sans texte avant ni après : ["..."]
+Réponds UNIQUEMENT avec un tableau JSON, sans texte avant ni après : le tweet, puis les numéros de tous les articles de la liste qui
+traitent des sujets retenus, même ceux que tu ne cites pas : ["...", [812, 815]]
 
 ARTICLES
 {articles}
@@ -630,7 +631,7 @@ Un seul tweet long en arabe (X Premium) :
 - Début : « 📎 على هامش اليوم | » suivi de la date en arabe (ex. 17 نوفمبر), puis une ligne vide.
 - Puis une ligne par nouvelle, séparées par une ligne vide : « ▪️ » puis le fait en une phrase courte, et la source entre parenthèses
   en fin de ligne : (ماركا). {nationalite} Un même fait une seule fois. Toutes les nouvelles de la liste jusqu'à 20 lignes ; au-delà, garde les 20
-  qui intéressent le plus un supporter, en variant les sujets et les médias.
+  qui intéressent le plus un supporter, en variant les sujets et les médias. La plus intéressante d'abord, celles d'un même joueur à la suite.
 - Sans source, même si le tweet de la liste en donne une : une déclaration, et un fait public que tout supporter peut vérifier sans ce
   média (score, classement, calendrier, buteurs, cartons et suspensions qui en découlent, minutes, remplacements, compositions).
   La source reste pour ce qu'un média a révélé, calculé ou jugé (blessure, rumeur, coulisse, statistique avancée, avis) et en cas de doute.
@@ -666,9 +667,10 @@ def a_regrouper(con, t, tweet, nouvelle, motifs):
     return bool(note and note[0] is not None and note[0] <= CONFIG.get("seuil_divers", 4))
 
 
-def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs):
+def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs, retient=False, apres=None):
     """Tweet du jour qui regroupe des sujets de la veille (« 📌 حصاد », « 📎 على هامش اليوم ») : au premier passage entre minuit et
-    3 h (heure de Madrid), rédigé par Claude à partir de blocs(debut, fin), publié tout de suite (pas de lien). Une fois par jour."""
+    3 h (heure de Madrid), rédigé par Claude à partir de blocs(debut, fin), {article: ligne}, publié tout de suite (pas de lien).
+    Une fois par jour. retient : les articles des sujets choisis sont notés dans articles_resumes. apres : table du tweet à attendre."""
     utc = utc or maintenant()
     madrid = heure_madrid(utc)
     if madrid.hour >= 3 or not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
@@ -676,6 +678,8 @@ def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs):
     jour = (madrid - timedelta(days=1)).date().isoformat()
     con.execute(f"CREATE TABLE IF NOT EXISTS {table} (jour TEXT PRIMARY KEY, typefully TEXT)")
     if con.execute(f"SELECT 1 FROM {table} WHERE jour = ?", (jour,)).fetchone():
+        return 0
+    if apres and not con.execute(f"SELECT 1 FROM {apres} WHERE jour = ?", (jour,)).fetchone():
         return 0
     # shortcut: les jours de changement d'heure, la fenêtre de la veille est décalée d'une heure ; sans effet sur le choix des sujets
     debut = datetime.fromisoformat(jour) - (madrid - utc)
@@ -685,18 +689,22 @@ def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs):
         con.commit()
         return 0
     try:
-        r = extraire_json(appeler_claude(prompt.format(nationalite=NATIONALITE, jour=jour, articles="\n".join(lignes)), CONFIG.get("modele_redaction", "sonnet")))
+        r = extraire_json(appeler_claude(prompt.format(nationalite=NATIONALITE, jour=jour, articles="\n".join(lignes.values())), CONFIG.get("modele_redaction", "sonnet")))
         tweet = tags_a_la_fin(r[0].strip())
         if not sujets[0] <= tweet.count("▪️") <= sujets[1] or longueur(tweet) > LIMITE_LONG:
             raise ValueError(f"{sante} inutilisable ({tweet.count('▪️')} sujets)")
+        retenus = {int(n) for n in r[1]} & lignes.keys() if retient else ()
+        if retient and not retenus:
+            raise ValueError(f"{sante} sans numéros d'articles")
         ident = publier_x("resume", tweet, con=con, typefully=lambda: typefully_api("drafts", {
             "draft_title": f"{nom} {jour}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": tweet}]}}}))
-    except (OSError, ValueError, KeyError, IndexError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, ErreurClaude) as err:  # repris au passage suivant, tant qu'on est avant 3 h
         raison = detail(err)
         print(f"  ! {sante} : envoi impossible ({err}) {raison}, repris au prochain passage")
         noter(con, sante, f"{err} {raison}")
         return 0
     con.execute(f"INSERT INTO {table} VALUES (?, ?)", (jour, ident))
+    con.executemany("INSERT OR IGNORE INTO articles_resumes VALUES (?)", [(n,) for n in retenus])
     con.commit()
     noter(con, sante)
     return 1
@@ -706,23 +714,25 @@ def resume_du_jour(con, utc=None):
     """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : 3 à 5 sujets de la veille,
     choisis par Claude parmi les articles du site."""
     def blocs(de, a):
-        return [f"- [{x['section']}, {'information' if x['section'] == 'actus' or x['mode'] == 'info' else 'opinion'}] {x['titre']} : {x['chapeau']}"
+        return {x["id"]: f"- n° {x['id']} [{x['section']}, {'information' if x['section'] == 'actus' or x['mode'] == 'info' else 'opinion'}] {x['titre']} : {x['chapeau']}"
                 f" (média : {x['journal']} ; auteur : {x['auteur_ar'] or x['auteur'] or 'non signé'})"
-                for x in con.execute("SELECT * FROM articles WHERE date >= ? AND date < ? ORDER BY date", (de, a)).fetchall()]
-    return regroupement(con, utc, "resumes", "حصاد ريال مدريد", "Résumé du jour", PROMPT_RESUME, (2, 5), blocs)
+                for x in con.execute("SELECT * FROM articles WHERE date >= ? AND date < ? ORDER BY date", (de, a)).fetchall()}
+    con.execute("CREATE TABLE IF NOT EXISTS articles_resumes (article_id INTEGER PRIMARY KEY)")
+    return regroupement(con, utc, "resumes", "حصاد ريال مدريد", "Résumé du jour", PROMPT_RESUME, (2, 5), blocs, retient=True)
 
 
 def divers_du_jour(con, utc=None):
-    """« 📎 على هامش اليوم » : les petites nouvelles de la veille mises de côté par a_regrouper (choix du 5 déc.), après minuit
-    comme le « حصاد »."""
+    """« 📎 على هامش اليوم » : les petites nouvelles de la veille mises de côté par a_regrouper (choix du 5 déc.), après minuit,
+    une fois le « حصاد » parti : il choisit en premier, ses articles ne sont pas repris ici."""
     from calendrier import dernier_coup_envoi
     coup = dernier_coup_envoi(utc)
     coup = coup.isoformat(timespec="seconds") if coup else ""
 
     def blocs(de, a):
-        return [f"- {'[avant le match] ' if quand < coup else ''}{tw}" for tw, quand in con.execute(
-            "SELECT tweet, envoye FROM posts WHERE statut = 'regroupé' AND envoye >= ? AND envoye < ? ORDER BY envoye", (de, a)).fetchall()]
-    return regroupement(con, utc, "divers", "على هامش اليوم", "Divers du jour", PROMPT_DIVERS, (1, 25), blocs)  # 20 demandées, marge si Claude compte mal
+        return {n: f"- {'[avant le match] ' if quand < coup else ''}{tw}" for n, tw, quand in con.execute(
+            "SELECT article_id, tweet, envoye FROM posts WHERE statut = 'regroupé' AND envoye >= ? AND envoye < ? "
+            "AND article_id NOT IN (SELECT article_id FROM articles_resumes) ORDER BY envoye", (de, a)).fetchall()}
+    return regroupement(con, utc, "divers", "على هامش اليوم", "Divers du jour", PROMPT_DIVERS, (1, 25), blocs, apres="resumes")  # 20 demandées, marge si Claude compte mal
 
 
 UNES = (("marca", "Marca", "ماركا"), ("as", "AS", "آس"))  # code kiosko.net, nom, nom arabe

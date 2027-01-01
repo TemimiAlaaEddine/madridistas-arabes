@@ -330,12 +330,12 @@ assert t.heure_madrid(datetime(2026, 7, 1, 22)) == datetime(2026, 7, 2, 0) and t
 assert t.heure_madrid(datetime(2026, 3, 29, 0, 59)).hour == 1 and t.heure_madrid(datetime(2026, 3, 29, 1)).hour == 3  # passage à l'heure d'été
 con = sqlite3.connect(":memory:")
 con.row_factory = sqlite3.Row
-con.execute("CREATE TABLE articles (date TEXT, section TEXT, mode TEXT, titre TEXT, chapeau TEXT, journal TEXT, auteur TEXT, auteur_ar TEXT)")
-con.executemany("INSERT INTO articles VALUES (?, 'actus', 'info', ?, 'c', 'Marca', '', '')",
+con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT, mode TEXT, titre TEXT, chapeau TEXT, journal TEXT, auteur TEXT, auteur_ar TEXT)")
+con.executemany("INSERT INTO articles VALUES (NULL, ?, 'actus', 'info', ?, 'c', 'Marca', '', '')",
                 [("2026-11-15T22:30:00", "avant-veille"), ("2026-11-16T10:00:00", "veille"), ("2026-11-16T23:05:00", "aujourd'hui")])
 prompts, envois = [], []
 vrai = (t.appeler_claude, t.typefully_api, t.reglage)
-t.appeler_claude = lambda p, *a: (prompts.append(p), '["📌 حصاد ريال مدريد | 16 نوفمبر\\n\\n#ريال_مدريد\\n\\n▪️ خبر (ماركا)\\n\\n▪️ رأي (آس)"]')[1]
+t.appeler_claude = lambda p, *a: (prompts.append(p), '["📌 حصاد ريال مدريد | 16 نوفمبر\\n\\n#ريال_مدريد\\n\\n▪️ خبر (ماركا)\\n\\n▪️ رأي (آس)", [2, 3, 99]]')[1]
 t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 7})[1]
 t.reglage = lambda cle: "k"
 t.CONFIG["typefully_social_set"] = t.CONFIG.get("typefully_social_set") or 1
@@ -345,13 +345,16 @@ try:
     assert t.resume_du_jour(con, datetime(2026, 11, 16, 23, 20)) == 0 and len(envois) == 1  # une seule fois
 finally:
     t.appeler_claude, t.typefully_api, t.reglage = vrai
-assert "veille" in prompts[0] and "avant-veille" not in prompts[0] and "aujourd'hui" not in prompts[0]
+assert [n for n, in con.execute("SELECT article_id FROM articles_resumes")] == [2]  # ni un article d'un autre jour, ni un numéro inventé
+assert "- n° 2 [" in prompts[0] and "veille" in prompts[0] and "avant-veille" not in prompts[0] and "aujourd'hui" not in prompts[0]
 assert envois[0]["publish_at"] == "now" and [p["text"] for p in envois[0]["platforms"]["x"]["posts"]] == ["📌 حصاد ريال مدريد | 16 نوفمبر\n\n▪️ خبر (ماركا)\n\n▪️ رأي (آس)\n\n#ريال_مدريد"]  # un seul tweet long, hashtag à la fin
 _vrai = t.appeler_claude
-try:  # un seul sujet : refusé (pas un résumé), repris au passage suivant
-    t.appeler_claude, t.typefully_api, t.reglage = (lambda p, *a: '["📌 حصاد ريال مدريد\\n\\n▪️ خبر"]'), (lambda *a: 1 / 0), (lambda cle: "k")
+try:  # un seul sujet, ou numéros d'articles absents, illisibles ou inventés : refusé avant l'envoi, repris au passage suivant
     con.execute("DELETE FROM resumes")
-    assert t.resume_du_jour(con, datetime(2026, 11, 16, 23, 10)) == 0
+    t.typefully_api, t.reglage = (lambda *a: 1 / 0), (lambda cle: "k")
+    for _r in (["▪️ خبر", [2]], ["▪️ خبر\n\n▪️ رأي"], ["▪️ خبر\n\n▪️ رأي", 2], ["▪️ خبر\n\n▪️ رأي", ["x"]], ["▪️ خبر\n\n▪️ رأي", [99]]):
+        t.appeler_claude = lambda p, *a: json.dumps(_r, ensure_ascii=False)
+        assert t.resume_du_jour(con, datetime(2026, 11, 16, 23, 10)) == 0
 finally:
     t.appeler_claude, t.typefully_api, t.reglage = vrai
 con.close()
@@ -377,9 +380,13 @@ con.executemany("INSERT INTO decisions (date, lien, score, seule) VALUES ('2026-
 assert not t.a_regrouper(con, {"lien": "https://a/moretto"}, "🔄 ميركاتو | ماتيو موريتو - راديو ماركا | ...", True, [])  # 26 déc. : le journaliste passe avant la note
 assert t.a_regrouper(con, {"lien": "https://a/pronostic"}, "🔄 ميركاتو | ماركا | ...", True, [])
 assert not t.a_regrouper(con, {"lien": "https://a/inconnue"}, "📰 خبر | ماركا | ...", True, [])  # pas de note : part seule
-con.execute("CREATE TABLE posts (tweet TEXT, statut TEXT, envoye TEXT)")
-con.executemany("INSERT INTO posts VALUES (?, ?, ?)", [("📰 ماغو بوب", "regroupé", "2026-12-04T19:00:00"), ("📊 735 ألف", "regroupé", "2026-12-04T15:00:00"),
-                                                     ("📰 عاجل", "immédiat", "2026-12-04T12:00:00"), ("📰 أمس", "regroupé", "2026-12-03T12:00:00")])
+con.execute("CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, statut TEXT, envoye TEXT)")
+con.executemany("INSERT INTO posts (tweet, statut, envoye) VALUES (?, ?, ?)", [("📰 ماغو بوب", "regroupé", "2026-12-04T19:00:00"), ("📊 735 ألف", "regroupé", "2026-12-04T15:00:00"),
+                                                     ("📰 عاجل", "immédiat", "2026-12-04T12:00:00"), ("📰 أمس", "regroupé", "2026-12-03T12:00:00"),
+                                                     ("🔄 قميص إندريك", "regroupé", "2026-12-04T16:00:00")])
+con.execute("CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY)")
+con.execute("INSERT INTO articles_resumes VALUES (5)")
+con.execute("CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT)")
 prompts, envois = [], []
 import calendrier as _cal_div
 _vrai_coup, _cal_div.dernier_coup_envoi = _cal_div.dernier_coup_envoi, lambda utc=None: datetime(2026, 12, 4, 17)
@@ -387,6 +394,8 @@ try:
     t.appeler_claude = lambda p, *a: (prompts.append(p), '["📎 على هامش اليوم | 4 ديسمبر\\n\\n▪️ رقم (ديفينسا سنترال)\\n\\n▪️ ساحر (ديفينسا سنترال)\\n\\n#ريال_مدريد"]')[1]
     t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": 8})[1]
     t.reglage = lambda cle: "k"
+    assert t.divers_du_jour(con, datetime(2026, 12, 4, 23, 5)) == 0 and not prompts  # le حصاد n'est pas parti : il choisit en premier
+    con.execute("INSERT INTO resumes VALUES ('2026-12-04', '7')")
     assert t.divers_du_jour(con, datetime(2026, 12, 4, 23, 10)) == 1  # 0 h 10 à Madrid : petites nouvelles du 4
     assert t.divers_du_jour(con, datetime(2026, 12, 4, 23, 20)) == 0 and len(envois) == 1  # une seule fois
 finally:
@@ -395,6 +404,7 @@ finally:
 # 14 déc. : « أي إنذار أمام أوساسونا » publié après le match ; la nouvelle d'avant le coup d'envoi est marquée, pas celle d'après
 assert "- [avant le match] 📊 735" in prompts[0] and "- 📰 ماغو بوب" in prompts[0]
 assert "ماغو بوب" in prompts[0] and "735" in prompts[0] and "عاجل" not in prompts[0] and "أمس" not in prompts[0]
+assert "قميص إندريك" not in prompts[0]  # déjà dans le حصاد : 6 doublons du 20 au 31 déc.
 assert prompts[0].index("735") < prompts[0].index("ماغو بوب")  # dans l'ordre de la journée
 assert envois[0]["platforms"]["x"]["posts"][0]["text"].startswith("📎 على هامش اليوم | 4 ديسمبر")
 con.close()

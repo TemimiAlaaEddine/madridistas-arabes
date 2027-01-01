@@ -84,7 +84,7 @@ Les articles déjà traités sont dans `articles.db`. Dans git, elle est gardée
 
 **Résumé du jour** : au premier passage entre minuit et 3 h (heure de Madrid), Claude choisit de 3 à 5 sujets de la veille, selon l'actualité, parmi les articles du site et publie tout de suite le tweet long « 📌 حصاد ريال مدريد » (accepté dès 2 sujets, pour les jours creux ; sans lien, en variant les journaux) par Buffer, Typefully en secours. Une fois par jour (table `resumes`).
 
-**À la marge du jour** (« 📎 على هامش اليوم ») : les petites nouvelles, trop légères pour un post seul, attendent et partent ensemble après minuit (`threads.a_regrouper`, table `divers`).
+**À la marge du jour** (« 📎 على هامش اليوم ») : les petites nouvelles, trop légères pour un post seul, attendent et partent ensemble après minuit (`threads.a_regrouper`, table `divers`), une fois le résumé du jour parti : il choisit en premier, et les articles de ses sujets (table `articles_resumes`) ne sont pas repris ici.
 
 **Hors du terrain** (« 📸 خارج الملعب », depuis le 21 déc.) : vie des joueurs et du staff (couple, vacances, paparazzi, mode, publicité, scènes drôles). Le tri la reconnaît (`leger`), le code pose l'étiquette et `selection.leger_seul` choisit : intérêt de 2 ou plus, elle part seule dès son arrivée, sauf le jour d'un match ; sinon elle va dans « على هامش اليوم ». Jamais seule sans photo : absente ou inutilisable, la page de l'article est relue une fois par heure (`threads.photo_trouvee`) ; toujours rien après 6 h, « على هامش اليوم » aussi. X seulement, pas la Page. Une rumeur est dite telle et attribuée.
 
