@@ -830,7 +830,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T08','sonnet',6,111317,13483);
 INSERT INTO "appels_claude" VALUES('2027-01-01T08','haiku',2,23835,1141);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','sonnet',5,106171,7714);
 INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
-INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',4,67329,3114);
+INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -973,7 +973,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',17,34,214826,65524,3625,3.1989660000000003e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',18,36,229060,68199,3672,0.332494);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',9,18,93702,148993,29111,0.8964882);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',6,24,50950,20519,2977,6.10420000000000059e-03);
@@ -26448,6 +26448,7 @@ INSERT INTO "decisions" VALUES(3900,'2027-01-01T09:20:49','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3901,'2027-01-01T09:31:08','WEEK_MODE','https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html','Relevo','El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3902,'2027-01-01T10:00:55','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-bellingham-es-futbolista-debe-liderar-nueva-era-real-madrid_348873_102.html','Defensa Central','Los expertos en fútbol coinciden: Bellingham es el futbolista que debe liderar la nueva era del Real Madrid','opinion',1,1,2,0,1,3,'PUBLISH','opinion notée 5/10','garde',5,'apport de mbappé','11111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3903,'2027-01-01T10:05:43','WEEK_MODE','https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Foot Mercato','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','info',1,1,2,0,0,3,'IGNORE','information secondaire (importance 1, intérêt 2)','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3904,'2027-01-01T10:45:35','WEEK_MODE','https://as.com/futbol/el-enero-de-todos-los-eneros-f202701-n/','AS','El enero de todos los eneros',NULL,NULL,NULL,NULL,NULL,1,2,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69706,10 +69707,6 @@ INSERT INTO "posts" VALUES(2426,'🔄 ميركاتو | لاغازيتا ديلو
 
 #إندريك #ريال_مدريد',NULL,'regroupé','2027-01-01T10:05:59','regroupé','2027-01-01T10:05:59');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:11:11',0.69,1797589200,0.79,1797688800,0.0444338);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:25:50',0.0,1797607200,0.79,1797688800,0.0457358);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:25:55',0.0,1797607200,0.79,1797688800,0.0496157);
-INSERT INTO "quota_claude" VALUES('2026-12-18T10:40:53',0.01,1797607200,0.79,1797688800,0.0449578);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:01:15',0.01,1797607200,0.79,1797688800,0.0479598);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:02:27',0.01,1797607200,0.79,1797688800,0.1534897);
 INSERT INTO "quota_claude" VALUES('2026-12-18T11:15:50',0.03,1797607200,0.79,1797688800,0.0470598);
@@ -71868,6 +71865,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T10:00:53',0.05,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T10:00:55',0.05,1798806600,0.44,1798898400,0.0231238);
 INSERT INTO "quota_claude" VALUES('2027-01-01T10:05:43',0.05,1798806600,0.44,1798898400,1.5193400000000001e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T10:05:59',0.05,1798806600,0.44,1798898400,7.47268000000000098e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-01T10:45:35',0.05,1798806600,0.44,1798898400,0.0125974);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78190,4 +78188,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/ma
 INSERT INTO "vus" VALUES('https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html','El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados','2027-01-01T09:31:08');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-bellingham-es-futbolista-debe-liderar-nueva-era-real-madrid_348873_102.html','Los expertos en fútbol coinciden: Bellingham es el futbolista que debe liderar la nueva era del Real Madrid','2027-01-01T10:00:55');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a5477498856307649757-malgre-sa-grave-blessure-lac-milan-ne-lache-pas-endrick','Malgré sa grave blessure, l’AC Milan ne lâche pas Endrick !','2027-01-01T10:05:59');
+INSERT INTO "vus" VALUES('https://as.com/futbol/el-enero-de-todos-los-eneros-f202701-n/','El enero de todos los eneros','2027-01-01T10:45:35');
 COMMIT;
