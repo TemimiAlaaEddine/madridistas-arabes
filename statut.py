@@ -17,7 +17,7 @@ from string import Template
 
 from calendrier import LIVE, POST, PRE, phase_et_match
 from commun import BASE, CONFIG, DB_PATH, GABARITS, e, maintenant, milliers, plat, restaurer_base
-from threads import ENVOYES, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
+from threads import ENVOYES, PARTIS, PUBLIES_FB, connexion_posts, heure_madrid, heure_montreal
 
 SORTIE = BASE / "statut"
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "TemimiAlaaEddine/madridistas-arabes")
@@ -243,7 +243,7 @@ def agent(id_, emoji, nom, role, equipe, rangs, blocages=(), attente=(), actif=T
 
 SERIES = {  # nom : (table, colonne de date, condition)
     "Articles collectés": ("articles", "date", "1"),
-    "Tweets X": ("posts", "coalesce(envoye, date)", ENVOYES),
+    "Tweets X": ("posts", "coalesce(envoye, date)", PARTIS),
     "Posts Facebook": ("page_facebook", "date", PUBLIES_FB),
 }
 
@@ -362,7 +362,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
     rubriques = lignes(con, "SELECT section, count(*) FROM articles WHERE date >= ? AND date < ? GROUP BY 1 ORDER BY 2 DESC", iso(j0), iso(demain))
     fh, fa = deux("faits", "date")
     dernier_rangement = json.loads(rangement.read_text(encoding="utf-8")) if rangement.exists() else None  # écrit par faits.py
-    th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)
+    th, ta = deux("posts", "coalesce(envoye, date)", ENVOYES)  # contrôlés, regroupés compris
+    ph, pa = deux(*SERIES["Tweets X"])
     imm = compter(con, "posts", "coalesce(envoye, date)", j0, demain, "statut = 'immédiat'")
     bh, ba = deux("posts", "date", "statut LIKE 'bloqu%'")
 
@@ -445,8 +446,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'tweet')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
         agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
-              [("Hier", pluriel(th, "tweet", "envoyé")), ("Aujourd'hui", pluriel(ta, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
-              panne("Typefully"), actif=ta > 0),
+              [("Hier", pluriel(ph, "tweet", "envoyé")), ("Aujourd'hui", pluriel(pa, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite")],
+              panne("Typefully"), actif=pa > 0),
         (plan := plan_opinions(con, utc, madrid, perdues)),
         agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
@@ -1156,7 +1157,7 @@ def contenu(con, utc, direct=None, sessions=None):
     from calendrier import lire_direct
     depuis = utc - timedelta(days=7)
     types = Counter(type_tweet(tw) for (tw,) in lignes(
-        con, f"SELECT tweet FROM posts WHERE {ENVOYES} AND envoye >= ?", iso(depuis)) if tw)
+        con, f"SELECT tweet FROM posts WHERE {PARTIS} AND envoye >= ?", iso(depuis)) if tw)
     try:
         import conference
         direct = direct if direct is not None else lire_direct()

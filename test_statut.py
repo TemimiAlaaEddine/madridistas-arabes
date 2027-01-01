@@ -144,6 +144,15 @@ try:
 finally:
     _t.SUITE_DEPUIS = _depuis
 
+# 3 ter. « regroupé » (gardé pour على هامش اليوم) : contrôlé, mais pas compté comme tweet envoyé
+_b = base()
+_b.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, envoye TEXT, typefully TEXT, date TEXT)")
+_b.executemany("INSERT INTO posts VALUES (?, '📰 x', ?, ?, ?, ?)", [(1, "immédiat", s.iso(UTC), "buffer:1", s.iso(UTC)), (2, "regroupé", s.iso(UTC), "regroupé", s.iso(UTC))])
+d = s.donnees(_b, UTC + timedelta(minutes=1), [run(5)], scripts=RIEN, rangement=RIEN, quota=(300, 1000, 400, False), brouillons=set(), sante=SANTE_OK)
+assert next(k for k in d["kpi"] if k["nom"] == "Tweets X")["valeur"] == "1", d["kpi"]
+_ag = {a["id"]: dict(a["rangs"])["Aujourd'hui"] for a in d["agents"] if a["id"] in ("editeur_x", "controleur")}
+assert _ag["editeur_x"].startswith("1 tweet envoyé") and _ag["controleur"].startswith("2 tweets contrôlés"), _ag
+
 # 4. API indisponibles : la page le dit au lieu d'afficher des zéros
 d, html = rendre([], None, None, github_ok=False, indispo=["Quota Typefully : donnée indisponible, l'API Typefully a répondu « 401 »."])
 assert "donnée indisponible" in html and "Données indisponibles" in html

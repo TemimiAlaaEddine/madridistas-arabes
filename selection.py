@@ -454,7 +454,7 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
     """Publications Typefully entre `debut` et `fin` (UTC, un jour de Madrid) qui ne sont pas des opinions : infos, direct,
     conférences, unes, résumé du jour ; sans les catégories passées par Buffer ("buffer_categories"), historique compris, puisque
     c'est l'avenir qu'on estime."""
-    from threads import ENVOYES
+    from threads import PARTIS
     if direct is None:
         direct, sessions = directs_et_sessions()
     buffer = set(CONFIG.get("buffer_categories", []))
@@ -463,8 +463,7 @@ def autres_publies(con, debut, fin, direct=None, sessions=None):
                    for p in ps)
     if "nouvelle" in buffer:  # nouvelle publiée tout de suite = celle que Buffer prend (threads.publier_x)
         sauf += " AND statut != 'immédiat'"
-    sauf += " AND statut != 'regroupé'"  # dans « على هامش اليوم », compté avec le résumé
-    n = con.execute(f"SELECT count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND envoye < ? AND NOT {OPINION}{sauf}", (de, a)).fetchone()[0]
+    n = con.execute(f"SELECT count(*) FROM posts WHERE {PARTIS} AND envoye >= ? AND envoye < ? AND NOT {OPINION}{sauf}", (de, a)).fetchone()[0]
     for table, col, cat in (("unes", "x", "une"), ("resumes", "typefully", "resume"), ("divers", "typefully", "resume")):
         if cat not in buffer and con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (table,)).fetchone():
             n += con.execute(f"SELECT count(*) FROM {table} WHERE jour = ? AND {col} IS NOT NULL AND {col} NOT IN ('sans', 'vide', 'avant')",

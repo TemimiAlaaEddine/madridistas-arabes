@@ -275,6 +275,8 @@ APPATS = re.compile(r"ريتويت|رتويت|أعد التغريد|أعيدوا
 SOURCE = re.compile(r"^[^|\n]{1,40}\|[^|\n]{2,80}\|")  # ligne 1 « étiquette | source | accroche » (choix du 2 déc.)
 ETIQUETTE = re.compile(r"^[^|\n]{0,30}\|\s*")
 ENVOYES = "typefully IS NOT NULL AND typefully != 'avant' AND statut NOT LIKE 'bloqu%'"
+# « regroupé » : gardé pour « على هامش اليوم » de la nuit, compte comme publié pour les doublons (ENVOYES) mais pas comme tweet
+PARTIS = f"{ENVOYES} AND statut != 'regroupé'"
 
 
 def accroche(texte):
