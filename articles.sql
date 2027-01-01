@@ -833,7 +833,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T09','haiku',3,35562,1259);
 INSERT INTO "appels_claude" VALUES('2027-01-01T10','sonnet',5,84240,3161);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','sonnet',4,89072,5585);
 INSERT INTO "appels_claude" VALUES('2027-01-01T11','haiku',1,11974,696);
-INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',7,150220,8419);
+INSERT INTO "appels_claude" VALUES('2027-01-01T12','sonnet',8,167602,8712);
 INSERT INTO "appels_claude" VALUES('2027-01-01T12','haiku',1,12004,572);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -977,7 +977,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',24,48,314464,85269,6115,4.33768400000000053e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',25,50,328698,88415,6408,4.50709800000000049e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',14,28,170142,209349,40672,1.26118619999999981e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',8,32,66021,29418,4245,0.00866951);
@@ -26486,6 +26486,8 @@ INSERT INTO "decisions" VALUES(3908,'2027-01-01T12:00:57','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3909,'2027-01-01T12:10:40','WEEK_MODE','https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Trivela','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3910,'2027-01-01T12:20:48','WEEK_MODE','https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','Marca','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','info',0,1,0,1,1,2,'IGNORE','information secondaire (importance 0, intérêt 0)','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3911,'2027-01-01T12:26:03','WEEK_MODE','https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Cadena SER','Regresa Lunin, una alternativa con garantías','info',2,1,2,0,1,2,'PUBLISH','blessure, absence ou retour d''un joueur du Real','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3912,'2027-01-01T12:30:55','WEEK_MODE','https://www.footmercato.net/a6026158852039464649-ventes-de-maillots-2026-le-psg-creuse-lecart-lom-sauve-par-la-lavande-bellingham-et-olise-explosent','Foot Mercato','Ventes de maillots 2026 : le PSG creuse l’écart, l’OM sauvé par la lavande, Bellingham et Olise explosent',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3913,'2027-01-01T12:30:55','WEEK_MODE','https://www.public.fr/celine-dion-lena-situations-kylian-mbappe-le-palmares-des-personnalites-qui-ont-marque-2026-reserve-de-sacrees-surprises','Public','Céline Dion, Léna Situations, Kylian Mbappé… Le palmarès des personnalités qui ont marqué 2026 réserve de sacrées surprises',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71972,6 +71974,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T12:21:00',0.06,1798806600,0.44,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:03',0.07,1798806600,0.44,1798898400,1.63374000000000019e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:19',0.07,1798806600,0.44,1798898400,0.0766828);
 INSERT INTO "quota_claude" VALUES('2027-01-01T12:26:23',0.07,1798806600,0.44,1798898400,0.00125323);
+INSERT INTO "quota_claude" VALUES('2027-01-01T12:30:55',0.0,1798824600,0.44,1798898400,1.69414000000000022e-02);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78303,4 +78306,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/yan-diomande-jug
 INSERT INTO "vus" VALUES('https://trivela.com.br/europa/haaland-vini-jr-joias-guardian-2017/','Haaland, Vini Jr e outros dois brasileiros: Essas foram as joias destacadas pelo ‘Guardian’ há 10 anos','2027-01-01T12:10:40');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/getafe/2027/01/01/getafe-estara-bernabeu-aficion-azulona-agota-entradas-zona-visitante.html','El Getafe no estará solo en el Bernabéu: la afición azulona agota las entradas para la zona visitante','2027-01-01T12:21:00');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/01/regresa-lunin-una-alternativa-con-garantias-cadena-ser/','Regresa Lunin, una alternativa con garantías','2027-01-01T12:26:19');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a6026158852039464649-ventes-de-maillots-2026-le-psg-creuse-lecart-lom-sauve-par-la-lavande-bellingham-et-olise-explosent','Ventes de maillots 2026 : le PSG creuse l’écart, l’OM sauvé par la lavande, Bellingham et Olise explosent','2027-01-01T12:30:55');
+INSERT INTO "vus" VALUES('https://www.public.fr/celine-dion-lena-situations-kylian-mbappe-le-palmares-des-personnalites-qui-ont-marque-2026-reserve-de-sacrees-surprises','Céline Dion, Léna Situations, Kylian Mbappé… Le palmarès des personnalités qui ont marqué 2026 réserve de sacrées surprises','2027-01-01T12:30:55');
 COMMIT;
