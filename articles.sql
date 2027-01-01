@@ -847,7 +847,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T18','haiku',1,11792,332);
 INSERT INTO "appels_claude" VALUES('2027-01-01T19','sonnet',2,36879,452);
 INSERT INTO "appels_claude" VALUES('2027-01-01T20','sonnet',4,76972,10877);
 INSERT INTO "appels_claude" VALUES('2027-01-01T20','haiku',2,23740,769);
-INSERT INTO "appels_claude" VALUES('2027-01-01T21','sonnet',1,18519,118);
+INSERT INTO "appels_claude" VALUES('2027-01-01T21','sonnet',3,64866,1851);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -990,8 +990,8 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',50,100,684548,180891,13033,9.22548800000000057e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',29,58,370202,438292,93021,2.72051419999999977e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',51,102,698782,185108,13271,9.43224200000000068e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',30,60,370860,465526,94516,2.84447);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',15,60,124326,54225,7314,1.5751259999999996e-02);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',10,20,12850,55204,742,0.229561);
@@ -22465,6 +22465,9 @@ INSERT INTO "articles" VALUES(2449,'2027-01-01T20:00:00','tactique','كوكور�
 ويشير الكاتب إلى أن الوافد الصيفي، الذي جاء بدفع من مورينيو، تجاوز تردد البداية وثبّت نفسه على اليسار. فقد كسب 64 التحامًا بنسبة نجاح 62%، وبلغت تدخلاته 44، منها 28 ناجحة، ولم يغب سوى عن مباراتي أوساسونا وريال أفيلا.
 
 وفي نظره، جاء كوكوريا ليقود مركزًا افتقد الزعامة منذ مارسيلو، في ظل الإصابات التي لم ترحم ميندي. ويذهب إلى أنه يفرض نفسه أكثر فأكثر صاحب القميص الأول في هذا المركز، متقدمًا على كاريراس وميندي، ويعد بأن يكون مرجع الفريق للحقبة المقبلة.','Carlos Higueras Carrasco','كارلوس إيغيراس كاراسكو','Defensa Central','es','https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','resume','["cucurella", "carreras", "mendy", "mourinho"]','','','','كوكوريا يفرض نفسه الظهير الأيسر الأول ويترك كاريراس وميندي خلفه','[{"valeur": "5,58", "libelle": "كرة مستردة في المباراة بالليغا"}, {"valeur": "62%", "libelle": "نسبة الفوز في الالتحامات"}, {"valeur": "64", "libelle": "التحامًا ناجحًا هذا الموسم"}]','{"fr": "Cucurella s''impose à gauche avec 5,58 ballons récupérés par match", "en": "Cucurella takes over the left flank with 5.58 recoveries per game"}','https://defensacentral.com/uploads/s1/52/36/37/0/marc-cucurella-real-madrid.jpeg','[]');
+INSERT INTO "articles" VALUES(2450,'2027-01-01T20:03:10','actus','ريال مدريد ينعى أرتور ساليس الراحل عن 24 عامًا','بيان رسمي من النادي الملكي يواسي فيه أسرة لاعب ماميلودي صنداونز الجنوب أفريقي وزملاءه وناديه.','أعرب ريال مدريد ورئيسه ومجلس إدارته، في بيان رسمي، عن بالغ أسفهم لوفاة أرتور ساليس، لاعب نادي ماميلودي صنداونز الجنوب أفريقي، عن عمر 24 عامًا.
+
+وقدّم النادي الملكي تعازيه ومواساته إلى أسرة اللاعب الراحل وزملائه وناديه وجميع أحبائه، وختم بيانه بالدعاء له بأن يرقد في سلام.','','','Real Madrid CF (site officiel)',NULL,'https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-de-arthur-sales','Comunicado Oficial fallecimiento de Arthur Sales','info','[]','','','','ريال مدريد يعرب عن بالغ أسفه لوفاة أرتور ساليس لاعب ماميلودي صنداونز','[]','{"fr": "Le Real Madrid rend hommage à Arthur Sales, mort à 24 ans", "en": "Real Madrid mourns Arthur Sales, who has died aged 24", "resume_fr": "Le Real Madrid, son président et son comité directeur regrettent profondément la mort d''Arthur Sales, joueur du club sud-africain Mamelodi Sundowns, à 24 ans. Le club adresse ses condoléances à sa famille, à ses coéquipiers, à son club et à tous ses proches.", "resume_en": "Real Madrid, its president and its board of directors deeply regret the death of Arthur Sales, a player at South African club Mamelodi Sundowns, at the age of 24. The club offers its condolences to his family, teammates, club and loved ones."}','https://assets.realmadrid.com/is/image/realmadrid/FOTO_ESCUDO_COMUNICADO_OFICIAL?wid=1200&hei=675','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 CREATE TABLE attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
@@ -26647,6 +26650,7 @@ INSERT INTO "decisions" VALUES(3940,'2027-01-01T19:25:39','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3941,'2027-01-01T20:01:02','WEEK_MODE','https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Defensa Central','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','opinion',1,1,1,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'apport des recrues','21111',0,0,NULL);
 INSERT INTO "decisions" VALUES(3942,'2027-01-01T20:30:54','WEEK_MODE','https://tribuna.com/es/news/2027-01-01-el-ac-milan-podria-cambiar-su-objetivo-de-enero-a-amad-diallo-tras-la-lesion-de-endrick-i/','Tribuna','El AC Milan podría cambiar su objetivo de enero a Amad Diallo tras la lesión de Endrick — informes',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3943,'2027-01-01T21:01:01','WEEK_MODE','https://www.public.fr/clan-beckham-blake-lively-mbappe-les-brouilles-et-scandales-qui-ont-secoue-2026','Public','Clan Beckham, Blake Lively, Mbappé… les brouilles et scandales qui ont secoué 2026',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3944,'2027-01-01T21:05:46','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-de-arthur-sales','Real Madrid CF (site officiel)','Comunicado Oficial fallecimiento de Arthur Sales','info',0,2,1,1,1,1,'PUBLISH','site du club','garde',2,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27105,6 +27109,10 @@ INSERT INTO "graphies" VALUES('casillas','كاسياس','2027-01-01T20:02:01');
 INSERT INTO "graphies" VALUES('antonio-adan','أدان','2027-01-01T20:02:01');
 INSERT INTO "graphies" VALUES('miranda','ميراندا','2027-01-01T20:02:01');
 INSERT INTO "graphies" VALUES('alvaro-arbeloa','أربيلوا','2027-01-01T20:02:01');
+INSERT INTO "graphies" VALUES('arthur-sales','أرتور ساليس','2027-01-01T21:05:57');
+INSERT INTO "graphies" VALUES('sales','ساليس','2027-01-01T21:05:57');
+INSERT INTO "graphies" VALUES('mamelodi-sundowns','ماميلودي صنداونز','2027-01-01T21:05:57');
+INSERT INTO "graphies" VALUES('sundowns','صنداونز','2027-01-01T21:05:57');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -29351,6 +29359,7 @@ INSERT INTO "liens_x" VALUES('buffer:6b37df584ded4d9c910de22f','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b37eb3b85d68a419c557f44','https://twitter.com/ElMadridistAlaa/status/2139060804259287168','2027-01-01T18:06:52');
 INSERT INTO "liens_x" VALUES('13167366','https://x.com/ElMadridistAlaa/status/2139090541090627676','2027-01-01T20:05:02.392Z');
 INSERT INTO "liens_x" VALUES('13168149','https://x.com/ElMadridistAlaa/status/2139101863773643202','2027-01-01T20:50:01.975Z');
+INSERT INTO "liens_x" VALUES('buffer:6b381537bb0f54f22da6301b','https://twitter.com/ElMadridistAlaa/status/2139105884676460907','2027-01-01T21:06:01');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -30994,6 +31003,7 @@ INSERT INTO "page_facebook" VALUES(2443,'2027-01-01T17:40:54','sans : petite nou
 INSERT INTO "page_facebook" VALUES(2444,'2027-01-01T18:01:17','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2445,'2027-01-01T18:06:59','1443899325477551_122128954983544862');
 INSERT INTO "page_facebook" VALUES(2446,'2027-01-01T18:07:14','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2450,'2027-01-01T21:06:05','1443899325477551_122128991079544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -70336,9 +70346,14 @@ INSERT INTO "posts" VALUES(2449,'🗞️ مقال مترجم | كارلوس إي
 عمله هذا الموسم جعله من أبرز أظهرة الليغا في التدخلات والكرات المتنازع عليها، بما يعوّض وزيادة أي خطأ عابر في الخروج بالكرة.
 
 وفي نظره، يفرض لاعب تشيلسي السابق نفسه الظهير الأيسر الأول، تاركًا كاريراس وميندي خلفه، ويعد بأن يصبح أخيرًا مرجع الفريق للحقبة المقبلة.',NULL,'a_envoyer','2027-01-01T20:02:01',NULL,NULL);
+INSERT INTO "posts" VALUES(2450,'📄 بيان رسمي | ريال مدريد | النادي ينعى أرتور ساليس لاعب ماميلودي صنداونز
+
+رحل اللاعب عن عمر 24 عامًا، وعبّر النادي ورئيسه ومجلس إدارته عن بالغ أسفهم لوفاته.
+
+وقدّم الملكي تعازيه ومواساته إلى أسرة ساليس وزملائه وناديه الجنوب أفريقي وجميع أحبائه.
+
+#ريال_مدريد',NULL,'immédiat','2027-01-01T21:05:57','buffer:6b381537bb0f54f22da6301b','2027-01-01T21:06:01');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T21:02:00',0.01,1797644400,0.84,1797688800,0.1463477);
-INSERT INTO "quota_claude" VALUES('2026-12-18T21:05:39',0.03,1797644400,0.84,1797688800,0.0524102);
 INSERT INTO "quota_claude" VALUES('2026-12-18T21:46:27',0.04,1797644400,0.84,1797688800,0.0545742);
 INSERT INTO "quota_claude" VALUES('2026-12-18T21:46:35',0.04,1797644400,0.84,1797688800,0.0611497);
 INSERT INTO "quota_claude" VALUES('2026-12-18T22:10:57',0.05,1797644400,0.84,1797688800,0.0555962);
@@ -72472,6 +72487,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T20:02:05',0.12,1798843200,0.46,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T20:30:54',0.16,1798843200,0.46,1798898400,2.18493999999999979e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T20:45:42',0.17,1798843200,0.46,1798898400,0.00085643);
 INSERT INTO "quota_claude" VALUES('2027-01-01T21:01:01',0.17,1798843200,0.46,1798898400,0.0197394);
+INSERT INTO "quota_claude" VALUES('2027-01-01T21:05:46',0.17,1798843200,0.46,1798898400,0.0206754);
+INSERT INTO "quota_claude" VALUES('2027-01-01T21:05:57',0.17,1798843200,0.46,1798898400,0.1239558);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78838,4 +78855,5 @@ INSERT INTO "vus" VALUES('https://www.footmercato.net/a2099223341609631871-lac-m
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/marc-cucurella-recupera-558-balones-por-partido-gana-62-sus-duelos_348877_102.html','Marc Cucurella recupera 5,58 balones por partido y gana un 62% de sus duelos','2027-01-01T20:01:02');
 INSERT INTO "vus" VALUES('https://tribuna.com/es/news/2027-01-01-el-ac-milan-podria-cambiar-su-objetivo-de-enero-a-amad-diallo-tras-la-lesion-de-endrick-i/','El AC Milan podría cambiar su objetivo de enero a Amad Diallo tras la lesión de Endrick — informes','2027-01-01T20:30:54');
 INSERT INTO "vus" VALUES('https://www.public.fr/clan-beckham-blake-lively-mbappe-les-brouilles-et-scandales-qui-ont-secoue-2026','Clan Beckham, Blake Lively, Mbappé… les brouilles et scandales qui ont secoué 2026','2027-01-01T21:01:01');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-fallecimiento-de-arthur-sales','Comunicado Oficial fallecimiento de Arthur Sales','2027-01-01T21:05:57');
 COMMIT;
