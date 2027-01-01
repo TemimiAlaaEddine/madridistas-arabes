@@ -823,7 +823,7 @@ INSERT INTO "appels_claude" VALUES('2026-12-31T22','sonnet',1,11917,660);
 INSERT INTO "appels_claude" VALUES('2026-12-31T23','sonnet',3,40784,4393);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','sonnet',4,62006,2617);
 INSERT INTO "appels_claude" VALUES('2027-01-01T02','haiku',1,12096,577);
-INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',6,86950,2571);
+INSERT INTO "appels_claude" VALUES('2027-01-01T05','sonnet',7,103218,2641);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -966,7 +966,7 @@ INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.photo_convient',38,154
 INSERT INTO "appels_prompts" VALUES('2026-12-31','opinions',12,24,18346,73138,1205,3.06484600000000051e-01);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.unes_du_jour',1,4,7143,4770,660,0.0264023);
 INSERT INTO "appels_prompts" VALUES('2026-12-31','threads.regroupement',2,4,2627,17386,4321,0.1130247);
-INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',5,10,44018,37249,1046,0.1638778);
+INSERT INTO "appels_prompts" VALUES('2027-01-01','tri',6,12,58252,39281,1116,0.1741332);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','redaction',2,4,1316,50648,4039,2.43121600000000021e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.meme_nouvelle',1,2,658,3591,9,0.0145238);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',1,4,7589,4503,577,0.00126539);
@@ -26370,6 +26370,7 @@ INSERT INTO "decisions" VALUES(3886,'2027-01-01T05:05:31','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3887,'2027-01-01T05:05:31','WEEK_MODE','https://ge.globo.com/futebol/futebol-internacional/noticia/2027/01/01/janela-de-inverno-na-europa-veja-as-datas-dos-principais-mercados.ghtml','ge.globo','Janela de inverno na Europa: veja as datas dos principais mercados',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3888,'2027-01-01T05:15:40','WEEK_MODE','https://www.managingmadrid.com/real-madrid-cf-data-analysis/117197/scouting-report-jj-gabriel-real-madrids-latest-acquisition-from-manchester-united','Managing Madrid','SCOUTING REPORT: JJ Gabriel—Real Madrid’s latest acquisition from Manchester United','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 8/10','garde',8,'apport des recrues','12212',0,0,NULL);
 INSERT INTO "decisions" VALUES(3889,'2027-01-01T05:20:49','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Defensa Central','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','opinion',1,2,2,0,1,3,'PUBLISH','opinion notée 6/10','garde',6,'avenir de vinicius','12111',0,0,NULL);
+INSERT INTO "decisions" VALUES(3890,'2027-01-01T05:50:45','WEEK_MODE','https://madriduniversal.com/here-we-go-real-madrid-secure-jj-gabriel-signing-from-manchester-united/','Madrid Universal','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69455,8 +69456,6 @@ INSERT INTO "posts" VALUES(2417,'📸 خارج الملعب | إل إسباني�
 
 #كوكوريا #ريال_مدريد',NULL,'regroupé','2027-01-01T05:05:44','regroupé','2027-01-01T05:05:44');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-18T05:21:10',0.01,1797589200,0.71,1797688800,7.66656999999999894e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-18T05:31:14',0.01,1797589200,0.71,1797688800,0.0396858);
 INSERT INTO "quota_claude" VALUES('2026-12-18T06:01:06',0.01,1797589200,0.71,1797688800,0.0465598);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:01:21',0.24,1797589200,0.74,1797688800,0.0623258);
 INSERT INTO "quota_claude" VALUES('2026-12-18T07:02:37',0.25,1797589200,0.74,1797688800,2.1089380000000002e-01);
@@ -71640,6 +71639,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-01T05:15:38',0.02,1798788600,0.43,179
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:15:40',0.02,1798788600,0.43,1798898400,0.0211158);
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:20:47',0.02,1798788600,0.43,1798898400,1.01234000000000011e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-01T05:20:49',0.02,1798788600,0.43,1798898400,0.0123728);
+INSERT INTO "quota_claude" VALUES('2027-01-01T05:50:45',0.02,1798788600,0.43,1798898400,0.0102554);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77947,4 +77947,5 @@ INSERT INTO "vus" VALUES('https://ge.globo.com/futebol/futebol-internacional/not
 INSERT INTO "vus" VALUES('https://www.elespanol.com/motor/20270101/marc-cucurella-anos-deja-coche-volante-derecha-lujoso-suv-caballos-filas-asientos/1003744512217_0.html','Marc Cucurella, 28 años, deja atrás su coche con volante a la derecha por un lujoso SUV: 530 caballos y tres filas de asientos','2027-01-01T05:05:44');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/real-madrid-cf-data-analysis/117197/scouting-report-jj-gabriel-real-madrids-latest-acquisition-from-manchester-united','SCOUTING REPORT: JJ Gabriel—Real Madrid’s latest acquisition from Manchester United','2027-01-01T05:15:40');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/nusa-extremo-relacionado-con-madrid-marca-cada-169-minutos-en-champions-vinicius-necesita-387_348866_102.html','Nusa, el extremo relacionado con el Madrid, marca cada 169 minutos en Champions: Vinicius necesita 387','2027-01-01T05:20:49');
+INSERT INTO "vus" VALUES('https://madriduniversal.com/here-we-go-real-madrid-secure-jj-gabriel-signing-from-manchester-united/','Here we go: Real Madrid secure JJ Gabriel signing from Manchester United','2027-01-01T05:50:45');
 COMMIT;
