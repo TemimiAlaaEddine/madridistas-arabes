@@ -2423,13 +2423,45 @@
  {
   "conference": "avant-2027-01-03-Real Madrid vs Getafe",
   "phase": "avant",
-  "journal": null,
+  "journal": "AS",
   "debut": "2027-01-02T08:02:43",
-  "directs": [],
-  "vus": [],
-  "tweets": [],
-  "reponses": [],
-  "origines": [],
-  "fini": false
+  "directs": [
+   "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/"
+  ],
+  "vus": [
+   "6e0ad603f3f934468c7b1bb537fe33dd~2f70ebdacc",
+   "e95d874734a23f8e9a7a3cea6a0ce7e7~eeb533da86",
+   "3d9bd51a70bc3c6aa43b5b708c7b6c76~3c2944ea32",
+   "538e34fc6516379b964586f2ce7a652a~cf0febbc11",
+   "6e0ad603f3f934468c7b1bb537fe33dd~5c06a504b8",
+   "6e0ad603f3f934468c7b1bb537fe33dd~5fdbe94e8e",
+   "9853181db3c33cad9ab438b807b22464~665708c0b6",
+   "6e0ad603f3f934468c7b1bb537fe33dd~3e2f30e222",
+   "5d46ee996f9b3d23bf469f7c6f20cf5b~f8f07ded41"
+  ],
+  "tweets": [
+   "🎙️ مؤتمر مورينيو | كيف تدخل المباراة؟\n\n«تعرّضنا لإصابات خلال هذه التدريبات. نخسر ثلاثة لاعبين، وإندريك لفترة طويلة. الأمر محزن له ولنا، على مستوى المجموعة وعلى مستوى الفريق. التدريب المفتوح جميل جدًا، لكنه ليس أساسيًا بالنسبة لنا. في بقية الأيام نعمل بشكل جيد. خيتافي فريق مقاتل ومنظّم. بالأمس حاولنا العمل تكتيكيًا كي نتمكن من مواجهة فريق يعرف كيف يلعب مثل هذه المباريات.»\n\n#مورينيو #ريال_مدريد"
+  ],
+  "reponses": [
+   {
+    "cle": "hemostenidolesionesenestosentrenamientosperdemostresjugadoresaendrickparamuchotiempoestristeparaélyparanosotrosencuantoagrupoyencuantoaequipoelentrenamientoabiertoesmuybonitoperoparanosotrosnoesfundamentalelrestodedíastrabajamosbienelgetafeescombativoyorganizadoayertratamostrabajartácticamenteparapoderenfrentarnosaunequipoquesabejugarestospartidos",
+    "orateur": "Mourinho",
+    "question": "¿Cómo afronta el partido?",
+    "reponse": "Hemos tenido lesiones, en estos entrenamientos. Perdemos tres jugadores, a Endrick para mucho tiempo. Es triste para él y para nosotros, en cuanto a grupo y en cuanto a equipo. El entrenamiento abierto es muy bonito, pero para nosotros no es fundamental. El resto de días trabajamos bien. El Getafe es combativo y organizado. Ayer tratamos trabajar tácticamente para poder enfrentarnos a un equipo que sabe jugar estos partidos.",
+    "tweet": "🎙️ مؤتمر مورينيو | كيف تدخل المباراة؟\n\n«تعرّضنا لإصابات خلال هذه التدريبات. نخسر ثلاثة لاعبين، وإندريك لفترة طويلة. الأمر محزن له ولنا، على مستوى المجموعة وعلى مستوى الفريق. التدريب المفتوح جميل جدًا، لكنه ليس أساسيًا بالنسبة لنا. في بقية الأيام نعمل بشكل جيد. خيتافي فريق مقاتل ومنظّم. بالأمس حاولنا العمل تكتيكيًا كي نتمكن من مواجهة فريق يعرف كيف يلعب مثل هذه المباريات.»\n\n#مورينيو #ريال_مدريد",
+    "origine": "direct écrit (AS)",
+    "journal": "AS",
+    "url": "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/",
+    "parue": "2027-01-02T08:59:04",
+    "publiee": "2027-01-02T09:00:31",
+    "post": "buffer:6b38bca74ded4d9c916bba0e"
+   }
+  ],
+  "origines": [
+   "direct écrit (AS)"
+  ],
+  "fini": false,
+  "annonce": true,
+  "relais": []
  }
 ]
