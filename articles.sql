@@ -863,7 +863,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',18,287571,22768);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',2,21464,252);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',3,27553,261);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1018,7 +1018,7 @@ INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',20,40,226514,70516,4940,3
 INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',14,28,199402,169513,50306,1.20110819999999973e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',8,32,68188,28630,5420,0.00912108);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',8,16,13130,33878,72,0.137577);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',9,18,15099,37996,81,0.1543399);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -69270,7 +69270,6 @@ INSERT INTO "posts" VALUES(2464,'🎙️ مؤتمر مورينيو | أبرز ا
 
 #ريال_مدريد_خيتافي #الليغا','immédiat','2027-01-02T09:31:52','buffer:6b38c41a5871fb99d5e7e2dc','2027-01-02T09:32:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:01:54',0.1,1797689400,0.87,1797688800,0.1269137);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:05:42',0.11,1797689400,0.87,1797688800,0.0448289);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:10:46',0.11,1797689400,0.87,1797688800,4.73829000000000055e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:15:40',0.12,1797689400,0.87,1797688800,0.0437289);
@@ -71427,6 +71426,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T09:55:35',0.06,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:55:38',0.06,1798897800,0.75,1798898400,0.0167589);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:01:15',0.06,1798897800,0.75,1798898400,0.0151331);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:01:17',0.06,1798897800,0.75,1798898400,0.0167629);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:05:40',0.07,1798897800,0.75,1798898400,0.0167629);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
