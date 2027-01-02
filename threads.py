@@ -429,9 +429,10 @@ GRAPH = "https://graph.facebook.com/v23.0/"  # version de l'API Graph : Meta ret
 
 
 # ligne de page_facebook vraiment publiée : ni « avant » (articles d'avant la mise en service, jamais publiés : « avant » passait
-# pour une date récente dans les comparaisons de texte, l'audit du 7 déc. les a pris pour des posts de la semaine), ni bloquée, ni
-# écartée (« sans : … ») ; post vide = publié avant que le numéro soit gardé (mi-nov.). Seule définition, comme ENVOYES pour X.
-PUBLIES_FB = "date != 'avant' AND coalesce(post, '') NOT LIKE 'bloqu%' AND coalesce(post, '') NOT LIKE 'sans%'"
+# pour une date récente dans les comparaisons de texte, l'audit du 7 déc. les a pris pour des posts de la semaine), ni une raison
+# de ne pas l'être (« sans : … », « bloqué : … », « refusé : … ») ; post vide = publié avant que le numéro soit gardé (mi-nov.).
+# Seule définition, comme ENVOYES pour X.
+PUBLIES_FB = "date != 'avant' AND coalesce(post, '') NOT LIKE '% : %'"
 
 
 def connexion_page(con):
@@ -446,53 +447,50 @@ def connexion_page(con):
         pass
 
 
-def image_refusee(raison):
-    """Refus de l'image elle-même par Facebook : 324 « Missing or invalid image file », 1366046 « Fichiers illisibles » (trop lourde)."""
-    r = raison.replace(" ", "")
-    return '"code":324' in r or '"error_subcode":1366046' in r
+def noter_page(con, a, post):
+    """Ce que l'article a est devenu sur la Page : numéro du post, sinon « motif : détail ». Remplace un refus précédent."""
+    con.execute("INSERT OR REPLACE INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), post))
+    con.commit()
 
 
 def vers_page(con, heures=24):
     """Publie sur la Page Facebook les nouvelles récentes (pas les opinions) qui méritent un post seul sur X, avec titres traduits : image principale de l'article avec les
     titres FR/EN/ES et le nom du journal en légende, sinon titres en message et lien de la source en carte. Au plus max_threads par passage. Réglages : FACEBOOK_PAGE_TOKEN (jeton de la Page, permission
-    pages_manage_posts) et FACEBOOK_PAGE_ID."""
+    pages_manage_posts) et FACEBOOK_PAGE_ID.
+    Un article refusé laisse passer les autres et repasse après eux, sans sa photo si elle est encore refusée. Est-ce lui ou toute la
+    Page (jeton expiré...) ? L'erreur ne le dit pas (28 nov. : photo illisible annoncée « temporaire », Page bloquée 4 h) : c'est lui
+    si un autre est passé entre-temps, et il sort de la file ; sinon la file attend."""
     jeton, page = reglage("facebook_page_token"), reglage("facebook_page_id")
     if not jeton or not page:
         return 0  # pas encore configuré
     connexion_page(con)
     connexion_posts(con)
     signature = pena.signature_du_jour(con, calendrier.lire_matchs())  # recrutement peña : une par jour, avant un match
-    n = 0
+    n, echec = 0, None
     # la Page ne reçoit que les nouvelles : communiqués, actualités, compositions officielles et tout le mercato, chroniques
-    # comprises (ni les autres opinions, ni les compositions probables)
-    for a in con.execute("SELECT * FROM articles WHERE titres_fb != '' AND id NOT IN (SELECT article_id FROM page_facebook)"
+    # comprises (ni les autres opinions, ni les compositions probables) ; refus : heure du dernier refus, vide (donc en tête) si
+    # l'article n'a jamais été essayé
+    for a in con.execute("SELECT articles.*, p.date AS refus FROM articles LEFT JOIN page_facebook p ON p.article_id = articles.id"
+                         " WHERE titres_fb != '' AND (p.article_id IS NULL OR p.post LIKE 'refus%')"
                          " AND (section IN ('actus', 'mercato') OR mode = 'info')"
-                         " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', ?) ORDER BY id LIMIT ?",
+                         " AND articles.date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', ?) ORDER BY refus, articles.id LIMIT ?",
                          (f"-{heures} hours", CONFIG.get("max_threads", 10))).fetchall():
         if PROBABLE.search(a["titre_original"] or ""):  # noté : il n'occupe plus une place de la file à chaque passage
-            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
-                                                                       "sans : composition probable"))
-            con.commit()
+            noter_page(con, a, "sans : composition probable")
             continue
         ecrit = con.execute("SELECT tweet, statut FROM posts WHERE article_id = ?", (a["id"],)).fetchone()
         if ecrit and ecrit[1] == "regroupé":  # X, servi avant la Page, l'a jugée trop petite pour un post seul (159 posts sur 308, 14-26 déc.)
-            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), "sans : petite nouvelle"))
-            con.commit()
+            noter_page(con, a, "sans : petite nouvelle")
             continue
         if ("/convocatorias/" in (a["lien"] or "") or ecrit and est_liste(ecrit[0] or "")) and liste_autre_match(a):
-            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"),
-                                                                       "bloqué : liste d'un autre match"))
-            con.commit()
+            noter_page(con, a, "bloqué : liste d'un autre match")
             continue
         if ecrit and (ecrit[0] or "").startswith(LEGER):  # vie hors du terrain : X seulement (21 déc.)
-            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), "sans : hors du terrain"))
-            con.commit()
+            noter_page(con, a, "sans : hors du terrain")
             continue
         fb_titres = json.loads(a["titres_fb"])
         if conference_entraineur(con, a) and not est_officiel(a):  # la Page attend la page complète du site du club
-            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)",
-                        (a["id"], maintenant().isoformat(timespec="seconds"), "sans : conférence publiée depuis le site du club"))
-            con.commit()
+            noter_page(con, a, "sans : conférence publiée depuis le site du club")
             continue
         titre = normaliser_titre(fb_titres.get("fr", ""))
         double = None if est_officiel(a) else next((r[0] for r in con.execute(
@@ -501,9 +499,7 @@ def vers_page(con, heures=24):
             if proche(titre, normaliser_titre(json.loads(r[1] or "{}").get("fr", "")))), None)
         if double:  # même nouvelle déjà publiée (deux journaux, deux articles) : pas de second post
             print(f"  ! Page Facebook : article {a['id']} non publié, doublon de l'article {double}")
-            con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)",
-                        (a["id"], maintenant().isoformat(timespec="seconds"), f"bloqué : doublon de {double}"))
-            con.commit()
+            noter_page(con, a, f"bloqué : doublon de {double}")
             continue
         # conférence du site du club : tout d'un coup, en français, l'anglais en commentaire
         texte = f"🎙️ {fb_titres.get('fr', '')}\n\n{fb_titres['conf_fr']}" if fb_titres.get("conf_fr") else titres_facebook(a)
@@ -517,34 +513,36 @@ def vers_page(con, heures=24):
         try:
             try:
                 fb = graph_publier(page, envoi, champs, jeton)
-            except urllib.error.HTTPError as err:
-                raison = detail(err)
-                if envoi != "photos" or not image_refusee(raison):
-                    raise OSError(f"{err} {raison}") from err
-                # image refusée par Facebook : sans photo, titres et lien de la source ; avant, cet article restait en tête de
-                # file et bloquait toute la Page (28 nov. : 5 h, 44 passages ; 6 déc. : 10 h, 118 passages, photo trop lourde)
-                print(f"  ! Page Facebook : image de l'article {a['id']} refusée, publié sans photo")
+            except OSError:
+                if envoi != "photos" or not a["refus"]:
+                    raise
+                print(f"  ! Page Facebook : photo de l'article {a['id']} refusée deux fois, essai sans elle")
                 envoi, champs = "feed", {"message": texte, "link": a["lien"]}
                 fb = graph_publier(page, envoi, champs, jeton)
-        except OSError as err:  # réseau coupé, jeton refusé (HTTPError est un OSError) : repris au prochain passage
-            # Facebook explique son refus dans le corps de la réponse (jeton expiré, permission manquante...)
-            raison = detail(err)
-            print(f"  ! Page Facebook : publication impossible ({err}) {raison}, reprise au prochain passage")
-            noter(con, "Page Facebook", f"{err} {raison}")
-            break
+        except OSError as err:  # refusé (HTTPError : Facebook l'explique dans le corps de la réponse) ou sans réponse
+            raison = f"{err} {detail(err)}"
+            print(f"  ! Page Facebook : article {a['id']} non publié ({raison})")
+            if a["refus"] and con.execute(f"SELECT 1 FROM page_facebook WHERE {PUBLIES_FB} AND date >= ?", (a["refus"],)).fetchone():
+                noter_page(con, a, f"bloqué : {raison}")  # un autre est passé depuis : c'est lui
+                continue
+            noter_page(con, a, f"refusé : {raison}")
+            echec = raison
+            if a["refus"]:  # rien n'est passé depuis : c'est la Page, inutile d'essayer les suivants
+                break
+            continue
         post = str(fb.get("post_id") or fb.get("id") or "")
-        con.execute("INSERT INTO page_facebook VALUES (?, ?, ?)", (a["id"], maintenant().isoformat(timespec="seconds"), post))
-        con.commit()
+        noter_page(con, a, post)
         if signe:  # publiée : le plafond du jour est atteint, les publications suivantes n'en portent pas
             pena.noter_signature(con, post)
             signature = ""
-        noter(con, "Page Facebook")
         anglais = f"🇬🇧 {fb_titres.get('en', '')}\n\n{fb_titres['conf_en']}" if fb_titres.get("conf_en") else anglais_facebook(fb_titres)
         if post and anglais:
             commenter(post, anglais, jeton)
         if envoi == "photos" and post and CONFIG.get("facebook_lien_en_commentaire", True):
             commenter_source(post, a, jeton)
         n += 1
+    if n or echec:  # panne seulement si rien n'est passé, comme vers_typefully
+        noter(con, "Page Facebook", None if n else echec)
     return n
 
 
@@ -1755,8 +1753,8 @@ def retirer(con, article_id):
     à la main (Typefully ne supprime pas un tweet déjà publié). Retourne les lignes à afficher."""
     lignes = []
     connexion_page(con)
-    fb = con.execute("SELECT post FROM page_facebook WHERE article_id = ?", (article_id,)).fetchone()
-    if fb and fb[0] and not fb[0].startswith("bloqu"):
+    fb = con.execute(f"SELECT post FROM page_facebook WHERE article_id = ? AND {PUBLIES_FB}", (article_id,)).fetchone()
+    if fb and fb[0]:
         req = urllib.request.Request(f"{GRAPH}{fb[0]}?" + urllib.parse.urlencode({"access_token": reglage("facebook_page_token")}),
                                      method="DELETE")
         with urllib.request.urlopen(req, timeout=60) as rep:

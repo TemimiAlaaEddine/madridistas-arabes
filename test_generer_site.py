@@ -268,31 +268,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert _src("Sport", "Mario Cortegana (The Athletic)") == "Mario Cortegana (The Athletic), via Sport"
     assert _src("DAZN", "Matteo Moretto (DAZN)") == "Matteo Moretto (DAZN)" and _src("AS", "") == t.source_facebook({"journal": "AS", "titres_fb": ""}) == "AS"
     assert con.execute("SELECT post FROM page_facebook p JOIN articles a ON a.id = p.article_id WHERE a.lien = 'https://ex.com/fb'").fetchone()[0] == "42_9"
-    # image refusée par Facebook (324, 28 nov. : adresse HLN coupée, Page bloquée 5 h) : l'article part sans photo, la file continue
-    import urllib.error
-    g.enregistrer([{"id": 1, "section": "actus", "titre": "صورة مرفوضة", "texte": "ن", "titres_fb": fb("Image refusée")},
-                   {"id": 2, "section": "actus", "titre": "خبر يليه", "texte": "ن", "titres_fb": fb("La nouvelle suivante")}],
-                  [{"lien": "https://ex.com/img-ko", "titre": "KO", "auteur": "", "source": "HLN", "pays": "be", "type": "info", "image": "https://ex.com/ko.jpg"},
-                   {"lien": "https://ex.com/apres", "titre": "Après", "auteur": "", "source": "AS", "pays": "es", "type": "info"}], db)
-    appels.clear()
-    t.CONFIG["facebook_page_token"] = "j"
-    def facebook(req, timeout=None):
-        appels.append((req.full_url, req.data.decode()))
-        if req.full_url.endswith("/photos"):
-            raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, io.BytesIO(
-                b'{"error":{"message":"Missing or invalid image file","type":"OAuthException","code":324}}'))
-        return io.BytesIO(b'{"id": "42_11"}')
-    t.urllib.request.urlopen = facebook
-    try:
-        assert t.vers_page(con) == 2, appels
-    finally:
-        t.urllib.request.urlopen = vrai_urlopen
-        t.CONFIG.pop("facebook_page_token")
-    assert [u.rsplit("/", 1)[-1] for u, _ in appels if not u.endswith("/comments")] == ["photos", "feed", "feed"]
-    assert "link=https%3A%2F%2Fex.com%2Fimg-ko" in appels[1][1]
-    # 6 déc. : photo trop lourde (1366046, Page bloquée 10 h) traitée pareil ; un jeton expiré, lui, n'est pas une image refusée
-    assert t.image_refusee('{"error":{"code":100,"error_subcode":1366046,"error_user_title":"Fichiers illisibles"}}')
-    assert not t.image_refusee('{"error":{"code":190,"message":"Session has expired"}}')
     # adresse d'image trop longue : jamais stockée coupée (une adresse coupée est une image invalide)
     g.enregistrer([{"id": 1, "section": "actus", "titre": "عنوان طويل جدا للصورة", "texte": "ن"}],
                   [{"lien": "https://ex.com/long", "titre": "L", "auteur": "", "source": "HLN", "pays": "be", "type": "info",
@@ -1270,7 +1245,7 @@ print("OK un seul thread par conférence")
 con = sqlite3.connect(":memory:")
 con.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY)")
 t.connexion_page(con)
-con.execute("INSERT INTO page_facebook VALUES (5, 'd', '42_7')")
+con.execute("INSERT INTO page_facebook VALUES (5, 'd', '42_7'), (6, 'd', 'sans : petite nouvelle')")  # 6 : jamais publié, rien à supprimer
 t.connexion_posts(con)
 con.execute("INSERT INTO posts (article_id, tweet, statut, date, typefully) VALUES (5, '', 'immédiat', 'd', '88')")
 supprimes = []

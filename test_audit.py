@@ -18,7 +18,8 @@ audit.quota_bright_ok = lambda: True
 audit.g.texte_complet = lambda it, une_fois=None: (lus.append((it["lien"], it["type"], une_fois)), "TEXTE DU JOURNAL")[1]
 t.connexion_page(con)  # table vide à sa création : aucun article « avant »
 recent = maintenant().isoformat(timespec="seconds")
-etats = {1: ("avant", None), 2: (recent, "sans : composition probable"), 3: (recent, "bloqué : doublon de 9"), 4: (recent, "42_7")}
+etats = {1: ("avant", None), 2: (recent, "sans : composition probable"), 3: (recent, "bloqué : doublon de 9"), 4: (recent, "42_7"),
+         5: (recent, "refusé : HTTP Error 400: Bad Request")}
 for i, (date, post) in etats.items():
     con.execute("INSERT INTO articles VALUES (?, 'AS', '', '', 'actus', 'x', '', ?, ?, '2026-12-05T10:00:00', 'info', 'Titular')",
                 (i, f"https://as.com/{i}", json.dumps({"fr": f"Titre {i}"})))
