@@ -859,7 +859,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T06','sonnet',6,69453,2928);
 INSERT INTO "appels_claude" VALUES('2027-01-02T06','haiku',1,11922,495);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
-INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',11,182407,18546);
+INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',13,223238,21625);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -1011,8 +1011,8 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',9,18,88893,41807,2017,1.96323300000000033e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',7,14,92386,88472,24307,0.6062246);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',10,20,101404,44111,2388,2.10504400000000035e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',8,16,107674,99196,27015,0.6777334);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',2,4,1316,9180,18,0.0370396);
@@ -22540,6 +22540,13 @@ INSERT INTO "articles" VALUES(2459,'2027-01-02T08:01:34','mercato','أماد د�
 ولا ينفرد الملكي بالاهتمام، إذ يتابع سندرلاند وباريس سان جيرمان اللاعب أيضًا.
 
 وتغيّب الإصابة إندريك بين ثلاثة وخمسة أشهر. ويملك مورينيو خيار إبراهيم دياز، إلى جانب رودريغو حين يكتمل جاهزيته، وقد يكفيه ذلك لتجنب دخول سوق الانتقالات.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','info','["endrick", "mourinho", "brahim", "rodrygo"]','','','','{"fr": "Amad Diallo aurait été proposé au Real Madrid pour 50 millions de livres", "en": "Amad Diallo reportedly offered to Real Madrid for £50 million", "resume_fr": "Selon des informations venues d''Angleterre, Amad Diallo (Manchester United) aurait été proposé au Real Madrid après la blessure d''Endrick. United en demanderait 50 millions de livres. Le club madrilène étudierait le dossier sans avoir encore donné de réponse définitive.", "resume_en": "According to reports from England, Manchester United''s Amad Diallo has been offered to Real Madrid after Endrick''s injury. United would want £50 million. The Spanish club is said to be studying the deal and has not yet given a final answer."}','https://defensacentral.com/uploads/s1/52/36/79/0/diallo-madrid-ofrecido.jpeg','[]');
+INSERT INTO "articles" VALUES(2460,'2027-01-02T08:40:07','actus','إصابة إندريك لا تغيّر موقف ريال مدريد من يناير','غياب طويل للمهاجم البرازيلي ورحيل تياغو بيتارش، ومع ذلك يرى النادي أن ما لديه من أسماء يكفي.','لن يلجأ ريال مدريد إلى سوق يناير لتعويض إندريك رغم غيابه الطويل، بحسب «آس»، إذ يثق النادي بدكة بدلائه حتى بعد رحيل تياغو بيتارش إلى راسينغ.
+
+ويغيب المهاجم البرازيلي بين ثلاثة وخمسة أشهر بسبب كسر في قاعدة المشط الأول لقدمه اليسرى، وسيخضع لعملية جراحية. وبذلك تبخرت آماله في الانتقال إلى ميلان.
+
+ويرى النادي أن خياراته الهجومية وفيرة، خصوصًا مع عودة رودريغو القادر على اللعب على الجناحين، إلى جانب وجود إبراهيم دياز. وإذا دعت الحاجة، فهناك ثيريا ويانييز من أبناء الأكاديمية. كما لا يفكر الملكي حاليًا في استعادة ماستانتونو من فيورنتينا.
+
+وتأتي إصابة إندريك مع ضربة أخرى، فالحارس كورتوا سيغيب نحو ثلاثة أو أربعة أسابيع بعد التواء في كاحله الأيمن، مع ثقة كاملة في لونين خلال هذه الفترة.','Manu de Juan','مانو دي خوان','AS','es','https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','Al Madrid le vale con lo que hay','info','["endrick", "mourinho", "rodrygo", "courtois", "brahim", "lunin"]','','','','{"fr": "Malgré la blessure d''Endrick, le Real Madrid ne recrutera pas en janvier", "en": "Real Madrid won''t sign in January despite Endrick''s injury", "resume_fr": "Selon AS, le Real Madrid ne compte pas recruter en janvier pour remplacer Endrick, absent de trois à cinq mois. Le club estime avoir assez d''options avec le retour de Rodrygo, Brahim Diaz et, au besoin, des jeunes comme Ciria et Yáñez.", "resume_en": "According to AS, Real Madrid do not plan to sign a replacement in January for Endrick, who is out for three to five months. The club believes it has enough options with Rodrygo back, Brahim Diaz and, if needed, youngsters such as Ciria and Yáñez."}','https://img.asmedia.epimg.net/resizer/v2/QJLKLIVDIBLXREEQ3PIDN2LWQI.jpg?auth=d74ab87b0e8de6a381ce16de4a65cafe0dbc1000730fea275afe81510cc3fa36&width=1472&height=828&focal=2232%2C984','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26759,6 +26766,7 @@ INSERT INTO "decisions" VALUES(3957,'2027-01-02T08:05:36','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3958,'2027-01-02T08:05:36','WEEK_MODE','https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','AS','Flick, trece veces más ganador que Mourinho','opinion',NULL,1,'PUBLISH','opinion notée 4/10','garde',4,'mourinho contre flick','11110',0,0,NULL);
 INSERT INTO "decisions" VALUES(3959,'2027-01-02T08:10:40','WEEK_MODE','https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Defensa Central','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','info',2,0,'PUBLISH','gardé par le tri','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3960,'2027-01-02T08:21:02','WEEK_MODE','https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Managing Madrid','Courtois working to recover in time for the Spanish Supercup','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر : blessure de Courtois et absence d''environ trois semaines déjà publiées; l''objectif Supercoupe n''apporte pas de fa','garde',6,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3961,'2027-01-02T08:45:42','WEEK_MODE','https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','AS','Al Madrid le vale con lo que hay','info',2,1,'PUBLISH','gardé par le tri','garde',7,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27138,6 +27146,8 @@ INSERT INTO "faits" VALUES(280,2448,'2027-01-01T20:02:01','Endrick s''est fractu
 INSERT INTO "faits" VALUES(281,2453,'2027-01-02T07:01:16','En janvier 2027, le Real Madrid est assuré de finir dans les 8 premiers de la phase de ligue de la Ligue des champions et évite les barrages.');
 INSERT INTO "faits" VALUES(282,2454,'2027-01-02T08:01:57','Le 2 mars 2026, Getafe a battu le Real Madrid 1-0 au Bernabéu en Liga (but de Martín Satriano).');
 INSERT INTO "faits" VALUES(283,2457,'2027-01-02T08:01:57','Le Real Madrid a transféré Chema Andrés à Stuttgart en juillet 2025.');
+INSERT INTO "faits" VALUES(284,2460,'2027-01-02T08:46:02','Le 31 décembre 2026, Endrick s''est fracturé le premier métatarse du pied gauche : opération et absence de trois à cinq mois.');
+INSERT INTO "faits" VALUES(285,2460,'2027-01-02T08:46:02','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement : absence d''environ trois à quatre semaines.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -27238,6 +27248,10 @@ INSERT INTO "graphies" VALUES('armenio-anjos','أرمينيو أنجوس','2027-
 INSERT INTO "graphies" VALUES('anjos','أنجوس','2027-01-02T08:05:53');
 INSERT INTO "graphies" VALUES('the-sun','ذا صن','2027-01-02T08:05:53');
 INSERT INTO "graphies" VALUES('sun','صن','2027-01-02T08:05:53');
+INSERT INTO "graphies" VALUES('franco-mastantuono','ماستانتونو','2027-01-02T08:46:02');
+INSERT INTO "graphies" VALUES('racing','راسينغ','2027-01-02T08:46:02');
+INSERT INTO "graphies" VALUES('milan','ميلان','2027-01-02T08:46:02');
+INSERT INTO "graphies" VALUES('fiorentina','فيورنتينا','2027-01-02T08:46:02');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -31145,6 +31159,7 @@ INSERT INTO "page_facebook" VALUES(2453,'2027-01-02T07:01:30','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2457,'2027-01-02T08:02:11','1443899325477551_122129087049544862');
 INSERT INTO "page_facebook" VALUES(2458,'2027-01-02T08:05:56','1443899325477551_122129087613544862');
 INSERT INTO "page_facebook" VALUES(2459,'2027-01-02T08:11:00','1443899325477551_122129088351544862');
+INSERT INTO "page_facebook" VALUES(2460,'2027-01-02T08:46:07','1443899325477551_122129094063544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69098,6 +69113,13 @@ INSERT INTO "posts" VALUES(2459,'🔄 ميركاتو | ديفينسا سنترا
 لكن ابن الـ24 عامًا لم يسجل في 13 مباراة هذا الموسم، وقد يكتفي مورينيو بخياراته الحالية مثل إبراهيم دياز ورودريغو.
 
 #ديالو #ريال_مدريد','a_envoyer','2027-01-02T08:10:55',NULL,NULL);
+INSERT INTO "posts" VALUES(2460,'🔄 ميركاتو | آس | لا بديل لإندريك في يناير رغم غيابه الطويل
+
+ريال مدريد يرى أن خياراته الهجومية تكفي، حتى مع ابتعاد البرازيلي بين ثلاثة وخمسة أشهر.
+
+عودة رودريغو تمنح الفريق حلًا على الجناحين، وهناك أيضًا إبراهيم دياز، ومن الأكاديمية ثيريا ويانييز عند الحاجة. أما استعادة ماستانتونو من فيورنتينا فليست مطروحة حاليًا.
+
+#إندريك #ريال_مدريد','a_envoyer','2027-01-02T08:46:02',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:55:44',0.17,1797671400,0.86,1797688800,0.0416169);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:01:00',0.17,1797671400,0.86,1797688800,0.0473209);
@@ -71244,6 +71266,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T08:10:40',0.89,1798879800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:10:55',0.89,1798879800,0.74,1798898400,0.0667868);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:21:02',0.89,1798879800,0.74,1798898400,0.0129371);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:21:09',0.89,1798879800,0.74,1798898400,0.0477348);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:45:42',0.89,1798879800,0.74,1798898400,0.0141811);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:46:02',0.9,1798879800,0.74,1798898400,0.0715088);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71256,8 +71280,6 @@ INSERT INTO "relais_buffer" VALUES('2026-12-23T16:26:23','nouvelle','Buffer : pu
 INSERT INTO "relais_buffer" VALUES('2026-12-27T00:32:30','nouvelle','Buffer : publication en erreur');
 INSERT INTO "relais_buffer" VALUES('2026-12-29T04:22:16','nouvelle','Buffer : publication en erreur');
 CREATE TABLE relus_bright (lien TEXT PRIMARY KEY, date TEXT, ok INTEGER);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/vinicius-esta-en-alerta-por-si-le-llegan-ofertas-en-invierno-f202612-n/','2026-12-26T07:10:46',1);
-INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-video-que-ha-subido-vinicius-en-pleno-dia-de-navidad-es-una-declaracion-de-intenciones-f202612-v/','2026-12-26T07:50:39',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/dumfries-juego-menos-de-lo-que-me-gustaria-f202612-n/','2026-12-26T11:30:49',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/asencio-endrick-si-mourinho-te-pide-que-te-quedes-no-puedes-hacer-oidos-sordos-f202612-n/','2026-12-26T15:10:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/opinion/ya-no-creo-en-vinicius-f202612-n/','2026-12-26T17:05:44',1);
@@ -71309,6 +71331,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/videos/el-proposito-de-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/','2027-01-01T13:16:02',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','2027-01-01T17:15:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','2027-01-01T17:51:08',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','2027-01-02T08:45:43',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77613,4 +77636,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/flick-trece-veces-mas-ga
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/como-me-defraudes-te-suspendo-mou-manzano-funes-del-aula-al-banquillo-f202701-n/','“Como me defraudes, te suspendo”: Mou, Manzano, Funes… del aula al banquillo','2027-01-02T08:05:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','2027-01-02T08:10:55');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Courtois working to recover in time for the Spanish Supercup','2027-01-02T08:21:09');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','Al Madrid le vale con lo que hay','2027-01-02T08:46:02');
 COMMIT;
