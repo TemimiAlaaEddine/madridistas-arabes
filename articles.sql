@@ -861,6 +861,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
+INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',2,40593,3673);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1011,8 +1012,8 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',11,22,113915,46435,2467,2.21845500000000028e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',9,18,122962,110150,29813,0.7510622);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',12,24,126426,49025,2930,2.38090600000000041e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',10,20,138250,120350,33023,0.825495);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',2,4,1316,9180,18,0.0370396);
@@ -22554,6 +22555,13 @@ INSERT INTO "articles" VALUES(2461,'2027-01-02T08:46:30','actus','بعد 225 ي�
 ويقترب كارفاخال من التشكيلة الأساسية للمدرب خوسيه بوردالاس، وإن لم يؤكد الأخير ذلك. وإذا شارك، سيدافع عن رواق يعرفه عن ظهر قلب لكن من الجهة المقابلة.
 
 ويدخل خيتافي اللقاء في المركز السادس عشر برصيد 16 نقطة، بفارق ثلاث نقاط فقط عن منطقة الهبوط، بينما يحتل ريال مدريد المركز الثاني ويطارد الصدارة.','Álvaro Ramos','ألفارو راموس','AS','es','https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','Carvajal vuelve a casa','info','["florentino"]','','','','{"fr": "225 jours après ses adieux en larmes, Carvajal revient au Bernabéu avec Getafe", "en": "225 days after his tearful farewell, Carvajal returns to the Bernabéu with Getafe", "resume_fr": "Dani Carvajal retrouve le Bernabéu dimanche, cette fois sous le maillot de Getafe, après 451 matchs et 27 titres avec le Real Madrid. Il devrait être titulaire, même si son entraîneur José Bordalás ne l''a pas confirmé.", "resume_en": "Dani Carvajal returns to the Bernabéu on Sunday, this time in a Getafe shirt, after 451 games and 27 titles with Real Madrid. He is in line to start, although coach José Bordalás has not confirmed it."}','https://img.asmedia.epimg.net/resizer/v2/UDY7A7GU2BGPPK7QG42CTABFJA.jpg?auth=dddf4370bf8a80b04c58fe691d2d5b6d183ce0116029a8364170d93c5408664b&width=1472&height=828&focal=1597%2C900','[]');
+INSERT INTO "articles" VALUES(2462,'2027-01-02T09:00:00','actus','إصابة إندريك قد تقرّب جي جي غابرييل من الفريق الأول','الموهبة الإنجليزية قادمة للعب بين الشباب والكاستيا، لكن الغياب الطويل للبرازيلي قد يغيّر الحسابات أسرع من المتوقع.','قد تفتح إصابة إندريك باب الفريق الأول أمام جي جي غابرييل، الوافد الجديد إلى ريال مدريد، بحسب ما طرحه رامون ألفاريز دي مون ونقلته «ديفينسا سنترال». وسيغيب البرازيلي بين 3 و5 أشهر بعد جراحة لعلاج كسر في القدم اليسرى.
+
+ويرى دي مون أن ذلك قد يصب في مصلحة الإنجليزي، تبعًا لاحتياجات تشكيلة مورينيو. وقال عبر قناته على يوتيوب إن التدرب مع الكبار يجعل الظهور الرسمي معهم واردًا، مضيفًا: «لديّ إحساس بأننا قد نرى جي جي غابرييل حتى هذا العام».
+
+ومن المنتظر أن يلعب غابرييل بين فريق الشباب والكاستيا، مع مشاركته في تدريبات الفريق الأول، فيما يطالب النادي بالهدوء والصبر عليه.
+
+ورغم الإصابة، يتمسك ريال مدريد بعدم التعاقد مع أي لاعب في يناير، خاصة مع عودة رودريغو إلى التدريبات الجماعية. لكن صاحب الرقم 11 يحتاج إلى بعض الوقت لاستعادة أفضل مستوياته، وقد يمنح ذلك الموهبة الشابة فرصة في فترة مزدحمة بالمباريات.','Ramón Álvarez de Mon','رامون ألفاريز دي مون','Defensa Central','es','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-lesion-endrick-abre-puerta-primer-equipo-jj-gabriel_348900_102.html','Los expertos en fútbol coinciden: la lesión de Endrick abre la puerta del primer equipo a JJ Gabriel','info','["endrick", "rodrygo", "mourinho"]','قناته على يوتيوب','Diego Mengual','','{"fr": "La blessure d''Endrick pourrait rapprocher JJ Gabriel de l''équipe première", "en": "Endrick''s injury could bring JJ Gabriel closer to the first team", "source": "Ramón Álvarez de Mon (YouTube)", "resume_fr": "Selon Ramón Álvarez de Mon, l''absence d''Endrick (3 à 5 mois) pourrait profiter à JJ Gabriel, qu''il imagine débuter avec l''équipe première peut-être dès cette année. Le jeune Anglais doit évoluer entre les jeunes et la Castilla, tout en s''entraînant avec les pros.", "resume_en": "Ramón Álvarez de Mon believes Endrick''s 3-5 month absence could help JJ Gabriel, who he thinks might even debut for the first team this year. The young Englishman is set to play for the youth side and Castilla while training with the seniors."}','https://defensacentral.com/uploads/s1/52/36/84/9/madrid-endrick-mourinho-jj-gabriel.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26775,6 +26783,8 @@ INSERT INTO "decisions" VALUES(3959,'2027-01-02T08:10:40','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3960,'2027-01-02T08:21:02','WEEK_MODE','https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Managing Madrid','Courtois working to recover in time for the Spanish Supercup','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر : blessure de Courtois et absence d''environ trois semaines déjà publiées; l''objectif Supercoupe n''apporte pas de fa','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3961,'2027-01-02T08:45:42','WEEK_MODE','https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','AS','Al Madrid le vale con lo que hay','info',2,1,'PUBLISH','gardé par le tri','garde',7,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3962,'2027-01-02T08:50:39','WEEK_MODE','https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','AS','Carvajal vuelve a casa','info',2,1,'PUBLISH','gardé par le tri','garde',3,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3963,'2027-01-02T09:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-lesion-endrick-abre-puerta-primer-equipo-jj-gabriel_348900_102.html','Defensa Central','Los expertos en fútbol coinciden: la lesión de Endrick abre la puerta del primer equipo a JJ Gabriel','info',2,0,'PUBLISH','gardé par le tri','garde',3,NULL,NULL,0,0,0);
+INSERT INTO "decisions" VALUES(3964,'2027-01-02T09:01:03','WEEK_MODE','https://www.vi.nl/nieuws/maignan-over-woedeaanvallen-ik-sla-tegen-kluisjes-ook-tegen-televisies','Voetbal International','Maignan over woedeaanvallen: ''Ik sla tegen kluisjes, ook tegen televisies''',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27157,6 +27167,7 @@ INSERT INTO "faits" VALUES(283,2457,'2027-01-02T08:01:57','Le Real Madrid a tran
 INSERT INTO "faits" VALUES(284,2460,'2027-01-02T08:46:02','Le 31 décembre 2026, Endrick s''est fracturé le premier métatarse du pied gauche : opération et absence de trois à cinq mois.');
 INSERT INTO "faits" VALUES(285,2460,'2027-01-02T08:46:02','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement : absence d''environ trois à quatre semaines.');
 INSERT INTO "faits" VALUES(286,2461,'2027-01-02T08:51:00','Dani Carvajal a quitté le Real Madrid en mai 2026 après 451 matchs et 27 titres ; il joue désormais à Getafe.');
+INSERT INTO "faits" VALUES(287,2462,'2027-01-02T09:01:26','Endrick, opéré d''une fracture à la base du premier métatarsien du pied gauche, est absent 3 à 5 mois (à partir de janvier 2027).');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -31172,6 +31183,7 @@ INSERT INTO "page_facebook" VALUES(2458,'2027-01-02T08:05:56','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2459,'2027-01-02T08:11:00','1443899325477551_122129088351544862');
 INSERT INTO "page_facebook" VALUES(2460,'2027-01-02T08:46:07','1443899325477551_122129094063544862');
 INSERT INTO "page_facebook" VALUES(2461,'2027-01-02T08:51:04','1443899325477551_122129095149544862');
+INSERT INTO "page_facebook" VALUES(2462,'2027-01-02T09:01:31','1443899325477551_122129097663544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69141,9 +69153,17 @@ INSERT INTO "posts" VALUES(2461,'📰 خبر | آس | كارفاخال يعود 
 ويقترب من التشكيلة الأساسية لخيتافي، وإن لم يؤكد المدرب بوردالاس ذلك، وقد يجد نفسه مدافعًا عن رواق يعرفه جيدًا لكن من الجهة المقابلة.
 
 #ريال_مدريد_خيتافي #الليغا','a_envoyer','2027-01-02T08:51:00',NULL,NULL);
+INSERT INTO "posts" VALUES(2462,'📰 خبر | رامون ألفاريز دي مون - يوتيوب | إصابة إندريك قد تفتح الباب لغابرييل
+
+«لديّ إحساس بأننا قد نرى جي جي غابرييل حتى هذا العام».
+البرازيلي سيغيب بين 3 و5 أشهر، والموهبة الإنجليزية قد تستفيد.
+
+غابرييل قادم للعب بين فريق الشباب والكاستيا، لكنه سيتدرب مع الفريق الأول، وهو ما يجعل ظهوره الرسمي مع الكبار واردًا بحسب احتياجات مورينيو.
+
+النادي يطلب الصبر على اللاعب، ولا ينوي التعاقد مع أحد في يناير، بينما يحتاج رودريغو العائد إلى وقت لاستعادة أفضل مستوياته.
+
+#جي_جي_غابرييل #ريال_مدريد','a_envoyer','2027-01-02T09:01:26',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T08:55:44',0.17,1797671400,0.86,1797688800,0.0416169);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:01:00',0.17,1797671400,0.86,1797688800,0.0473209);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:05:39',0.18,1797671400,0.86,1797688800,0.0427089);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:21:05',0.02,1797689400,0.87,1797688800,4.58909000000000052e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:21:55',0.02,1797689400,0.87,1797688800,1.53021799999999985e-01);
@@ -71291,6 +71311,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T08:45:42',0.89,1798879800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:46:02',0.9,1798879800,0.74,1798898400,0.0715088);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:50:39',0.0,1798897800,0.74,1798898400,0.0113411);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:51:00',0.0,1798897800,0.74,1798898400,0.0733288);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:01:03',0.01,1798897800,0.74,1798898400,0.0162451);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:01:26',0.01,1798897800,0.74,1798898400,0.0744328);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77662,4 +77684,6 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/amad-diallo-habr
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Courtois working to recover in time for the Spanish Supercup','2027-01-02T08:21:09');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','Al Madrid le vale con lo que hay','2027-01-02T08:46:02');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','Carvajal vuelve a casa','2027-01-02T08:51:00');
+INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/maignan-over-woedeaanvallen-ik-sla-tegen-kluisjes-ook-tegen-televisies','Maignan over woedeaanvallen: ''Ik sla tegen kluisjes, ook tegen televisies''','2027-01-02T09:01:03');
+INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-lesion-endrick-abre-puerta-primer-equipo-jj-gabriel_348900_102.html','Los expertos en fútbol coinciden: la lesión de Endrick abre la puerta del primer equipo a JJ Gabriel','2027-01-02T09:01:26');
 COMMIT;
