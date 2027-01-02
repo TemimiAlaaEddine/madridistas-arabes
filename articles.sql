@@ -852,6 +852,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T21','haiku',1,11834,479);
 INSERT INTO "appels_claude" VALUES('2027-01-01T22','sonnet',3,39805,1106);
 INSERT INTO "appels_claude" VALUES('2027-01-01T23','sonnet',3,34773,3488);
 INSERT INTO "appels_claude" VALUES('2027-01-02T03','sonnet',1,13594,1004);
+INSERT INTO "appels_claude" VALUES('2027-01-02T04','sonnet',1,14272,71);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1002,6 +1003,7 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',1,2,658,13612,71,0.0552278);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26679,6 +26681,7 @@ INSERT INTO "decisions" VALUES(3944,'2027-01-01T21:05:46','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3945,'2027-01-01T21:10:40','WEEK_MODE','https://trivela.com.br/italia/sem-endrick-milan-tera-lidar-fiasco-recorde-440-milhoes-cinco-gols/','Trivela','Sem Endrick, Milan terá de lidar com ‘fiasco’ recorde de R$ 440 milhões e só cinco gols',NULL,NULL,NULL,NULL,NULL,1,3,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3946,'2027-01-01T22:25:57','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/01/rodrygo-vuelve-madrid-suyo.html','Marca','Rodrygo vuelve a un Madrid que ya no es el suyo','opinion',2,1,2,0,1,2,'PUBLISH','opinion notée 7/10','garde',7,'retour de rodrygo','21121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3947,'2027-01-01T23:01:26','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-18a-jornada-de-liga-02-01-2027','Real Madrid CF (site officiel)','Horarios de la 18ª jornada de Liga',NULL,NULL,NULL,NULL,NULL,1,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3948,'2027-01-02T04:10:39','WEEK_MODE','https://www.managingmadrid.com/latest-news/117202/daily-thoughts-2-jan-2027','Managing Madrid','Daily Thoughts: 2 Jan. 2027',NULL,NULL,NULL,NULL,NULL,1,NULL,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -72523,6 +72526,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T03:20:49',1.0,1798861800,0.63,1798
 INSERT INTO "quota_claude" VALUES('2027-01-02T03:30:45',1.0,1798861800,0.63,1798898400,0.0);
 INSERT INTO "quota_claude" VALUES('2027-01-02T03:40:39',1.0,1798861800,0.63,1798898400,0.0);
 INSERT INTO "quota_claude" VALUES('2027-01-02T03:51:08',0.0,1798879800,0.63,1798898400,0.0365503);
+INSERT INTO "quota_claude" VALUES('2027-01-02T04:10:39',0.22,1798879800,0.66,1798898400,0.0552278);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -78896,4 +78900,5 @@ INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/club/comunic
 INSERT INTO "vus" VALUES('https://trivela.com.br/italia/sem-endrick-milan-tera-lidar-fiasco-recorde-440-milhoes-cinco-gols/','Sem Endrick, Milan terá de lidar com ‘fiasco’ recorde de R$ 440 milhões e só cinco gols','2027-01-01T21:10:40');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/01/rodrygo-vuelve-madrid-suyo.html','Rodrygo vuelve a un Madrid que ya no es el suyo','2027-01-01T22:25:57');
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-18a-jornada-de-liga-02-01-2027','Horarios de la 18ª jornada de Liga','2027-01-01T23:01:26');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/latest-news/117202/daily-thoughts-2-jan-2027','Daily Thoughts: 2 Jan. 2027','2027-01-02T04:10:39');
 COMMIT;
