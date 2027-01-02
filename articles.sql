@@ -861,7 +861,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
-INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',4,80656,6711);
+INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',5,95787,6870);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1012,7 +1012,7 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',13,26,138937,51533,3309,2.53167700000000051e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',14,28,151448,54151,3468,2.66484800000000077e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',11,22,153538,130102,35682,0.8926258);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
@@ -26793,6 +26793,7 @@ INSERT INTO "decisions" VALUES(3962,'2027-01-02T08:50:39','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3963,'2027-01-02T09:01:03','WEEK_MODE','https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-lesion-endrick-abre-puerta-primer-equipo-jj-gabriel_348900_102.html','Defensa Central','Los expertos en fútbol coinciden: la lesión de Endrick abre la puerta del primer equipo a JJ Gabriel','info',2,0,'PUBLISH','gardé par le tri','garde',3,NULL,NULL,0,0,0);
 INSERT INTO "decisions" VALUES(3964,'2027-01-02T09:01:03','WEEK_MODE','https://www.vi.nl/nieuws/maignan-over-woedeaanvallen-ik-sla-tegen-kluisjes-ook-tegen-televisies','Voetbal International','Maignan over woedeaanvallen: ''Ik sla tegen kluisjes, ook tegen televisies''',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3965,'2027-01-02T09:10:38','WEEK_MODE','https://defensacentral.com/actualidad/fabrizio-romano-descarta-real-madrid-vaya-fichar-sustituto-endrick-en-mercado-invierno_348901_102.html','Defensa Central','Fabrizio Romano descarta que el Real Madrid vaya a fichar un sustituto para Endrick en el mercado de invierno','info',2,1,'PUBLISH','gardé par le tri · Fabrizio Romano (accord)','garde',6,NULL,NULL,1,0,1);
+INSERT INTO "decisions" VALUES(3966,'2027-01-02T09:21:01','WEEK_MODE','https://www.bernabeudigital.com/noticias/romano-desvela-planes-madrid-mercado-fichajes-350190','Bernabéu Digital','Romano desvela los planes del Madrid para el mercado de fichajes',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71331,6 +71332,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T09:01:03',0.01,1798897800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:01:26',0.01,1798897800,0.74,1798898400,0.0744328);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:10:38',0.02,1798897800,0.75,1798898400,0.0150771);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:10:57',0.02,1798897800,0.75,1798898400,0.0671308);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:21:01',0.03,1798897800,0.75,1798898400,0.0133171);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77705,4 +77707,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/maignan-over-woedeaanvallen-ik-sla-tegen-kluisjes-ook-tegen-televisies','Maignan over woedeaanvallen: ''Ik sla tegen kluisjes, ook tegen televisies''','2027-01-02T09:01:03');
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-lesion-endrick-abre-puerta-primer-equipo-jj-gabriel_348900_102.html','Los expertos en fútbol coinciden: la lesión de Endrick abre la puerta del primer equipo a JJ Gabriel','2027-01-02T09:01:26');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fabrizio-romano-descarta-real-madrid-vaya-fichar-sustituto-endrick-en-mercado-invierno_348901_102.html','Fabrizio Romano descarta que el Real Madrid vaya a fichar un sustituto para Endrick en el mercado de invierno','2027-01-02T09:10:57');
+INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/romano-desvela-planes-madrid-mercado-fichajes-350190','Romano desvela los planes del Madrid para el mercado de fichajes','2027-01-02T09:21:01');
 COMMIT;
