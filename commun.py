@@ -528,8 +528,11 @@ def collecter(chemin=DB_PATH, age_max_heures=24):
 
 def dedoublonner(items, seuil=0.72):
     """Retire les titres quasi identiques dans le lot (même info, plusieurs médias) ; la source officielle l'emporte."""
-    gardes, retires = [], []
+    gardes, retires, uniques = [], [], {}
     for it in sorted(items, key=lambda it: not it.get("officiel")):  # tri stable : l'ordre de config.json reste sinon
+        # même lien dans deux flux (AS) : pris pour son propre doublon, il était marqué comme vu et ne revenait plus une fois reporté
+        uniques.setdefault(it["lien"], it)
+    for it in uniques.values():
         nt = normaliser_titre(it["titre"])
         if any(SequenceMatcher(None, nt, normaliser_titre(g["titre"])).ratio() > seuil for g in gardes):
             retires.append(it)  # marqué comme vu, mais pas envoyé à Claude

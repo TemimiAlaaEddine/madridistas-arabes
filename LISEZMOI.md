@@ -63,6 +63,8 @@ Réglages dans `config.json` :
 - `attente_page_heures` (6 par défaut) : quand un journal refuse la lecture d'une page (AS, L'Équipe, par moments) et que son flux est trop court, l'article est réessayé à chaque passage pendant ce délai, puis rédigé à partir du flux. Même attente pour une conférence de presse du site du club (page créée avant la conférence et complétée pendant) : elle n'est rédigée qu'une fois longue d'au moins 3 000 caractères et plus modifiée depuis 15 minutes. Une page du club lue avec le titre générique du site (« … | Web Oficial », page pas encore prête) est relue au passage suivant au lieu d'être marquée comme vue.
 Les articles déjà traités sont dans `articles.db`. Dans git, elle est gardée en texte (`articles.sql`, seules les nouvelles lignes s'ajoutent à chaque passage) et reconstruite automatiquement après un `git pull`.
 
+Une info ou une conférence gardée par le tri a toujours une fin (les opinions : voir leur plan plus bas). Rédigée, elle est dans la table `articles`. Écartée ensuite, sa raison est dans la table `decisions` (« écarté à la rédaction : … »). Laissée sans suite par un passage (page refusée, Claude en panne, trop d'articles à la fois), elle attend dans la table `attente_articles` : le passage suivant la reprend pendant 24 h, même si son flux ne la montre plus (`generer_site.mettre_en_attente`, `reprendre`).
+
 ## Threads X et publications Facebook
 
 À chaque passage, `threads.py` découpe les articles des 2 derniers jours en threads X. Au plus `max_threads` par passage, nouvelles d'abord. Depuis le passage à X Premium (22 nov. 2026), chaque thread devient un seul tweet long (`LIMITE_LONG`, 25 000 caractères comptés comme X), sans numérotation ; le média est cité en ligne 1, sans réponse avec le crédit et le lien de la source (supprimée le 6 déc. 2026, jugée inutile). Le résumé du jour, les unes et l'analyse d'après-match sont aussi un seul tweet long.
@@ -113,7 +115,7 @@ Chaque nouvelle des dernières 24 h (communiqués, actualités, conférences de 
 
 ### Jour des canulars (28 décembre et 1er avril, chaque année)
 
-`CANULARS` de calendrier.py. De minuit à minuit (Madrid), une info assez grosse pour « 🚨 عاجل » et absente du site du club attend le lendemain, gardée dans la table `attente_canulars` : elle repasse alors par le tri et sa page est relue, avec l'aveu ou le démenti (`generer_site.a_verifier_demain`, `reprendre_canulars`). Le reste sort normalement ; ce jour-là et le lendemain (`contexte_du_jour`), un canular avoué est publié comme une blague (« 😄 مزحة | »), un canular non avoué est écarté.
+`CANULARS` de calendrier.py. De minuit à minuit (Madrid), une info assez grosse pour « 🚨 عاجل » et absente du site du club attend le lendemain dans la table `attente_articles` : elle repasse alors par le tri et sa page est relue, avec l'aveu ou le démenti (`generer_site.a_verifier_demain`, `reprendre`). Le reste sort normalement ; ce jour-là et le lendemain (`contexte_du_jour`), un canular avoué est publié comme une blague (« 😄 مزحة | »), un canular non avoué est écarté.
 
 ### Plan des opinions (actif depuis le 3 déc.)
 

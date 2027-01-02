@@ -58,30 +58,31 @@ for _an in (2026, 2027, 2031):
     assert ["CANULARS" in cal.contexte_du_jour(datetime(_an, *d)) for d in ((12, 27, 12), (12, 28, 12), (12, 29, 12), (12, 30, 12))] == [False, True, True, False]
 with tempfile.TemporaryDirectory() as tmp:
     _db, _connexion = Path(tmp) / "t.db", g.connexion
-    g.connexion = lambda: sqlite3.connect(_db)
+    g.connexion = lambda: _connexion(_db)
     try:
         _i = lambda lien, publie="2026-12-28T10:00:00", bascule=True, **k: {
             "lien": lien, "cle": lien, "source": "Marca", "titre": lien, "type": "info", "publie": publie,
             "_tri": {"importance": 3, "originalite": 3, "interet": 3, "urgence": 1, "confirme": True, "etape": 4, "bascule": bascule}, **k}
         _lot = [_i("bombe"), _i("sans date", None), _i("veille", "2026-12-27T20:00:00"), _i("petite", bascule=False), _i("club", officiel=True)]
+        g.marquer_vus([], _db)  # crée la table, comme la collecte
         _c = g.connexion()
         s.noter(_c, _lot, [], cal.SEMAINE)
-        _c.close()
         for _x in _lot:
             del _x["_tri"]  # repris sans tri au passage suivant : le jugement vient de la base
         assert [x["lien"] for x in g.a_verifier_demain(_lot, datetime(2026, 12, 28, 12))] == ["bombe", "sans date"]
         assert g.a_verifier_demain(_lot, datetime(2026, 12, 28, 23, 1)) == [], "minuit passé à Madrid : relues et rédigées"
-        _c = g.connexion()
-        _c.execute("CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT)")
-        _c.commit()
-        _liens = lambda items, *d: [x["lien"] for x in g.reprendre_canulars(items, datetime(2026, 12, *d))]
+        _liens = lambda items, *d: [x["lien"] for x in g.reprendre(items, datetime(2026, 12, *d))]
         assert _liens(_lot, 28, 15) == ["veille", "petite", "club"], "en attente : pas retriées dans la journée"
         assert _liens([], 28, 23, 1) == ["bombe", "sans date"], "sorties du flux : reprises de la base après minuit"
         assert _liens(_lot[:1], 28, 23, 1) == ["bombe", "sans date"], "encore dans le flux : une seule fois"
         _c.execute("INSERT INTO vus VALUES ('bombe', '', '')")
         _c.commit()
         assert _liens([], 28, 23, 15) == ["sans date"], "rédigée : ne revient plus"
-        assert _liens([], 31, 12) == []
+        # article laissé sans suite un jour ordinaire (page refusée, Claude en panne) : repris tout de suite, 24 h au plus, comme la collecte
+        g.mettre_en_attente([_i("reportée"), _i("bombe")], datetime(2026, 12, 30, 12))
+        assert _liens([], 30, 12, 5) == ["reportée"], "sortie de son flux ; « bombe » est finie, « sans date » trop vieille"
+        assert _liens([_i("reportée")], 30, 12, 5) == ["reportée"], "encore dans son flux : une seule fois"
+        assert _liens([], 31, 12, 1) == []
         _c.close()
     finally:
         g.connexion = _connexion

@@ -33,7 +33,7 @@ import threads
 from onze import JOUEURS_AR
 from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase, suivre_match
 from commun import (BASE, CONFIG, DOUBLON, JOURNALISTES, NIVEAU_1, SECTIONS, STADES, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
-                    lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
+                    heure_madrid, lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
@@ -613,6 +613,8 @@ def connexion(chemin=DB):
     con.execute("CREATE TABLE IF NOT EXISTS faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT)")
     # carnet des noms : première graphie arabe écrite pour une personne citée, redonnée à Claude ensuite (Olise en avait 4, 31 déc.)
     con.execute("CREATE TABLE IF NOT EXISTS graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT)")
+    # articles pas encore finis, gardés entiers d'un passage à l'autre (mettre_en_attente, reprendre) ; date : heure à partir de laquelle ils reviennent
+    con.execute("CREATE TABLE IF NOT EXISTS attente_articles (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
     for colonne in ("via", "rapporteur", "sujet", "citation", "chiffres", "titres_fb", "image", "galerie"):  # bases créées avant l'ajout de ces colonnes
         try:
             con.execute(f"ALTER TABLE articles ADD COLUMN {colonne} TEXT")
@@ -684,7 +686,7 @@ def enregistrer(reponses, items, chemin=DB):
         # annonce d'un journaliste de niveau 1 : le titre ne dit pas qui parle, threads.controler_post tranche sur le tweet
         if len(nt.split()) >= 4 and not annonce_de_transfert(it.get("_tri") or {}) and any(SequenceMatcher(None, nt, t).ratio() >= SEUIL_DOUBLON and not (seance and s)
                                         and not (pn and (pt := threads.personnes_citees(t)) and not pn & pt) for t, s in recents):
-            print(f"  doublon écarté : {r['titre']}")
+            r["ecarte"] = f"même titre qu'un article récent : {r['titre']}"
             continue
         recents.append((nt, seance))
         section = r.get("section") if r.get("section") in SECTIONS else "debats"
@@ -1082,42 +1084,51 @@ def opinions_du_plan():
 
 
 def a_verifier_demain(items, utc=None):
-    """Jour des canulars : les infos à « 🚨 عاجل » (selection.jugement) parues ce jour-là ailleurs que sur le site du club. Gardées
-    entières en base : Defensa Central, Romano et Foot Mercato sortent de leur flux en 9 à 15 h (28 déc.)."""
+    """Jour des canulars : les infos à « 🚨 عاجل » (selection.jugement) parues ce jour-là ailleurs que sur le site du club attendent
+    minuit à Madrid : elles repassent alors par le tri et leur page est relue, avec l'aveu ou le démenti."""
+    utc = utc or maintenant()
     if not jour_des_canulars(utc):
         return []
     import selection
     con = connexion()
-    try:
-        suspectes = [it for it in items if it.get("type") == "info" and not it.get("officiel") and selection.jugement(con, it["lien"])[0]
-                     and (not it.get("publie") or jour_des_canulars(datetime.fromisoformat(it["publie"])))]
-        con.execute("CREATE TABLE IF NOT EXISTS attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
-        con.executemany("INSERT OR IGNORE INTO attente_canulars VALUES (?,?,?)", [
-            (it["lien"], (utc or maintenant()).isoformat(timespec="seconds"), json.dumps(it, ensure_ascii=False, default=str)) for it in suspectes])
-        con.commit()
-        return suspectes
-    finally:
-        con.close()
+    suspectes = [it for it in items if it.get("type") == "info" and not it.get("officiel") and selection.jugement(con, it["lien"])[0]
+                 and (not it.get("publie") or jour_des_canulars(datetime.fromisoformat(it["publie"])))]
+    con.close()
+    local = heure_madrid(utc)
+    mettre_en_attente(suspectes, utc - (local - local.replace(hour=0, minute=0, second=0, microsecond=0)) + timedelta(days=1))
+    return suspectes
 
 
-def reprendre_canulars(items, utc=None):
-    """Articles collectés, sans ceux qui attendent la fin du jour des canulars ; le lendemain, avec eux : ils repassent par le tri et
-    leur page est relue, avec l'aveu ou le démenti. Pas marqués comme vus avant leur rédaction : une panne de Claude ne les perd pas."""
+def mettre_en_attente(items, des=None):
+    """Garde entiers ceux de ces articles que le passage laisse sans suite (page refusée, Claude en panne, trop de lots) : leur flux ne les
+    montre pas forcément au suivant (une recherche par journaliste passe une fois sur cinq, Romano et Defensa Central sortent du leur en
+    9 à 15 h). `des` : pas repris avant cette heure (UTC)."""
     con = connexion()
-    try:
-        con.execute("CREATE TABLE IF NOT EXISTS attente_canulars (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
-        con.execute("DELETE FROM attente_canulars WHERE date < ?", (((utc or maintenant()) - timedelta(days=2)).isoformat(timespec="seconds"),))
-        con.commit()
-        attente = [json.loads(i) for (i,) in con.execute("SELECT item FROM attente_canulars ORDER BY date")]
-        liens = {it["lien"] for it in attente}
-        return [it for it in items if it["lien"] not in liens] + ([] if jour_des_canulars(utc) else [
-            it for it in attente if not deja_vu(con, it["cle"])])
-    finally:
-        con.close()
+    con.executemany("INSERT OR IGNORE INTO attente_articles VALUES (?,?,?)", [
+        (it["lien"], (des or maintenant()).isoformat(timespec="seconds"), json.dumps(it, ensure_ascii=False, default=str))
+        for it in items if not deja_vu(con, it["cle"])])
+    con.commit()
+    con.close()
+
+
+def reprendre(items, utc=None):
+    """Articles collectés, sans ceux dont l'heure n'est pas venue, avec ceux des passages précédents (mettre_en_attente) pas encore
+    finis et absents de leur flux, aussi longtemps que la collecte les prendrait."""
+    utc = utc or maintenant()
+    limite = utc - timedelta(hours=CONFIG.get("age_max_heures_site", 24))
+    con = connexion()
+    con.execute("DELETE FROM attente_articles WHERE date < ? OR lien IN (SELECT cle FROM vus)", (limite.isoformat(timespec="seconds"),))
+    con.commit()
+    attente = con.execute("SELECT lien, date > ?, item FROM attente_articles ORDER BY date", (utc.isoformat(timespec="seconds"),)).fetchall()
+    con.close()
+    plus_tard = {lien for lien, attend, _ in attente if attend}
+    connus = plus_tard | {it["lien"] for it in items}
+    return [it for it in items if it["lien"] not in plus_tard] + [json.loads(item) for lien, _, item in attente if lien not in connus]
 
 
 def traiter_lot(lot):
-    """Lit les articles, fait rédiger Claude, enregistre. Retourne le nombre d'articles ajoutés (None si réponse illisible)."""
+    """Lit les articles, fait rédiger Claude, enregistre. Retourne le nombre d'articles ajoutés. Un article en sort reporté, écrit, ou
+    écarté avec sa raison (selection.noter_redaction)."""
     with ThreadPoolExecutor(8) as ex:  # pages lues en même temps : un site lent ne bloque plus tout le lot
         for it, texte in zip(lot, ex.map(texte_complet, lot)):
             it["texte"] = texte
@@ -1144,20 +1155,22 @@ def traiter_lot(lot):
         # abandonné après une relance : avant, le lot revenait à Claude à chaque passage pendant 24 h (audit du 28 nov.)
         (BASE / "sortie" / "derniere_reponse_site.txt").write_text(str(err), encoding="utf-8")
         print(f"  ! réponse illisible après relance ({str(err)[:120]}) : lot abandonné, détail dans sortie/derniere_reponse_site.txt")
-        for it in lot:
-            print(f"    - abandonné : {journal(it)} | {it['titre'][:90]}")
-        marquer_vus(lot, DB)
-        return None
+        reponses = []
+    reponses = [r for r in reponses if isinstance(r, dict) and isinstance(r.get("id"), int)]
+    repondus = {r["id"] for r in reponses if r.get("ecarte") or r.get("titre") and r.get("texte")}
+    # pas redemandés à Claude : ses oublis depuis le 13 déc. (6) sont des opinions fusionnées dans une autre, il les écrirait en double
+    reponses += [{"id": i, "ecarte": "sans réponse de la rédaction"} for i in range(1, len(lot) + 1) if i not in repondus]
     n = enregistrer(reponses, lot)
     marquer_vus(lot, DB)
     for r in reponses:
-        if r.get("ecarte") and isinstance(r.get("id"), int) and 1 <= r["id"] <= len(lot):
+        if r.get("ecarte") and 1 <= r["id"] <= len(lot):
             print(f"    - écarté à la rédaction : {lot[r['id'] - 1]['titre'][:80]} ({r['ecarte']})")
     try:  # régie : une opinion du plan rejetée par la rédaction n'est pas « perdue »
         import selection
         con = connexion()
         selection.noter_redaction(con, lot, reponses)
-        selection.noter_rejetees(con, [it["lien"] for it in lot])
+        if repondus:  # sinon perdues pour la régie, pas rejetées (statut.opinions_perdues)
+            selection.noter_rejetees(con, [it["lien"] for it in lot])
         con.close()
     except sqlite3.Error as err:
         print(f"  ! opinions rejetées non notées ({err})")
@@ -1178,16 +1191,16 @@ def main():
     if not args.threads:
         print("Collecte des flux...")
         # liens Google News = redirections : ni auteur ni texte lisible
-        items = [it for it in collecter(DB, CONFIG.get("age_max_heures_site", 24))
+        items = [it for it in reprendre(collecter(DB, CONFIG.get("age_max_heures_site", 24)))
                  if not it["lien"].startswith("https://news.google.com") and not est_direct(it) and not est_pratique(it) and not page_pas_prete(it)]
         items += recaps_conference(items)
         ajouter_adversaire(items, declarations_adversaire())
         items += declarations_joueurs()
-        items = reprendre_canulars(items)
         for it in items:
             it["auteur"] = auteur_reel(it["auteur"], journal(it))  # ni "info@vi.nl", ni "Redacción", ni le journal
         items, doublons = dedoublonner(items)
         items = ordonner(items)
+        collectes = [dict(it) for it in items]  # tels que la collecte les donne : le tri et la lecture des pages les complètent
         compos = [it for it in items if est_compo_probable(it)]  # image + une ligne, sans tri ni rédaction par Claude
         items = [it for it in items if it not in compos]
         if compos and not args.test:
@@ -1289,9 +1302,9 @@ def main():
                 print(f"  ! Claude indisponible ({err}) : lots restants reportés")
                 panne = True
                 break
-            if ajoutes is not None:
-                total += ajoutes
-                print(f"  {ajoutes} article(s) d'opinion retenu(s) sur {len(lot)}.")
+            total += ajoutes
+            print(f"  {ajoutes} article(s) d'opinion retenu(s) sur {len(lot)}.")
+        mettre_en_attente(collectes)
         print(f"{total} article(s) ajouté(s) au site.")
 
     # site plus lu depuis le 28 nov. : plus de pages HTML ; site/couvertures : cartes maison des tweets

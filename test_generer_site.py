@@ -67,8 +67,8 @@ lot = [{"pays": "es", "n": 1}, {"pays": "gb", "n": 2, "opinion": True}, {"pays":
 assert [x["n"] for x in g.ordonner(lot)] == [2, 3, 1]
 assert [x["n"] for x in g.ordonner(lot + [{"n": 4, "officiel": True}])] == [4, 2, 3, 1]
 # même info dans la presse et sur le site du club : le communiqué officiel est gardé, même arrivé après
-gardes, retires = g.dedoublonner([{"titre": "Renovación de Arda Güler hasta 2032"},
-                                  {"titre": "Comunicado oficial: renovación de Arda Güler hasta 2032", "officiel": True}])
+gardes, retires = g.dedoublonner([{"lien": "presse", "titre": "Renovación de Arda Güler hasta 2032"},
+                                  {"lien": "club", "titre": "Comunicado oficial: renovación de Arda Güler hasta 2032", "officiel": True}])
 assert [x.get("officiel") for x in gardes] == [True] and len(retires) == 1
 print("OK priorité officiel + opinion")
 
@@ -2010,6 +2010,70 @@ finally:
 from datetime import timezone
 assert abs((commun.maintenant() - datetime.now(timezone.utc).replace(tzinfo=None)).total_seconds()) < 5
 print("OK nouvel essai des pages refusées")
+
+# un article gardé par le tri a toujours une fin : écrit, écarté avec sa raison, ou repris au passage suivant
+import selection
+from unittest import mock
+with tempfile.TemporaryDirectory() as tmp:
+    _bd, _connexion, _threads = Path(tmp) / "a.db", g.connexion, mock.MagicMock()
+    _threads.quota_typefully_bas.return_value, _threads.alertes.return_value, _threads.personnes_citees.return_value = False, "", set()
+    (Path(tmp) / "sortie").mkdir()
+    g.marquer_vus([], _bd)  # crée la table, comme la collecte
+    _art = lambda lien, source="AS - Futbol": {"cle": lien, "lien": lien, "titre": f"Titre {lien}", "resume": "", "source": source, "auteur": "", "publie": recent}
+    _trier = lambda items, *a: ([it.update(type="info", _tri={}) or it for it in items], [])
+    def _lire(it):
+        it["illisible"] = not page
+        return page
+    def _passage(*flux):
+        with mock.patch.object(g, "collecter", lambda *a: list(flux)), contextlib.suppress(SystemExit):  # Claude en panne : sortie en erreur
+            g.main()
+        con = g.connexion()
+        try:
+            return [lien for (lien,) in con.execute("SELECT lien FROM articles ORDER BY id")]
+        finally:
+            con.close()
+    def _attente():
+        con = g.connexion()
+        try:
+            return [json.loads(item) for (item,) in con.execute("SELECT item FROM attente_articles")]
+        finally:
+            con.close()
+    with mock.patch.object(sys, "argv", ["generer_site.py"]), mock.patch.multiple(
+            g, DB=_bd, BASE=Path(tmp), ALERTE=Path(tmp) / "alerte", connexion=lambda *a: _connexion(_bd), restaurer_base=lambda *a: False, threads=_threads,
+            notes=mock.MagicMock(), recaps_conference=lambda items: [], declarations_adversaire=list, declarations_joueurs=list, opinions_du_plan=list,
+            deja_publies=lambda *a, **k: [], suivre_match=lambda con: 0, trier=_trier, texte_complet=_lire,
+            appeler_claude=lambda *a: json.dumps([{"id": 1, "titre": "ع", "texte": "ن"}])):
+        # 16 déc. : article d'AS présent dans deux flux, page refusée ; son propre exemplaire le marquait comme vu, il n'est jamais revenu.
+        # 28 déc. : page refusée, puis absent du flux suivant (recherche par journaliste) : jamais revenu non plus
+        page = ""
+        assert _passage(_art("as"), _art("as", "AS - Real Madrid")) == [] and _attente() == [_art("as")], "gardé tel que collecté"
+        page = "x" * 2000
+        assert _passage() == ["as"] and _passage() == ["as"], "repris sans son flux, une seule fois"
+        with mock.patch.object(g, "trier", side_effect=g.ErreurClaude("panne")):
+            assert _passage(_art("panne")) == ["as"]
+        assert _passage() == ["as", "panne"]
+        assert _passage(_art("lu")) == ["as", "panne", "lu"] and _attente() == [], "fini : rien à garder"
+        # lot rédigé : un titre déjà pris, une entrée sans texte, un id illisible et un article oublié laissent une raison
+        _lot = [_art(x) for x in ("écrit", "même titre", "sans texte", "id en lettres", "oublié")]
+        con = g.connexion()
+        selection.noter(con, [{**it, "type": "info"} for it in _lot], [], "semaine")
+        _titre = "ريال مدريد يجدد عقد المدافع الشاب أليخاندرو كاستانيو حتى 2030"
+        _reponses = [{"id": 1, "titre": _titre, "texte": "ن"}, {"id": 2, "titre": _titre, "texte": "ن"}, {"id": 3, "titre": "ع"}, {"id": "4", "ecarte": "x"}, None]
+        with mock.patch.object(g, "appeler_claude", lambda *a: json.dumps(_reponses)):
+            assert g.traiter_lot(_lot) == 1
+        _raisons = lambda: [m.split(selection.ECARTE_REDACTION)[1:] for (m,) in con.execute("SELECT motif FROM decisions WHERE phase = 'semaine' ORDER BY id")]
+        assert _raisons() == [[], [f"même titre qu'un article récent : {_titre}"]] + [["sans réponse de la rédaction"]] * 3, _raisons()
+        # réponse illisible : lot abandonné, avec la raison ; une opinion du plan reste « perdue » pour la régie, pas « rejetée »
+        con.execute("DELETE FROM decisions")
+        selection.noter(con, [{**_art("illisible"), "type": "opinion"}], [], "semaine")
+        con.execute("INSERT INTO plan_opinions (lien, creneau, etat) VALUES ('illisible', 'c', 'choisie')")
+        con.commit()
+        with mock.patch.object(g, "appeler_claude", lambda *a: "désolé"):
+            assert g.traiter_lot([_art("illisible")]) == 0
+        assert _raisons() == [["sans réponse de la rédaction"]] and g.deja_vu(con, "illisible")
+        assert [etat for (etat,) in con.execute("SELECT etat FROM plan_opinions")] == ["choisie"]
+        con.close()
+print("OK une fin pour chaque article gardé")
 
 # jeton permanent de la Page Facebook : échange du jeton court, choix de la bonne Page, refus d'un jeton qui expire
 import threads as th
