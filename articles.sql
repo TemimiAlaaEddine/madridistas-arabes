@@ -851,6 +851,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-01T21','sonnet',4,83514,1961);
 INSERT INTO "appels_claude" VALUES('2027-01-01T21','haiku',1,11834,479);
 INSERT INTO "appels_claude" VALUES('2027-01-01T22','sonnet',3,39805,1106);
 INSERT INTO "appels_claude" VALUES('2027-01-01T23','sonnet',3,34773,3488);
+INSERT INTO "appels_claude" VALUES('2027-01-02T03','sonnet',1,13594,1004);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1000,6 +1001,7 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.photo_convient',16,64,
 INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,789,0.2588688);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26707,7 +26709,6 @@ INSERT INTO "divers" VALUES('2026-12-30','buffer:6b358d49bb0f54f22d8e4ee3');
 INSERT INTO "divers" VALUES('2026-12-31','buffer:6b36decd7dc5efb273ebe30f');
 INSERT INTO "divers" VALUES('2027-01-01','buffer:6b38305f392b2fb2d3f468a3');
 CREATE TABLE echecs (envoi TEXT PRIMARY KEY, n INTEGER, depuis TEXT, message TEXT, alerte INTEGER);
-INSERT INTO "echecs" VALUES('Une de AS',5,'2027-01-02T03:00:51','code 1 : You''ve hit your 5-hour limit · resets 3:50am (UTC) ',1);
 CREATE TABLE essais_photo (article_id INTEGER PRIMARY KEY, date TEXT);
 INSERT INTO "essais_photo" VALUES(2383,'2026-12-31T11:11:03');
 CREATE TABLE etat_buffer (date TEXT, deconnecte INTEGER, envoyes INTEGER, reste INTEGER, total INTEGER, erreur TEXT);
@@ -29393,6 +29394,7 @@ INSERT INTO "liens_x" VALUES('13169060','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13170046','https://x.com/ElMadridistAlaa/status/2139127291313844633','2027-01-01T22:31:04.354Z');
 INSERT INTO "liens_x" VALUES('buffer:6b38305385d68a419c7613a6','https://twitter.com/ElMadridistAlaa/status/2139134990965211253','2027-01-01T23:01:40');
 INSERT INTO "liens_x" VALUES('buffer:6b38305f392b2fb2d3f468a3','https://twitter.com/ElMadridistAlaa/status/2139135044279009768','2027-01-01T23:01:53');
+INSERT INTO "liens_x" VALUES('13175130','https://x.com/ElMadridistAlaa/status/2139207863134486679','2027-01-02T03:51:14.207Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -72520,6 +72522,7 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T03:10:53',1.0,1798861800,0.63,1798
 INSERT INTO "quota_claude" VALUES('2027-01-02T03:20:49',1.0,1798861800,0.63,1798898400,0.0);
 INSERT INTO "quota_claude" VALUES('2027-01-02T03:30:45',1.0,1798861800,0.63,1798898400,0.0);
 INSERT INTO "quota_claude" VALUES('2027-01-02T03:40:39',1.0,1798861800,0.63,1798898400,0.0);
+INSERT INTO "quota_claude" VALUES('2027-01-02T03:51:08',0.0,1798879800,0.63,1798898400,0.0365503);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -72739,7 +72742,7 @@ INSERT INTO "unes" VALUES('2026-12-31','as','[]','sans','sans');
 INSERT INTO "unes" VALUES('2027-01-01','marca','[{"es": "AMARGA NOCHEVIEJA: Courtois se lesiona y estará al menos tres semanas ausente", "ar": "ليلة رأس سنة مريرة: كورتوا يتعرض للإصابة وسيغيب ثلاثة أسابيع على الأقل", "fr": "Réveillon amer : Courtois se blesse et sera absent au moins trois semaines", "en": "Bitter New Year''s Eve: Courtois gets injured and will be out for at least three weeks"}, {"es": "Endrick también cae", "ar": "إندريك يسقط مصابًا أيضًا", "fr": "Endrick tombe lui aussi", "en": "Endrick goes down too"}, {"es": "El club hace oficial el fichaje de JJ Gabriel para la cantera", "ar": "النادي يعلن رسميًا التعاقد مع جيه جيه غابرييل لفرق الناشئين", "fr": "Le club officialise la signature de JJ Gabriel pour son centre de formation", "en": "The club makes JJ Gabriel''s signing for the academy official"}]','13143733','122128723065544862');
 INSERT INTO "unes" VALUES('2027-01-01','as',NULL,NULL,NULL);
 INSERT INTO "unes" VALUES('2027-01-02','marca','[{"es": "ESPÍ LLEGA LANZADO A 2027: EL AÑO DE LA REVÁLIDA", "ar": "إسبي يدخل 2027 بقوة: عام إثبات الذات", "fr": "Espí aborde 2027 sur sa lancée : l''année de la confirmation", "en": "Espí heads into 2027 flying: the year to prove himself again"}, {"es": "Ganará protagonismo tras la lesión de Endrick", "ar": "إسبي سيحظى بدور أكبر بعد إصابة إندريك", "fr": "Espí gagnera en importance après la blessure d''Endrick", "en": "Espí will take on a bigger role after Endrick''s injury"}, {"es": "Enero volverá a ser el mes de Lunin por la baja de Courtois", "ar": "يناير سيكون مجدداً شهر لونين بسبب غياب كورتوا", "fr": "Janvier sera de nouveau le mois de Lunin en raison de l''absence de Courtois", "en": "January will once again be Lunin''s month with Courtois out"}]','13170046','122129000295544862');
-INSERT INTO "unes" VALUES('2027-01-02','as',NULL,NULL,NULL);
+INSERT INTO "unes" VALUES('2027-01-02','as','[{"es": "UN FICHAJE Y DOS LESIONES. El Madrid comienza 2027 con el anuncio de la llegada de JJ Gabriel y los percances de Endrick y Courtois. El brasileño será operado y no volverá a jugar este curso. El meta, un mes de baja", "ar": "صفقة وإصابتان. ريال مدريد يبدأ 2027 بالإعلان عن قدوم جي جي غابرييل وبإصابتي إندريك وكورتوا. البرازيلي سيخضع لعملية جراحية ولن يلعب مجددًا هذا الموسم. والحارس يغيب شهرًا", "fr": "Une recrue et deux blessures. Le Real Madrid commence 2027 avec l''annonce de l''arrivée de JJ Gabriel et les pépins physiques d''Endrick et de Courtois. Le Brésilien va être opéré et ne rejouera pas cette saison. Le gardien sera absent un mois", "en": "One signing and two injuries. Real Madrid start 2027 with the announcement of JJ Gabriel''s arrival and the injury setbacks for Endrick and Courtois. The Brazilian will undergo surgery and will not play again this season. The goalkeeper is out for a month"}, {"es": "El Madrid ficha al escolta Davis", "ar": "ريال مدريد يتعاقد مع لاعب كرة السلة ديفيس في مركز الحارس المسدد", "fr": "Basket : le Real Madrid recrute l''arrière Davis", "en": "Basketball: Real Madrid sign shooting guard Davis"}]','13175130','122129044473544862');
 CREATE TABLE verif_convocation (cle TEXT PRIMARY KEY, dernier TEXT);
 INSERT INTO "verif_convocation" VALUES('tirage','2026-12-05T10:07:24');
 INSERT INTO "verif_convocation" VALUES('onze','2026-12-06T14:02:12');
