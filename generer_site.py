@@ -33,7 +33,7 @@ import threads
 from onze import JOUEURS_AR
 from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase
 from commun import (BASE, CONFIG, DOUBLON, JOURNALISTES, NIVEAU_1, SECTIONS, STADES, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
-                    heure_madrid, lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
+                    heure_madrid, lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, objets, plat, restaurer_base, TIRAGE)
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
@@ -237,6 +237,10 @@ FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un tableau JSON valide, sans texte avant ni après, sans bloc de code :
 [{{"id": 1, "section": "actus|tactique|mercato|club|debats", "titre": "...", "chapeau": "جملة أو جملتان", "texte": "paragraphes séparés par \\n\\n", "auteur": "...", "auteur_ar": "...", "via": "", "personnes": ["mbappe"], "citation": "...", "chiffres": [], "tweet": "...", "titres_fb": {{"fr": "...", "en": "...", "resume_fr": "...", "resume_en": "...", "source": ""}}, "faits": [], "noms": {{"Erling Haaland": "إرلينغ هالاند"}}}}]
 Chaque article de la liste a une entrée dans ta réponse : rédigé, ou écarté avec sa raison ({{"id": 2, "ecarte": "..."}})."""
+# type de chaque champ lu dans cette réponse (commun.objets). « citation » et « chiffres » ne sont plus lus, mais Claude a écrit 25 % de plus
+# avec une consigne qui ne les demandait pas (réflexion comprise ; 8 articles, 2 essais par version, 2 janv.) : demandés, pas gardés
+CHAMPS = {"id": int, **dict.fromkeys(("section", "titre", "chapeau", "texte", "auteur", "auteur_ar", "via", "tweet"), str),
+          "personnes": list, "faits": list, "titres_fb": dict, "noms": dict}
 
 DONNEES = """{match}DÉJÀ PUBLIÉ CES DERNIERS JOURS (entre crochets : le journaliste qui l'a annoncé)
 {deja}
@@ -516,9 +520,9 @@ def enregistrer_compos(compos, chemin=DB):
         tweet = f"{texte}\n\n{onze}" if onze else texte
         cur = con.execute(
             "INSERT OR IGNORE INTO articles (date, section, titre, chapeau, texte, auteur, auteur_ar, journal, pays, lien,"
-            " titre_original, mode, personnes, via, rapporteur, sujet, citation, chiffres, titres_fb, image, galerie)"
-            " VALUES (?,?,?,'',?,'','',?,?,?,?,'info','[]','','','',?,'[]','',?,'[]')",
-            (it.get("publie") or now, "actus", texte, tweet, journal(it), it.get("pays"), it["lien"], it["titre"], texte, image))
+            " titre_original, mode, personnes, via, rapporteur, sujet, titres_fb, image, galerie)"
+            " VALUES (?,?,?,'',?,'','',?,?,?,?,'info','[]','','','','',?,'[]')",
+            (it.get("publie") or now, "actus", texte, tweet, journal(it), it.get("pays"), it["lien"], it["titre"], image))
         if cur.rowcount:
             threads.enregistrer_post(con, cur.lastrowid, it["lien"], tweet)
             n += 1
@@ -542,7 +546,7 @@ def trier(items, deja=(), sujets=(), veille=""):
     except ValueError as err:
         print(f"  ! tri illisible ({err})")
         return None
-    notes = {r.get("id"): r for r in reponse if isinstance(r, dict)}
+    notes = {r.get("id"): r for r in objets(reponse, id=int, type=str, sujet=str, etape=int, journaliste=str)}
     choix = {i: r.get("type") for i, r in notes.items()}
     gardes, ecartes = [], []
     for i, it in enumerate(items, 1):
@@ -591,8 +595,8 @@ def noter_opinions(items, deja=()):
     except (ErreurClaude, ValueError) as err:
         print(f"  ! opinions non notées ({err}) : choisies en dernier")
         return
-    for r in reponse:
-        if isinstance(r, dict) and isinstance(r.get("id"), int) and 1 <= r["id"] <= len(items):
+    for r in objets(reponse, id=int):
+        if 1 <= r.get("id", 0) <= len(items):
             items[r["id"] - 1]["_tri"]["grille"] = r
 
 
@@ -603,14 +607,14 @@ def connexion(chemin=DB):
     con.execute("""CREATE TABLE IF NOT EXISTS articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT,
-        citation TEXT, chiffres TEXT, titres_fb TEXT, image TEXT)""")
+        titres_fb TEXT, image TEXT)""")
     # faits durables notés par Claude à la rédaction, contrôlés et rangés chaque jour dans connaissance.md (faits.py)
     con.execute("CREATE TABLE IF NOT EXISTS faits (id INTEGER PRIMARY KEY, article_id INTEGER, date TEXT, fait TEXT)")
     # carnet des noms : première graphie arabe écrite pour une personne citée, redonnée à Claude ensuite (Olise en avait 4, 31 déc.)
     con.execute("CREATE TABLE IF NOT EXISTS graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT)")
     # articles pas encore finis, gardés entiers d'un passage à l'autre (mettre_en_attente, reprendre) ; date : heure à partir de laquelle ils reviennent
     con.execute("CREATE TABLE IF NOT EXISTS attente_articles (lien TEXT PRIMARY KEY, date TEXT, item TEXT)")
-    for colonne in ("via", "rapporteur", "sujet", "citation", "chiffres", "titres_fb", "image", "galerie"):  # bases créées avant l'ajout de ces colonnes
+    for colonne in ("via", "rapporteur", "sujet", "titres_fb", "image", "galerie"):  # bases créées avant l'ajout de ces colonnes
         try:
             con.execute(f"ALTER TABLE articles ADD COLUMN {colonne} TEXT")
         except sqlite3.OperationalError:
@@ -618,19 +622,10 @@ def connexion(chemin=DB):
     return con
 
 
-def chiffres_valides(chiffres):
-    """Garde au plus 3 chiffres clés bien formés (valeur courte + libellé) pour l'infographie."""
-    if not isinstance(chiffres, list):
-        return []
-    ok = [{"valeur": str(c["valeur"]), "libelle": str(c["libelle"])[:60]} for c in chiffres  # valeur coupée = fausse
-          if isinstance(c, dict) and c.get("valeur") and c.get("libelle") and len(str(c["valeur"])) <= 14]
-    return ok[:3] if len(ok) >= 2 else []  # un chiffre isolé ne fait pas une infographie
-
-
 def noter_faits(con, article_id, faits, now):
     """Garde au plus 2 faits par article, sans reprendre un fait déjà noté ces 14 derniers jours (même info, autre journal)."""
     connus = [normaliser_titre(f) for (f,) in con.execute("SELECT fait FROM faits WHERE date >= date('now', '-14 days')")]
-    for f in (faits if isinstance(faits, list) else [])[:2]:
+    for f in faits[:2]:
         f = str(f).strip()
         nf = normaliser_titre(f)
         if len(nf.split()) < 4 or any(SequenceMatcher(None, nf, c).ratio() >= SEUIL_DOUBLON for c in connus):
@@ -642,7 +637,7 @@ def noter_faits(con, article_id, faits, now):
 def noter_noms(con, r, now):
     """Garde la première graphie de chaque personne citée, si elle est bien dans le texte publié."""
     ecrit = f"{r['titre']} {r['texte']} {r.get('tweet')}"
-    for latin, ar in (r["noms"].items() if isinstance(r.get("noms"), dict) else ()):
+    for latin, ar in r.get("noms", {}).items():
         ar = str(ar).strip()
         if re.search("[a-z]", plat(latin)) and re.fullmatch(r"[\u0600-\u06ff\s'’.-]{3,40}", ar) and ar.split()[-1] in ecrit:
             cles = {slug(latin): ar}
@@ -669,10 +664,10 @@ def enregistrer(reponses, items, chemin=DB):
     from selection import annonce_de_transfert
     n = 0
     for r in reponses:
-        i = r.get("id")
-        if not isinstance(i, int) or not 1 <= i <= len(items) or not r.get("titre") or not r.get("texte"):
+        i = r["id"]
+        if not 1 <= i <= len(items) or not r.get("titre") or not r.get("texte"):
             continue
-        nt = normaliser_titre(str(r["titre"]))
+        nt = normaliser_titre(r["titre"])
         # titres de moins de 4 mots : ressemblance sans valeur ; joueurs différents : pas un doublon
         # (« كورتوا يمدّد عقده... » écarté le 20 nov. comme doublon de « تشواميني يمدد عقده... », 83 %)
         pn = threads.personnes_citees(nt)
@@ -685,33 +680,32 @@ def enregistrer(reponses, items, chemin=DB):
             continue
         recents.append((nt, seance))
         section = r.get("section") if r.get("section") in SECTIONS else "debats"
-        personnes = [p for p in r.get("personnes", []) if p in PERSONNES]
-        via = str(r.get("via") or "")[:60]
-        auteur_claude = auteur_reel(str(r.get("auteur") or "")[:80], journal(it))
+        personnes = [p for p in r.get("personnes", []) if str(p) in PERSONNES]
+        via = r.get("via", "")[:60]
+        auteur_claude = auteur_reel(r.get("auteur", "")[:80], journal(it))
         auteur_flux = auteur_reel(it["auteur"], journal(it))
         if via and auteur_claude:  # avis d'un commentateur : il devient l'auteur, le journaliste devient rapporteur
             auteur, rapporteur = auteur_claude, auteur_flux
         else:
             auteur, rapporteur, via = auteur_flux or auteur_claude, "", ""
         auteur_ar = (r.get("auteur_ar") or auteur) if auteur else ""  # sans auteur : seulement le journal, partout
-        if auteur and auteur == auteur_flux and r.get("auteur") and not meme_nom(str(r["auteur"]), auteur_flux):
+        if auteur and auteur == auteur_flux and r.get("auteur") and not meme_nom(r["auteur"], auteur_flux):
             auteur_ar = auteur  # l'arabe de Claude peut être celui d'un autre article du lot : le nom latin plutôt qu'un faux nom
         if auteur:
             auteur_ar = noms.get(slug(auteur), auteur_ar)  # graphie de référence, même si Claude en a écrit une autre
-        fb = r.get("titres_fb") if isinstance(r.get("titres_fb"), dict) else {}
-        titres_fb = {k: str(fb[k])[:200] for k in ("fr", "en", "es", "source") if fb.get(k)}
-        titres_fb |= {k: str(fb[k])[:2000] for k in ("conf_fr", "conf_en") if fb.get(k)}
-        titres_fb |= {k: str(fb[k])[:600] for k in ("resume_fr", "resume_en") if fb.get(k)}  # la nouvelle racontée (Facebook)  # conférence du club ou de Marca
+        fb = r.get("titres_fb", {})
+        titres_fb = {k: str(fb[k])[:200] for k in ("fr", "en", "source") if fb.get(k)}
+        titres_fb |= {k: str(fb[k])[:2000] for k in ("conf_fr", "conf_en") if fb.get(k)}  # conférence du club ou du direct
+        titres_fb |= {k: str(fb[k])[:600] for k in ("resume_fr", "resume_en") if fb.get(k)}  # la nouvelle racontée (Facebook)
         cur = con.execute(
             "INSERT OR IGNORE INTO articles (date, section, titre, chapeau, texte, auteur, auteur_ar, journal, pays,"
-            " lien, titre_original, mode, personnes, via, rapporteur, sujet, citation, chiffres, titres_fb, image, galerie)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            " lien, titre_original, mode, personnes, via, rapporteur, sujet, titres_fb, image, galerie)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             # date : celle de l'article d'origine, sinon celle du passage
             (it.get("publie") or now, section, r["titre"], r.get("chapeau", ""), r["texte"], auteur, auteur_ar,
              journal(it), it.get("pays"), it["lien"], it["titre"], "traduction" if it.get("autorise") else "conference" if it.get("type") == "conference"
              else "info" if it.get("type") == "info" else "resume",
              json.dumps(personnes), via, rapporteur, "tirage" if est_tirage(it) else "",  # sujet : « tirage » lu par threads.est_tirage
-             str(r.get("citation") or "")[:200], json.dumps(chiffres_valides(r.get("chiffres")), ensure_ascii=False),
              # adresse entière ou rien : coupée à 500 caractères (HLN, 28 nov.), Facebook la refusait et bloquait la Page 5 h
              # vidéo d'AS donnée comme image (….mp4, 7 déc.) : Buffer la refusait et Typefully a repris le post sur son quota
              json.dumps(titres_fb, ensure_ascii=False) if titres_fb else "",
@@ -720,7 +714,7 @@ def enregistrer(reponses, items, chemin=DB):
         )
         n += cur.rowcount
         if cur.rowcount:
-            noter_faits(con, cur.lastrowid, r.get("faits"), now)
+            noter_faits(con, cur.lastrowid, r.get("faits", []), now)
             noter_noms(con, r, now)
         if cur.rowcount:  # tweet absent, mal formé ou trop long : threads.decouper le réécrira
             threads.connexion_posts(con)
@@ -1150,7 +1144,7 @@ def traiter_lot(lot):
         (BASE / "sortie" / "derniere_reponse_site.txt").write_text(str(err), encoding="utf-8")
         print(f"  ! réponse illisible après relance ({str(err)[:120]}) : lot abandonné, détail dans sortie/derniere_reponse_site.txt")
         reponses = []
-    reponses = [r for r in reponses if isinstance(r, dict) and isinstance(r.get("id"), int)]
+    reponses = [r for r in objets(reponses, **CHAMPS) if "id" in r]
     repondus = {r["id"] for r in reponses if r.get("ecarte") or r.get("titre") and r.get("texte")}
     # pas redemandés à Claude : ses oublis depuis le 13 déc. (6) sont des opinions fusionnées dans une autre, il les écrirait en double
     reponses += [{"id": i, "ecarte": "sans réponse de la rédaction"} for i in range(1, len(lot) + 1) if i not in repondus]

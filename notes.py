@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import threads
-from commun import CONFIG, ErreurClaude, appeler_claude, appeler_json, lire_page_secours, maintenant, plat, heure_madrid
+from commun import CONFIG, ErreurClaude, appeler_claude, appeler_json, lire_page_secours, maintenant, objets, plat, heure_madrid
 from onze import JOUEURS_AR
 
 # médias qui notent sur 10 en accès libre ou avec le compte Marca ; AS (commentaires), La Galerna (mentions) et L'Équipe
@@ -90,9 +90,9 @@ def relever(items, lire=lire_page_secours, strict=True):
         f"[{i}] {media}\n{texte}" for i, (media, texte) in enumerate(textes, 1))),
         CONFIG.get("modele_redaction", "sonnet"), "low", appel=appeler_claude, nom="notes")
     sortie = {}
-    for r in reponse:
-        i = r.get("id") if isinstance(r, dict) else None
-        if isinstance(i, int) and 1 <= i <= len(textes) and (notes := valides(r.get("notes"), textes[i - 1][1])):
+    for r in objets(reponse, id=int):
+        i = r.get("id", 0)
+        if 1 <= i <= len(textes) and (notes := valides(r.get("notes"), textes[i - 1][1])):
             sortie[textes[i - 1][0]] = notes
             if manquants := oublies(notes, textes[i - 1][1]):
                 message = f"joueurs oubliés chez {textes[i - 1][0]} : {', '.join(manquants)}"
@@ -207,8 +207,8 @@ def publier(con, utc=None):
     detail = "\n\n".join(f"{m}: " + "، ".join(f"{j} {n:g}" for j, n in notes.items()) for m, notes in releve.items())
     cur = con.execute(
         "INSERT OR IGNORE INTO articles (date, section, titre, chapeau, texte, auteur, auteur_ar, journal, pays, lien,"
-        " titre_original, mode, personnes, via, rapporteur, sujet, citation, chiffres, titres_fb, image, galerie)"
-        " VALUES (?,'tactique',?,'',?,'','',?,?,?,?,'resume','[]','','','','','[]','',?,'[]')",
+        " titre_original, mode, personnes, via, rapporteur, sujet, titres_fb, image, galerie)"
+        " VALUES (?,'tactique',?,'',?,'','',?,?,?,?,'resume','[]','','','','',?,'[]')",
         (utc.isoformat(timespec="seconds"), texte.split("\n")[0], detail, journal, tete.get("pays"), tete["lien"], tete["titre"],
          tete.get("image") or ""))
     if cur.rowcount:

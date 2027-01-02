@@ -504,6 +504,9 @@ for _sortie, _ok in ((_bon, True), (_bon + "\n\nWait — the hashtag must use th
         assert c.traduire(_rep) == _bon and _ok
     except ValueError:
         assert not _ok, _sortie
+# réponse mal formée de Claude : le champ compte comme absent, le direct continue
+c.appeler_claude = lambda *a: json.dumps({"reponses": [{"id": "m1", "orateur": ["Mourinho"], "question": {}, "reponse": "Sí."}, {"id": "m1", "reponse": ["Sí."]}, None]})
+assert c.extraire([("m1", T0, "texte", "AS", "u", "AS")], [], None, "avant") == ([{"id": "m1", "reponse": "Sí."}], False)
 c.appeler_claude = claude
 print("OK forme du tweet de conférence")
 

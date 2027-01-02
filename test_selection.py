@@ -136,6 +136,13 @@ except ValueError:
 # tri : notes rattachées aux articles gardés ; illisible après relance : None (le passage ne rédige rien)
 g.appeler_claude = lambda p, *a: '[{"id": 1, "type": "info", "interet": 2, "confirme": false}]'
 gardes, ecartes = g.trier([{"titre": "Fichaje", "resume": "", "source": "AS", "lien": "x"}])
+# champ mal formé (deux journalistes en liste au lieu d'un nom, étape « 2.0 », id en liste) : comme absent, le passage continue
+_vc, g.appeler_claude = g.appeler_claude, lambda p, *a: json.dumps([
+    {"id": 1, "type": "info", "journaliste": ["Fabrizio Romano", "Matteo Moretto"], "domaine": True, "etape": 2.0, "score": 7}, {"id": [2], "type": "info"}])
+_gardes, _ecartes = g.trier([{"titre": x, "resume": "", "source": "AS", "lien": x, "auteur": "", "texte": ""} for x in "ab"])
+assert s.noter(sqlite3.connect(":memory:"), _gardes, _ecartes, cal.SEMAINE) == {"a": "PUBLISH", "b": "IGNORE"}
+assert s.niveau_journaliste(_gardes[0]["_tri"]) is None and s.rang(_gardes[0]["_tri"]) == 4 and "Journaliste :" not in g.construire_prompt(_gardes)
+g.appeler_claude = _vc
 # 19 déc. : bascule jugée par le tri, « 🚨 عاجل » posé par le code
 import threads as _t
 _b = lambda lien, **k: {"lien": lien, "source": "ge.globo", "titre": lien, "type": "info", "_tri": k}

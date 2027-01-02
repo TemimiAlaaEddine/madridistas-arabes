@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 
 import feedparser
 
-from commun import BASE, CONFIG, ErreurClaude, NOMS_AR, appeler_claude, maintenant, plat, pousser
+from commun import BASE, CONFIG, ErreurClaude, NOMS_AR, appeler_claude, maintenant, objets, plat, pousser
 from onze import NOMS_EFFECTIF
 
 ETAT = BASE / "conference.json"  # sessions du direct et leurs réponses publiées (registre) ; lu par le passage principal
@@ -400,8 +400,8 @@ def extraire(neufs, contexte, dernier, quand, deja=()):
         raise ValueError(f"extraction illisible : {r[:200]!r}")
     ids = [x[0] for x in neufs]
     sortie = []
-    for x in etat["reponses"]:
-        if isinstance(x, dict) and (x.get("reponse") or "").strip():
+    for x in objets(etat["reponses"], id=str, orateur=str, question=str, reponse=str):
+        if x.get("reponse", "").strip():
             x["id"] = x.get("id") if x.get("id") in ids else ids[-1]
             sortie.append(x)
     return sortie, etat.get("terminee") is True

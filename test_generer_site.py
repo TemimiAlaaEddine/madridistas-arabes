@@ -147,13 +147,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert lignes == [("2026-10-25T21:30:00",)], lignes
 print("OK date d'origine")
 
-# chiffres clés
-assert g.chiffres_valides([{"valeur": "100", "libelle": "هدف"}, {"valeur": "61,3%", "libelle": "دقة"}, {"x": 1}]) == \
-    [{"valeur": "100", "libelle": "هدف"}, {"valeur": "61,3%", "libelle": "دقة"}]
-assert g.chiffres_valides([{"valeur": "100", "libelle": "هدف"}]) == [] and g.chiffres_valides("n'importe quoi") == []
-assert g.chiffres_valides([{"valeur": "30 مليون دولار سنويًا", "libelle": "x"}, {"valeur": "1", "libelle": "y"}]) == []  # pas de valeur coupée
-print("OK valeurs longues")
-
 # directs commentés écartés avant Claude ; la composition officielle, elle, passe
 assert g.est_direct({"titre": "Racing de Santander - Real Madrid, en directo: cómo va el partido", "lien": "https://abc.es/x"})
 assert g.est_direct({"titre": "Barcelona 1-2 Real Madrid: El Clásico – as it happened", "lien": "https://x"})
@@ -194,8 +187,8 @@ with tempfile.TemporaryDirectory() as tmp:
                   [{"lien": "https://ex.com/t", "titre": "T", "auteur": "", "source": "Marca", "pays": "es"}], db)
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
-    t.appeler_claude = lambda prompt, *a: '[{"id": 1, "tweet": "فكرة"}, {"id": 99, "tweet": "x"}]'
-    assert t.decouper(con) == 1 and t.decouper(con) == 0  # id inconnu ignoré, pas de second thread
+    t.appeler_claude = lambda prompt, *a: '[{"id": 1, "tweet": "فكرة"}, {"id": 99, "tweet": "x"}, {"id": [1], "tweet": "x"}]'
+    assert t.decouper(con) == 1 and t.decouper(con) == 0  # id inconnu ou illisible ignoré, pas de second thread
     # Page Facebook : titres en message, lien à part (carte), une seule fois ; articles déjà là au 1er passage ignorés
     t.SECRETS = commun.SECRETS = Path(tmp) / "aucun.json"  # ignore le secrets.json local (vrais jetons)
     assert t.vers_page(con) == 0  # inactive sans jeton
@@ -600,8 +593,7 @@ with tempfile.TemporaryDirectory() as tmp:
     g.enregistrer([{"id": 1, "section": "actus", "titre": "ع", "texte": "ن", "auteur_ar": "كاتب", "tweet": "خبر"}],
                   [{"lien": "https://ex.com/w", "titre": "T", "auteur": "X", "source": "AS", "pays": "es"}], db)
     con = sqlite3.connect(db)
-    tw, rep = con.execute("SELECT tweet, reponse FROM posts").fetchone()
-    assert tw == "خبر" and rep is None  # plus de réponse avec le lien (6 déc.)
+    assert con.execute("SELECT tweet FROM posts").fetchone()[0] == "خبر"
     con.close()
 print("OK économies Claude")
 # même info, sources en langues différentes : titre arabe quasi identique -> écarté (cas réel : fils de Casillas, 0,91)
@@ -758,7 +750,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert con.execute("SELECT mode FROM articles").fetchone() == ("conference",)
     con.close()
 print("OK conférences")
-# titres FR/EN/ES enregistrés (post Facebook)
+# titres FR/EN enregistrés (post Facebook), rien d'autre
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن", "tweet": "فكرة",
@@ -767,7 +759,7 @@ with tempfile.TemporaryDirectory() as tmp:
     con = g.connexion(db)
     a = con.execute("SELECT * FROM articles").fetchone()
     con.close()
-    assert json.loads(a["titres_fb"]) == {"fr": "Mbappé <brille>", "en": "Mbappé shines", "es": "Mbappé brilla"}
+    assert json.loads(a["titres_fb"]) == {"fr": "Mbappé <brille>", "en": "Mbappé shines"}
 print("OK titres Facebook")
 # Typefully : brouillon X avec photo sur le 1er tweet, threads d'avant l'ajout ignorés, échec réseau repris
 with tempfile.TemporaryDirectory() as tmp:
@@ -1002,7 +994,7 @@ with tempfile.TemporaryDirectory() as tmp:
     _con_u.execute("INSERT INTO articles VALUES (7, 'T', 'Pitarch', '', 'https://as.com/p', '', 'https://as.com/p.jpg', '')")
     t.connexion_posts(_con_u)
     assert t.alerte_courte(_alerte) == _ligne
-    _con_u.execute("INSERT INTO posts VALUES (7, ?, NULL, 'immédiat', ?, 'buffer:1', ?)", (_alerte, _maint, _maint))
+    _con_u.execute("INSERT INTO posts VALUES (7, ?, 'immédiat', ?, 'buffer:1', ?)", (_alerte, _maint, _maint))
     _vrais_u = t.typefully_api, t.medias_thread
     def _faux_typefully(chemin, corps):
         if _panne:
@@ -1386,10 +1378,11 @@ print("OK tableau de bord Facebook")
 import sources
 avis = {"retirer": [{"flux": sources.CONFIG["flux"][0]["nom"]}, {"flux": "Inconnu"}]}
 ajouts = [({"nom": "Diario AS Opinión", "nom_ar": "آس", "url": "https://as.com/rss", "pays": "ES", "opinion": True}, "✅ 20 entrées, 5 sur le Real"),
-          ({"nom": "Mundo Deportivo", "nom_ar": "موندو ديبورتيفو", "url": "https://md.es/rss", "pays": "es"}, "❌ vide")]
+          ({"nom": "Mundo Deportivo", "nom_ar": "موندو ديبورتيفو", "url": "https://md.es/rss", "pays": "es"}, "❌ vide"),
+          ({"nom_ar": "بلا اسم", "url": "https://sansnom.es/rss"}, "✅ 3 entrées, 1 sur le Real")]
 r = "\n".join(sources.modifications(avis, ajouts))
 assert f"`{sources.CONFIG['flux'][0]['nom']}`" in r and "Inconnu" not in r
-assert '{"nom": "Diario AS Opinión", "url": "https://as.com/rss", "pays": "es", "opinion": true}' in r and "md.es" not in r
+assert '{"nom": "Diario AS Opinión", "url": "https://as.com/rss", "pays": "es", "opinion": true}' in r and "md.es" not in r and "sansnom" not in r and "بلا اسم" not in r
 assert "autorisation" not in r and sources.modifications({}, []) == []
 print("OK revue des sources : config prête")
 
@@ -2057,16 +2050,20 @@ with tempfile.TemporaryDirectory() as tmp:
         con = g.connexion()
         assert [lien for (lien,) in con.execute("SELECT lien FROM attente_opinions ORDER BY lien")] == ["coupée", "forte", "sans note"] and g.deja_vu(con, "faible")
         con.close()
-        # lot rédigé : un titre déjà pris, une entrée sans texte, un id illisible et un article oublié laissent une raison
-        _lot = [_art(x) for x in ("écrit", "même titre", "sans texte", "id en lettres", "oublié")]
+        # lot rédigé : un titre déjà pris, une entrée sans texte, un id illisible et un article oublié laissent une raison ; un champ
+        # mal formé (liste, null) compte comme absent, au lieu d'arrêter le passage
+        _lot = [_art(x) for x in ("écrit", "même titre", "sans texte", "id en lettres", "texte en liste", "champs mal formés", "oublié")]
         con = g.connexion()
         selection.noter(con, [{**it, "type": "info"} for it in _lot], [], "semaine")
         _titre = "ريال مدريد يجدد عقد المدافع الشاب أليخاندرو كاستانيو حتى 2030"
-        _reponses = [{"id": 1, "titre": _titre, "texte": "ن"}, {"id": 2, "titre": _titre, "texte": "ن"}, {"id": 3, "titre": "ع"}, {"id": "4", "ecarte": "x"}, None]
+        _reponses = [{"id": 1, "titre": _titre, "texte": "ن"}, {"id": 2, "titre": _titre, "texte": "ن"}, {"id": 3, "titre": "ع"}, {"id": "4", "ecarte": "x"}, None,
+                     {"id": 5, "titre": "ع", "texte": ["ن"]},
+                     {"id": 6, "titre": "عنوان", "texte": "ن", "chapeau": ["x"], "auteur": ["x"], "auteur_ar": {"x": 1}, "via": 1, "personnes": None, "titres_fb": [], "faits": "x", "noms": []}]
         with mock.patch.object(g, "appeler_claude", lambda *a: json.dumps(_reponses)):
-            assert g.traiter_lot(_lot) == 1
+            assert g.traiter_lot(_lot) == 2
+        assert tuple(con.execute("SELECT titre, chapeau, auteur_ar, personnes, titres_fb FROM articles ORDER BY id DESC").fetchone()) == ("عنوان", "", "", "[]", "")
         _raisons = lambda: [m.split(selection.ECARTE_REDACTION)[1:] for (m,) in con.execute("SELECT motif FROM decisions WHERE phase = 'semaine' ORDER BY id")]
-        assert _raisons() == [[], [f"même titre qu'un article récent : {_titre}"]] + [["sans réponse de la rédaction"]] * 3, _raisons()
+        assert _raisons() == [[], [f"même titre qu'un article récent : {_titre}"]] + [["sans réponse de la rédaction"]] * 3 + [[], ["sans réponse de la rédaction"]], _raisons()
         # réponse illisible : lot abandonné, avec la raison ; une opinion du plan reste « perdue » pour la régie, pas « rejetée »
         con.execute("DELETE FROM decisions")
         selection.noter(con, [{**_art("illisible"), "type": "opinion"}], [], "semaine")
@@ -2121,7 +2118,7 @@ _prompts_s = []
 sources.appeler_claude = lambda prompt, *a: _prompts_s.append(prompt) or json.dumps([{"retirer": [{"flux": "Mort - RSS", "raison": "en panne"},
                                                                                         {"flux": "Ok - RSS", "raison": "rien publié"}],
     "ajouter": [{"nom": "Nouveau", "url": "https://nouveau.es/rss", "pays": "es", "raison": "cité souvent"},
-                {"nom": "Inventé", "url": "https://invente.es/rss", "pays": "es", "raison": "?"}], "remarques": "RAS"}])
+                {"nom": "Inventé", "url": "https://invente.es/rss", "pays": "es", "raison": "?"}, {"nom": "Sans adresse", "url": ["x"]}, None], "remarques": "RAS"}])
 _hier = (date.today() - timedelta(days=1)).isoformat()  # 7 déc. : un flux d'hier qui marche n'est pas retiré, même sur avis de Claude
 sources.CONFIG["flux"] = [{"nom": "Ok - RSS", "url": "https://ok.es/rss", "pays": "es", "depuis": _hier},
                           {"nom": "Mort - RSS", "url": "https://mort.es/rss", "pays": "es", "depuis": _hier},
@@ -2138,6 +2135,7 @@ finally:
 assert rapport.index("Mort - RSS | es | ❌ erreur") < rapport.index("Ok - RSS | es | ✅"), rapport
 assert "| Ok - RSS | es | ✅ | 1 | 1 | 1 |" in rapport and "| Club - Site | - | ✅ | 1 | 0 | 0 |" in rapport  # rubriques filtrées : pas une panne
 assert "| Uy - RSS (veille) | uy | ✅ | 1 | 0 | 0 |" in rapport  # veille : 20 jours sans rien sur le Real, normal and "**Mort - RSS** : en panne" in rapport
+assert "`-` → adresse à trouver" in rapport, "adresse en liste : comme absente"
 assert "→ ✅ 1 entrées, 1 sur le Real" in rapport and "invente.es/rss` → ⛔ interdit par son robots.txt" in rapport and "ذا أثلتيك (3)" in rapport
 assert "**Ok - RSS**" not in rapport and "Trop récents pour être jugés (moins de 30 jours, en état de marche) : Ok - RSS (1 j)." in rapport
 assert "Retirer le flux `Mort - RSS`" in rapport and "Retirer le flux `Ok - RSS`" not in rapport  # en panne : retirable même jeune

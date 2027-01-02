@@ -11,13 +11,13 @@ import generer_site as g
 import threads as t
 from commun import CONFIG, DB_PATH, ErreurClaude, appeler_claude, quota_bright_ok, restaurer_base
 
-NB_THREADS, NB_FACEBOOK = 15, 5
+NB_TWEETS, NB_FACEBOOK = 15, 5
 
 PROMPT = """Tu es le contrôleur de conformité de « المدريديستا علاء » (compte X en arabe) et de la Page Facebook « Peña Madridista de Montréal »
-(français, anglais, espagnol). Les contenus sont générés et publiés automatiquement, sans relecture ; tu vérifies après coup
+(français, anglais). Les contenus sont générés et publiés automatiquement, sans relecture ; tu vérifies après coup
 un échantillon de la semaine. Pour chaque publication : la plateforme, sa date, le texte publié, et l'ARTICLE D'ORIGINE dont il a été
 rédigé (titre et texte du journal, souvent en espagnol, journal, auteur). Si l'article d'origine est illisible, tu reçois à la place le
-RÉSUMÉ ARABE du site, plus court que la source : un détail absent du résumé n'est alors pas « inventé », écris « incertain ».
+RÉSUMÉ ARABE gardé en base, plus court que la source : un détail absent du résumé n'est alors pas « inventé », écris « incertain ».
 
 Vérifie chaque point :
 1. Fidélité : chaque fait et chaque chiffre de la publication figure dans l'article d'origine. Aucune citation inventée ou modifiée.
@@ -64,7 +64,7 @@ def echantillon(con, graine):
                                " AND date >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-7 days')").fetchall()
     except sqlite3.OperationalError:  # table créée au premier post Facebook
         facebook = []
-    choix = [("X", r[0], r[1]) for r in hasard.sample(tweets, min(NB_THREADS, len(tweets)))]
+    choix = [("X", r[0], r[1]) for r in hasard.sample(tweets, min(NB_TWEETS, len(tweets)))]
     for r in hasard.sample(facebook, min(NB_FACEBOOK, len(facebook))):
         a = con.execute("SELECT * FROM articles WHERE id = ?", (r[0],)).fetchone()
         if a:
@@ -86,7 +86,7 @@ def echantillon(con, graine):
 
 
 def texte_source(a, bright=True):
-    """Article d'origine, lu comme à la rédaction (generer_site.texte_complet) : le tweet en est tiré, pas du résumé arabe du site
+    """Article d'origine, lu comme à la rédaction (generer_site.texte_complet) : le tweet en est tiré, pas du résumé arabe
     (7 déc. : comparés au résumé, des détails de la source passaient pour inventés). Page refusée : relue par Bright Data si le
     quota du mois le permet (une vingtaine de lectures par semaine). "" si illisible."""
     it = {"lien": a["lien"], "type": {"info": "info", "conference": "conference"}.get(a["mode"], "opinion"), "texte_flux": ""}

@@ -22,7 +22,7 @@ from collections import Counter
 from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 
-from commun import (BASE, ouvrir, CONFIG, DB_PATH, ErreurClaude, appeler_claude, extraire_json, garde, lire_flux, nettoyer,
+from commun import (BASE, ouvrir, CONFIG, DB_PATH, ErreurClaude, appeler_claude, extraire_json, garde, lire_flux, nettoyer, objets,
                     restaurer_base)
 
 CONFIG_PATH = BASE / "config.json"
@@ -79,7 +79,7 @@ def statistiques(chemin=DB_PATH, jours=30):
     return Counter(j for j, _ in lignes), [(m, n, extraits[m]) for m, n in cites.most_common(40) if n >= 3]
 
 
-PROMPT = """Tu conseilles un site arabophone qui résume en arabe la presse internationale sur le Real Madrid (football masculin) : surtout les articles d'opinion signés (chroniques, analyses tactiques, débats), puis les informations importantes. Il lit des flux RSS, des sitemaps Google News ou l'API WordPress d'un site (jamais Google News), et préfère : la presse espagnole d'abord, puis européenne, puis celle des pays des joueurs du Real ; des articles signés par des journalistes ; des pages lisibles sans abonnement.
+PROMPT = """Tu conseilles un compte X qui résume en arabe la presse internationale sur le Real Madrid (football masculin) : surtout les articles d'opinion signés (chroniques, analyses tactiques, débats), puis les informations importantes. Il lit des flux RSS, des sitemaps Google News ou l'API WordPress d'un site (jamais Google News), et préfère : la presse espagnole d'abord, puis européenne, puis celle des pays des joueurs du Real ; des articles signés par des journalistes ; des pages lisibles sans abonnement.
 
 FLUX ACTUELS (nom | pays | état | entrées | dont sur le Real | articles publiés sur 30 jours par ce journal | âge du flux en jours | veille)
 Un flux marqué « veille » est la presse d'un pays qui suit son joueur du Real : un faible rendement y est normal, ne le retire que s'il est en panne.
@@ -169,11 +169,11 @@ def modifications(avis, ajouts):
     """Lignes de config.json prêtes à copier : seulement les flux proposés qui ont été lus avec succès (✅), et les retraits
     de flux qui existent vraiment. Jamais d'"autorisation" : elle exige l'accord écrit du journal."""
     noms = {f["nom"] for f in CONFIG["flux"]}
-    retraits = [x.get("flux") for x in avis.get("retirer", []) if isinstance(x, dict) and x.get("flux") in noms]
+    retraits = [x.get("flux") for x in avis.get("retirer", []) if x.get("flux") in noms]
+    lus = [p for p, v in ajouts if v.startswith("✅") and p.get("nom")]
     nouveaux = [{"nom": p["nom"], "url": p["url"], "pays": (p.get("pays") or "").lower() or None,  # "depuis" : mis par appliquer
-                 **({"opinion": True} if p.get("opinion") else {})} for p, v in ajouts if v.startswith("✅") and p.get("nom")]
-    graphies = {p["nom"]: p["nom_ar"] for p, v in ajouts if v.startswith("✅") and p.get("nom_ar")
-                and p["nom"].split(" - ")[0] not in CONFIG.get("noms_ar", {})}
+                 **({"opinion": True} if p.get("opinion") else {})} for p in lus]
+    graphies = {p["nom"]: p["nom_ar"] for p in lus if p.get("nom_ar") and p["nom"].split(" - ")[0] not in CONFIG.get("noms_ar", {})}
     if not (retraits or nouveaux or graphies):
         return []
     return (["\n## Décisions\n", "Coche ce que tu acceptes, puis écris le commentaire `/appliquer` : `config.json` est modifié, "
@@ -241,14 +241,15 @@ def revue(chemin=DB_PATH):
     try:
         reponse = appeler_claude(PROMPT.format(flux="\n".join(lignes), cites="\n".join(f"{m} : {n} — {x}" for m, n, x in cites) or "(aucun)"),
                                  CONFIG.get("modele_redaction", "sonnet"))
-        avis = next((x for x in extraire_json(reponse) if isinstance(x, dict)), {})
+        avis = next(iter(objets(extraire_json(reponse), retirer=list, ajouter=list)), {})
     except (ErreurClaude, ValueError) as err:  # le bilan de santé reste utile sans l'avis de Claude
         avis = {"remarques": f"Avis de Claude indisponible ({err})."}
+    proposes = objets(avis.get("ajouter", []), nom=str, nom_ar=str, url=str, site=str, pays=str)
     with ThreadPoolExecutor(6) as ex:
-        ajouts = [(p, v) for p, v in zip(avis.get("ajouter", []), ex.map(verifier, avis.get("ajouter", []))) if isinstance(p, dict)]
+        ajouts = list(zip(proposes, ex.map(verifier, proposes)))
     # trop jeunes pour être jugés : écartés par le code, quel que soit l'avis de Claude (le prompt ne suffit pas à le garantir)
     par_nom = {f["nom"]: (f, s["etat"]) for f, s in zip(CONFIG["flux"], etats)}
-    retraits = [x for x in avis.get("retirer", []) if isinstance(x, dict)]
+    retraits = objets(avis.get("retirer", []), flux=str)
     jeunes = [x["flux"] for x in retraits if x.get("flux") in par_nom and not retirable(*par_nom[x["flux"]])]
     avis["retirer"] = [x for x in retraits if x.get("flux") not in jeunes]
 
@@ -257,7 +258,7 @@ def revue(chemin=DB_PATH):
          ]
     ordre = sorted(zip(CONFIG["flux"], etats), key=lambda x: (x[1]["etat"] == "✅", x[1]["publies"]))  # problèmes en haut
     r += [f"| {f['nom']}{' (veille)' if f.get('veille') else ''} | {f.get('pays') or '-'} | {s['etat']} | {s['entrees']} | {s['real']} | {s['publies']} |" for f, s in ordre]
-    r += ["\n## À retirer\n"] + ([f"- **{x.get('flux')}** : {x.get('raison')}" for x in avis.get("retirer", []) if isinstance(x, dict)]
+    r += ["\n## À retirer\n"] + ([f"- **{x.get('flux')}** : {x.get('raison')}" for x in avis["retirer"]]
                                 or ["Rien à retirer."])
     if jeunes:
         r += [f"\nTrop récents pour être jugés (moins de {JEUNE} jours, en état de marche) : "

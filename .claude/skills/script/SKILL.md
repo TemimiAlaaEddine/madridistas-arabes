@@ -1,6 +1,6 @@
 ---
 name: script
-description: Rédige un article d'analyse ou d'opinion sur le Real Madrid (match, joueur, débat), au format choisi par l'utilisateur, tweet long X ou publication Facebook, à partir de la base d'articles du site et de connaissance.md. À utiliser pour « /script ... », « écris un thread sur ... », « écris un tweet sur ... », « fais un article Facebook sur ... », et sans sujet pour qu'il en propose 3 tirés des articles récents.
+description: Rédige un article d'analyse ou d'opinion sur le Real Madrid (match, joueur, débat), au format choisi par l'utilisateur, tweet long X ou publication Facebook, à partir de la base d'articles et de connaissance.md. À utiliser pour « /script ... », « écris un thread sur ... », « écris un tweet sur ... », « fais un article Facebook sur ... », et sans sujet pour qu'il en propose 3 tirés des articles récents.
 ---
 
 # Article sur le Real Madrid : tweet long X ou publication Facebook

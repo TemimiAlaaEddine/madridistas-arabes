@@ -43,7 +43,7 @@ n'est plus lu depuis le 28 nov. 2026, le résumé reste en base pour /script et 
 
 Le ton se règle à un seul endroit par type de texte : `STYLE` dans `generer_site.py` (articles), `REGLES` dans `threads.py`
 (tweets), `fanatique.md` (tweets joueurs). Un article commence par son idée la plus forte, pas par « يرى الكاتب ».
-Réponse de Claude illisible (JSON) : une relance qui lui donne l'erreur ; si elle échoue aussi, un tri illisible ne fait rien rédiger (articles repris au passage suivant) et un lot de rédaction est abandonné (plus de renvoi à Claude de passage en passage). Si Claude ne répond pas (quota, jeton expiré), les tweets prêts sont quand même envoyés,
+Réponse de Claude illisible (JSON) : une relance qui lui donne l'erreur ; si elle échoue aussi, un tri illisible ne fait rien rédiger (articles repris au passage suivant) et un lot de rédaction est abandonné (plus de renvoi à Claude de passage en passage). Un champ mal rempli (une liste au lieu d'un nom) compte comme absent (`commun.objets`). Si Claude ne répond pas (quota, jeton expiré), les tweets prêts sont quand même envoyés,
 et le passage se termine en erreur : rien n'est perdu, les articles sont repris au passage suivant.
 
 | Commande | Effet |

@@ -685,5 +685,11 @@ def appeler_json(prompt, modele=None, effort=None, appel=None, consigne="", nom=
             raise ValueError(f"{err2} (après relance) ; réponse : {reponse[:300]}") from err2
 
 
+def objets(reponse, /, **types):
+    """Objets d'un tableau JSON écrit par Claude. Un champ d'un autre type que demandé (deux journalistes en liste au lieu d'un nom)
+    compte comme absent : lu tel quel, il arrêtait tout le passage."""
+    return [{k: v for k, v in r.items() if isinstance(v, types.get(k, object))} for r in reponse if isinstance(r, dict)]
+
+
 if __name__ == "__main__" and sys.argv[1:2] == ["--pousser"]:  # workflows : aucun envoi suivant ne rattrapera celui-ci, donc plus d'essais
     sys.exit(not pousser(*(a for a in sys.argv[2:] if a != "--prioritaire"), prioritaire="--prioritaire" in sys.argv, essais=6))

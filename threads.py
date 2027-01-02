@@ -23,7 +23,7 @@ from difflib import SequenceMatcher
 import calendrier
 import pena
 from onze import NOMS_EFFECTIF, avec_absents, lignes_des_postes
-from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, NOMS_AR, detail, est_nouvelle, heure_madrid, reglage, SECRETS, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, plat, TIRAGE
+from commun import BASE, ouvrir, CONFIG, DOUBLON, ErreurClaude, NOMS_AR, detail, est_nouvelle, heure_madrid, reglage, SECRETS, appeler_claude, appeler_json, extraire_json, lire_page, lire_wordpress, maintenant, normaliser_titre, objets, plat, TIRAGE
 
 LIMITE = 280
 LIMITE_LONG = 25_000  # tweet long (X Premium, depuis le 22 nov. 2026) : chaque article donne un seul tweet, plus de thread
@@ -227,9 +227,9 @@ def convoques(tweet):
 
 
 def connexion_posts(con):
-    """Table posts : un tweet long par article ; reponse : crédit avec le lien d'avant le 6 déc., gardé comme historique. typefully : id du brouillon ; envoye :
-    heure d'envoi (plafond de publications immédiates par heure)."""
-    con.execute("CREATE TABLE IF NOT EXISTS posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT,"
+    """Table posts : un tweet long par article. typefully : id du brouillon ; envoye : heure d'envoi (plafond de publications immédiates
+    par heure)."""
+    con.execute("CREATE TABLE IF NOT EXISTS posts (article_id INTEGER PRIMARY KEY, tweet TEXT, statut TEXT,"
                 " date TEXT, typefully TEXT, envoye TEXT)")
 
 
@@ -379,8 +379,8 @@ def decouper(con, heures=24):
         return 0
     par_id = {a["id"]: a for a in arts}
     n = 0
-    for r in reponses:
-        a = par_id.get(r.get("id")) if isinstance(r, dict) else None
+    for r in objets(reponses, id=int):
+        a = par_id.get(r.get("id"))
         n += bool(a) and enregistrer_post(con, a["id"], a["lien"], r.get("tweet"))  # sinon (trop long, absent) : réécrit au prochain passage
     con.commit()
     return n
@@ -558,8 +558,8 @@ def commenter(post, texte, jeton):
 
 
 def conference_entraineur(con, a):
-    """Conférence de presse de l'entraîneur ("entraineur" dans config.json, mourinho par défaut), d'après l'étiquette du 1er
-    son tweet : le club la publie en entier sur son site, seule cette version va sur la Page Facebook."""
+    """Conférence de presse de l'entraîneur ("entraineur" dans config.json, mourinho par défaut), d'après l'étiquette
+    de son tweet : le club la publie en entier sur son site, seule cette version va sur la Page Facebook."""
     nom = CONFIG.get("personnes", {}).get(CONFIG.get("entraineur", "mourinho"), {}).get("nom")
     r = con.execute("SELECT tweet FROM posts WHERE article_id = ?", (a["id"],)).fetchone() if a["mode"] == "conference" else None
     return bool(nom and r and orateur(r[0]) == nom)
