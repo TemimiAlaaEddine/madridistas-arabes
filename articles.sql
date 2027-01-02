@@ -861,7 +861,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
-INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',5,95787,6870);
+INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',8,146780,18699);
+INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1012,11 +1013,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',14,28,151448,54151,3468,2.66484800000000077e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',11,22,153538,130102,35682,0.8926258);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',15,30,163959,56841,3868,2.82499900000000081e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',12,24,168826,144516,47102,1.0660146);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',8,32,68188,28630,5420,0.00912108);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',2,4,1316,9180,18,0.0370396);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',3,6,3285,13295,27,0.0537905);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22569,6 +22570,46 @@ INSERT INTO "articles" VALUES(2463,'2027-01-02T09:07:20','actus','رومانو: 
 ومع ذلك لا يغيّر النادي الملكي خطته في يناير. فباستثناء رحيل تياغو بيتارش ووصول جي جي غابرييل، وهما خطوتان عُدّتا فرصتين لا يمكن رفضهما، لا يُنتظر أي رحيل أو تعاقد آخر.
 
 ويرى النادي أن تشكيلة مورينيو تملك من الحلول ما يكفي لخوض النصف الثاني من الموسم والمنافسة على جميع الألقاب.','Diego Mengual','دييغو مينغوال','Defensa Central','es','https://defensacentral.com/actualidad/fabrizio-romano-descarta-real-madrid-vaya-fichar-sustituto-endrick-en-mercado-invierno_348901_102.html','Fabrizio Romano descarta que el Real Madrid vaya a fichar un sustituto para Endrick en el mercado de invierno','info','["endrick", "mourinho", "pitarch"]','','','','{"fr": "Romano : pas de remplaçant pour Endrick au mercato d''hiver", "en": "Romano: no January replacement for Endrick", "source": "Fabrizio Romano (Defensa Central)", "resume_fr": "Selon Fabrizio Romano, le Real Madrid ne recrutera pas de remplaçant à Endrick cet hiver, malgré une blessure qui doit l''éloigner des terrains 3 à 5 mois. Hormis le départ de Thiago Pitarch et l''arrivée de JJ Gabriel, aucun autre mouvement n''est prévu.", "resume_en": "According to Fabrizio Romano, Real Madrid will not sign a replacement for Endrick this winter, despite an injury set to keep him out for 3 to 5 months. Apart from Thiago Pitarch leaving and JJ Gabriel arriving, no other moves are expected."}','https://defensacentral.com/uploads/s1/52/36/86/9/endrick-madrid-futbol-fichajes.jpeg','[]');
+INSERT INTO "articles" VALUES(2464,'2027-01-02T09:24:40','actus','مورينيو: «هذه التشكيلة تكفيني» ويغلق باب رحيل فينيسيوس','من إصابة إندريك إلى مرمى لونين وأخطاء التحكيم، أجاب المدرب البرتغالي عن ملفات كثيرة قبل أول مباراة في العام. وعاد أيضًا إلى عبارة «اليد السوداء» التي لم تعجبه.','عقد جوزيه مورينيو مؤتمرًا صحفيًا عشية مواجهة خيتافي في الليغا، أولى مباريات ريال مدريد في العام الجديد، والفارق مع برشلونة ثماني نقاط.
+
+كيف يستعد للمباراة؟
+«تعرضنا لإصابات خلال هذه التدريبات. نخسر ثلاثة لاعبين، وإندريك لفترة طويلة. هذا محزن له ولنا، كمجموعة وكفريق. التدريب المفتوح جميل جدًا، لكنه ليس أساسيًا بالنسبة إلينا. في بقية الأيام عملنا جيدًا. خيتافي فريق مقاتل ومنظم. حاولنا أمس أن نعمل تكتيكيًا حتى نتمكن من مواجهة فريق يعرف كيف يلعب هذه المباريات».
+
+كيف يكون 2027 عامًا جيدًا؟
+«نتحدث عن ريال مدريد، بموضوعية. البداية أن نفوز غدًا. البداية الجيدة للعام لا تعني نهاية جيدة، لكنها تعني الفرح وشعورًا إيجابيًا. ثلاث نقاط في مباراة ذات طابع احتفالي. في إنجلترا «البوكسينغ داي» هو اليوم المنتظر. وفي إسبانيا هو دائمًا المباراة التي تسبق التوقف، كما رأينا في لاكورونيا، وأول مباراة في العام، مثل هذه. الفوز سيمنحني شعورًا جيدًا».
+
+هل يجب التحرك في سوق يناير بعد خروج تياغو وغياب إندريك؟
+«هذه التشكيلة تكفيني. لن أطلب من النادي أي شيء. وكما نبلغهم كل أسبوع، تعرف الإدارة العليا أننا لا نرغب في القيام بأي شيء. بخصوص خروج تياغو، فكرت في أن أرنولد سيساعدنا، وإصابة أرنولد هي الأقل خطورة بين الثلاث. نعتقد أنه سيعود للمنافسة بشكل طبيعي خلال ثلاثة أسابيع. وأمام إنتر وأمام أفيلا، في الدقائق التي لعبها هناك، أثبت أنه يستطيع اللعب في هذا المركز. ثم لدينا فالفيردي، وهو خيار صالح جدًا لوسط الملعب، وأردا غولر نفسه يستطيع ذلك في وسط هجومي. ولدينا فرصة ثيستيرو الذي صعد إلينا. اليوم مع الكاستيا، وغدًا سيكون على دكة البدلاء. استبدال تياغو بثيستيرو رسالة: أن يكونوا طموحين. إذا كان لك مكان في غرفة ملابس الفريق الأول، فلك مكان. بالنسبة إلى خورخي كانت دفعة قوية، وتياغو سيتمكن من اللعب في إسبانيا، وهي أفضل وجهة ممكنة، في فريق يحتل موقعًا جيدًا جدًا. أراد أن يذهب، ولم يكن لذلك أثر سلبي على تشكيلتنا. لهذا حسمنا الأمر في محادثتين».
+
+عودة رودريغو تقترب، كيف سيديرها؟
+«ليس جاهزًا للعب غدًا، ولا الأربعاء، ولا الأحد. رودريغو يتدرب معنا، لكنه ليس جاهزًا للعب. حين يعود لن تكون هناك مشكلة. مع خسارة إندريك، رودريغو ليس رقم 9، لكنه يستطيع اللعب مهاجمًا، وعلى الجناحين... لكنها فترة تعافٍ طويلة. من جهة هذا جيد لأنه يمنحك متانة في التعافي، ومن جهة أخرى تخسر أشياء كثيرة».
+
+كيف يرى جي جي غابرييل؟
+«لا أعرف الكثير عن هذا الشاب. سيكون موهبة كبيرة، سيكون كذلك. إذا كانت إدارة ريال مدريد قد أرادته، رغم المنافسة التي كانت عليه، فلأنه يملك إمكانات كبيرة. أقول دائمًا إن اللاعبين ليست لهم أعمار. ما يهم هو إمكاناتهم وسلوكهم في الملعب. هو صانع لعب وجناح، وخصوصًا جناح أيسر... إذا كان أفضل من ديوماندي وفينيسيوس فسيلعب، بلا مشكلة. وإن لم يكن كذلك بعد، فعليه أن ينمو، ونحن هنا لمساعدته. لكن الباب سيبقى مفتوحًا دائمًا لمساعدته على التطور. إذا آمن بنفسه وأظهر إمكاناته فسنساعده على النمو، كما فعلت مع شبان آخرين، وكما فعل ريال مدريد مع آخرين مثل فينيسيوس وأردا ورودريغو. هذه أيضًا ثقافة ريال مدريد: أن يحاول إيصال الشبان إلى مستوى ريال مدريد، إلى الفريق الأول».
+
+كيف حال إندريك معنويًا؟
+«الأمور كانت واضحة تمامًا. إندريك لم يكن ليرحل أبدًا. وفي هذه الحالة لن يكون هناك حديث عن ذلك بعد الآن. الفتى حزين جدًا. وأنا أيضًا، لأنه لاعب مهم. لكن هكذا هي كرة القدم. علينا أن نواصل».
+
+ماذا يقدم ثيستيرو؟
+«إنه لاعب جيد. خاض معنا فترة الإعداد. أربيلوا يعرفه أكثر مني حتى يكون رأيه فيه بهذا الحسم. لديه نضج كبير. المنافسة التي يخوضها الكاستيا تختلف عن الليغا، لكنها تساعده على النمو. ستتاح له فرصة التدرب يوميًا مع لاعبين من الطراز الأول، حيث يجب أن تفكر بسرعة مختلفة. سيمنحه ذلك دفعة مهمة. وإذا لم يحصل على دقائق كثيرة فسيلعب مع الكاستيا، كما يحدث اليوم. المدرب يعرف أنني أريده خارج الملعب في الدقيقة 60، حتى يكون غدًا على دكة البدلاء».
+
+ماذا قال له التوقف عن فينيسيوس؟
+«رأيته بحالة جيدة. رأيته يعود كما رأيته يغادر. عملكم مختلف عن عملي، طبعًا. في لاكورونيا كانت القصة أنه على دكة البدلاء، وأنا أتفهم ذلك. أعامل جميع اللاعبين بالتساوي. جلس على الدكة في لاكورونيا، ثم دخل وقدم الإضافة. وصل كعادته، بالضحك والمزاح. في هذه الحصص الأربع أعطاني الإشارة إلى أنه جاهز للعب. وهي الإشارة نفسها من إبراهيم وديوماندي وأردا... الجميع بخير. هذا التوقف القصير أفادهم كثيرًا، كثيرًا حقًا».
+
+هل تغيّر إصابة كورتوا خطة الفريق مع تغيير الحارس؟
+«لا. كورتوا هو كورتوا، الأفضل في العالم. لكن لو طلب مني أحد أن أختار حارسًا ليلعب، فسأختار لونين. لن أفكر أبدًا في غيره. يعرف زملاءه ويعرف النادي. هادئ جدًا ويمنحنا كل الضمانات».
+
+كم نقطة يحتاج للتتويج، وهل يخشى «اليد السوداء»؟
+«حديثك عن «اليد السوداء» يتيح لي أن أقول إنني حين سمعت نفسي لم أكن راضيًا عن كلامي. لم يعجبني تعبيري. أحاول أن أستبدله بجملة موضوعية: المباريات التي خسرناها، خسرناها بسبب أخطاء الحكم أو تقنية الفيديو. إذا استطعت أن أمحو ذلك التعبير فسأمحوه وأبقي على هذه الجملة. التأثير البالغ للحكم وتقنية الفيديو أمام أتلتيكو، والتأثير البالغ لتقنية الفيديو أمام بيتيس وألافيس، وإن كان لي أنا أيضًا تأثير. والتعادل في بلباو، لا شيء، لا شيء. شكرًا على الفرصة التي منحتني إياها. ليست لدي أي فكرة عن عدد النقاط اللازمة. لا أستطيع التحكم إلا في النقاط الثلاث أمامهم. أما النقاط الخمس الأخرى التي علينا تعويضها فلا تتوقف علينا، بل عليهم وعلى منافسيهم وعلى الحكم وتقنية الفيديو... علينا أن نفوز بالمباريات، وهذا ما نفعله. بعد الخسارة أمام ألافيس خضنا مباريات صعبة وسعينا وراء النقاط. هذا ما يجب علينا فعله. والآن، أمام خيتافي، ربما ينظر الناس إلى جدول الترتيب، أما أنا فلا. أنظر إلى طريقة لعبه وإلى ثقافته. فاز هنا العام الماضي وعلينا أن نفوز. الأمر صعب».
+
+ماذا يقول لمبابي المهدد بالإيقاف بعد 18 جولة؟
+«أربع بطاقات صفراء في 18 مباراة للاعب عاطفي يريد الفوز لا تبدو لي أمرًا مبالغًا فيه. الأخيرة من صميم كرة القدم: استفزاز من منافس، والحكم قرر إشهار بطاقة لكل منهما، والاثنان التزما الصمت. انتهى الأمر. حين تأتي الخامسة سيغيب عن مباراة. سنخسر لاعبًا أساسيًا. ومن دون إندريك، هنا المسألة. من دونه لدينا كارلوس. ومن يستطيع اللعب غدًا فذلك جيد».
+
+إنجلترا تتحدث عن عرض محتمل من أرسنال لفينيسيوس، هل يغلق الباب هذا الشتاء؟
+«نعم، نعم، أغلق الباب».
+
+كيف يرى ميليتاو؟
+«يتحسن أكثر فأكثر. هو جاهز للعب، أستطيع قول ذلك. روديغر لا يستطيع اللعب في أوروبا، ولا يستطيع اللعب على العشب الصناعي، وسيلعب غدًا. وما دام هاوسن غائبًا، فهما وكوناتي قلوب الدفاع المتوفرون لدينا. لدينا الليغا ودوري الأبطال... وبالنسبة إلي، العمل في دوري الأبطال لم ينته بعد. مباريات كثيرة تنتظر كوناتي وميليتاو وأنطونيو. ميليتاو سيلعب كثيرًا وهو مستعد للعب».','','','AS','es','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','conference','["mourinho", "endrick", "vinicius", "lunin", "courtois", "mbappe", "rodrygo", "trent", "militao", "rudiger", "pitarch"]','','','','{"fr": "Mourinho : « Cet effectif me suffit » et la porte est fermée pour Vinicius", "conf_fr": "▪️ Mercato : « Cet effectif me suffit. Je ne vais rien demander au club. »\n▪️ Vinicius et Arsenal : « Oui, oui, je ferme la porte. »\n▪️ Gardien : « Courtois est le meilleur du monde. Mais si on me demande de choisir un gardien pour jouer, je prends Lunin. »\n▪️ Arbitrage : « Les matches que nous avons perdus, nous les avons perdus à cause d''erreurs de l''arbitre ou de la VAR. »\n▪️ Endrick : « Le garçon est très triste. Moi aussi, car c''est un joueur important. »\n▪️ Mbappé : « Quatre jaunes en 18 matches pour un joueur émotif, qui veut gagner, cela ne me paraît pas exagéré. »\n▪️ JJ Gabriel : « S''il est meilleur que Diomande et Vinicius, il jouera, sans problème. »", "conf_en": "▪️ Transfer window: “This squad is enough for me. I am not going to ask the club for anything.”\n▪️ Vinicius and Arsenal: “Yes, yes, I’m closing the door.”\n▪️ Goalkeeper: “Courtois is the best in the world. But if someone tells me to pick a goalkeeper to play, I’ll take Lunin.”\n▪️ Refereeing: “The games we have lost, we lost because of errors by the referee or VAR.”\n▪️ Endrick: “The boy is very sad. So am I, because he is an important player.”\n▪️ Mbappé: “Four yellows in 18 games for an emotional player who wants to win doesn’t seem excessive to me.”\n▪️ JJ Gabriel: “If he is better than Diomande and Vinicius, he will play, no problem.”", "resume_fr": "Avant la réception de Getafe, Mourinho assure que son effectif lui suffit et qu''il ne demandera rien au club cet hiver. Il ferme la porte à un départ de Vinicius, fait confiance à Lunin après la blessure de Courtois et revient sur les erreurs d''arbitrage.", "resume_en": "Ahead of the Getafe game, Mourinho says his squad is enough and he will ask the club for nothing this winter. He shuts the door on a Vinicius exit, backs Lunin after Courtois’ injury and returns to the subject of refereeing errors."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b37f14f3fe1e.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26794,6 +26835,8 @@ INSERT INTO "decisions" VALUES(3963,'2027-01-02T09:01:03','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3964,'2027-01-02T09:01:03','WEEK_MODE','https://www.vi.nl/nieuws/maignan-over-woedeaanvallen-ik-sla-tegen-kluisjes-ook-tegen-televisies','Voetbal International','Maignan over woedeaanvallen: ''Ik sla tegen kluisjes, ook tegen televisies''',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3965,'2027-01-02T09:10:38','WEEK_MODE','https://defensacentral.com/actualidad/fabrizio-romano-descarta-real-madrid-vaya-fichar-sustituto-endrick-en-mercado-invierno_348901_102.html','Defensa Central','Fabrizio Romano descarta que el Real Madrid vaya a fichar un sustituto para Endrick en el mercado de invierno','info',2,1,'PUBLISH','gardé par le tri · Fabrizio Romano (accord)','garde',6,NULL,NULL,1,0,1);
 INSERT INTO "decisions" VALUES(3966,'2027-01-02T09:21:01','WEEK_MODE','https://www.bernabeudigital.com/noticias/romano-desvela-planes-madrid-mercado-fichajes-350190','Bernabéu Digital','Romano desvela los planes del Madrid para el mercado de fichajes',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3967,'2027-01-02T09:30:50','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/#rueda-de-prensa','AS','Rueda de prensa de Mourinho, en directo','conference',NULL,1,'PUBLISH','gardé par le tri','garde',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3968,'2027-01-02T09:30:50','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','AS','“Endrick está tristísimo”','info',NULL,1,'PUBLISH','gardé par le tri · déclaration de l''adversaire (Getafe) · écarté à la rédaction : fusionné avec 1','garde',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27284,6 +27327,7 @@ INSERT INTO "graphies" VALUES('milan','ميلان','2027-01-02T08:46:02');
 INSERT INTO "graphies" VALUES('fiorentina','فيورنتينا','2027-01-02T08:46:02');
 INSERT INTO "graphies" VALUES('dani-carvajal','داني كارفاخال','2027-01-02T08:51:00');
 INSERT INTO "graphies" VALUES('carvajal','كارفاخال','2027-01-02T08:51:00');
+INSERT INTO "graphies" VALUES('arbeloa','أربيلوا','2027-01-02T09:31:52');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -27718,6 +27762,7 @@ INSERT INTO "heures_opinions" VALUES('2027-01-01T20:45:39');
 INSERT INTO "heures_opinions" VALUES('2027-01-01T21:30:42');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T05:01:02');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T08:01:57');
+INSERT INTO "heures_opinions" VALUES('2027-01-02T09:32:12');
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
 INSERT INTO "jours_match" VALUES('2026-12-09T20:00:00','buffer:6b18e0c06c8b830c75fde8c2');
@@ -29542,6 +29587,9 @@ INSERT INTO "liens_x" VALUES('13176001','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b3892ab85d68a419c9daba4','https://twitter.com/ElMadridistAlaa/status/2139240590789292425','2027-01-02T06:01:18');
 INSERT INTO "liens_x" VALUES('buffer:6b38a0c3392b2fb2d3213e8b','https://twitter.com/ElMadridistAlaa/status/2139255722965700624','2027-01-02T07:01:25');
 INSERT INTO "liens_x" VALUES('13179532','https://x.com/ElMadridistAlaa/status/2139271732951470449','2027-01-02T08:05:01.887Z');
+INSERT INTO "liens_x" VALUES('buffer:6b38c40c6f411e80c7f7cf65','https://twitter.com/ElMadridistAlaa/status/2139293607357993165','2027-01-02T09:31:57');
+INSERT INTO "liens_x" VALUES('buffer:6b38c4126f411e80c7f7d251','https://twitter.com/ElMadridistAlaa/status/2139293634436489299','2027-01-02T09:32:03');
+INSERT INTO "liens_x" VALUES('buffer:6b38c41a5871fb99d5e7e2dc','https://twitter.com/ElMadridistAlaa/status/2139293668016025709','2027-01-02T09:32:12');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -31195,6 +31243,7 @@ INSERT INTO "page_facebook" VALUES(2460,'2027-01-02T08:46:07','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2461,'2027-01-02T08:51:04','1443899325477551_122129095149544862');
 INSERT INTO "page_facebook" VALUES(2462,'2027-01-02T09:01:31','1443899325477551_122129097663544862');
 INSERT INTO "page_facebook" VALUES(2463,'2027-01-02T09:11:01','1443899325477551_122129099529544862');
+INSERT INTO "page_facebook" VALUES(2464,'2027-01-02T09:32:25','sans : conférence publiée depuis le site du club');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69091,7 +69140,7 @@ INSERT INTO "posts" VALUES(2455,'🗞️ مقال مترجم | كارلوس فو
 
 ميندي كان في رأي أنشيلوتي «أفضل ظهير أيسر دفاعي في العالم»، لكنه أيضًا الأكثر هشاشة بالنظر إلى سجله الطبي الطويل والمخيف.
 
-في المقابل، لا يعاني كوكوريا أي مشكلة بدنية حتى الآن، ولم يغب في موسم كامل سوى خمس مباريات بسبب إصابتين بسيطتين. صفقة تستحق العلامة الكاملة.','a_envoyer','2027-01-02T08:01:57',NULL,NULL);
+في المقابل، لا يعاني كوكوريا أي مشكلة بدنية حتى الآن، ولم يغب في موسم كامل سوى خمس مباريات بسبب إصابتين بسيطتين. صفقة تستحق العلامة الكاملة.','file','2027-01-02T08:01:57','13181099','2027-01-02T09:32:21');
 INSERT INTO "posts" VALUES(2456,'🗞️ مقال مترجم | أليكسيس رودريغيز - ديفينسا سنترال | رودريغو يخفف خسارة إندريك
 
 البرازيلي عاد إلى التدريبات الجماعية، وقد يمنح مورينيو حلّين: تغيير الشوط الثاني، وإراحة مبابي.
@@ -69138,7 +69187,7 @@ INSERT INTO "posts" VALUES(2458,'📰 خبر | آس | مورينيو المدر�
 
 ومدرب ريال مدريد نفسه لم ينسَ تلك المرحلة، فقد قال عام 2021 أمام تلاميذ مدرسة في لندن: «في داخلي مدرّس دائمًا».
 
-#مورينيو #ريال_مدريد','a_envoyer','2027-01-02T08:05:53',NULL,NULL);
+#مورينيو #ريال_مدريد','regroupé','2027-01-02T08:05:53','regroupé','2027-01-02T09:31:52');
 INSERT INTO "posts" VALUES(2459,'🔄 ميركاتو | ديفينسا سنترال | أماد ديالو يُعرض على ريال مدريد
 
 العرض جاء بعد إصابة إندريك، بحسب تقارير إنجليزية، والنادي يدرسه دون رد نهائي حتى الآن.
@@ -69147,14 +69196,14 @@ INSERT INTO "posts" VALUES(2459,'🔄 ميركاتو | ديفينسا سنترا
 
 لكن ابن الـ24 عامًا لم يسجل في 13 مباراة هذا الموسم، وقد يكتفي مورينيو بخياراته الحالية مثل إبراهيم دياز ورودريغو.
 
-#ديالو #ريال_مدريد','a_envoyer','2027-01-02T08:10:55',NULL,NULL);
+#ديالو #ريال_مدريد','regroupé','2027-01-02T08:10:55','regroupé','2027-01-02T09:31:52');
 INSERT INTO "posts" VALUES(2460,'🔄 ميركاتو | آس | لا بديل لإندريك في يناير رغم غيابه الطويل
 
 ريال مدريد يرى أن خياراته الهجومية تكفي، حتى مع ابتعاد البرازيلي بين ثلاثة وخمسة أشهر.
 
 عودة رودريغو تمنح الفريق حلًا على الجناحين، وهناك أيضًا إبراهيم دياز، ومن الأكاديمية ثيريا ويانييز عند الحاجة. أما استعادة ماستانتونو من فيورنتينا فليست مطروحة حاليًا.
 
-#إندريك #ريال_مدريد','a_envoyer','2027-01-02T08:46:02',NULL,NULL);
+#إندريك #ريال_مدريد','immédiat','2027-01-02T08:46:02','buffer:6b38c40c6f411e80c7f7cf65','2027-01-02T09:31:57');
 INSERT INTO "posts" VALUES(2461,'📰 خبر | آس | كارفاخال يعود إلى البرنابيو.. بقميص خيتافي
 
 بعد 225 يومًا من وداعه الملعب باكيًا، يدخله قائد ريال مدريد السابق يوم الأحد خصمًا، وعلى ظهره الرقم 14.
@@ -69163,7 +69212,7 @@ INSERT INTO "posts" VALUES(2461,'📰 خبر | آس | كارفاخال يعود 
 
 ويقترب من التشكيلة الأساسية لخيتافي، وإن لم يؤكد المدرب بوردالاس ذلك، وقد يجد نفسه مدافعًا عن رواق يعرفه جيدًا لكن من الجهة المقابلة.
 
-#ريال_مدريد_خيتافي #الليغا','a_envoyer','2027-01-02T08:51:00',NULL,NULL);
+#ريال_مدريد_خيتافي #الليغا','regroupé','2027-01-02T08:51:00','regroupé','2027-01-02T09:31:57');
 INSERT INTO "posts" VALUES(2462,'📰 خبر | رامون ألفاريز دي مون - يوتيوب | إصابة إندريك قد تفتح الباب لغابرييل
 
 «لديّ إحساس بأننا قد نرى جي جي غابرييل حتى هذا العام».
@@ -69173,20 +69222,44 @@ INSERT INTO "posts" VALUES(2462,'📰 خبر | رامون ألفاريز دي م
 
 النادي يطلب الصبر على اللاعب، ولا ينوي التعاقد مع أحد في يناير، بينما يحتاج رودريغو العائد إلى وقت لاستعادة أفضل مستوياته.
 
-#جي_جي_غابرييل #ريال_مدريد','a_envoyer','2027-01-02T09:01:26',NULL,NULL);
+#جي_جي_غابرييل #ريال_مدريد','regroupé','2027-01-02T09:01:26','regroupé','2027-01-02T09:31:57');
 INSERT INTO "posts" VALUES(2463,'🚨 عاجل | فابريزيو رومانو - ديفينسا سنترال | ريال مدريد لن يبحث عن بديل لإندريك
 
 إصابة قد تبعد البرازيلي حتى خمسة أشهر لا تغيّر خطة النادي في يناير.
 
 باستثناء رحيل تياغو بيتارش ووصول جي جي غابرييل، لا يُنتظر أي رحيل أو تعاقد آخر، إذ يرى النادي أن تشكيلة مورينيو تكفي للمنافسة على جميع الألقاب.
 
-#إندريك #ريال_مدريد','a_envoyer','2027-01-02T09:10:57',NULL,NULL);
+#إندريك #ريال_مدريد','immédiat','2027-01-02T09:10:57','buffer:6b38c4126f411e80c7f7d251','2027-01-02T09:32:03');
+INSERT INTO "posts" VALUES(2464,'🎙️ مؤتمر مورينيو | أبرز التصريحات: «هذه التشكيلة تكفيني. لن أطلب من النادي أي شيء»
+
+عشية مواجهة خيتافي، تحدث مورينيو عن سوق يناير، وفينيسيوس، ومرمى لونين، والتحكيم، ومبابي، وجي جي غابرييل.
+
+بين خروج تياغو وغياب إندريك، هل يجب التحرك في سوق يناير؟
+
+«هذه التشكيلة تكفيني. لن أطلب من النادي أي شيء. وكما نبلغهم كل أسبوع، تعرف الإدارة العليا أننا لا نرغب في القيام بأي شيء. بخصوص خروج تياغو، فكرت في أن أرنولد سيساعدنا، وإصابة أرنولد هي الأقل خطورة بين الثلاث. نعتقد أنه سيعود للمنافسة بشكل طبيعي خلال ثلاثة أسابيع. وأمام إنتر وأمام أفيلا، في الدقائق التي لعبها هناك، أثبت أنه يستطيع اللعب في هذا المركز. ثم لدينا فالفيردي، وهو خيار صالح جدًا لوسط الملعب، وأردا غولر نفسه يستطيع ذلك في وسط هجومي. ولدينا فرصة ثيستيرو الذي صعد إلينا. اليوم مع الكاستيا، وغدًا سيكون على دكة البدلاء. استبدال تياغو بثيستيرو رسالة: أن يكونوا طموحين. إذا كان لك مكان في غرفة ملابس الفريق الأول، فلك مكان. بالنسبة إلى خورخي كانت دفعة قوية، وتياغو سيتمكن من اللعب في إسبانيا، وهي أفضل وجهة ممكنة، في فريق يحتل موقعًا جيدًا جدًا. أراد أن يذهب، ولم يكن لذلك أثر سلبي على تشكيلتنا. لهذا حسمنا الأمر في محادثتين».
+
+يُفتح سوق انتقالات جديد. ومن إنجلترا يتحدثون عن عرض محتمل من أرسنال لفينيسيوس. هل تغلق الباب هذا الشتاء؟
+
+«نعم، نعم، أغلق الباب».
+
+أصيب كورتوا، هل تتغير خطة الفريق مع تغيير الحارس؟
+
+«لا. كورتوا هو كورتوا، الأفضل في العالم. لكن لو طلب مني أحد أن أختار حارسًا ليلعب، فسأختار لونين. لن أفكر أبدًا في غيره. يعرف زملاءه ويعرف النادي. هادئ جدًا ويمنحنا كل الضمانات».
+
+الفارق مع برشلونة ثماني نقاط... كم نقطة تظن أنك تحتاج للفوز باللقب، وهل تخشى «اليد السوداء»؟
+
+«حديثك عن «اليد السوداء» يتيح لي أن أقول إنني حين سمعت نفسي لم أكن راضيًا عن كلامي. لم يعجبني تعبيري. أحاول أن أستبدله بجملة موضوعية: المباريات التي خسرناها، خسرناها بسبب أخطاء الحكم أو تقنية الفيديو. إذا استطعت أن أمحو ذلك التعبير فسأمحوه وأبقي على هذه الجملة. التأثير البالغ للحكم وتقنية الفيديو أمام أتلتيكو، والتأثير البالغ لتقنية الفيديو أمام بيتيس وألافيس، وإن كان لي أنا أيضًا تأثير. والتعادل في بلباو، لا شيء، لا شيء. شكرًا على الفرصة التي منحتني إياها. ليست لدي أي فكرة عن عدد النقاط اللازمة. لا أستطيع التحكم إلا في النقاط الثلاث أمامهم. أما النقاط الخمس الأخرى التي علينا تعويضها فلا تتوقف علينا، بل عليهم وعلى منافسيهم وعلى الحكم وتقنية الفيديو... علينا أن نفوز بالمباريات، وهذا ما نفعله. بعد الخسارة أمام ألافيس خضنا مباريات صعبة وسعينا وراء النقاط. هذا ما يجب علينا فعله. والآن، أمام خيتافي، ربما ينظر الناس إلى جدول الترتيب، أما أنا فلا. أنظر إلى طريقة لعبه وإلى ثقافته. فاز هنا العام الماضي وعلينا أن نفوز. الأمر صعب».
+
+مرت 18 جولة ومبابي مهدد بالإيقاف. ماذا تقول له؟
+
+«أربع بطاقات صفراء في 18 مباراة للاعب عاطفي يريد الفوز لا تبدو لي أمرًا مبالغًا فيه. الأخيرة من صميم كرة القدم: استفزاز من منافس، والحكم قرر إشهار بطاقة لكل منهما، والاثنان التزما الصمت. انتهى الأمر. حين تأتي الخامسة سيغيب عن مباراة. سنخسر لاعبًا أساسيًا. ومن دون إندريك، هنا المسألة. من دونه لدينا كارلوس. ومن يستطيع اللعب غدًا فذلك جيد».
+
+كيف ترى جي جي غابرييل؟
+
+«لا أعرف الكثير عن هذا الشاب. سيكون موهبة كبيرة، سيكون كذلك. إذا كانت إدارة ريال مدريد قد أرادته، رغم المنافسة التي كانت عليه، فلأنه يملك إمكانات كبيرة. أقول دائمًا إن اللاعبين ليست لهم أعمار. ما يهم هو إمكاناتهم وسلوكهم في الملعب. هو صانع لعب وجناح، وخصوصًا جناح أيسر... إذا كان أفضل من ديوماندي وفينيسيوس فسيلعب، بلا مشكلة. وإن لم يكن كذلك بعد، فعليه أن ينمو، ونحن هنا لمساعدته. لكن الباب سيبقى مفتوحًا دائمًا لمساعدته على التطور. إذا آمن بنفسه وأظهر إمكاناته فسنساعده على النمو، كما فعلت مع شبان آخرين، وكما فعل ريال مدريد مع آخرين مثل فينيسيوس وأردا ورودريغو. هذه أيضًا ثقافة ريال مدريد: أن يحاول إيصال الشبان إلى مستوى ريال مدريد، إلى الفريق الأول».
+
+#ريال_مدريد_خيتافي #الليغا','immédiat','2027-01-02T09:31:52','buffer:6b38c41a5871fb99d5e7e2dc','2027-01-02T09:32:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:21:05',0.02,1797689400,0.87,1797688800,4.58909000000000052e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:21:55',0.02,1797689400,0.87,1797688800,1.53021799999999985e-01);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:25:40',0.05,1797689400,0.87,1797688800,0.0449489);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:26:04',0.05,1797689400,0.87,1797688800,0.0751217);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:31:05',0.06,1797689400,0.87,1797688800,4.84929000000000054e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:32:36',0.06,1797689400,0.87,1797688800,0.2002397);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:36:00',0.08,1797689400,0.87,1797688800,0.0495349);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:36:08',0.08,1797689400,0.87,1797688800,0.0569357);
@@ -71333,6 +71406,13 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T09:01:26',0.01,1798897800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:10:38',0.02,1798897800,0.75,1798898400,0.0150771);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:10:57',0.02,1798897800,0.75,1798898400,0.0671308);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:21:01',0.03,1798897800,0.75,1798898400,0.0133171);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:30:50',0.05,1798897800,0.75,1798898400,0.0160151);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:31:52',0.05,1798897800,0.75,1798898400,0.1733888);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:31:55',0.05,1798897800,0.75,1798898400,1.1156400000000002e-03);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:02',0.05,1798897800,0.75,1798898400,0.00106997);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:10',0.05,1798897800,0.75,1798898400,1.34989000000000029e-03);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:16',0.05,1798897800,0.75,1798898400,0.00094082);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:22',0.05,1798897800,0.75,1798898400,0.0167509);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71398,6 +71478,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/sin-trent-ante-
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','2027-01-01T17:51:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','2027-01-02T08:45:43',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','2027-01-02T08:50:40',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','2027-01-02T09:30:50',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -71557,6 +71638,7 @@ INSERT INTO "visuels_tirage" VALUES('onze-1878','12836186','2026-12-20T18:51:31'
 INSERT INTO "visuels_tirage" VALUES('details-2350','13113725','2026-12-30T19:31:39');
 INSERT INTO "visuels_tirage" VALUES('details-2387','13130885','2026-12-31T11:41:19');
 INSERT INTO "visuels_tirage" VALUES('details-2405','13138304','2026-12-31T17:36:21');
+INSERT INTO "visuels_tirage" VALUES('details-2463','13181101','2027-01-02T09:32:25');
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
@@ -77708,4 +77790,7 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/maignan-over-woedeaanvallen-i
 INSERT INTO "vus" VALUES('https://defensacentral.com/real-madrid-noticias/expertos-en-futbol-coinciden-lesion-endrick-abre-puerta-primer-equipo-jj-gabriel_348900_102.html','Los expertos en fútbol coinciden: la lesión de Endrick abre la puerta del primer equipo a JJ Gabriel','2027-01-02T09:01:26');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/fabrizio-romano-descarta-real-madrid-vaya-fichar-sustituto-endrick-en-mercado-invierno_348901_102.html','Fabrizio Romano descarta que el Real Madrid vaya a fichar un sustituto para Endrick en el mercado de invierno','2027-01-02T09:10:57');
 INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/romano-desvela-planes-madrid-mercado-fichajes-350190','Romano desvela los planes del Madrid para el mercado de fichajes','2027-01-02T09:21:01');
+INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-02-01-2027','Mourinho: “Ganar este partido nos daría un buen ''feeling'' para empezar el año"','2027-01-02T09:30:45');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','2027-01-02T09:31:52');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','“Endrick está tristísimo”','2027-01-02T09:31:52');
 COMMIT;
