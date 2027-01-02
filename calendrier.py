@@ -304,11 +304,13 @@ def nom_arabe(equipe):
 
 
 def joueur(incident):
-    p = incident.get("player") or {}
+    p = incident.get("player") or incident.get("manager") or {}  # carton d'un entraîneur : « manager », sans « player »
     return arabe(p) or p.get("name") or incident.get("playerName") or "?"
 
 
 def minute(incident):
+    if incident["time"] < 0:  # Sofascore date de -5 le carton de quelqu'un du banc (remplaçant, joueur sorti, entraîneur)
+        return "من مقاعد البدلاء"
     return f"{incident['time']}+{incident['addedTime']}'" if incident.get("addedTime") else f"{incident['time']}'"
 
 
@@ -470,11 +472,13 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
     # changements du Real pas encore tweetés, par minute : ceux de la pause (3 d'un coup à la 46e) partent ensemble
     partis = {c for k in deja if k.startswith("changement:") for c in k[len("changement:"):].split("+")}
     changements = defaultdict(list)
-    for i in sorted(incidents, key=lambda i: (i.get("time", 0), i.get("addedTime") or 0)):
+    # cartons du banc (minute négative) en dernier : leur vraie minute est inconnue
+    incidents = sorted(incidents, key=lambda i: (i.get("time", 0) < 0, i.get("time", 0), i.get("addedTime") or 0))
+    for i in incidents:
         if i.get("incidentType") == "substitution" and bool(i.get("isHome")) == real_dom and cle_de(i) not in partis:
             changements[minute(i)].append(i)
     marqueurs, menee = Counter(), False
-    for i in sorted(incidents, key=lambda i: (i.get("time", 0), i.get("addedTime") or 0)):
+    for i in incidents:
         cle = cle_de(i)
         if i.get("incidentType") == "goal":
             apres = (i.get("homeScore", avant[0]), i.get("awayScore", avant[1]))
@@ -507,10 +511,14 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
             texte = (f"⚽🔥 {cri}\n\n{ligne}\n\n{courant}\n\n{contexte}" if pour_real
                      else f"⚽ هدف لـ{adversaire}\n\n{ligne}\n\n{courant}\n\n{contexte}")  # but adverse : ton froid
             tweets.append((f"but:{cle}" + ("?" if sans_nom else ""), texte + tag))
-        elif i.get("incidentType") == "card" and i.get("incidentClass") in ("red", "yellowRed"):
+        elif i.get("incidentType") == "card" and i.get("incidentClass") in ("red", "yellowRed") and not i.get("rescinded"):  # « rescinded » : carton annulé
             equipe = dom if i.get("isHome") else ext
             second = " (إنذار ثانٍ)" if i["incidentClass"] == "yellowRed" else ""
-            suite = "ريال مدريد بعشرة لاعبين، وكلنا مع الفريق 🤍" if bool(i.get("isHome")) == real_dom else "ريال مدريد في تفوق عددي 💪"
+            du_real = bool(i.get("isHome")) == real_dom
+            if i.get("manager") or i["time"] < 0:  # carton du banc : les deux équipes gardent leurs joueurs
+                suite = "كلنا مع الفريق 🤍" if du_real else "💪"
+            else:
+                suite = "ريال مدريد بعشرة لاعبين، وكلنا مع الفريق 🤍" if du_real else "ريال مدريد في تفوق عددي 💪"
             tweets.append((f"rouge:{cle}", f"🟥 بطاقة حمراء\n\n{joueur(i)} ({equipe}) {minute(i)}{second}\n\n{suite}{tag}"))
         elif i.get("incidentType") == "varDecision" and i.get("incidentClass") in VAR:
             confirme = bool(i.get("confirmed"))

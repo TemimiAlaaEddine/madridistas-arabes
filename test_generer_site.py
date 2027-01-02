@@ -2516,6 +2516,22 @@ _tw = dict(calendrier.tweets_du_match(_e, _var, deja=["début"]))
 assert _tw["var:108876"].startswith("📺 الفار\n\nإلغاء ركلة جزاء لـريال مدريد بعد مراجعة الفار\nجود بيلينغهام 87'\n\nكلنا مع الفريق 🤍")
 assert "إلغاء هدف لـألافيس" in _tw["var:5"] and "💪" in _tw["var:5"], "but adverse refusé : bon pour le Real"
 assert _tw["penalty:6"].startswith("❌ ركلة جزاء ضائعة\n\nToni Martínez (ألافيس) 30'\n\nريال مدريد ينجو")
+# carton rouge du banc : extrait réel de Barça-Real (finale du 26 avril 2025, événement 13708595) ; Ancelotti y a un jaune, mis en rouge ici
+_ar = lambda nom, ar: {"name": nom, "fieldTranslations": {"nameTranslation": {"ar": ar}}}  # noqa: E731
+_banc = {"incidentType": "card", "incidentClass": "red", "reason": "Argument", "time": -5, "isHome": False}
+_finale = {**_e, "homeTeam": {"id": 2817, **_ar("Barcelona", "برشلونة")}, "awayTeam": {"id": 2829, "name": "Real Madrid"}}
+_rouges = [{**_banc, "id": 123391408, "player": _ar("Lucas Vázquez", "لوكاس فاسكيز")},
+           {**_banc, "id": 123390822, "playerName": "Carlo Ancelotti", "manager": _ar("Carlo Ancelotti", "كارلو أنشيلوتي")},
+           {**_banc, "id": 1, "isHome": True, "player": _ar("Raphinha", "رافينيا")},
+           {**_banc, "id": 2, "time": 70, "player": _ar("Antonio Rüdiger", "أنطونيو روديغر")},
+           {**_banc, "id": 123391779, "time": 120, "addedTime": 4, "reason": "Rescinded Card", "rescinded": True, "player": _ar("Jude Bellingham", "جود بيلينغهام")}]
+_tw = dict(calendrier.tweets_du_match(_finale, _rouges, deja=["début"]))
+assert _tw["rouge:123391408"].startswith("🟥 بطاقة حمراء\n\nلوكاس فاسكيز (ريال مدريد) من مقاعد البدلاء\n\nكلنا مع الفريق 🤍\n\n#"), _tw
+assert _tw["rouge:123390822"].startswith("🟥 بطاقة حمراء\n\nكارلو أنشيلوتي (ريال مدريد) من مقاعد البدلاء\n\nكلنا مع الفريق 🤍\n\n#"), _tw
+assert _tw["rouge:1"].startswith("🟥 بطاقة حمراء\n\nرافينيا (برشلونة) من مقاعد البدلاء\n\n💪\n\n#"), _tw
+assert "أنطونيو روديغر (ريال مدريد) 70'\n\nريال مدريد بعشرة لاعبين" in _tw["rouge:2"], "carton sur le terrain : inchangé"
+assert "rouge:123391779" not in _tw, "carton annulé (Bellingham, même match) : pas de tweet"
+assert list(_tw)[:2] == ["début", "rouge:2"], "cartons du banc après les événements datés"
 # chiffres : statistiques et notes Sofascore réelles (Real-Celta, 21 nov.), 2 requêtes seulement à la mi-temps et à la fin
 # extrait des vraies réponses : matchs/ reste sur le PC, le test doit aussi tourner en CI
 _stats = {"statistics": [
