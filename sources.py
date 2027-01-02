@@ -1,7 +1,7 @@
 """Revue des sources : python sources.py > rapport.md
 
 1. Santé de chaque flux de config.json, lu pour de vrai : erreur, vide, muet depuis longtemps, part d'articles sur le Real.
-2. Rendement sur 30 jours : articles publiés sur le site par journal.
+2. Rendement sur 30 jours : articles rédigés par journal.
 3. Médias cités dans nos articles (« بحسب «آس» ») : ceux qu'on lit de seconde main sont des sources à suivre.
 4. Avis de Claude : flux à retirer, sources à ajouter ; chaque flux proposé est lu avant d'être recommandé.
 Le rapport sort en Markdown ; le workflow revue_sources.yml en fait une issue GitHub chaque lundi.

@@ -77,7 +77,7 @@ for _nom, _h in _pages.items():
         assert (_cible or _nom) in _pages and (not _ancre or f'id="{_ancre}"' in _pages[_cible or _nom]), (_nom, _cible, _ancre)
 for _nom in ("projet.html", "architecture.html"):
     _h = _pages[_nom]
-    assert "État au 25 décembre 2026" in _h and 'href="index.html"' in _h and 'id="theme"' in _h, _nom
+    assert f"État au {s.ETAT_PAGES}" in _h and 'href="index.html"' in _h and 'id="theme"' in _h, _nom
     assert {"projet.html": "architecture.html", "architecture.html": "projet.html"}[_nom] in _h
     assert "peña officielle" not in _h.lower() and "/50" not in _h and "150 publications" not in _h, _nom
 import pena  # noqa: E402
@@ -117,7 +117,7 @@ with _tmp.TemporaryDirectory() as _d:
         _jm = next(a for a in d["agents"] if a["id"] == "jour_match")
         assert dict(_jm["rangs"]) == {"Dernier": "publié le 23/11 (Real Madrid vs Girona)", "Aujourd'hui": "publié sur X (Real Madrid vs Girona)"}
         _matin = datetime(2026, 11, 23, 4, 30)  # 5 h 30 à Madrid : prévu, pas d'alerte
-        assert s.jour_de_match(base(), _matin, s.heure_madrid(_matin))[0] == "prévu à 6 h (heure de Madrid)"
+        assert s.jour_de_match(base(), s.heure_madrid(_matin))[0] == "prévu à 6 h (heure de Madrid)"
     finally:
         _cal.FICHIER = _fichier
 
@@ -247,14 +247,13 @@ with tempfile.TemporaryDirectory() as tmp:
         c9.execute("CREATE TABLE articles (lien TEXT, date TEXT)")
         assert s.conference_manquee(c9, datetime(2026, 11, 28, 23, 0)) is None, "1 h après la fin : trop tôt"
         assert s.conference_manquee(c9, datetime(2026, 11, 29, 0, 0)) == "Real Madrid vs Alavés"
-        c9.execute("INSERT INTO articles VALUES ('https://www.marca.com/x-directo.html#link-8193', '2026-11-28T22:29:19')")
-        assert s.conference_manquee(c9, datetime(2026, 11, 29, 0, 0)) is None, "récapitulatif de Marca en base"
+        c9.execute("INSERT INTO articles VALUES ('https://www.marca.com/x-directo.html#rueda-de-prensa', '2026-11-28T22:29:19')")
+        assert s.conference_manquee(c9, datetime(2026, 11, 29, 0, 0)) is None, "récapitulatif en base"
         assert s.conference_manquee(c9, datetime(2026, 11, 30, 0, 0)) is None, "plus de 24 h : plus d'alerte"
     finally:
         calendrier.FICHIER, calendrier.lire_direct = vrais_cal
 
 # 10. carte « Match » (avant, pendant, après) et agenda des 48 h, sur des données injectées
-import json
 c10 = sqlite3.connect(":memory:")
 c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT, titre_original TEXT, texte TEXT)")
 c10.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
@@ -263,7 +262,7 @@ c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'gardé p
 for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("AS", "https://as.com/liste", "2026-11-27T12:40:00", "📝 القائمة | 23 لاعبًا", "2026-11-27T12:44:13"),
         ("Marca", "https://www.marca.com/futbol/alaves/2026/11/28/quique.html", "2026-11-28T23:09:44", "🗣️ ألافيس | كيكي: «...»", "2026-11-28T23:15:00"),
-        ("Marca", "https://www.marca.com/x-directo.html#link-8193", "2026-11-28T22:29:19", "🎙️ مؤتمر مورينيو | «...»", "2026-11-28T22:40:00"),
+        ("Marca", "https://www.marca.com/x-directo.html#rueda-de-prensa", "2026-11-28T22:29:19", "🎙️ مؤتمر مورينيو | «...»", "2026-11-28T22:40:00"),
         ("AS", "https://as.com/matarazzo", "2026-11-28T23:00:00", "🗣️ ألافيس | «...»", "2026-11-28T23:05:00"),
         ("AS", "https://as.com/valverde", "2026-11-28T22:20:00", "💬 بعد المباراة | فالفيردي: «...»", "2026-11-28T22:25:00"),
         # autre média (flux ordinaire) : l'entraîneur adverse compte, même mal étiqueté ; Mourinho qui nomme Alavés, non

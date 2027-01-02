@@ -76,7 +76,6 @@ print("OK cartes")
 # carte de la liste (8 déc.) : page d'un journal ou page du club illisible -> pas de carte ; page du club -> carte
 import tempfile
 import commun
-from datetime import timedelta
 club = "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/convocatorias/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026"
 _lire, _prochain, _rendre, _entete, _vedette = commun.lire_page, cartes.prochain_match, cartes.rendre, cartes.entete_match, cartes.vedette
 try:

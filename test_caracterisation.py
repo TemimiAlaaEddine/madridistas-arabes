@@ -1,12 +1,8 @@
 """Tests de caractérisation : figent le comportement actuel des fonctions sans test, avant le nettoyage du code."""
-import json
-import sqlite3
 import subprocess
 import sys
-import tempfile
 import time
 from datetime import datetime
-from pathlib import Path
 from types import SimpleNamespace
 
 import commun

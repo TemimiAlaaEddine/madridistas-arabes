@@ -1,6 +1,6 @@
 """Tableau de bord hebdomadaire de la Page Facebook, ajouté chaque lundi à l'issue « Revue des sources » : abonnés, vues
 et interactions de la semaine comparés à la semaine d'avant, puis les posts classés par format et par tranche horaire.
-Calculé en Python (aucun appel à Claude). Jeton de la Page avec read_insights et pages_read_user_content.
+Calculé en Python (aucun appel à Claude). Jeton de la Page avec read_insights et pages_read_user_content. Suivi du bilan X (stats_api.py).
 
     python performance.py
 """

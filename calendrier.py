@@ -1,5 +1,14 @@
-"""Revue du lundi : les 5 prochains matchs du Real Madrid, lus sur la page calendrier du site officiel (une seule requête,
-sans Claude) et gardés dans matchs.json. Le tri s'en sert pour la règle « pendant un match » (match_en_cours)."""
+"""Calendrier du Real Madrid et suivi de ses matchs en direct.
+
+- revue du lundi : les 5 prochains matchs, lus sur la page calendrier du site officiel (une seule requête, sans Claude) et gardés
+  dans matchs.json ;
+- moment du calendrier (phase, match_en_cours) : consigne du tri, plan des opinions ;
+- suivi du match (suivre_en_direct, workflow suivi_direct.yml) : chaque fait lu sur Sofascore est tweeté une fois.
+
+    python calendrier.py                      (revue du lundi)
+    python calendrier.py --direct-a-lancer    (passage principal : coup d'envoi du match à suivre, ou rien)
+    python calendrier.py --direct <coup d'envoi UTC> [--equipe <id Sofascore>] [--a-blanc]    (workflow du suivi)
+"""
 import json
 import re
 import subprocess
@@ -405,11 +414,10 @@ VAR = {"penaltyAwarded": ("ركلة جزاء مؤكدة لـ{eq} بعد مراج
 VAR_POUR = {("penaltyAwarded", True), ("penaltyNotAwarded", False), ("goalAwarded", True), ("goalNotAwarded", False)}  # profite à l'équipe
 
 
-def chiffres_match(id_match, real_dom, equipe=SOFA_EQUIPE):
+def chiffres_match(id_match, real_dom):
     """Chiffres de Sofascore pour les tweets de mi-temps et de fin (2 requêtes, seulement à ces moments) : lignes en arabe,
     équipe qui reçoit d'abord comme le score, et le joueur du Real le mieux noté. "" si Sofascore ne répond pas (le tweet part
     sans)."""
-    import subprocess
     from match import sofascore
     try:  # jamais bloquant : une réponse inattendue de Sofascore laisse partir le tweet sans chiffres
         with ThreadPoolExecutor(2) as pool:  # lues ensemble : le tweet de mi-temps ou de fin part ~5 s plus tôt
@@ -714,5 +722,5 @@ elif __name__ == "__main__":
             h = heure_madrid(datetime.fromisoformat(m["debut"]))
             print(f"- {m['match']} : {h:%d/%m} " + (f"à {h:%H:%M} (heure de Madrid)" if m["heure_fixee"] else "(heure pas encore fixée)")
                   + f" · {uefa.force(adversaire_de(m['match']), m['competition'] in ESPAGNE)}")
-            print(f"  flux de l'adversaire : " + (" · ".join(f"{s} {u}" for s, u in m["flux"].items()) if m["flux"] else
+            print("  flux de l'adversaire : " + (" · ".join(f"{s} {u}" for s, u in m["flux"].items()) if m["flux"] else
                   "⚠️ aucun trouvé chez AS ni Marca : ses déclarations ne seront pas suivies"))

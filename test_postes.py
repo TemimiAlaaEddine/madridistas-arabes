@@ -59,7 +59,7 @@ s, contrib = postes.noter("avant-centre", _v, _rep)
 assert round(s - postes.noter("avant-centre", _v | {"graves": 2}, _rep)[0], 2) == 1.2, "deux fautes graves coûtent deux fois plus"
 assert s > 0 and contrib["finition"] > 0 and contrib["pertes"] > 0
 _c = {k: 0 for k in postes.NOMS} | {"finition": 2.0, "pertes": 0}
-r = postes.raisons("avant-centre", _c, _v, contrib)
+r = postes.raisons("avant-centre", _c, contrib)
 assert "finition (buts - xG) +2.00" in r and "ballons perdus" not in r, r
 print("OK score")
 

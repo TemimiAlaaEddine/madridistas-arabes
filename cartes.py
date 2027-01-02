@@ -489,7 +489,7 @@ Réponds UNIQUEMENT avec un tableau JSON qui contient ce seul objet, sans texte 
 """
 
 
-def image_tirage(tweet, dossier, utc=None):
+def image_tirage(tweet, dossier):
     """PNG de la carte du tirage d'après le post « 🚨 », ou None (adversaire pas encore au calendrier FotMob du Real :
     nouvel essai à la vérification suivante)."""
     import fotmob

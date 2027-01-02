@@ -1,8 +1,7 @@
-"""Extrait d'une page de match WhoScored enregistrée (Ctrl+S) les systèmes, les notes et les stats des joueurs.
+"""Page de match WhoScored : systèmes, notes et stats des joueurs, lus dans son objet matchCentreData.
 
-Usage : python whoscored.py "Valencia 0-3 Real Madrid - LaLiga 2026_2027 Live.html"
-WhoScored bloque les robots et charge ses données en JavaScript : on lit l'objet matchCentreData de la page enregistrée.
-Sert à la commande /script (.claude/skills/script).
+La page vient de Bright Data (match.py) : WhoScored bloque les robots. Sans Bright Data, page enregistrée à la main (Ctrl+S) :
+    python whoscored.py "Valencia 0-3 Real Madrid - LaLiga 2026_2027 Live.html"
 """
 import json
 import sys

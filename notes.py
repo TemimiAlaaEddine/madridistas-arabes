@@ -213,7 +213,7 @@ def publier(con, utc=None):
          tete.get("image") or ""))
     if cur.rowcount:
         threads.connexion_posts(con)
-        threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": "", "auteur": "", "journal": journal, "lien": tete["lien"]}, texte)
+        threads.enregistrer_post(con, cur.lastrowid, tete["lien"], texte)
         if len(releve) > 1:
             con.execute("INSERT OR REPLACE INTO cartes_notes VALUES (?,?)", (cur.lastrowid, json.dumps(
                 {"debut": cle, "score": score, "medias": medias, "lignes": lignes, "texte": court}, ensure_ascii=False)))

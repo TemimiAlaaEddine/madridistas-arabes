@@ -6,7 +6,7 @@ Usage : python connaissance.py "valence" "mbappe" --jours 14 --max 15
 --court puis --id : on ne lit en entier que les articles retenus (le texte complet en arabe coûte cher en tokens).
 Chaque mot est cherché dans le titre, le titre d'origine, le chapeau, le texte et les joueurs cités (clés de config.json,
 ex. mbappe, guler) ; un article est retenu s'il contient au moins un mot, les plus pertinents d'abord.
-Sert à la commande /script (.claude/skills/script) avec le fichier connaissance.md.
+Sert aux commandes /script, /angles et /moderation (.claude/skills).
 """
 import argparse
 import json

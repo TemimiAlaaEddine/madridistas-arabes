@@ -320,7 +320,7 @@ def partie_sofascore(dossier, date):
     try:
         faits = graphiques.generer(dossier)
     except Exception as err:  # un graphique raté ne doit pas faire échouer l'analyse
-        print(f"\n! Graphiques impossibles ({err!r}) : thread sans graphiques")
+        print(f"\n! Graphiques impossibles ({err!r}) : analyse sans graphiques")
         return tirs, compos
     print("\n######## Graphiques du match (visuels des tweets : apres_match.choisir_visuels)")
     for nom, quoi in faits:

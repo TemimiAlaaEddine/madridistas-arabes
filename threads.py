@@ -1,8 +1,7 @@
-"""Threads X (déposés dans Typefully) et publications sur la Page Facebook.
+"""Tweets X (Buffer pour ce qui part tout de suite, Typefully pour le reste) et publications sur la Page Facebook.
 
-Le texte vient de l'article du site (déjà un résumé commenté) ; le média est cité en ligne 1, sans réponse avec le lien
-de la source (supprimée le 6 déc.).
-Réglages : clés dans secrets.json sur le PC (variables d'environnement sur GitHub), "max_threads" dans config.json (threads et publications au plus par passage).
+Le texte vient de l'article en base (déjà un résumé commenté) ; le média est cité en ligne 1.
+Réglages : clés dans secrets.json sur le PC (variables d'environnement sur GitHub), "max_threads" dans config.json (tweets et publications au plus par passage).
 """
 import base64
 import io
@@ -122,14 +121,13 @@ def tags_a_la_fin(texte):
     return corps + "\n\n" + " ".join(dict.fromkeys(" ".join(tags).split()))
 
 
-def preparer(a, tweet):
-    """(tweet, None) d'un article : le tweet long écrit par Claude, hashtags à la fin. Plus de réponse avec le crédit et le
-    lien de la source, jugée inutile (6 déc.) : le média reste cité en ligne 1. None si le tweet est vide, n'est pas un
-    texte, est trop long pour X ou garde une phrase non traduite."""
+def preparer(tweet):
+    """Le tweet long écrit par Claude, hashtags à la fin ; None s'il est vide, n'est pas un texte, est trop long pour X ou
+    garde une phrase non traduite."""
     tweet = tags_a_la_fin(tweet.strip()) if isinstance(tweet, str) else ""
     if not tweet or longueur(tweet) > LIMITE_LONG or NON_TRADUIT.search(re.sub(r"https?://\S+|#\S+", "", tweet)):
         return None
-    return tweet, None
+    return tweet
 
 
 # 4 mots latins à la suite = phrase restée en espagnol (citation de Roncero, 7 déc.) ; 3 laisse passer « NH Collection Eurobuilding »
@@ -141,26 +139,25 @@ REMPLACABLES = ("📰", "🔄", "✅", "📄", "🏥", "💪")
 LEGER = "📸"  # « 📸 خارج الملعب » : vie hors du terrain (21 déc.), seule ou dans « على هامش اليوم » (selection.leger_seul)
 
 
-def etiquette_du_tri(con, a, tweet):
+def etiquette_du_tri(con, lien, tweet):
     """« 🚨 عاجل » à la place de l'étiquette du rédacteur quand le tri a vu une bascule (19 déc. : fin du dossier Endrick sortie
     en « 🔄 ميركاتو », la liste d'événements des REGLES ne la prévoyait pas) ; « 📸 خارج الملعب » à la place de « 📰 خبر » pour la vie hors du terrain.
     Le tri juge, le code pose l'étiquette."""
     from selection import jugement
     if not (tweet.startswith(REMPLACABLES) and SOURCE.match(tweet)):
         return tweet
-    bascule, leger = jugement(con, a["lien"])
+    bascule, leger = jugement(con, lien)
     nouvelle = "🚨 عاجل |" if bascule else f"{LEGER} خارج الملعب |" if leger and tweet.startswith("📰") else None
     return nouvelle + tweet.split("|", 1)[1] if nouvelle else tweet
 
 
-def enregistrer_post(con, article_id, a, tweet):
+def enregistrer_post(con, article_id, lien, tweet):
     """Enregistre le tweet d'un article à envoyer ; False s'il est inutilisable (réécrit par decouper au passage suivant)."""
-    pret = preparer(a, tweet)
-    if pret:
-        pret = etiquette_du_tri(con, a, pret[0]), pret[1]
-        con.execute("INSERT OR IGNORE INTO posts (article_id, tweet, reponse, statut, date) VALUES (?,?,?,?,?)",
-                    (article_id, *pret, "a_envoyer", maintenant().isoformat(timespec="seconds")))
-    return bool(pret)
+    tweet = preparer(tweet)
+    if tweet:
+        con.execute("INSERT OR IGNORE INTO posts (article_id, tweet, statut, date) VALUES (?,?,?,?)",
+                    (article_id, etiquette_du_tri(con, lien, tweet), "a_envoyer", maintenant().isoformat(timespec="seconds")))
+    return bool(tweet)
 
 
 def est_conference(tweet):
@@ -230,7 +227,7 @@ def convoques(tweet):
 
 
 def connexion_posts(con):
-    """Table posts : un tweet long par article ; reponse : ancien crédit avec le lien, vide depuis le 6 déc. typefully : id du brouillon ; envoye :
+    """Table posts : un tweet long par article ; reponse : crédit avec le lien d'avant le 6 déc., gardé comme historique. typefully : id du brouillon ; envoye :
     heure d'envoi (plafond de publications immédiates par heure)."""
     con.execute("CREATE TABLE IF NOT EXISTS posts (article_id INTEGER PRIMARY KEY, tweet TEXT, reponse TEXT, statut TEXT,"
                 " date TEXT, typefully TEXT, envoye TEXT)")
@@ -384,7 +381,7 @@ def decouper(con, heures=24):
     n = 0
     for r in reponses:
         a = par_id.get(r.get("id")) if isinstance(r, dict) else None
-        n += bool(a) and enregistrer_post(con, a["id"], a, r.get("tweet"))  # sinon (trop long, absent) : réécrit au prochain passage
+        n += bool(a) and enregistrer_post(con, a["id"], a["lien"], r.get("tweet"))  # sinon (trop long, absent) : réécrit au prochain passage
     con.commit()
     return n
 
@@ -409,12 +406,6 @@ def source_facebook(a):
     if not origine:
         return a["journal"]
     return origine if a["journal"].lower() in origine.lower() else f"{origine}, via {a['journal']}"
-
-
-def post_facebook(a):
-    """Publication Facebook à copier-coller (bouton du site) : texte français, puis le lien de la source."""
-    titres = titres_facebook(a)
-    return f"{titres}\n\n{a['lien']}" if titres else a["lien"]
 
 
 PROBABLE = re.compile(r"alineaci[óo]n(es)? (probables?|posibles?)|posible (once|alineaci[óo]n)", re.I)  # composition probable
@@ -447,8 +438,8 @@ def noter_page(con, a, post):
 
 
 def vers_page(con, heures=24):
-    """Publie sur la Page Facebook les nouvelles récentes (pas les opinions) qui méritent un post seul sur X, avec titres traduits : image principale de l'article avec les
-    titres FR/EN/ES et le nom du journal en légende, sinon titres en message et lien de la source en carte. Au plus max_threads par passage. Réglages : FACEBOOK_PAGE_TOKEN (jeton de la Page, permission
+    """Publie sur la Page Facebook les nouvelles récentes (pas les opinions) qui méritent un post seul sur X : image principale de l'article avec le
+    texte français et le nom du journal en légende, sinon texte en message et lien de la source en carte ; l'anglais en commentaire. Au plus max_threads par passage. Réglages : FACEBOOK_PAGE_TOKEN (jeton de la Page, permission
     pages_manage_posts) et FACEBOOK_PAGE_ID.
     Un article refusé laisse passer les autres et repasse après eux, sans sa photo si elle est encore refusée. Est-ce lui ou toute la
     Page (jeton expiré...) ? L'erreur ne le dit pas (28 nov. : photo illisible annoncée « temporaire », Page bloquée 4 h) : c'est lui
@@ -680,8 +671,8 @@ def regroupement(con, utc, table, nom, sante, prompt, sujets, blocs, retient=Fal
 
 
 def resume_du_jour(con, utc=None):
-    """Thread « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : 3 à 5 sujets de la veille,
-    choisis par Claude parmi les articles du site."""
+    """Tweet long « حصاد ريال مدريد » (pas « صحافة » : il était confondu avec les unes de presse) : 3 à 5 sujets de la veille,
+    choisis par Claude parmi les articles de la base."""
     def blocs(de, a):
         return {x["id"]: f"- n° {x['id']} [{x['section']}, {'information' if x['section'] == 'actus' or x['mode'] == 'info' else 'opinion'}] {x['titre']} : {x['chapeau']}"
                 f" (média : {x['journal']} ; auteur : {x['auteur_ar'] or x['auteur'] or 'non signé'})"
@@ -767,21 +758,8 @@ def facebook_photo(page, jeton, image, legende):
         return json.load(rep)
 
 
-def tweets_une(entete, lignes):
-    """Titres d'une une répartis en thread : le 1er tweet (en-tête, image, hashtag) prend ce qui tient dans la limite de X,
-    la suite va dans des réponses, sans retirer de titre."""
-    tweets, courant = [], []
-    texte = lambda l: entete + "\n".join(l) + "\n\n#ريال_مدريد" if not tweets else "\n".join(l)
-    for ligne in lignes:
-        if courant and longueur(texte(courant + [ligne])) > LIMITE_LONG:
-            tweets.append(texte(courant))
-            courant = []
-        courant.append(ligne)
-    return tweets + [texte(courant)]
-
-
 def unes_du_jour(con, utc=None):
-    """Unes de Marca et AS (frontpages.com, sinon kiosko.net), une publication par journal sur X (Typefully, tout de suite) et sur
+    """Unes de Marca et AS (frontpages.com, sinon kiosko.net), une publication par journal, tout de suite, sur X et sur
     la Page Facebook, de 23 h la veille à midi (heure de Madrid) : Claude lit l'image et traduit les titres sur le Real Madrid.
     Une une sans le Real n'est pas publiée. Chaque envoi est noté à part (table unes) : un échec n'est repris que là où il a eu lieu."""
     madrid = heure_madrid(utc or maintenant())
@@ -824,19 +802,16 @@ def unes_du_jour(con, utc=None):
                 con.commit()
                 continue
             if reste_x:
-                tweets = tweets_une(f"📰 غلاف {nom_ar} | {JOURS_AR[jour.weekday()]} {jour.day} {MOIS_AR[jour.month - 1]}\n\n",
-                                    [f"▪️ {t['ar']}" for t in titres])
+                tweet = (f"📰 غلاف {nom_ar} | {JOURS_AR[jour.weekday()]} {jour.day} {MOIS_AR[jour.month - 1]}\n\n"
+                         + "\n".join(f"▪️ {t['ar']}" for t in titres) + "\n\n#ريال_مدريد")
                 def par_typefully():
                     media = typefully_image(*image)
                     if not media:
                         raise ValueError("image pas prête dans Typefully")
-                    posts = [{"text": tw} for tw in tweets]
-                    posts[0]["media_ids"] = [media]
                     return typefully_api("drafts", {"draft_title": f"غلاف {nom_ar} {jour}", "publish_at": "now",
-                                                    "platforms": {"x": {"enabled": True, "posts": posts}}})
-                # Typefully pour un thread (Buffer ne publie ici qu'un tweet seul) et pour frontpages (Buffer va chercher l'image
-                # lui-même, sans l'origine : il recevrait l'image floutée)
-                ident = publier_x("une", tweets[0], [url], par_typefully, con) if len(tweets) == 1 and not grande else str(par_typefully()["id"])
+                                                    "platforms": {"x": {"enabled": True, "posts": [{"text": tweet, "media_ids": [media]}]}}})
+                # frontpages : par Typefully, Buffer va chercher l'image lui-même, sans l'origine, et recevrait l'image floutée
+                ident = str(par_typefully()["id"]) if grande else publier_x("une", tweet, [url], par_typefully, con)
                 con.execute("UPDATE unes SET x = ? WHERE jour = ? AND journal = ?", (ident, *cle))
                 con.commit()
                 n += 1
@@ -1178,13 +1153,10 @@ def typefully_image(nom, contenu):
     return None
 
 
-def publication_immediate(tweet, reponse):
-    """X refuse la publication immédiate d'un post qui contient un lien (403 de Typefully) : une éventuelle réponse est retirée
-    (plus de réponse avec le lien depuis le 6 déc.). Retourne (textes, quand) ; si le tweet lui-même a un lien, tout
-    part 2 minutes plus tard."""
-    if URL.search(tweet):
-        return [x for x in (tweet, reponse) if x], (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(timespec="seconds")
-    return [tweet], "now"
+def publication_immediate(tweet):
+    """Heure donnée à Typefully : « now », ou dans 2 minutes si le tweet contient un lien (X refuse alors la publication
+    immédiate, 403)."""
+    return (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(timespec="seconds") if URL.search(tweet) else "now"
 
 
 def orateur(tweet):
@@ -1194,8 +1166,8 @@ def orateur(tweet):
 
 
 def medias_thread(t):
-    """Identifiants Typefully des photos de l'article source (à remplacer dans Typefully avant la publication). Une photo refusée
-    est passée ; les autres erreurs remontent à l'envoi du thread."""
+    """Identifiants Typefully des photos de l'article source. Une photo refusée est passée ; les autres erreurs remontent
+    à l'envoi du tweet."""
     medias = []
     for i, url in enumerate(images_thread(t)):
         try:
@@ -1254,8 +1226,9 @@ def heure_opinion(con):
 
 
 def vers_typefully(con, dossier):
-    """Dépose les nouveaux tweets dans Typefully, avec la photo de l'article source (sinon une photo récente du joueur, sinon sans image), sans réponse : au prochain créneau libre de sa file (publiés seuls, le plus ancien d'abord) si "typefully_publish_at" vaut
-    "next-free-slot" dans config.json, sinon en brouillons à publier à la main."""
+    """Envoie les nouveaux tweets, avec la photo de l'article source (sinon une photo récente du joueur, sinon sans image) : une
+    nouvelle tout de suite (publier_x), une opinion à son heure, dans la file de Typefully ("typefully_publish_at" de config.json ;
+    null : en brouillon, à publier à la main)."""
     connexion_posts(con)
     if not reglage("typefully_api_key") or not CONFIG.get("typefully_social_set"):
         print("  ! Typefully : TYPEFULLY_API_KEY ou typefully_social_set manquant, dépôt ignoré")
@@ -1275,15 +1248,14 @@ def vers_typefully(con, dossier):
     from selection import jour_de_match, leger_seul
     deja_direct = conference.tweets_recents()  # réponses déjà tweetées par le direct : doublons
     couverts = conference.orateurs_couverts()
-    for t in con.execute("SELECT t.article_id, t.tweet, t.reponse, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
+    for t in con.execute("SELECT t.article_id, t.tweet, t.date AS cree, a.* FROM posts t JOIN articles a ON a.id = t.article_id"
                          " WHERE t.typefully IS NULL"
                          " ORDER BY (t.tweet LIKE '📋%' AND a.lien LIKE 'https://www.realmadrid.com/%') DESC,"  # onze du club avant celui d'un média
                          " (a.section = 'actus' OR a.mode = 'info') DESC, t.article_id LIMIT ?", (CONFIG.get("max_threads", 10),)).fetchall():
-        tweet, reponse = t["tweet"], t["reponse"]
+        tweet = t["tweet"]
         conf = t["mode"] == "conference" or est_conference(tweet)  # l'étiquette compte aussi : le tri a pu dire « info »
-        # récapitulatif de conférence tiré d'un direct, Marca après le match, AS avant (choix du 28 nov.) : traité comme celui du club,
-        # jamais laissé au direct ni écarté en doublon de ses déclarations ; il attend seulement la fin du direct
-        # récapitulatif de conférence (tiré du registre du direct, ou ancien lien de Marca) : traité comme celui du club
+        # récapitulatif de conférence tiré du registre du direct (conference.recap, une fois le direct fini) : traité comme celui du
+        # club, jamais laissé au direct ni écarté en doublon de ses déclarations
         recap = bool(conference.RECAP.search(t["lien"] or ""))
         # conférence du Real seulement : « 🎙️ » ou l'entraîneur nommé ; l'adversaire (« 🗣️ ريال سوسيداد », Matarazzo, 1er déc.)
         # et les déclarations d'après-match (télé, zone mixte : « 💬 بعد المباراة ») partent comme des nouvelles
@@ -1298,7 +1270,7 @@ def vers_typefully(con, dossier):
             # la liste et les déclarations d'après-match (« 💬 بعد المباراة ») partent dès qu'elles sortent ; retenue, une
             # nouvelle part au premier passage 20 min après la dernière réponse de la conférence
             continue
-        # une nouvelle part tout de suite ; une opinion attend le prochain créneau de la file (toutes les 5 min, 24 h sur 24)
+        # une nouvelle part tout de suite ; une opinion attend son heure (heure_opinion)
         nouvelle = est_nouvelle(t)
         if retenir and not nouvelle:
             continue
@@ -1380,17 +1352,17 @@ def vers_typefully(con, dossier):
                 con.execute("UPDATE articles SET image = ? WHERE id = ?", (photo, t["article_id"]))
                 con.commit()
         try:
+            texte = tweet
             if quand == "now" and not motifs:
-                textes, quand = publication_immediate(tweet, reponse)
-            else:
-                textes = [x for x in (tweet, reponse) if x]
+                quand = publication_immediate(tweet)
 
             import notes
             tableau = None if motifs else notes.image(con, t["article_id"], dossier)  # notes des joueurs seulement
             if quand == "now" and not motifs:  # posts.tweet reste entier : details_urgents, anti-doublon et audit le relisent
-                textes[0] = alerte_courte(tweet) or textes[0]
+                texte = alerte_courte(tweet) or tweet
 
             def par_typefully():
+                nonlocal texte
                 # liste et onze : avec leur carte maison (sans carte : texte seul, celle du onze suit, carte_onze) ; tirage : texte seul, sa carte suit (carte_tirage)
                 if est_liste(tweet) or est_onze(tweet) or tirage:
                     medias = [m for m in [carte and typefully_image(carte.name, carte.read_bytes())] if m]
@@ -1399,12 +1371,9 @@ def vers_typefully(con, dossier):
                     if tweet.startswith(LEGER) and not medias and not motifs:
                         raise ValueError("« 📸 » sans photo")  # repris au passage suivant
                     if image := tableau and typefully_image(tableau[0].name, tableau[0].read_bytes()):
-                        medias, textes[0] = [image, *medias], tableau[1]  # tableau puis photo de l'article ; sinon la liste en texte
-                posts = [{"text": x} for x in textes]
-                if medias:
-                    posts[0]["media_ids"] = medias
+                        medias, texte = [image, *medias], tableau[1]  # tableau puis photo de l'article ; sinon la liste en texte
                 titre = (f"⛔ {', '.join(motifs)} | " if motifs else "") + t["titre"]
-                corps = {"draft_title": titre[:500], "platforms": {"x": {"enabled": True, "posts": posts}}}
+                corps = {"draft_title": titre[:500], "platforms": {"x": {"enabled": True, "posts": [{"text": texte, **({"media_ids": medias} if medias else {})}]}}}
                 if not motifs and (quand or CONFIG.get("typefully_publish_at")):  # bloqué : simple brouillon, publié à la main
                     corps["publish_at"] = quand or CONFIG["typefully_publish_at"]
                 return typefully_api("drafts", corps)
@@ -1413,8 +1382,8 @@ def vers_typefully(con, dossier):
             urls = [] if est_liste(tweet) or est_onze(tweet) or tirage else images_thread(t)
             # Buffer : tweet seul publié tout de suite, avec les photos de l'article (Buffer va les chercher à leur adresse) ou sans
             # image ; une carte maison (liste, onze, notes) est sur le disque, sans adresse publique : Typefully
-            if categorie and not motifs and quand == "now" and len(textes) == 1 and not (carte or tableau):
-                ident = publier_x(categorie, textes[0], urls, par_typefully, con)
+            if categorie and not motifs and quand == "now" and not (carte or tableau):
+                ident = publier_x(categorie, texte, urls, par_typefully, con)
             else:
                 ident = str(par_typefully()["id"])
         except (OSError, KeyError, ValueError) as err:  # réseau, clé refusée... : repris au prochain passage
@@ -1427,7 +1396,7 @@ def vers_typefully(con, dossier):
         if motifs:
             print(f"  ! Typefully : article {t['article_id']} mis en brouillon ({', '.join(motifs)})")
         if tableau:
-            con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (textes[0], t["article_id"]))
+            con.execute("UPDATE posts SET tweet = ? WHERE article_id = ?", (texte, t["article_id"]))
         con.execute("UPDATE posts SET typefully = ?, statut = ?, envoye = ? WHERE article_id = ?",
                     (ident, statut, maintenant().isoformat(timespec="seconds"), t["article_id"]))
         if sortie:

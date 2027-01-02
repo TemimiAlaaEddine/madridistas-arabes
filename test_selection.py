@@ -142,11 +142,13 @@ _b = lambda lien, **k: {"lien": lien, "source": "ge.globo", "titre": lien, "type
 _con = sqlite3.connect(":memory:")
 s.noter(_con, [_b("oui", bascule=True), _b("rumeur", bascule=True, confirme=False), _b("non", bascule=False), _b("tirage", tirage=True)], [], cal.SEMAINE)
 assert [s.jugement(_con, x)[0] for x in ("oui", "rumeur", "non", "tirage", "inconnu")] == [True, False, False, True, False]
-_e = lambda lien, tweet: _t.etiquette_du_tri(_con, {"lien": lien}, tweet)
+_e = lambda lien, tweet: _t.etiquette_du_tri(_con, lien, tweet)
 assert _e("oui", "🔄 ميركاتو | غلوبو | بقاء إندريك\n\nنص | نص") == "🚨 عاجل | غلوبو | بقاء إندريك\n\nنص | نص"
 assert _e("oui", "😄 مزحة | ماركا | خبر") == "😄 مزحة | ماركا | خبر", "canular avoué : jamais 🚨"
 assert "😄" not in _t.REGROUPABLES and "😄 مزحة" in _t.REGLES
 assert _e("non", "🔄 ميركاتو | غلوبو | خبر") == "🔄 ميركاتو | غلوبو | خبر"
+_t.connexion_posts(_con)  # posée dès l'enregistrement du tweet
+assert _t.enregistrer_post(_con, 1, "oui", "🔄 ميركاتو | غلوبو | خبر") and _con.execute("SELECT tweet FROM posts").fetchone() == ("🚨 عاجل | غلوبو | خبر",)
 assert _e("oui", "📝 القائمة | خبر") == "📝 القائمة | خبر" and _e("oui", "💬 بعد المباراة | إندريك: «x»").startswith("💬")
 # 26 déc. : fiabilité par journaliste, dans son domaine et selon l'étape ; 🚨 = dossier majeur qui bouge (tri) et info solide (code)
 _j = lambda nom, etape, domaine=True, **k: {"journaliste": nom, "etape": s.ETAPES.index(etape), "domaine": domaine, "score": 4, **k}

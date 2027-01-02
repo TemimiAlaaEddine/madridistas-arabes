@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Madridistas arabes - site statique d'articles d'opinion sur le Real Madrid, en arabe.
+"""Passage complet : la presse sur le Real Madrid, rédigée en arabe pour X et en français pour la Page Facebook.
 
 Collecte (flux de config.json) -> articles (hors Google News) -> lecture du texte complet ->
 Claude rédige un résumé commenté (ou une traduction si la source a donné son
-autorisation : "autorisation": true dans config.json) -> articles.db -> threads X (Typefully) et Page Facebook.
+autorisation : "autorisation": true dans config.json) -> articles.db -> tweets X et Page Facebook (threads.py).
 Le site n'est plus lu depuis le 28 nov. 2026 : plus de pages HTML (le résumé reste en base pour /script et l'audit).
 Dans git, la base est gardée en texte (articles.sql) : reconstruite au démarrage si elle est plus récente.
 
 Usage :
-  python generer_site.py            # collecte + rédaction + threads X et Page Facebook
+  python generer_site.py            # collecte, rédaction et publications
   python generer_site.py --test     # montre les articles retenus, sans Claude
-  python generer_site.py --threads  # seulement les threads X (Typefully) et les publications sur la Page Facebook
+  python generer_site.py --threads  # seulement les publications déjà prêtes (X et Page Facebook), sans collecte
 """
 import argparse
 import html
@@ -37,8 +37,8 @@ from commun import (BASE, CONFIG, DOUBLON, JOURNALISTES, NIVEAU_1, SECTIONS, STA
 
 DB = BASE / "articles.db"
 ALERTE = BASE / "alerte.md"  # envois en échec depuis 3 passages : le workflow en fait une issue GitHub
-SITE = BASE / "site"
-FICHES = CONFIG.get("personnes", {})  # une fiche par personne : {"nom": arabe, "wikipedia": page, "photo": fichier Commons}
+COUVERTURES = BASE / "site" / "couvertures"  # cartes maison des tweets, gardées d'un passage à l'autre (cache du workflow)
+FICHES = CONFIG.get("personnes", {})  # une fiche par personne : {"nom": arabe, "datamb": page de stats}
 PERSONNES = {k: f["nom"] for k, f in FICHES.items()}
 
 
@@ -246,7 +246,7 @@ ARTICLES
 """
 
 
-# style commun à tous les textes du site. Mesuré le 12 nov. 2026 sur 327 articles : 72 % commençaient par « وفقًا » ou
+# style commun à tous les articles. Mesuré le 12 nov. 2026 sur 327 articles : 72 % commençaient par « وفقًا » ou
 # « يرى », et un paragraphe sur quatre par « ويرى / ويضيف / ويختم الكاتب » : c'est ce ton de compte rendu qu'il corrige.
 STYLE = """- Écris directement en arabe à partir des idées, dans la langue vivante de la bonne presse sportive arabe : celle d'un journaliste qui raconte à des supporters, pas celle d'un compte rendu ni d'une traduction. Ordre des mots arabe, phrases courtes à moyennes, verbes actifs ; une tournure qui sonne traduite se redit comme un journaliste arabe l'écrirait.
 - Un mot de liaison (لكنّ، في المقابل، والنتيجة، بل...) seulement quand les deux idées s'opposent ou s'enchaînent vraiment dans le texte d'origine.
@@ -265,7 +265,7 @@ def journal(it):
     return it["source"].split(" - ")[0]  # "Marca - Opinion" -> "Marca"
 
 
-# signatures qui ne sont pas des personnes : le site affiche alors seulement le journal
+# signatures qui ne sont pas des personnes : seul le journal est alors cité
 SIGNATURES_GENERIQUES = {"efe", "agencia-efe", "europa-press", "afp", "reuters", "ap", "dpa", "ansa", "lusa", "astv", "laliga",
                          "real-madrid", "staff", "sport", "deportes", "football", "futbol"}
 
@@ -434,7 +434,7 @@ def est_compo_probable(it):
 
 
 def image_compo(it, page=None):
-    """Image de la composition, "" si introuvable (le tweet part alors en brouillon). AS : son image principale, sans le
+    """Image de la composition, "" si introuvable (le onze part alors en texte : enregistrer_compos). AS : son image principale, sans le
     recadrage de son serveur d'images, qui coupait le gardien (27 nov.) ; Marca : son image principale est l'affiche du
     match, la composition est l'autre image de l'article."""
     if journal(it) == "AS":
@@ -520,7 +520,7 @@ def enregistrer_compos(compos, chemin=DB):
             " VALUES (?,?,?,'',?,'','',?,?,?,?,'info','[]','','','',?,'[]','',?,'[]')",
             (it.get("publie") or now, "actus", texte, tweet, journal(it), it.get("pays"), it["lien"], it["titre"], texte, image))
         if cur.rowcount:
-            threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": "", "auteur": "", "journal": journal(it), "lien": it["lien"]}, tweet)
+            threads.enregistrer_post(con, cur.lastrowid, it["lien"], tweet)
             n += 1
     con.commit()
     con.close()
@@ -529,7 +529,7 @@ ENTRAINEUR = CONFIG.get("entraineur", "mourinho")
 
 
 def trier(items, deja=(), sujets=(), veille=""):
-    """Tri sur titre + chapeau par un modèle léger : seuls les gardés seront lus en entier et rédigés.
+    """Tri sur titre + chapeau ("modele_tri" de config.json) : seuls les gardés seront lus en entier et rédigés.
     veille : fin de la consigne (consigne_veille). Retourne (gardés, avec it["type"] = opinion|conference|info ; écartés), ou None si la réponse est illisible."""
     blocs = [f"[{i}] {journal(it)}{' (rubrique opinion)' if it.get('opinion') else ''}{f", article de {it['auteur']}" if it.get('auteur') in JOURNALISTES else ''} : {it['titre']}\n{it['resume'][:300]}"
              for i, it in enumerate(items, 1)]
@@ -556,7 +556,7 @@ def trier(items, deja=(), sujets=(), veille=""):
         # jugée par le tri (13 déc. : propos de Huijsen jamais vus, la rubrique n'entrait que par exceptions)
         elif it.get("officiel") and ACTUALIDAD not in it["lien"]:
             choix[i] = choix.get(i) or "info"
-        # conférence de l'entraîneur : un seul thread, tiré de Marca ou AS (choix du 20 nov.) ; gardés d'office pour ne pas
+        # conférence de l'entraîneur : Marca et AS seulement (choix du 20 nov.) ; gardés d'office pour ne pas
         # être écartés en doublon d'un autre journal, les autres journaux écartés (sinon « déjà publié » bloquerait Marca/AS)
         # shortcut: repérée au nom de l'entraîneur dans le titre, à revoir si un titre Marca/AS ne le nomme pas
         elif ENTRAINEUR in plat(it["titre"]):
@@ -724,8 +724,7 @@ def enregistrer(reponses, items, chemin=DB):
             noter_noms(con, r, now)
         if cur.rowcount:  # tweet absent, mal formé ou trop long : threads.decouper le réécrira
             threads.connexion_posts(con)
-            threads.enregistrer_post(con, cur.lastrowid, {"auteur_ar": auteur_ar, "auteur": auteur, "journal": journal(it),
-                                                          "lien": it["lien"]}, r.get("tweet"))
+            threads.enregistrer_post(con, cur.lastrowid, it["lien"], r.get("tweet"))
     con.commit()
     con.close()
     return n
@@ -813,7 +812,7 @@ def a_reessayer(it):
     if it.get("officiel") and "Web Oficial" in it.get("titre", ""):  # titre générique du site : page lue avant d'être prête
         return True  # (communiqué Courtois du 20 nov. lu à 11:01 sans contenu, jamais relu)
     if it.get("officiel") and CONFERENCE_CLUB.search(it["lien"]):
-        # le club crée la page avant la conférence et la complète pendant : lue trop tôt, le thread serait presque vide
+        # le club crée la page avant la conférence et la complète pendant : lue trop tôt, le tweet serait presque vide
         # (page complète : ~6 300 caractères le 6 nov.) ; on attend qu'elle soit longue et plus modifiée depuis 15 min
         en_cours = it.get("modifie") and (maintenant() - it["modifie"]).total_seconds() < 15 * 60
         return len(it["texte"]) < 3000 or bool(en_cours)
@@ -830,7 +829,7 @@ def recaps_conference(items, chemin=DB):
     con = db(chemin)
     depuis = (maintenant() - timedelta(hours=6)).isoformat(timespec="seconds")
     try:
-        deja = con.execute("SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%#rueda-de-prensa')"
+        deja = con.execute("SELECT 1 FROM articles WHERE lien LIKE '%#rueda-de-prensa'"
                            " AND date >= ?", (depuis,)).fetchone()
     except sqlite3.OperationalError:  # base vide (premier passage)
         deja = None
@@ -1023,7 +1022,7 @@ def declarations_joueurs(utc=None, chemin=DB):
     sortie = []
     for source, url in directs:
         page = lire(url)
-        # « ?joueur » : pas confondu avec un récapitulatif de conférence (« -directo.html#link- », conference.RECAP)
+        # « ?joueur » : photo déjà choisie ici, pas revérifiée à l'envoi (threads.vers_typefully)
         entrees = ([(e[0].replace("#", "?joueur#", 1), e[1], e[3]) for e in conference.entrees_marca(page, url)] if source == "Marca"
                    else [(f"{url}?joueur#{e[0]}", e[1], e[3]) for e in conference.entrees_direct(page)])
         principale = photo_principale(page)
@@ -1177,10 +1176,10 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")  # console Windows sans « chcp 65001 » : un titre arabe faisait planter le passage
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="montre les lots prévus, sans Claude")
-    ap.add_argument("--threads", action="store_true", help="seulement les threads X (Typefully) et les publications sur la Page Facebook")
+    ap.add_argument("--threads", action="store_true", help="seulement les publications déjà prêtes (X et Page Facebook), sans collecte")
     args = ap.parse_args()
 
-    panne = False  # Claude en panne : les threads prêts sont quand même envoyés, puis le passage échoue
+    panne = False  # Claude en panne : les tweets prêts sont quand même envoyés, puis le passage échoue
     if restaurer_base(DB):
         print("Base reconstruite depuis articles.sql.")
     if not args.threads:
@@ -1225,18 +1224,17 @@ def main():
             if tri:
                 gardes, ecartes = tri
                 gardes += reprises  # décision déjà notée au premier tri
-                decisions, moment = {}, phase()
+                moment = phase()
                 if moment != LIVE:  # pendant le match, aucune opinion n'est retenue (selection.decider)
                     noter_opinions([it for it in gardes if it.get("type") == "opinion" and it not in reprises], deja_publies(veille=False))
-                try:
-                    con = connexion()
-                    decisions = selection.noter(con, [it for it in gardes if it not in reprises], ecartes, moment)
-                    con.close()
-                except (sqlite3.Error, ValueError, KeyError) as err:  # la trace ne doit jamais bloquer la publication
-                    print(f"  ! décisions non enregistrées ({err})")
-                # opinion IGNORE : pas rédigée ; pendant le match aussi écartée (3 déc. : souvent sur la 1re mi-temps, périmée après)
-                refusees = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) == "IGNORE"]
-                gardes = [it for it in gardes if it not in refusees]
+                con = connexion()
+                decisions = selection.noter(con, [it for it in gardes if it not in reprises], ecartes, moment)
+                con.close()
+                # une opinion n'est jamais rédigée ici : écartée (pendant le match aussi, 3 déc. : souvent sur la 1re mi-temps,
+                # périmée après), ou en salle d'attente du plan, rédigée seulement si une heure fixe la choisit
+                opinions = [it for it in gardes if it.get("type") == "opinion"]
+                gardes = [it for it in gardes if it not in opinions]
+                refusees = [it for it in opinions if decisions.get(it["lien"]) == "IGNORE"]
                 marquer_vus(refusees, DB)
                 for it in refusees:
                     print(f"    - sélection{' (pendant le match)' if moment == LIVE else ''} : {journal(it)} | {it['titre'][:90]}")
@@ -1248,14 +1246,12 @@ def main():
                     con.close()
                     marquer_vus(cotes, DB)
                     gardes = [it for it in gardes if it not in cotes]
-                # opinion retenue : salle d'attente du plan (3 déc.) ; rédigée seulement si une heure fixe la choisit
-                attendues = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) == "PUBLISH"]
+                attendues = [it for it in opinions if it not in refusees]
                 if attendues:
                     con = connexion()
                     selection.mettre_en_attente(con, attendues)
                     con.close()
                     marquer_vus(attendues, DB)
-                    gardes = [it for it in gardes if it not in attendues]
                     print(f"  {len(attendues)} opinion(s) en attente du plan")
                 marquer_vus(ecartes, DB)
                 print(f"  {len(gardes)} gardé(s), {len(ecartes)} écarté(s) :")
@@ -1266,11 +1262,6 @@ def main():
                 items = [it for it in items if it not in suspectes]
                 for it in suspectes:
                     print(f"    - jour des canulars, attend demain : {journal(it)} | {it['titre'][:90]}")
-                if items and threads.quota_typefully_bas():  # réserve du mois : une opinion ne partirait pas, inutile de la faire rédiger
-                    retenues = [it for it in items if it.get("type") == "opinion"]
-                    marquer_vus(retenues, DB)
-                    items = [it for it in items if it not in retenues]
-                    print(f"  quota Typefully bas : {len(retenues)} opinion(s) non rédigée(s)")
         if not args.test:
             items = opinions_du_plan() + items
             con = connexion()
@@ -1298,18 +1289,17 @@ def main():
                 panne = True
                 break
             total += ajoutes
-            print(f"  {ajoutes} article(s) d'opinion retenu(s) sur {len(lot)}.")
+            print(f"  {ajoutes} article(s) rédigé(s) sur {len(lot)}.")
         mettre_en_attente(collectes)
-        print(f"{total} article(s) ajouté(s) au site.")
+        print(f"{total} article(s) rédigé(s).")
 
-    # site plus lu depuis le 28 nov. : plus de pages HTML ; site/couvertures : cartes maison des tweets
     con = connexion()
-    try:  # état de Buffer pour la régie (au plus toutes les 6 h)
+    try:  # état de Buffer pour la régie
         threads.etat_buffer(con)
     except sqlite3.Error as err:
         print(f"  ! état de Buffer non noté ({err})")
     print(f"Tweets X : {threads.decouper(con)} préparé(s), "
-          f"{threads.vers_typefully(con, SITE / 'couvertures')} déposé(s) dans Typefully. "
+          f"{threads.vers_typefully(con, COUVERTURES)} envoyé(s). "
           f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
           f"Divers du jour : {threads.divers_du_jour(con)}. Jour de match : {threads.jour_de_match(con)}. "
           f"Suite du tirage : {threads.suite_tirage(con)}. "

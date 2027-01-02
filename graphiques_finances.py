@@ -7,7 +7,7 @@ import sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
-from graphiques import page, legende, e, L, H, FOND, TEXTE, DOUX, GRILLE, RM, ADV, XA, LIGNE
+from graphiques import page, legende, e, L, H, TEXTE, DOUX, GRILLE, RM, ADV
 from couvertures import capture
 SRC = "التقرير الاقتصادي لريال مدريد 2025-2026"
 W = 1080
@@ -23,7 +23,7 @@ def svg(h, *els): return f'<svg width="{W}" height="{h}" viewBox="0 0 {W} {h}" d
 PREVU = f'fill-opacity="0.25" stroke="{RM}" stroke-width="3" stroke-dasharray="9 6"'
 def note(s): return f'<div style="font-size:24px;color:{DOUX};align-self:flex-start">{e(iso(s))}</div>'
 
-def colonnes(vals, h=560, larg=150, seuils=(), unite="", maxi=None):
+def colonnes(vals, h=560, larg=150, seuils=(), maxi=None):
     """vals : (libellé, valeur affichée, valeur, couleur, prévu)"""
     base, haut = h - 60, 60
     m = maxi or max(v[2] for v in vals); k = (base - haut) / m; pas = W / len(vals); els = []

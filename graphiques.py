@@ -1,8 +1,8 @@
-"""Graphiques d'après-match (PNG 1200×900, arabe) tirés des données Sofascore (et du momentum FotMob) gardées par match.py, à joindre au thread.
+"""Graphiques d'après-match (PNG 1200×900, arabe) tirés des données Sofascore (et du momentum FotMob) gardées par match.py, joints aux tweets de l'analyse.
 
 Usage : python graphiques.py matchs/<dossier>     (refait les PNG de ce match)
-Appelé par match.py après chaque récupération. Rendu : page HTML/SVG capturée par Edge (ou Chrome) sans fenêtre, comme les
-couvertures. Couleurs validées (skill dataviz, fond #0a1628) : Real Madrid or, adversaire bleu, xA violet.
+Appelé par match.py après chaque récupération. Rendu : page HTML/SVG capturée par Edge (ou Chrome) sans fenêtre
+(couvertures.py). Couleurs validées (skill dataviz, fond #0a1628) : Real Madrid or, adversaire bleu, xA violet.
 """
 import json
 import shutil

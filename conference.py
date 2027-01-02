@@ -59,8 +59,7 @@ LISTE_MARCA = "https://www.marca.com/futbol/real-madrid.html"
 DIRECT_CONF_MARCA = re.compile(r"https://www\.marca\.com/futbol/real-madrid/(\d{4}/\d{2}/\d{2})/\w+-directo\.html")
 DIRECT_MARCA = re.compile(r"https://www\.marca\.com/futbol/[\w-]+/[\w-]*r-madrid[\w-]*/(\d{4}/\d{2}/\d{2})/\w+-directo\.html")
 MATCH_AS = re.compile(r"https://as\.com/futbol/[\w/-]*real-madrid[\w-]*-d/")  # directs du match d'AS (déclarations des joueurs)
-# lien d'un récapitulatif de conférence : « #rueda-de-prensa » (tiré du registre) ; « -directo.html#link- » (ancien, Marca)
-RECAP = re.compile(r"-directo\.html#link-|#rueda-de-prensa$")
+RECAP = re.compile(r"#rueda-de-prensa$")  # lien d'un récapitulatif de conférence, tiré du registre (recap)
 
 
 def est_declaration(titre, resume=""):

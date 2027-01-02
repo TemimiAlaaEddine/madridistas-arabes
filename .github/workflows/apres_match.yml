@@ -9,7 +9,7 @@ on:
 concurrency: apres_match # jamais deux analyses en même temps
 
 permissions:
-  contents: write # suivi_matchs.json et le thread (scripts/) enregistrés dans le dépôt
+  contents: write # suivi_matchs.json et l'analyse (scripts/) enregistrés dans le dépôt
   issues: write # fil des observations : lu avant l'analyse, fermé après
 
 jobs:

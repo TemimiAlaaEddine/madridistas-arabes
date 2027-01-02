@@ -295,7 +295,7 @@ def noter_equipe(part, evals, reperes):
     return [(s, pid, role, m, c, v, contrib) for pid, role, m, c, v in egaux for s, contrib in [noter(role, v, reperes, m)]]
 
 
-def montrer(k, c, v):
+def montrer(k, c):
     """Valeur réelle d'un critère, telle qu'on la cite (compte du match, pas le rythme par 90 minutes)."""
     if k in RATIOS:
         return f"{100 * c['passes_ok'] / c['passes']:.0f} {NOMS[k]}"
@@ -321,11 +321,11 @@ def decisif(c):
     return buts + (f" ; {', '.join(c['quoi'])}" if c["quoi"] else "")
 
 
-def raisons(role, c, v, contrib):
+def raisons(role, c, contrib):
     """Les critères qui font le score, en nombres réels : points forts (critères positifs au-dessus du repère) et points faibles
     (critères positifs en dessous, ou négatifs au-dessus : être dribblé, perdre le ballon). Ne pas faire d'erreur n'est pas une raison."""
-    plus = [montrer(k, c, v) for k, x in sorted(contrib.items(), key=lambda i: -i[1]) if x > 0.5 and POIDS[role][k] > 0][:3]
-    moins = [montrer(k, c, v) for k, x in sorted(contrib.items(), key=lambda i: i[1]) if x < -0.5][:2]
+    plus = [montrer(k, c) for k, x in sorted(contrib.items(), key=lambda i: -i[1]) if x > 0.5 and POIDS[role][k] > 0][:3]
+    moins = [montrer(k, c) for k, x in sorted(contrib.items(), key=lambda i: i[1]) if x < -0.5][:2]
     return (" ; points forts : " + ", ".join(plus) if plus else "") + (" ; points faibles : " + ", ".join(moins) if moins else "")
 
 
@@ -375,7 +375,7 @@ def rapport(d, actions, xg, xgot, parties, reperes=None):
     def ligne_joueur(e, prefixe=""):
         s, pid, role, m, c, v, contrib = e
         hab = [t for _, t in habitudes(pid, role, m, v, reperes)[:2]]
-        return (f"    {prefixe}{noms.get(pid, '?')} ({role}, {m:.0f}', score {s:+.1f}){decisif(c)}{raisons(role, c, v, contrib)}"
+        return (f"    {prefixe}{noms.get(pid, '?')} ({role}, {m:.0f}', score {s:+.1f}){decisif(c)}{raisons(role, c, contrib)}"
                 + (f" ; {', '.join(hab)}" if hab else ""))
 
     def evaluer(cote, a, b, mini):
@@ -431,7 +431,7 @@ def evaluer_joueur(dossier, nom, reperes=None, mini=15):
             course = courses(dossier).get(next(p["shirtNo"] for p in d[cote]["players"] if p["playerId"] == pid))
             return {"nom": noms[pid], "role": role, "minutes": round(m), "score": s, "equipe": equipe, "uefa": force,
                     "valeur": s - equipe + reperes["adversaire"]["prix"] * (force - reperes["adversaire"]["moyenne"]),
-                    "raisons": (decisif(c) + raisons(role, c, v, contrib) + (f" ; a couru {course}" if course else "")).strip(" ;"),
+                    "raisons": (decisif(c) + raisons(role, c, contrib) + (f" ; a couru {course}" if course else "")).strip(" ;"),
                     "habitudes": [t for _, t in habitudes(pid, role, m, v, reperes)[:2]], "contrib": contrib, "comptes": c,
                     "adversaire": d["away" if cote == "home" else "home"]["name"], "score_match": d.get("score")}
     return None

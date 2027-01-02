@@ -1,4 +1,4 @@
-name: Mise à jour du site et threads
+name: Passage complet
 
 on:
   # déclenché par cron-job.org (la planification GitHub sautait des passages) ; dépôt public : minutes illimitées
@@ -38,7 +38,7 @@ jobs:
           path: site/couvertures
           key: images-${{ github.run_id }}
           restore-keys: images-
-      - name: Collecte, rédaction, threads
+      - name: Collecte, rédaction, publication
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}

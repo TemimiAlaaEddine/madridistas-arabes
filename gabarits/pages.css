@@ -14,7 +14,7 @@ main>section:not(.carte):not(.heros)>h2{font-size:22px}
 .flux .claude{background:var(--nuit);color:#c9d2ea}.flux .claude h3{color:var(--dore)}
 .vers{margin:24px 0 0;font-size:16px}
 .journal{list-style:none;margin:14px 0 0;padding:0}.journal li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:2px 20px;padding:12px 0;border-top:1px solid var(--bord)}
-.journal p{margin:0}.journal time{color:var(--doux);font-size:14px}.journal small{color:var(--doux);font-size:13px}.journal .fini>b{color:var(--doux)}
+.journal p{margin:0}.journal time{color:var(--doux);font-size:14px}.journal small{color:var(--doux);font-size:13px}
 .toi{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--or) 9%,var(--carte))}.journal .toi{margin-top:8px}.toi b{color:var(--or)}
 .commandes{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .limites strong{display:block;margin-top:4px;font-size:24px;font-weight:800;letter-spacing:-.02em}

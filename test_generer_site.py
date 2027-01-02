@@ -40,7 +40,7 @@ reponses = [
 ]
 
 with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
+    db = Path(tmp) / "a.db"
     assert g.enregistrer(reponses, items, db) == 2
     assert g.enregistrer(reponses, items, db) == 0  # même lien : pas de doublon
     con = g.connexion(db); lignes = [tuple(r) for r in con.execute("SELECT section, personnes, mode FROM articles ORDER BY id")]; con.close()
@@ -53,7 +53,7 @@ assert [x["n"] for x in g.alterner_pays(lot)] == [1, 4, 5, 2, 3]
 
 # article sans auteur dans le flux : nom trouvé par Claude, sinon aucun
 with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
+    db = Path(tmp) / "a.db"
     sans = [{"lien": "https://ex.com/3", "titre": "T", "auteur": "", "source": "ge.globo", "pays": "br"},
             {"lien": "https://ex.com/4", "titre": "T2", "auteur": "", "source": "ge.globo", "pays": "br"}]
     assert g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن", "auteur": "Martín Fernandez", "auteur_ar": "م"},
@@ -74,7 +74,7 @@ print("OK priorité officiel + opinion")
 
 # avis d'un commentateur rapporté par un journaliste (Radio Marca)
 with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
+    db = Path(tmp) / "a.db"
     radio = [{"lien": "https://ex.com/5", "titre": "David Sánchez pincha la euforia", "auteur": "AINHOA SÁNCHEZ",
               "source": "Marca - Opinion", "pays": "es"}]
     assert g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن", "auteur": "David Sánchez", "auteur_ar": "دافيد سانشيث",
@@ -85,7 +85,7 @@ print("OK commentateur radio")
 
 # anti-doublon : les actualités récentes sont données à Claude
 with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
+    db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "actus", "titre": "إصابة كورتوا", "texte": "ن"}],
                   [{"lien": "https://ex.com/c", "titre": "Courtois lesionado", "auteur": "", "source": "Marca", "pays": "es"}], db)
     deja = g.deja_publies(db)
@@ -139,7 +139,7 @@ print("OK image vidéo")
 
 # date enregistrée = date de publication de l'article d'origine
 with tempfile.TemporaryDirectory() as tmp:
-    db, site = Path(tmp) / "a.db", Path(tmp) / "site"
+    db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "titre": "ع", "texte": "ن"}],
                   [{"lien": "https://ex.com/d", "titre": "T", "auteur": "A", "source": "AS", "pays": "es",
                     "publie": "2026-10-25T21:30:00"}], db)
@@ -178,18 +178,16 @@ _onze.raisons_absences = lambda debut: None  # ni de Sofascore
 import cartes as _cartes
 _cartes.liste_du_club = _cartes.image_liste = _cartes.image_tirage = _cartes.image_tableau = lambda *a, **k: None  # ni des cartes maison (page du club, FotMob, Claude, Edge)
 assert t.longueur("ريال مدريد") == 10 and t.longueur("https://www.marca.com/" + "x" * 200) == 23 and t.longueur("🔥") == 2
-art = {"auteur_ar": "خوانما كاستانيو", "auteur": "Juanma Castaño", "journal": "Marca", "lien": "https://marca.com/a"}
-tw, rep = t.preparer(art, "  فكرة أولى\n\nفكرة ثانية ")
-assert tw == "فكرة أولى\n\nفكرة ثانية" and rep is None  # plus de réponse avec le lien (6 déc.)
-assert t.preparer(art, "🔄 ميركاتو | ماركا | أ\n\nتفصيل\n#مبابي #ريال_مدريد\n\nب #هاشتاغ_داخل_الجملة\n\nج")[0] == \
+assert t.preparer("  فكرة أولى\n\nفكرة ثانية ") == "فكرة أولى\n\nفكرة ثانية"
+assert t.preparer("🔄 ميركاتو | ماركا | أ\n\nتفصيل\n#مبابي #ريال_مدريد\n\nب #هاشتاغ_داخل_الجملة\n\nج") == \
     "🔄 ميركاتو | ماركا | أ\n\nتفصيل\n\nب #هاشتاغ_داخل_الجملة\n\nج\n\n#مبابي #ريال_مدريد", "tags à la fin du tweet long"
 assert t.tags_a_la_fin("أ\n\n#ريال_مدريد\n\nب\n#ريال_مدريد") == "أ\n\nب\n\n#ريال_مدريد" and t.tags_a_la_fin("أ") == "أ"
-assert t.preparer(art, "ب" * 290) is not None  # au-delà de 280 : tweet long
-assert t.preparer(art, "ب" * (t.LIMITE_LONG + 1)) is None and t.preparer(art, "") is None
-assert t.preparer(art, ["أ", "ب"]) is None, "une liste (ancien format thread) est refusée, pas recollée"
+assert t.preparer("ب" * 290) is not None  # au-delà de 280 : tweet long
+assert t.preparer("ب" * (t.LIMITE_LONG + 1)) is None and t.preparer("") is None
+assert t.preparer(["أ", "ب"]) is None, "une liste (ancien format thread) est refusée, pas recollée"
 # citation restée en espagnol (Roncero, 7 déc.) : réécrite ; un nom propre latin de 3 mots, un lien et des hashtags passent
-assert t.preparer(art, "🔥 نقاش | رونسيرو | سؤال\n\nيؤكد: «Te puedo sacar diez jugadas del Barça».") is None
-assert t.preparer(art, "📰 خبر | ماركا | الفريق في فندق NH Collection Eurobuilding\n\nhttps://as.com/a-b-c-d #Real_Madrid_CF #Hala_Madrid") is not None
+assert t.preparer("🔥 نقاش | رونسيرو | سؤال\n\nيؤكد: «Te puedo sacar diez jugadas del Barça».") is None
+assert t.preparer("📰 خبر | ماركا | الفريق في فندق NH Collection Eurobuilding\n\nhttps://as.com/a-b-c-d #Real_Madrid_CF #Hala_Madrid") is not None
 with tempfile.TemporaryDirectory() as tmp:
     db = Path(tmp) / "a.db"
     g.enregistrer([{"id": 1, "section": "debats", "titre": "ع", "texte": "ن"}],
@@ -528,13 +526,7 @@ finally:
 assert all(k == {"outils": "Read"} for _, k in lus) and "2026-11-17" in lus[0][0]
 assert telecharges[0] == "https://img.kiosko.net/2026/11/17/es/marca.750.jpg"  # frontpages injoignable : kiosko
 post = x[0]["platforms"]["x"]["posts"][0]
-assert len(x) == 1 and post["media_ids"] == ["m1"] and post["text"].startswith("📰 غلاف ماركا | الثلاثاء 17 نوفمبر") and "▪️ حتى زيدان" in post["text"]
-# titres trop longs pour un tweet : réponses en thread, aucun titre perdu, image et hashtag sur le 1er seulement
-assert len(t.tweets_une("E\n\n", [f"▪️ {'ب' * 120} {i}" for i in range(4)])) == 1  # tweet long : tout dans le 1er
-_tw = t.tweets_une("📰 غلاف ماركا | الجمعة 20 نوفمبر\n\n", [f"▪️ {'ب' * 9000} {i}" for i in range(4)])
-assert len(_tw) == 2 and all(t.longueur(x) <= t.LIMITE_LONG for x in _tw) and sum(x.count("▪️") for x in _tw) == 4
-assert _tw[0].startswith("📰") and _tw[0].endswith("#ريال_مدريد") and not _tw[1].endswith("#ريال_مدريد")
-assert t.tweets_une("E\n\n", ["▪️ a"]) == ["E\n\n▪️ a\n\n#ريال_مدريد"]
+assert len(x) == 1 and post == {"media_ids": ["m1"], "text": "📰 غلاف ماركا | الثلاثاء 17 نوفمبر\n\n▪️ حتى زيدان يستسلم لغولر\n\n#ريال_مدريد"}, post
 assert len(fb) == 2 and fb[0][0].endswith("/photos") and 'name="source"; filename="une-marca.jpg"' in fb[0][1]  # image envoyée en fichier
 assert "📰 Marca · la une du 17 novembre\n\n▪️ Même Zidane" in fb[0][1] and "Hasta" not in fb[0][1] and "Even" not in fb[0][1]
 assert fb[1][0].endswith("/5/comments") and "Even Zidane" in urllib.parse.unquote_plus(fb[1][1])  # l'anglais en commentaire
@@ -635,7 +627,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [f for (f,) in con.execute("SELECT fait FROM faits ORDER BY id")] == [fait, "Mbappé absent trois semaines (ischio-jambiers)"]
     con.close()
 print("OK faits durables")
-# image principale de l'article source (og:image), affichée sur le site local, repli sur la couverture
+# image principale de l'article source (og:image)
 p = g.Paragraphes()
 p.feed('<head><meta property="og:image" content="/img/une.jpg"><meta name="twitter:image" content="/autre.jpg"></head><p>x</p>')
 assert p.image == "/img/une.jpg"
@@ -835,13 +827,12 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         t.CONFIG.pop("typefully_publish_at_actus")
     assert [c["draft_title"] for c in appels] == ["خبر عاجل", "جديد"] and appels[1]["publish_at"] == "next-free-slot"
-    # publiée tout de suite, sans le tweet de crédit qui contient le lien (X refuse la publication immédiate avec lien)
+    # publiée tout de suite
     assert appels[0]["publish_at"] == "now" and [p["text"] for p in appels[0]["platforms"]["x"]["posts"]] == ["📰 خبر | آس | خبر"]
-    assert t.publication_immediate("أ", "📰 AS\n🔗 المصدر: https://as.com/1") == (["أ"], "now")
-    assert t.publication_immediate("أ", None) == (["أ"], "now")
+    assert t.publication_immediate("أ") == "now"
     from datetime import datetime as dt, timezone as tz
-    tw, quand = t.publication_immediate("انظر https://x.com/a", "📰 AS\n🔗 https://as.com/1")
-    assert len(tw) == 2 and 60 < (dt.fromisoformat(quand) - dt.now(tz.utc)).total_seconds() <= 120  # lien dans le tweet : programmé
+    quand = t.publication_immediate("انظر https://x.com/a")
+    assert 60 < (dt.fromisoformat(quand) - dt.now(tz.utc)).total_seconds() <= 120  # lien dans le tweet : programmé
     # un tweet refusé (403) ne bloque plus les suivants, et la raison donnée par Typefully est affichée
     import contextlib
     import urllib.error
@@ -992,7 +983,7 @@ with tempfile.TemporaryDirectory() as tmp:
     carte_t = Path(tmp) / "tirage-x.png"
     carte_t.write_bytes(b"png")
     try:
-        _cartes.image_tirage = lambda tweet, dossier, utc=None: carte_t
+        _cartes.image_tirage = lambda tweet, dossier: carte_t
         con.execute("DELETE FROM verif_convocation")
         t.vers_typefully(con, Path(tmp))
         assert len(cartes_t()) == 1 and cartes_t()[0]["platforms"]["x"]["posts"][0]["text"] == t.TEXTE_TIRAGE, appels
@@ -1136,7 +1127,7 @@ try:
 finally:
     _cal_fin.lire_direct = _vrai_direct
 assert t.controler_post(con, 1, "🎙️ مؤتمر مورينيو | «نحن جاهزون»") == []  # conférence : jamais de source
-assert t.preparer(art, "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == ("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»", None)  # ni crédit ni lien
+assert t.preparer("🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»") == "🎙️ مؤتمر مورينيو | «نحن جاهزون»\n\n«الفريق بخير»"  # ni crédit ni lien
 liste = ("📝 القائمة | قائمة ريال مدريد أمام بي إس في: إندريك غائب\n\n▪️ الحراس: كورتوا، لونين، ميستري\n"
          "▪️ الدفاع: ميليتاو، هاوسن، أرنولد، كوناتي، كوكوريا، كاريراس، روديغر، دمفريز\n"
          "▪️ الوسط: بيلينغهام، كامافينغا، فالفيردي، تشواميني، غولر، برناردو، بيتارش\n"
@@ -1149,7 +1140,7 @@ assert _onze.avec_absents(liste.replace("أسينسيو، ", "").replace("إسب
 par_raison = _onze.avec_absents(liste, raisons={"رودريغو": "blessé", "أسينسيو": "blessé", "إندريك": "suspendu", "مبابي": "blessé"})  # Mbappé convoqué : pas absent
 assert "▪️ المصابون: أسينسيو، رودريغو\n▪️ الموقوفون: إندريك\n▪️ خارج القائمة: ميندي\n\n#" in par_raison and "الغائبون" not in par_raison
 assert _onze.avec_absents(par_raison) == liste and t.convoques(par_raison) == 23  # recalculé sans doublon de lignes
-assert t.preparer(art, liste) == (liste, None) and t.controler_post(con, 1, liste) == []  # liste : sans source ni crédit
+assert t.preparer(liste) == liste and t.controler_post(con, 1, liste) == []  # liste : sans source ni crédit
 partielle = "📝 القائمة | إندريك خارج القائمة\n\n▪️ الحاضرون: مبابي، فينيسيوس، بيلينغهام، فالفيردي، كورتوا، كوناتي، دمفريز، ديوماندي"
 assert t.controler_post(con, 1, partielle) == ["doublon : liste incomplète"]  # Foot Mercato, 23 nov.
 con.execute("INSERT INTO posts (article_id, tweet, statut, date, typefully, envoye) VALUES (2, ?, 'immédiat', ?, '1', ?)",
@@ -1578,7 +1569,7 @@ print("OK sauvegarde de la base")
 
 # Bernabéu : une information rangée dans club reste une information (mode info)
 with tempfile.TemporaryDirectory() as d:
-    db, site = Path(d) / "a.db", Path(d) / "site"
+    db = Path(d) / "a.db"
     g.enregistrer([{"id": 1, "section": "club", "titre": "NFL في البرنابيو", "texte": "ن"},
                    {"id": 2, "section": "tactique", "titre": "رأي", "texte": "ن"}],
                   [{"lien": "https://ser.com/nfl", "titre": "NFL", "auteur": "", "source": "Cadena SER", "pays": "es", "type": "info"},
@@ -1602,14 +1593,14 @@ with tempfile.TemporaryDirectory() as d:
     assert e["media_content"] == [{"url": "https://g/mou.jpg"}] and commun.photos_wordpress("<p>x</p>") == [], "photo en largeur, format accepté par X"
 print("OK WordPress")
 
-# auteur : toujours une personne ; sinon le site cite seulement le journal (page, carte, couverture, thread)
+# auteur : toujours une personne ; sinon seul le journal est cité
 for nom, jr in [("Redacción", "AS"), ("Agencias", "Cadena SER"), ("EFE", "Marca"), ("Cadena SER", "Cadena SER"),
                 ("Managing Madrid", "Managing Madrid"), ("info@vi.nl (VI)", "VI"), ("LALIGA", "AS"), ("", "AS")]:
     assert g.auteur_reel(nom, jr) == "", nom
 for nom in ("Tomás Roncero", "Sid Lowe", "JUAN IGNACIO GARCÍA-OCHOA"):
     assert g.auteur_reel(nom, "Marca") == nom
 with tempfile.TemporaryDirectory() as d:
-    db, site = Path(d) / "a.db", Path(d) / "site"
+    db = Path(d) / "a.db"
     g.enregistrer([{"id": 1, "section": "actus", "titre": "خبر", "texte": "ن", "auteur": "Agencias", "auteur_ar": "وكالات",
                     "tweet": "تغريدة"}],
                   [{"lien": "https://ser.com/x", "titre": "T", "auteur": "Redacción", "source": "Cadena SER", "pays": "es"}], db)
@@ -1787,7 +1778,7 @@ assert not g.a_reessayer({**_tirage, "resume": "Mourinho habla del partido", "ti
 # récapitulatif de la conférence d'après-match tiré du direct de Marca (28 nov.) : texte déjà extrait, type conférence au tri,
 # et il remplace la page de conférence du club
 import conference as _c
-_recap = {"cle": "https://www.marca.com/x-directo.html#link-2", "lien": "https://www.marca.com/x-directo.html#link-2",
+_recap = {"cle": "https://www.marca.com/x-directo.html#rueda-de-prensa", "lien": "https://www.marca.com/x-directo.html#rueda-de-prensa",
           "titre": "Mourinho, en rueda de prensa tras el partido", "resume": "r", "source": "Marca", "texte_flux": "T" * 5000,
           "recap": True, "officiel": False, "publie": commun.maintenant().isoformat(timespec="seconds")}
 assert g.texte_complet(dict(_recap)) == "T" * 5000, "la page entière (tout le direct du match) n'est jamais relue"
@@ -2016,7 +2007,7 @@ import selection
 from unittest import mock
 with tempfile.TemporaryDirectory() as tmp:
     _bd, _connexion, _threads = Path(tmp) / "a.db", g.connexion, mock.MagicMock()
-    _threads.quota_typefully_bas.return_value, _threads.alertes.return_value, _threads.personnes_citees.return_value = False, "", set()
+    _threads.alertes.return_value, _threads.personnes_citees.return_value = "", set()
     (Path(tmp) / "sortie").mkdir()
     g.marquer_vus([], _bd)  # crée la table, comme la collecte
     _art = lambda lien, source="AS - Futbol": {"cle": lien, "lien": lien, "titre": f"Titre {lien}", "resume": "", "source": source, "auteur": "", "publie": recent}
@@ -2058,8 +2049,13 @@ with tempfile.TemporaryDirectory() as tmp:
         _melange = lambda items, *a: ([it.update(type="opinion" if it["lien"] in _opinions else "info", _tri=_opinions.get(it["lien"], {"score": 1})) or it for it in items], [])
         with mock.patch.multiple(g, trier=_melange, noter_opinions=lambda *a: None, phase=lambda: "WEEK_MODE"):
             assert _passage(*map(_art, [*_opinions, "petite info"])) == ["as", "panne", "lu", "petite info"]
+            # passage coupé entre la note d'une opinion et sa mise en attente : elle y va au suivant, sans être rédigée hors du plan
+            con = g.connexion()
+            selection.noter(con, [{**_art("coupée"), "type": "opinion", "_tri": {"score": 8}}], [], "WEEK_MODE")
+            con.close()
+            assert _passage(_art("coupée")) == ["as", "panne", "lu", "petite info"]
         con = g.connexion()
-        assert [lien for (lien,) in con.execute("SELECT lien FROM attente_opinions ORDER BY lien")] == ["forte", "sans note"] and g.deja_vu(con, "faible")
+        assert [lien for (lien,) in con.execute("SELECT lien FROM attente_opinions ORDER BY lien")] == ["coupée", "forte", "sans note"] and g.deja_vu(con, "faible")
         con.close()
         # lot rédigé : un titre déjà pris, une entrée sans texte, un id illisible et un article oublié laissent une raison
         _lot = [_art(x) for x in ("écrit", "même titre", "sans texte", "id en lettres", "oublié")]

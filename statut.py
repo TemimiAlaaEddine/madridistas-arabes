@@ -26,7 +26,7 @@ GH = f"https://github.com/{DEPOT}"
 RUBRIQUES = {"actus": "Actus", "tactique": "Tactique", "mercato": "Mercato", "club": "Club", "debats": "Débats"}
 JOURNAUX = {"marca": "Marca", "as": "AS"}
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-PUBLIENT = [("mise_a_jour.yml", "Mise à jour du site et threads"), ("suivi_direct.yml", "Suivi du match en direct"),
+PUBLIENT = [("mise_a_jour.yml", "Passage complet"), ("suivi_direct.yml", "Suivi du match en direct"),
             ("conference_direct.yml", "Conférence de presse en direct"), ("apres_match.yml", "Analyse d'après-match")]
 ECART_NORMAL = 25  # % : en dessous, l'écart de vues d'une source ne veut rien dire (environ 35 vues par tweet)
 SILENCE_MAX = 40  # min sans passage avant l'alerte « panne » (les passages tournent toutes les ~6 à 10 min)
@@ -234,7 +234,7 @@ MARCHES = {
                   "publie-le à la main si tu y tiens (heure du match à Madrid et dans les capitales arabes).",
     "divers": "« على هامش اليوم » n'est tenté qu'entre minuit et 3 h et n'est pas rattrapé : ses petites nouvelles sont perdues "
               "pour X. Si ça se répète, lis l'erreur du passage de 0 h-3 h dans l'onglet Actions.",
-    "unes": "Si tu veux les publier : onglet Actions → « Mise à jour du site et threads » → Run workflow, case « Publier tout de suite les unes ».",
+    "unes": "Si tu veux les publier : onglet Actions → « Passage complet » → Run workflow, case « Publier tout de suite les unes ».",
     "archiviste": "Rien : les adresses manquantes sont relevées aux passages suivants.",
     "veilleur": "Ouvre l'onglet Actions et clique sur le dernier passage rouge pour lire l'erreur. S'il n'y a plus aucun passage : vérifie la tâche sur cron-job.org.",
     "sources": "Va dans « À faire » : ouvre l'issue, coche ce que tu acceptes, puis commente /appliquer.",
@@ -287,13 +287,12 @@ def noter_autres_tweets(con, direct=None, sessions=None):
 
 # règle du Contrôleur (statut « bloqué : … ») → explication en clair
 REGLES = [("conférence", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
-          ("en direct", "conférence de presse déjà publiée en direct : un 2e tweet ferait doublon"),
           ("doublon", "même nouvelle qu'un tweet déjà envoyé dans les 48 h"),
           ("autre match", "la liste ne nomme pas l'adversaire du prochain match : à publier à la main si c'est une erreur"),
           ("trop long", "le tweet dépasse la longueur permise"),
           ("source absente", "le tweet ne cite pas sa source"),
           ("engagement", "formule d'appel à l'engagement (« likez », « partagez »…)"),
-          ("exclamation", "ton exagéré ou point d'exclamation")]
+          ("fanatique", "ton de supporter, réservé aux tweets joueurs")]
 
 
 def expliquer(statut):
@@ -321,7 +320,7 @@ def suite_tirage(con, utc):
     return en_attente, pluriel(publiees[0][0] if publiees else 0, "tweet", "publié"), alertes
 
 
-def jour_de_match(con, utc, madrid):
+def jour_de_match(con, madrid):
     """(aujourd'hui, dernier, match du jour non publié ou None) pour le post « 🗓️ يوم المباراة » (threads.jour_de_match)."""
     from calendrier import lire_matchs
     try:
@@ -344,7 +343,7 @@ def jour_de_match(con, utc, madrid):
 
 def conference_manquee(con, utc):
     """Match fini depuis 2 à 24 h (fin vue par le suivi du match, sinon coup d'envoi + 2 h) sans récapitulatif de la conférence
-    d'après-match en base (direct du match de Marca ou page /ruedas-de-prensa/ du club, publié après le coup d'envoi) : nom du
+    d'après-match en base (tiré du direct, ou page /ruedas-de-prensa/ du club, publié après le coup d'envoi) : nom du
     match, sinon None. 28 nov. : l'utilisateur a dû remarquer lui-même que la conférence n'était pas sortie."""
     from calendrier import FIN_NORMALE, fin_match, lire_matchs
     try:
@@ -355,8 +354,7 @@ def conference_manquee(con, utc):
         debut = datetime.fromisoformat(m["debut"])
         if not m.get("heure_fixee") or not timedelta(hours=2) <= utc - fin_match(debut, FIN_NORMALE) < timedelta(hours=24):
             continue
-        if not lignes(con, "SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%#rueda-de-prensa'"
-                           " OR lien LIKE '%/ruedas-de-prensa/%')"
+        if not lignes(con, "SELECT 1 FROM articles WHERE (lien LIKE '%#rueda-de-prensa' OR lien LIKE '%/ruedas-de-prensa/%')"
                            " AND date >= ?", debut.isoformat(timespec="seconds")):
             return m["match"]
     return None
@@ -437,7 +435,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         return vide if r[0][0] == "vide" else "publié sur X"
     r_auj, r_hier = resume(madrid.date() - timedelta(days=1)), resume(madrid.date() - timedelta(days=2))
     r_auj = r_auj or ("prévu entre minuit et 3 h (heure de Madrid)" if madrid.hour < 3 else "pas publié cette nuit")
-    jm_auj, jm_dernier, jm_manque = jour_de_match(con, utc, madrid)
+    jm_auj, jm_dernier, jm_manque = jour_de_match(con, madrid)
     st_attente, st_publiees, st_alertes = suite_tirage(con, utc)
     sans_divers = "rien à regrouper (aucune petite nouvelle la veille)"
     d_auj, d_hier = (resume(madrid.date() - timedelta(days=k), "divers", sans_divers) for k in (1, 2))
@@ -484,16 +482,16 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         agent("controleur", "🛡️", "Contrôleur qualité", "Vérifie chaque tweet avant l'envoi : longueur, source, ton, doublons", "pipeline",
               [("Hier", pluriel(th + bh, "tweet", "contrôlé") + f", {bh} bloqué(s)"), ("Aujourd'hui", pluriel(ta + ba, "tweet", "contrôlé") + f", {ba} bloqué(s)")],
               attente=[f"{pluriel(b48, 'tweet')} mis en brouillon à relire dans Typefully (48 h)"] if b48 else [], actif=ta + ba > 0, lien=lien_bloques),
-        agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Typefully, ou Buffer pour les tweets seuls de la liste, des compos et des déclarations", "pipeline",
+        agent("editeur_x", "𝕏", "Éditeur X", "Écrit le tweet de chaque article et le publie : Buffer pour ce qui part tout de suite, Typefully pour les opinions", "pipeline",
               [("Hier", pluriel(ph, "tweet", "envoyé") + gardes_h), ("Aujourd'hui", pluriel(pa, "tweet", "envoyé") + f", dont {imm} publié(s) tout de suite" + gardes_a)],
               panne("Typefully"), actif=pa > 0),
         (plan := plan_opinions(con, utc, madrid, perdues)),
-        agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, anglais et espagnol", "pipeline",
+        agent("facebook", "📘", "Éditeur Facebook", "Publie les nouvelles sur la Page en français, l'anglais en commentaire", "pipeline",
               [("Hier", pluriel(pfh, "post", "publié")), ("Aujourd'hui", pluriel(pfa, "post", "publié"))],
               panne("Page Facebook"), actif=pfa > 0),
         agent("resume", "📌", "Résumé du jour", "Tweet « حصاد ريال مدريد » : 3 à 5 sujets de la veille, après minuit, publié par Buffer", "pipeline",
               [("Hier", r_hier or "aucune trace"), ("Aujourd'hui", r_auj)], panne("Résumé du jour"), actif=r_auj == "publié sur X"),
-        agent("divers", "📎", "على هامش اليوم", "Tweet des petites nouvelles de la veille (note du tri 4 ou moins), après minuit, publié par Buffer",
+        agent("divers", "📎", "على هامش اليوم", "Tweet des petites nouvelles de la veille, après minuit, publié par Buffer",
               "pipeline", [("Hier", d_hier or "aucune trace"), ("Aujourd'hui", d_auj)], panne("Divers du jour"), actif=d_auj == "publié sur X"),
         agent("jour_match", "🗓️", "يوم المباراة", "Tweet du jour de match à 6 h (Madrid) : compétition, stade, heure à Madrid et dans les "
               "capitales arabes, publié par Buffer", "pipeline", [("Dernier", jm_dernier or "aucune trace"), ("Aujourd'hui", jm_auj)],
@@ -501,7 +499,7 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         agent("suite_tirage", "📅", "Suite du tirage", "Tweet « 📅 تحدد الموعد » après un tirage, dès que l'heure du match est "
               "fixée (calendrier du club, toutes les 3 h), publié par Buffer", "pipeline",
               [("En attente", st_attente), ("Au total", st_publiees)], panne("Suite du tirage"), actif=st_attente != "aucun tirage en attente"),
-        agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, entre minuit et midi, par Typefully (image de kiosko : Buffer)", "pipeline",
+        agent("unes", "📰", "Revue des unes", "Traduit et publie les unes de Marca et AS, de 23 h à midi, par Typefully (image de kiosko : Buffer)", "pipeline",
               [("Hier", unes(madrid.date() - timedelta(days=1))), ("Aujourd'hui", u_auj)], actif="X" in u_auj),
         agent("archiviste", "🔗", "Archiviste X", "Relève l'adresse X de chaque publication, pour les statistiques", "pipeline",
               [("Hier", pluriel(xh, "adresse", "relevée")), ("Aujourd'hui", pluriel(xa, "adresse", "relevée"))], actif=xa > 0),
@@ -547,8 +545,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
         ("sujets", "🎯", "Rédacteur en chef", "Les 3 sujets du jour qui méritent ton avis", sans_trace, "/sujets"),
         ("moderation", "💬", "Community manager", "Commentaires Facebook sans réponse, réponses proposées", sans_trace, "/moderation"),
         ("angles", "♟️", "Analyste tactique", "3 angles d'analyse sourcés à développer", sans_trace, "/angles <sujet>"),
-        ("script", "📝", "Plume d'analyse", "Threads et articles d'opinion, avec leurs sources",
-         f"{textes[-1].stem} ({pluriel(len(textes), 'texte')} au total)" if textes else "aucun texte", "/script thread sur <sujet>"),
+        ("script", "📝", "Plume d'analyse", "Analyses et opinions, avec leurs sources",
+         f"{textes[-1].stem} ({pluriel(len(textes), 'texte')} au total)" if textes else "aucun texte", "/script tweet sur <sujet>"),
     ]:
         agents.append(agent(id_, emoji, nom, role, "demande", [("Dernière production", derniere), ("Pour l'appeler", appel)]))
 
@@ -587,8 +585,8 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
                                   "Décide si on ralentit les envois (seuil de la sélection), si on confie d'autres catégories à Buffer, ou si tu passes à une offre supérieure.",
                                   "https://typefully.com", "Ouvrir Typefully"))
     else:
-        alertes.append(alerte("surveiller", "Quota Typefully illisible.", "La clé Typefully est peut-être refusée : sans elle, les infos, les opinions et les threads ne partent plus (Buffer continue pour le direct, les conférences, la liste, les compos, les unes et le résumé).",
-                              "Si la tuile « Threads X » continue de monter, rien à faire. Sinon, renouvelle la clé TYPEFULLY_API_KEY."))
+        alertes.append(alerte("surveiller", "Quota Typefully illisible.", "La clé Typefully est peut-être refusée : sans elle, les opinions, l'analyse d'après-match et les cartes ne partent plus (Buffer continue pour le reste).",
+                              "Si des opinions continuent de sortir sur X, rien à faire. Sinon, renouvelle la clé TYPEFULLY_API_KEY."))
     for et, texte in lignes_sante if (sante or {}).get("ouverte", True) else ():  # issue fermée = alerte lue, plus d'alerte
         if et in ("ko", "alerte"):
             alertes.append(alerte("important" if et == "ko" else "surveiller", f"Santé technique du lundi : {texte}",
@@ -606,12 +604,12 @@ def donnees(con, utc, passages=(), revue=None, scripts=BASE / "scripts", rangeme
                               "et remplace le secret MARCA_COOKIE par « REGMARCA=<valeur> ».",
                               f"{GH}/settings/secrets/actions", "Ouvrir les secrets"))
     if madrid.hour >= 12 and not any(ok(x) for (x,) in unes_rows) and not (unes_rows and all(x == "sans" for (x,) in unes_rows)):
-        alertes.append(alerte("surveiller", "Aucune une de Marca ou AS publiée aujourd'hui.", "La fenêtre des unes (minuit-midi) est passée.",
+        alertes.append(alerte("surveiller", "Aucune une de Marca ou AS publiée aujourd'hui.", "La fenêtre des unes (23 h-midi) est passée.",
                               MARCHES["unes"], wf, "Ouvrir le workflow"))
     if manquee := conference_manquee(con, utc):
         alertes.append(alerte("surveiller", f"Pas de récapitulatif de la conférence d'après-match ({manquee}).",
-                              "Ni le direct du match de Marca ni le site du club ne l'ont donnée 2 h après la fin du match.",
-                              "Regarde le journal du passage et du direct de conférence ; publie-la à la main si besoin.",
+                              "Ni le direct de conférence ni la page du club ne l'ont donné 2 h après la fin du match.",
+                              "Regarde le journal du passage et du direct de conférence ; publie-le à la main si besoin.",
                               f"{GH}/actions/workflows/conference_direct.yml",
                               "Ouvrir le direct de conférence"))
     if madrid.hour >= 3 and r_auj == "pas publié cette nuit":
@@ -756,8 +754,7 @@ def buffer_regie(con, utc, direct=None, sessions=None):
         return {"nom": "Buffer", "valeur": "donnée indisponible", "comparaison": f"Buffer n'a pas répondu ({lu})",
                 "repere": "surveiller", "aide": "g-buffer", "cle": "buffer"}, alertes
     if deconnecte:
-        alertes.append(alerte("important", "Le compte X est déconnecté dans Buffer.", "Le direct, les conférences, la liste, les compos, "
-                              "les unes et le résumé passent par Typefully et consomment son quota.", "Reconnecte le canal X dans Buffer.", *lien))
+        alertes.append(alerte("important", "Le compte X est déconnecté dans Buffer.", "Tout ce qu'il publiait passe par Typefully et consomme son quota.", "Reconnecte le canal X dans Buffer.", *lien))
     bas = bool(total) and reste is not None and reste < total * 0.2
     if bas:
         alertes.append(alerte("surveiller", f"Plus que {reste} requêtes Buffer sur {total} (30 jours glissants).",
@@ -1079,11 +1076,11 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 <h3>Suspendre toutes les publications</h3>
 <ol class="etapes"><li>Ouvre chacun des 4 workflows qui publient : {liens}.</li>
 <li>Sur chaque page, bouton « ··· » en haut à droite → <b>Disable workflow</b>. Plus rien ne part à partir du passage suivant.</li>
-<li>Les threads déjà <b>programmés</b> dans Typefully partent quand même : retire-les de la file dans <a href="https://typefully.com" target="_blank" rel="noopener">Typefully</a>. Rien n'attend dans Buffer : il publie tout de suite.</li>
+<li>Les tweets déjà <b>programmés</b> dans Typefully partent quand même : retire-les de la file dans <a href="https://typefully.com" target="_blank" rel="noopener">Typefully</a>. Rien n'attend dans Buffer : il publie tout de suite.</li>
 <li>Pendant la pause, cron-job.org signalera des erreurs : c'est attendu.</li></ol>
 <h3>Relancer</h3>
 <ol class="etapes"><li>Sur les mêmes pages : <b>Enable workflow</b>.</li>
-<li>Sur « Mise à jour du site et threads » : <b>Run workflow</b> pour un passage tout de suite.</li>
+<li>Sur « Passage complet » : <b>Run workflow</b> pour un passage tout de suite.</li>
 <li>Vérifie que la tâche est toujours active sur cron-job.org, puis que « Dernier passage », en haut de la zone Maintenant, indique moins de 10 min.</li></ol>
 <h3>À quoi se fier</h3>
 <ol class="etapes"><li><a href="{gh}/actions" target="_blank" rel="noopener">L'onglet Actions</a> {qa} : la référence. Chaque passage y est vert (réussi) ou rouge (échec, avec l'erreur).</li>
@@ -1098,8 +1095,8 @@ GLOSSAIRE = [
     ("g-selection", "Sélection", f"Ce que deviennent les opinions gardées par le tri (selection.py). Chacune est lue puis notée sur 10 : sous {CONFIG['seuil_opinion']}, elle n'est pas rédigée (liste « Opinions écartées ») ; sinon elle part en salle d'attente (voir Plan des opinions). Une opinion arrivée pendant le match est toujours écartée. Les infos gardées par le tri sont toutes publiées, les petites dans « على هامش اليوم »."),
     ("g-plan", "Plan des opinions", f"Actif depuis le 3 décembre (selection.py) : les opinions retenues attendent en salle d'attente ; à chaque heure fixe, de 6 h à minuit (heure de Madrid), les mieux notées sur 10 sont rédigées et publiées. Heures fixes toutes les 3 h en semaine, toutes les 2 h avant et après un match. Plafond par mode, réparti sur la journée : {CONFIG['plafond_opinions']['WEEK_MODE']} en semaine, {CONFIG['plafond_opinions']['POST_MATCH_24H']} après un match, {CONFIG['plafond_opinions']['PRE_MATCH_24H']} avant ; le quota Typefully (moins une réserve de {CONFIG['typefully_reserve']}) reste la limite dure. Rien pendant le match, dans les {CONFIG['fenetre_avant_match_heures']} h avant le coup d'envoi ni la nuit (minuit-6 h). Une opinion qui attend plus de 24 h, ou dont le mode a changé, expire. Les avis de plusieurs auteurs sur un même sujet font un seul post « 🗞️ الصحافة », les notes des joueurs sont à part : un tableau en image avec la note de chaque journal et la moyenne, le lendemain du match à partir de 6 h (notes.py)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur l'offre gratuite de Bright Data : 5 000 par mois, pot commun du compte (toutes les zones Web Unlocker et SERP ; compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par un site (403) en consomment : une page d'article n'est relue qu'une fois, et plus du tout quand la projection du mois dépasse 80 % (commun.lire_page_secours). La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Rien n'est facturé : au-delà de 5 000, les requêtes de Bright Data échouent jusqu'au 1er du mois suivant : le direct du match s'arrêterait. Aucun produit payant de Bright Data n'est utilisé."),
-    ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
-    ("g-quota-claude", "Quota Claude", "Part de la limite de l'abonnement Claude déjà utilisée, pour tout le compte : passages du site et tes séances à la main (Claude Code, /match…) partagent la même limite, sur une fenêtre de 5 h et sur la semaine. Lue par le passage principal à chaque appel à Claude. La part du projet est une estimation : la nuit à Montréal (minuit-5 h), seul le site utilise le compte, ce qui mesure combien de % de la limite coûte 1 $ de ses appels ; ce rapport est appliqué à ce qu'il a dépensé dans la fenêtre en cours. Une séance à la main pendant ces heures gonfle l'estimation. Les directs de conférence et l'après-match (~0,5 $ par match) n'y figurent pas. À 100 %, Claude refuse tout jusqu'à la remise à zéro : le site ne rédige plus et tes séances s'arrêtent."),
+    ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
+    ("g-quota-claude", "Quota Claude", "Part de la limite de l'abonnement Claude déjà utilisée, pour tout le compte : passages automatiques et tes séances à la main (Claude Code, /match…) partagent la même limite, sur une fenêtre de 5 h et sur la semaine. Lue par le passage principal à chaque appel à Claude. La part du projet est une estimation : la nuit à Montréal (minuit-5 h), seuls les passages utilisent le compte, ce qui mesure combien de % de la limite coûte 1 $ de ses appels ; ce rapport est appliqué à ce qu'il a dépensé dans la fenêtre en cours. Une séance à la main pendant ces heures gonfle l'estimation. Les directs de conférence et l'après-match (~0,5 $ par match) n'y figurent pas. À 100 %, Claude refuse tout jusqu'à la remise à zéro : plus rien n'est rédigé et tes séances s'arrêtent."),
     ("g-rss", "Flux RSS", "La liste des derniers articles qu'un journal publie dans un format lisible par une machine. Le Collecteur la lit à chaque passage."),
     ("g-sitemap", "Sitemap", "Le plan du site qu'un journal publie pour les moteurs de recherche. Il sert à trouver les nouveaux articles quand le journal n'a pas de flux RSS."),
     ("g-actions", "GitHub Actions", "Les machines de GitHub qui exécutent le pipeline. L'onglet « Actions » du dépôt montre chaque lancement : vert = réussi, rouge = échec."),
@@ -1111,7 +1108,7 @@ GLOSSAIRE = [
     ("g-sujets", "/sujets", "Dans Claude Code (ouvert dans le dossier du projet) : les 3 sujets du jour qui méritent ta prise de position, plus les doublons et écarts de ton repérés."),
     ("g-moderation", "/moderation", "Dans Claude Code : lit les commentaires Facebook sans réponse et propose pour chacun une action et une réponse."),
     ("g-angles", "/angles", "Dans Claude Code : 3 angles d'analyse tactique sourcés sur un sujet, à développer ensuite."),
-    ("g-script", "/script", "Dans Claude Code : rédige un thread X ou une publication Facebook d'analyse ou d'opinion, à partir de la base d'articles."),
+    ("g-script", "/script", "Dans Claude Code : rédige un tweet long ou une publication Facebook d'analyse ou d'opinion, à partir de la base d'articles."),
     ("g-appliquer", "/appliquer", "Commentaire à écrire sous l'issue « Revue des sources » sur GitHub (pas dans Claude Code) : applique à config.json les flux et graphies cochés, liste les corrections de publications à faire à la main, et ferme l'issue. Seul ton compte peut le faire."),
 ]
 
@@ -1219,7 +1216,7 @@ def type_tweet(tweet):
 
 
 def motif_court(statut):
-    """« bloqué : doublon du thread de l'article 813 » -> « doublon du thread » (motifs regroupés, sans les numéros)."""
+    """« bloqué : doublon du tweet de l'article 813 » -> « doublon du tweet » (motifs regroupés, sans les numéros)."""
     m = statut.split(":", 1)[-1].strip()
     return re.split(r" de l'article| \(|\s\d", m)[0].strip() or m
 
@@ -1369,7 +1366,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     passee = avenir and utc >= k - timedelta(hours=22)
     etat_av = conf_etape("Conférence d'avant-match", conf_av, "rate" if passee else "avenir" if avenir else "sans", "selon le calendrier du club")
     if passee and etat_av["etat"] == "rate":
-        etat_av.update(alerte=True, action="Trop tard pour le direct : vérifie que le récapitulatif (direct d'AS, sinon le club) "
+        etat_av.update(alerte=True, action="Trop tard pour le direct : vérifie que le récapitulatif (page du club) "
                                            "est parti, sinon publie-le à la main ; regarde le journal du direct pour la cause.",
                        lien=("Conférences du club", "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa"))
     avant.append(etat_av)
@@ -1411,10 +1408,10 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
                          bouton=commande("Lancer le direct de conférence", "Relancer : conférence",
                                          f"heure: {iso(fin + timedelta(minutes=15))}"))
     elif etat_conf["etat"] == "rate" and conf_ap:
-        etat_conf.update(action="Rien à relancer : le récapitulatif (Marca, sinon le club) couvrira la conférence.",
+        etat_conf.update(action="Rien à relancer : le récapitulatif viendra de la page du club.",
                          lien=("Journal du direct de conférence", f"{GH}/actions/workflows/conference_direct.yml"))
     elif etat_conf["etat"] == "rate":
-        etat_conf.update(action="Trop tard pour le direct : le récapitulatif (Marca, sinon le club) couvre la conférence.")
+        etat_conf.update(action="Trop tard pour le direct : le récapitulatif vient de la page du club.")
     apres.append(etat_conf)
     recap = recap_etape(con, "Récapitulatif d'après-match", k + timedelta(hours=1, minutes=30), k + timedelta(hours=26), fin,
                         "avenir" if utc < fin + timedelta(hours=2) else "rate")
@@ -1472,12 +1469,12 @@ def conf_etape(nom, sessions, sinon, detail_sinon):
 
 
 def recap_etape(con, nom, debut, fin, fin_match, sinon):
-    """Récapitulatif de conférence en base (direct de Marca ou d'AS, page du club) entre debut et fin, et son envoi sur X."""
+    """Récapitulatif de conférence en base (tiré du direct, ou page du club) entre debut et fin, et son envoi sur X."""
     r = lignes(con, "SELECT a.lien, a.journal, t.envoye FROM articles a LEFT JOIN posts t ON t.article_id = a.id"
-                    " WHERE (a.lien LIKE '%-directo.html#link-%' OR a.lien LIKE '%#rueda-de-prensa' OR a.lien LIKE '%/ruedas-de-prensa/%')"
+                    " WHERE (a.lien LIKE '%#rueda-de-prensa' OR a.lien LIKE '%/ruedas-de-prensa/%')"
                     " AND a.date >= ? AND a.date < ? ORDER BY a.date LIMIT 1", iso(debut), iso(fin))
     if not r:
-        return etape(sinon, nom, "Marca après le match, AS avant ; le club en repli" if sinon == "avenir" else "aucun")
+        return etape(sinon, nom, "tiré du direct, sinon de la page du club" if sinon == "avenir" else "aucun")
     lien, journal, envoye = r[0]
     source = "club" if "/ruedas-de-prensa/" in lien else journal
     if not envoye:
@@ -1557,7 +1554,7 @@ def match_html(c, evts):
                  f'<div class="temps-liste">{"".join(temps(*x) for x in TEMPS)}</div>'
                  '<p class="legende">' + "".join(f'<span class="{v[0]}">{puce(k)}{v[1]}</span>' for k, v in ETAPES.items()) + "</p></section>")
     jours = lambda h: f"{JOURS[heure_madrid(h).weekday()]} {heure_madrid(h):%d/%m %H:%M}"  # noqa: E731
-    ag = (f'<section class="carte" id="agenda"><h2>Agenda <small>48 prochaines heures · heure de Madrid</small></h2><ul class="agenda">'
+    ag = ('<section class="carte" id="agenda"><h2>Agenda <small>48 prochaines heures · heure de Madrid</small></h2><ul class="agenda">'
           + "".join(f"<li><time>{e(jours(h))}</time> {e(quoi)}</li>" for h, quoi in evts) + "</ul></section>") if evts else ""
     return f'<div class="{"match-agenda" if carte and ag else "seul"}">{carte}{ag}</div>'
 
@@ -1711,7 +1708,7 @@ def tete(titre, nav, aide_nav, css="", meta=""):
 <button type="button" id="theme" class="js-seul" aria-label="Changer de thème : clair ou sombre" title="Clair / sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="plein" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button></div></header>"""
 
 
-ETAT_PAGES = "25 décembre 2026"  # à changer en relisant gabarits/projet.html et gabarits/architecture.html
+ETAT_PAGES = "2 janvier 2027"  # à changer en relisant gabarits/projet.html et gabarits/architecture.html
 PAGES = [("index.html", "Régie", "M4 19a8 8 0 1 1 16 0M12 19l4-6"), ("projet.html", "Le projet", "M5 4h10l4 4v12H5zM9 12h6M9 16h6"),
          ("architecture.html", "Architecture", "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4")]
 
