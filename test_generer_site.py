@@ -2569,7 +2569,7 @@ print("OK direct du match : VAR, chiffres, fin")
 # flux de l'adversaire cherchés à la revue du lundi (7 déc. : tag AS deviné d'Arsenal mort, le bon était arsenal_fc_a)
 import time as _tm
 _maintenant = _tm.time()
-_art = lambda titre, jours: {"title": titre, "summary": "", "published_parsed": _tm.gmtime(_maintenant - jours * 86400)}
+_art = lambda titre, jours, rubrique="futbol": {"title": titre, "summary": "", "link": f"https://as.com/{rubrique}/x", "published_parsed": _tm.gmtime(_maintenant - jours * 86400)}
 _web = {calendrier.AS_TAG.format("arsenal_a"): [_art("Guardiola y Arteta", 2500)],  # vieux de 7 ans
         calendrier.AS_TAG.format("arsenal_fc_a"): [_art("El Arsenal recibe al Madrid", 0.2)],
         calendrier.MARCA_EQUIPE.format("arsenal"): [_art("Arteta (Arsenal): \"Será duro\"", 0.1)],
@@ -2584,6 +2584,12 @@ assert calendrier.AS_TAG.format("deportivo_a") in calendrier.adresses_adversaire
 # tag frais mais d'un autre club (aucun article ne le nomme) : écarté
 _web[calendrier.AS_TAG.format("getafe_a")] = [_art("El Leganés gana", 0.1)]
 assert calendrier.flux_adversaire("Getafe", _lire, lambda: _maintenant) == {}
+# nom qui est aussi un mot courant (2 janv. : « europa_a » suivait le continent) : le flux de football, même plus ancien
+_web |= {calendrier.AS_TAG.format("europa_a"): [_art("Europa se queda sin gas", 0.1, "actualidad"), _art("Frío en Europa", 1, "actualidad"), _art("La Europa League", 2)],
+         calendrier.AS_TAG.format("ce_europa_a"): [_art("Mourinho fue socio del Europa", 13)]}
+assert calendrier.flux_adversaire("Europa", _lire, lambda: _maintenant) == {"AS": calendrier.AS_TAG.format("ce_europa_a")}
+for _club, _tag in (("Levante", "levante_ud_a"), ("Sevilla", "sevilla_futbol_club_a"), ("Celta de Vigo", "real_club_celta_de_vigo_a")):
+    assert calendrier.AS_TAG.format(_tag) in calendrier.adresses_adversaire(_club)["AS"], _club
 print("OK flux de l'adversaire")
 
 # compte Marca (9 déc.) : cookie envoyé à marca.com seulement ; chronique coupée par le mur -> illisible et notée pour la régie

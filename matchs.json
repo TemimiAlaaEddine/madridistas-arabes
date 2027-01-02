@@ -21,7 +21,7 @@
   "tour": "Octavos de final ",
   "stade": "Estadio Nou Sardenya (Barcelona)",
   "flux": {
-   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/europa_a/"
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/ce_europa_a/"
   }
  },
  {
@@ -33,6 +33,7 @@
   "tour": null,
   "stade": "Estadio Santiago Bernabéu",
   "flux": {
+   "AS": "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/levante_ud_a/",
    "Marca": "https://e00-marca.uecdn.es/rss/futbol/levante.xml"
   }
  },

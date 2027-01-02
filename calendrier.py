@@ -65,8 +65,11 @@ def avec_recents(nouveaux, anciens, utc):
 # revue du lundi et rangés avec chaque match dans matchs.json, partis avec lui (7 déc. : le tag AS deviné d'Arsenal était mort)
 AS_TAG = "https://feeds.as.com/mrss-s/list/as/site/as.com/tag/{}/"
 MARCA_EQUIPE = "https://e00-marca.uecdn.es/rss/futbol/{}.xml"
-GENERIQUES = {"real", "club", "cf", "fc", "cd", "ud", "sd", "rc", "rcd", "sc", "ac", "afc", "de", "del", "la"}
-FRAIS = 7 * 86400  # même seuil que l'alerte « flux figé » du passage
+# noms de clubs dans les adresses d'AS, chaque forme vue le 2 janv. (arsenal_fc, sevilla_futbol_club, sd_eibar, deportivo_alaves, real_club_celta_de_vigo…)
+FORMES = ("{}", "{}_fc", "{}_cf", "{}_ud", "{}_futbol_club", "fc_{}", "cd_{}", "ud_{}", "sd_{}", "rcd_{}", "ce_{}", "ue_{}", "ad_{}", "real_{}",
+          "real_club_{}", "deportivo_{}")
+GENERIQUES = {"real", "club", "cf", "fc", "cd", "ud", "sd", "rc", "rcd", "sc", "ac", "afc", "ce", "ue", "ad", "de", "del", "la"}
+FRAIS = 30 * 86400  # un petit club n'a d'articles qu'autour de ses matchs de Coupe (CE Europa, 2 janv. : le dernier avait 13 jours)
 
 
 def adversaire_de(match):
@@ -74,18 +77,18 @@ def adversaire_de(match):
 
 
 def adresses_adversaire(club):
-    """Adresses à essayer : nom entier, sans les mots génériques, premier mot distinctif ; AS : suffixes _a, _fc_a, _cf_a
-    (vus le 7 déc. : athletic_a, arsenal_fc_a, getafe_cf_a, deportivo_a ; Marca : athletic, arsenal, getafe, deportivo)."""
+    """Adresses à essayer : nom entier, sans les mots génériques, premier mot distinctif ; AS : sous chaque forme de FORMES ; Marca : tel
+    quel (athletic, arsenal, getafe, deportivo)."""
     mots = plat(club).replace("-", " ").split()
     utiles = [m for m in mots if len(m) > 1 and m not in GENERIQUES]
     bases = [b for b in dict.fromkeys(["_".join(mots), "_".join(utiles), *utiles[:1]]) if b]
-    return {"AS": [AS_TAG.format(b + s) for b in bases for s in ("_a", "_fc_a", "_cf_a")],
+    return {"AS": [AS_TAG.format(f.format(b) + "_a") for b in bases for f in FORMES],
             "Marca": [MARCA_EQUIPE.format(b.replace("_", "-")) for b in bases]}
 
 
 def flux_adversaire(club, lire=feedparser.parse, horloge=time.time):
-    """{"AS": adresse, "Marca": adresse} : par journal, l'adresse dont le dernier article est le plus récent (moins de 7 jours)
-    et dont un article nomme le club ; journal absent si aucune (Real Ávila, 7 déc. : ni AS ni Marca)."""
+    """{"AS": adresse, "Marca": adresse} : par journal, l'adresse dont le dernier article est le plus récent (moins de 30 jours), dont un
+    article nomme le club et dont la moitié au moins parle de football ; journal absent si aucune (LASK : ni AS ni Marca)."""
     import calendar
     mots = [m for m in plat(club).replace("-", " ").split() if len(m) > 1 and m not in GENERIQUES]
     nom = mots[0] if mots else plat(club)
@@ -99,6 +102,8 @@ def flux_adversaire(club, lire=feedparser.parse, horloge=time.time):
                 continue
             if not any(nom in plat(x.get("title", "") + " " + x.get("summary", "")) for x in entrees):
                 continue  # tag d'un autre club ou vide
+            if 2 * sum("/futbol/" in x.get("link", "") for x in entrees) < len(entrees):
+                continue  # mot courant ou nom de ville : « europa_a » est le continent (16 % de football), « valencia_a » la ville (8 %)
             dernier = max((calendar.timegm(p) for x in entrees if (p := x.get("published_parsed") or x.get("updated_parsed"))), default=0)
             if horloge() - dernier < FRAIS and dernier > meilleur[0]:
                 meilleur = (dernier, url)
