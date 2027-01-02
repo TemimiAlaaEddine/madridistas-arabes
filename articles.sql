@@ -859,7 +859,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T06','sonnet',6,69453,2928);
 INSERT INTO "appels_claude" VALUES('2027-01-02T06','haiku',1,11922,495);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
-INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',7,102584,14862);
+INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',9,142843,17462);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -1011,8 +1011,8 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',7,14,63871,37209,1631,1.71561100000000021e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',5,10,61810,68853,21009,0.491703);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',8,16,76382,39444,1794,1.83386200000000026e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',6,12,77098,79074,23446,0.5584898);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',2,4,1316,9180,18,0.0370396);
@@ -22533,6 +22533,13 @@ INSERT INTO "articles" VALUES(2458,'2027-01-02T07:51:40','actus','مورينيو
 لكنه لم يكن سهلًا، إذ رفض معاملة التربية البدنية كمادة من الدرجة الثانية، ورآه كثير من التلاميذ صارمًا أكثر من اللازم. وقال أنجوس في بودكاست لصحيفة «ذا صن» البريطانية: «كثيرون مثلي أحبوه، لكنّ كثيرين كرهوه».
 
 ولم ينسَ المدرب البرتغالي، العائد هذا الصيف إلى ريال مدريد وفي سجله لقبان في دوري الأبطال، تلك البدايات. وقال عام 2021 أمام تلاميذ مدرسة في لندن: «في داخلي مدرّس دائمًا».','Javier Martín','خافيير مارتين','AS','es','https://as.com/futbol/primera/como-me-defraudes-te-suspendo-mou-manzano-funes-del-aula-al-banquillo-f202701-n/','“Como me defraudes, te suspendo”: Mou, Manzano, Funes… del aula al banquillo','info','["mourinho"]','','','','{"fr": "Mourinho professeur : beaucoup l''adoraient, beaucoup le détestaient", "en": "Mourinho the teacher: many loved him, many hated him", "resume_fr": "AS revient sur les années où José Mourinho enseignait l''éducation physique au Portugal. Un ancien élève, Arménio Anjos, se souvient d''un professeur motivant mais très exigeant, que beaucoup aimaient et beaucoup détestaient.", "resume_en": "AS looks back at José Mourinho''s years as a PE teacher in Portugal. A former pupil, Arménio Anjos, remembers a motivating but very demanding teacher whom many loved and many hated."}','https://img.asmedia.epimg.net/resizer/v2/NYRRSM52OVF7XEXX3WXFBIK34Q.jpg?auth=02d6ac82de9620f96a783e6495285460d2c9bc571d991d3b5b02884d6b2c0039&width=1472&height=828&focal=523%2C288','[]');
+INSERT INTO "articles" VALUES(2459,'2027-01-02T08:01:34','mercato','أماد ديالو يُعرض على ريال مدريد مقابل 50 مليون إسترليني','إصابة إندريك تضع اسمًا جديدًا على طاولة الملكي، لكن السعر وحصيلة اللاعب هذا الموسم يثيران الشكوك.','عُرض أماد ديالو، لاعب مانشستر يونايتد، على ريال مدريد بعد إصابة إندريك، وفق تقارير إنجليزية نقلتها «ديفينسا سنترال». ويدرس النادي الملكي العملية دون أن يعطي ردًا نهائيًا.
+
+ويبدو مانشستر يونايتد مستعدًا لبيعه في يناير مقابل 50 مليون جنيه إسترليني، وهو مبلغ مرتفع للاعب سيأتي بديلًا. ولم يسجل ابن الرابعة والعشرين أي هدف في 13 مباراة هذا الموسم، واكتفى بتمريرتين حاسمتين في دوري الأبطال. كما تراجعت قيمته في موقع «ترانسفير ماركت» من 50 مليون يورو في ديسمبر 2025 إلى 40 مليونًا.
+
+ولا ينفرد الملكي بالاهتمام، إذ يتابع سندرلاند وباريس سان جيرمان اللاعب أيضًا.
+
+وتغيّب الإصابة إندريك بين ثلاثة وخمسة أشهر. ويملك مورينيو خيار إبراهيم دياز، إلى جانب رودريغو حين يكتمل جاهزيته، وقد يكفيه ذلك لتجنب دخول سوق الانتقالات.','Borja Díaz','بورخا دياث','Defensa Central','es','https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','info','["endrick", "mourinho", "brahim", "rodrygo"]','','','','{"fr": "Amad Diallo aurait été proposé au Real Madrid pour 50 millions de livres", "en": "Amad Diallo reportedly offered to Real Madrid for £50 million", "resume_fr": "Selon des informations venues d''Angleterre, Amad Diallo (Manchester United) aurait été proposé au Real Madrid après la blessure d''Endrick. United en demanderait 50 millions de livres. Le club madrilène étudierait le dossier sans avoir encore donné de réponse définitive.", "resume_en": "According to reports from England, Manchester United''s Amad Diallo has been offered to Real Madrid after Endrick''s injury. United would want £50 million. The Spanish club is said to be studying the deal and has not yet given a final answer."}','https://defensacentral.com/uploads/s1/52/36/79/0/diallo-madrid-ofrecido.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26750,6 +26757,7 @@ INSERT INTO "decisions" VALUES(3955,'2027-01-02T07:01:02','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3956,'2027-01-02T08:00:52','WEEK_MODE','https://defensacentral.com/actualidad/getafe-llega-bernabeu-con-95-faltas-cometidas-mas-madrid-doble-expulsiones_348897_102.html','Defensa Central','El Getafe llega al Bernabéu con 95 faltas cometidas más que el Madrid y el doble de expulsiones','opinion',NULL,1,'PUBLISH','opinion notée 7/10 · écarté à la rédaction : fusionné avec 2','garde',7,'réception de getafe','12121',0,0,NULL);
 INSERT INTO "decisions" VALUES(3957,'2027-01-02T08:05:36','WEEK_MODE','https://as.com/futbol/primera/como-me-defraudes-te-suspendo-mou-manzano-funes-del-aula-al-banquillo-f202701-n/','AS','“Como me defraudes, te suspendo”: Mou, Manzano, Funes… del aula al banquillo','info',1,1,'PUBLISH','gardé par le tri','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3958,'2027-01-02T08:05:36','WEEK_MODE','https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','AS','Flick, trece veces más ganador que Mourinho','opinion',NULL,1,'PUBLISH','opinion notée 4/10','garde',4,'mourinho contre flick','11110',0,0,NULL);
+INSERT INTO "decisions" VALUES(3959,'2027-01-02T08:10:40','WEEK_MODE','https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Defensa Central','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','info',2,0,'PUBLISH','gardé par le tri','garde',4,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -31135,6 +31143,7 @@ INSERT INTO "page_facebook" VALUES(2452,'2027-01-02T06:01:21','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2453,'2027-01-02T07:01:30','1443899325477551_122129076639544862');
 INSERT INTO "page_facebook" VALUES(2457,'2027-01-02T08:02:11','1443899325477551_122129087049544862');
 INSERT INTO "page_facebook" VALUES(2458,'2027-01-02T08:05:56','1443899325477551_122129087613544862');
+INSERT INTO "page_facebook" VALUES(2459,'2027-01-02T08:11:00','1443899325477551_122129088351544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69079,6 +69088,15 @@ INSERT INTO "posts" VALUES(2458,'📰 خبر | آس | مورينيو المدر�
 ومدرب ريال مدريد نفسه لم ينسَ تلك المرحلة، فقد قال عام 2021 أمام تلاميذ مدرسة في لندن: «في داخلي مدرّس دائمًا».
 
 #مورينيو #ريال_مدريد','a_envoyer','2027-01-02T08:05:53',NULL,NULL);
+INSERT INTO "posts" VALUES(2459,'🔄 ميركاتو | ديفينسا سنترال | أماد ديالو يُعرض على ريال مدريد
+
+العرض جاء بعد إصابة إندريك، بحسب تقارير إنجليزية، والنادي يدرسه دون رد نهائي حتى الآن.
+
+مانشستر يونايتد مستعد لبيعه في يناير مقابل 50 مليون جنيه إسترليني، ويهتم به أيضًا سندرلاند وباريس سان جيرمان.
+
+لكن ابن الـ24 عامًا لم يسجل في 13 مباراة هذا الموسم، وقد يكتفي مورينيو بخياراته الحالية مثل إبراهيم دياز ورودريغو.
+
+#ديالو #ريال_مدريد','a_envoyer','2027-01-02T08:10:55',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:20:43',0.16,1797671400,0.86,1797688800,0.0453529);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:55:44',0.17,1797671400,0.86,1797688800,0.0416169);
@@ -71222,6 +71240,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T08:02:08',0.88,1798879800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:05:34',0.88,1798879800,0.74,1798898400,1.45230999999999988e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:05:36',0.89,1798879800,0.74,1798898400,0.0124808);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:05:53',0.89,1798879800,0.74,1798898400,7.01527999999999873e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:10:40',0.89,1798879800,0.74,1798898400,0.0118251);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:10:55',0.89,1798879800,0.74,1798898400,0.0667868);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77589,4 +77609,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/02/mo
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/getafe-llega-bernabeu-con-95-faltas-cometidas-mas-madrid-doble-expulsiones_348897_102.html','El Getafe llega al Bernabéu con 95 faltas cometidas más que el Madrid y el doble de expulsiones','2027-01-02T08:00:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','Flick, trece veces más ganador que Mourinho','2027-01-02T08:05:36');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/como-me-defraudes-te-suspendo-mou-manzano-funes-del-aula-al-banquillo-f202701-n/','“Como me defraudes, te suspendo”: Mou, Manzano, Funes… del aula al banquillo','2027-01-02T08:05:53');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','2027-01-02T08:10:55');
 COMMIT;
