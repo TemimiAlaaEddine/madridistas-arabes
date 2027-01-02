@@ -863,7 +863,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',18,287571,22768);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',4,33642,270);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',6,54921,496);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',1,11962,575);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1014,11 +1015,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',20,40,226514,70516,4940,3.54195400000000049e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',21,42,239025,73194,5157,3.68332500000000062e-01);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',14,28,199402,169513,50306,1.20110819999999973e+00);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',8,32,68188,28630,5420,0.00912108);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',9,36,77197,31579,5995,0.01008887);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',10,20,17068,42114,90,0.1711028);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',11,22,19037,46231,99,0.1878617);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26845,6 +26846,7 @@ INSERT INTO "decisions" VALUES(3972,'2027-01-02T09:46:04','WEEK_MODE','https://c
 INSERT INTO "decisions" VALUES(3973,'2027-01-02T09:55:35','WEEK_MODE','https://www.vi.nl/nieuws/mourinho-schrapt-zwarte-hand-maar-geeft-arbitrage-de-schuld-van-nederlagen-real','Voetbal International','Mourinho schrapt ''zwarte hand'', maar geeft arbitrage de schuld van nederlagen Real',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3974,'2027-01-02T10:01:15','WEEK_MODE','https://www.abc.es/deportes/real-madrid/mourinho-pide-fichajes-pese-lesiones-vale-plantilla-20270102105505-nt.html','ABC','Mourinho no pide fichajes, pese a las lesiones: «Me vale esta plantilla»',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3975,'2027-01-02T10:01:15','WEEK_MODE','https://www.managingmadrid.com/coach/117216/mourinho-this-squad-is-enough-for-me-im-not-going-to-ask-for-signings','Managing Madrid','Mourinho: “This squad is enough for me, I’m not going to ask for signings”',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3976,'2027-01-02T10:15:56','WEEK_MODE','https://www.footmercato.net/a7294290675550600249-real-madrid-rodrygo-est-enfin-de-retour-au-real-madrid','Foot Mercato','Real Madrid : Rodrygo est enfin de retour',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27771,6 +27773,7 @@ INSERT INTO "heures_opinions" VALUES('2027-01-01T21:30:42');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T05:01:02');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T08:01:57');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T09:32:12');
+INSERT INTO "heures_opinions" VALUES('2027-01-02T10:15:56');
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
 INSERT INTO "jours_match" VALUES('2026-12-09T20:00:00','buffer:6b18e0c06c8b830c75fde8c2');
@@ -69167,7 +69170,7 @@ INSERT INTO "posts" VALUES(2456,'🗞️ مقال مترجم | أليكسيس ر
 
 الدور الثاني في قلب الهجوم، مهاجمًا وهميًا، إذا أراد المدرب إراحة مبابي في إحدى المباريات أو استبداله في الشوط الثاني. من هناك ينزل لاستلام الكرة، ويتبادلها مع لاعبي الوسط، ويترك المساحة لجناح ينطلق خلف قلبي الدفاع.
 
-المهم معرفة الوقت الذي يحتاجه، والمباريات التي تسمح بتجربة هذه الصيغة. وإذا استجاب، فقد يبدأ بالمساعدة من الدكة وينتهي بمنح مبابي بعض الراحة.','a_envoyer','2027-01-02T08:01:57',NULL,NULL);
+المهم معرفة الوقت الذي يحتاجه، والمباريات التي تسمح بتجربة هذه الصيغة. وإذا استجاب، فقد يبدأ بالمساعدة من الدكة وينتهي بمنح مبابي بعض الراحة.','file','2027-01-02T08:01:57','13181834','2027-01-02T10:16:04');
 INSERT INTO "posts" VALUES(2457,'🗞️ مقال مترجم | أليكسيس رودريغيز - ديفينسا سنترال | لماذا لا يندم ريال مدريد على تشيما؟
 
 خريج الأكاديمية صار لاعبًا منتظمًا في برايتون، لكن المقارنة مع تشواميني في التمرير تكشف فارقًا واضحًا.
@@ -69270,8 +69273,6 @@ INSERT INTO "posts" VALUES(2464,'🎙️ مؤتمر مورينيو | أبرز ا
 
 #ريال_مدريد_خيتافي #الليغا','immédiat','2027-01-02T09:31:52','buffer:6b38c41a5871fb99d5e7e2dc','2027-01-02T09:32:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:10:46',0.11,1797689400,0.87,1797688800,4.73829000000000055e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:15:40',0.12,1797689400,0.87,1797688800,0.0437289);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:45',0.12,1797689400,0.87,1797688800,4.84748999999999943e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:49',0.12,1797689400,0.87,1797688800,0.0525297);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:31:11',0.13,1797689400,0.87,1797688800,0.0463009);
@@ -71427,6 +71428,9 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T10:01:15',0.06,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:01:17',0.06,1798897800,0.75,1798898400,0.0167629);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:05:40',0.07,1798897800,0.75,1798898400,0.0167629);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:10:44',0.07,1798897800,0.75,1798898400,0.0167629);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:15:56',0.07,1798897800,0.75,1798898400,0.0141371);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:16:00',0.07,1798897800,0.75,1798898400,9.67790000000000056e-04);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:16:05',0.07,1798897800,0.75,1798898400,0.0167589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77814,4 +77818,5 @@ INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/02/mo
 INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-schrapt-zwarte-hand-maar-geeft-arbitrage-de-schuld-van-nederlagen-real','Mourinho schrapt ''zwarte hand'', maar geeft arbitrage de schuld van nederlagen Real','2027-01-02T09:55:35');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-pide-fichajes-pese-lesiones-vale-plantilla-20270102105505-nt.html','Mourinho no pide fichajes, pese a las lesiones: «Me vale esta plantilla»','2027-01-02T10:01:15');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/117216/mourinho-this-squad-is-enough-for-me-im-not-going-to-ask-for-signings','Mourinho: “This squad is enough for me, I’m not going to ask for signings”','2027-01-02T10:01:15');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a7294290675550600249-real-madrid-rodrygo-est-enfin-de-retour-au-real-madrid','Real Madrid : Rodrygo est enfin de retour','2027-01-02T10:15:56');
 COMMIT;
