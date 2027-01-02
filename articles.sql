@@ -861,7 +861,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
-INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',13,217191,20397);
+INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',15,260151,22535);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -1013,8 +1013,8 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',17,34,188981,62164,4183,3.09452100000000063e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',13,26,184114,157113,48467,1.13158539999999985e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',18,36,201492,64921,4482,3.24725200000000047e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',14,28,199402,169513,50306,1.20110819999999973e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',8,32,68188,28630,5420,0.00912108);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',5,10,7223,21528,45,0.0873043);
@@ -26839,6 +26839,8 @@ INSERT INTO "decisions" VALUES(3967,'2027-01-02T09:30:50','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3968,'2027-01-02T09:30:50','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','AS','“Endrick está tristísimo”','info',NULL,1,'PUBLISH','gardé par le tri · déclaration de l''adversaire (Getafe) · écarté à la rédaction : fusionné avec 1','garde',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3969,'2027-01-02T09:35:37','WEEK_MODE','https://as.com/futbol/primera/mourinho-lo-de-mano-negra-no-me-gusto-f202701-n/','AS','Mourinho: “Lo de ‘mano negra’ no me gustó”','conference',NULL,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر: مؤتمر مورينيو نفسه سبق نشره من البث المباشر','garde',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3970,'2027-01-02T09:40:40','WEEK_MODE','https://cadenaser.com/nacional/2027/01/02/mourinho-los-partidos-que-hemos-perdido-los-hemos-perdido-por-errores-del-arbitro-o-del-var-cadena-ser/','Cadena SER','Mourinho: "Los partidos que hemos perdido, los hemos perdido por errores del árbitro o del VAR"',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3971,'2027-01-02T09:46:04','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/02/mourinho-mano-negra-me-gusto.html','Marca','Mourinho: "Lo de la ''mano negra'' no me gustó"','conference',NULL,1,'PUBLISH','gardé par le tri · écarté à la rédaction : doublon de la conférence de Mourinho déjà publiée (direct)','garde',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3972,'2027-01-02T09:46:04','WEEK_MODE','https://cadenaser.com/nacional/2027/01/02/mourinho-cierra-la-puerta-al-mercado-de-fichajes-de-invierno-me-vale-esta-plantilla-no-voy-a-pedir-nada-al-club-cadena-ser/','Cadena SER','Mourinho cierra la puerta al mercado de fichajes de invierno: "Me vale esta plantilla. No voy a pedir nada al club"',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -71418,6 +71420,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T09:35:49',0.05,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:35:51',0.06,1798897800,0.75,1798898400,0.0167589);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:40:40',0.06,1798897800,0.75,1798898400,0.0130511);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:40:42',0.06,1798897800,0.75,1798898400,0.0167549);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:46:04',0.06,1798897800,0.75,1798898400,0.0152731);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:46:17',0.06,1798897800,0.75,1798898400,0.0695228);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77800,4 +77804,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mouri
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','“Endrick está tristísimo”','2027-01-02T09:31:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-lo-de-mano-negra-no-me-gusto-f202701-n/','Mourinho: “Lo de ‘mano negra’ no me gustó”','2027-01-02T09:35:49');
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/02/mourinho-los-partidos-que-hemos-perdido-los-hemos-perdido-por-errores-del-arbitro-o-del-var-cadena-ser/','Mourinho: "Los partidos que hemos perdido, los hemos perdido por errores del árbitro o del VAR"','2027-01-02T09:40:40');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/02/mourinho-cierra-la-puerta-al-mercado-de-fichajes-de-invierno-me-vale-esta-plantilla-no-voy-a-pedir-nada-al-club-cadena-ser/','Mourinho cierra la puerta al mercado de fichajes de invierno: "Me vale esta plantilla. No voy a pedir nada al club"','2027-01-02T09:46:04');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/02/mourinho-mano-negra-me-gusto.html','Mourinho: "Lo de la ''mano negra'' no me gustó"','2027-01-02T09:46:17');
 COMMIT;
