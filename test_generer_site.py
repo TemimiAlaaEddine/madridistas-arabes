@@ -592,7 +592,7 @@ assert g.texte_complet(_ops[0]).startswith("Une thèse") and not _lues, "page lu
 g.appeler_claude = lambda prompt, *a: "désolé"
 _ops[0]["_tri"] = {}
 g.noter_opinions(_ops[:1])
-assert _ops[0]["_tri"] == {}, "note illisible : les notes du tri décident"
+assert _ops[0]["_tri"] == {}, "note illisible : opinion sans note"
 g.noter_opinions([])
 _lues.clear()
 _abo = {"lien": "https://www.nytimes.com/athletic/1/2026/12/26/x/", "texte_flux": "Chapeau.", "type": "info", "publie": g.maintenant().isoformat()}
@@ -2053,6 +2053,14 @@ with tempfile.TemporaryDirectory() as tmp:
             assert _passage(_art("panne")) == ["as"]
         assert _passage() == ["as", "panne"]
         assert _passage(_art("lu")) == ["as", "panne", "lu"] and _attente() == [], "fini : rien à garder"
+        # seules les opinions sont filtrées : sous le seuil, jamais rédigée ; sinon en attente de son heure, même sans note (Claude en panne)
+        _opinions = {"faible": {"score": 3}, "forte": {"score": 7}, "sans note": {}}
+        _melange = lambda items, *a: ([it.update(type="opinion" if it["lien"] in _opinions else "info", _tri=_opinions.get(it["lien"], {"score": 1})) or it for it in items], [])
+        with mock.patch.multiple(g, trier=_melange, noter_opinions=lambda *a: None, phase=lambda: "WEEK_MODE"):
+            assert _passage(*map(_art, [*_opinions, "petite info"])) == ["as", "panne", "lu", "petite info"]
+        con = g.connexion()
+        assert [lien for (lien,) in con.execute("SELECT lien FROM attente_opinions ORDER BY lien")] == ["forte", "sans note"] and g.deja_vu(con, "faible")
+        con.close()
         # lot rédigé : un titre déjà pris, une entrée sans texte, un id illisible et un article oublié laissent une raison
         _lot = [_art(x) for x in ("écrit", "même titre", "sans texte", "id en lettres", "oublié")]
         con = g.connexion()

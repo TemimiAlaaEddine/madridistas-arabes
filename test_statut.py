@@ -259,7 +259,7 @@ c10 = sqlite3.connect(":memory:")
 c10.execute("CREATE TABLE articles (id INTEGER PRIMARY KEY, journal TEXT, lien TEXT, date TEXT, titre_original TEXT, texte TEXT)")
 c10.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
 c10.execute("CREATE TABLE decisions (lien TEXT, motif TEXT, date TEXT)")  # AS : adversaire repéré par le motif du tri, pas par le lien
-c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'information (importance 2, intérêt 2) · déclaration de l''adversaire (Alavés)', '2026-11-28T23:00:00')")
+c10.execute("INSERT INTO decisions VALUES ('https://as.com/matarazzo', 'gardé par le tri · déclaration de l''adversaire (Alavés)', '2026-11-28T23:00:00')")
 for i, (journal, lien, date, tweet, envoye) in enumerate([
         ("AS", "https://as.com/liste", "2026-11-27T12:40:00", "📝 القائمة | 23 لاعبًا", "2026-11-27T12:44:13"),
         ("Marca", "https://www.marca.com/futbol/alaves/2026/11/28/quique.html", "2026-11-28T23:09:44", "🗣️ ألافيس | كيكي: «...»", "2026-11-28T23:15:00"),
@@ -422,7 +422,7 @@ assert len(_ids) == len(set(_ids)), [i for i in _ids if _ids.count(i) > 1]
 assert not (_perdues := set(re.findall(r'href="#([^"]+)"', html)) - set(_ids)), _perdues
 assert html.count("http-equiv") == 1 and '<noscript><meta http-equiv="refresh"' in html
 
-# 12. contenu publié par type, écarté par motif, sélection en observation (7 jours)
+# 12. contenu publié par type, écarté par motif (7 jours)
 assert s.type_tweet("🗞️ مقال مترجم | x") in s.OPINIONS and s.type_tweet("🗞️ مقالات مترجمة | x") in s.OPINIONS
 assert s.type_tweet("🧠 قراءة | x") == "Lecture (opinion)" and s.type_tweet("🗣️ بيلينغهام | «...»") == "Déclaration"
 assert s.type_tweet("💬 بعد المباراة | فالفيردي: «...»") == "Après-match (joueurs)" and s.type_tweet("🎙️ مؤتمر كورتوا | «»") == "Conférence"
@@ -433,13 +433,11 @@ assert s.motif_court("bloqué : doublon du thread de l'article 813") == "doublon
 assert s.motif_court("bloqué : quota Typefully") == "quota Typefully"
 c12 = sqlite3.connect(":memory:")
 c12.execute("CREATE TABLE posts (article_id INTEGER, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT)")
-c12.execute("CREATE TABLE decisions (date TEXT, phase TEXT, decision TEXT)")
 _now = datetime(2026, 11, 29, 12, 0)
 for i, (tw, st) in enumerate([("🧠 قراءة | a", "file"), ("🔥 نقاش | b", "file"), ("📰 خبر | c", "immédiat"),
                               ("📰 خبر | d", "bloqué : doublon du tweet de l'article 4"), ("📰 خبر | e", "bloqué : doublon du tweet de l'article 9")]):
     c12.execute("INSERT INTO posts VALUES (?, ?, ?, '2026-11-28T10:00:00', ?, '2026-11-28T10:05:00')",
                 (i, tw, st, "sans" if st.startswith("bloqué") else "1"))
-c12.executemany("INSERT INTO decisions VALUES ('2026-11-28T10:00:00', 'POST_MATCH_24H', ?)", [("PUBLISH",), ("IGNORE",), ("IGNORE",)])
 c12.execute("CREATE TABLE unes (jour TEXT, journal TEXT, titres TEXT, x TEXT, facebook TEXT)")
 c12.executemany("INSERT INTO unes VALUES (?, ?, '[]', ?, NULL)", [("2026-11-28", "marca", "31"), ("2026-11-28", "as", "sans"),
                                                                    ("2026-11-27", "marca", "29"), ("2026-11-10", "as", "12")])
@@ -447,27 +445,26 @@ c12.execute("CREATE TABLE resumes (jour TEXT, typefully TEXT)")
 c12.executemany("INSERT INTO resumes VALUES (?, ?)", [("2026-11-28", "40"), ("2026-11-27", "vide")])
 _ct = s.contenu(c12, _now, {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "fin"]}}, [{"debut": "2026-11-28T22:10:00", "tweets": ["x"]}])
 assert _ct["total"] == 3 and _ct["opinions"] == 2 and ("Direct du match", 3) in _ct["types"] and ("Conférence en direct", 1) in _ct["types"], _ct
-assert _ct["ecartes"] == [("doublon du tweet", 2)] and _ct["decisions"] == {"POST_MATCH_24H": {"PUBLISH": 1, "IGNORE": 2}}
+assert _ct["ecartes"] == [("doublon du tweet", 2)]
 assert ("Unes de Marca et AS", 2) in _ct["types"] and ("Résumé du jour", 1) in _ct["types"], "sans le Real, vide ou trop vieux : pas compté"
 _h = s.contenu_html(_ct)
-assert 'id="contenu"' in _h and "3 tweets publiés en 7 jours, dont 2 opinions (67 %)" in _h and "<th>POST_MATCH_24H</th><td>1</td><td>0</td><td>2</td>" in _h
+assert 'id="contenu"' in _h and "3 tweets publiés en 7 jours, dont 2 opinions (67 %)" in _h
 assert "les unes et le résumé du jour" in _h
-assert "active pour les opinions, en observation pour les infos" in _h
 
 # 13. opinions écartées par la sélection (48 h) : dernière décision par lien, opinions gardées par le tri seulement
 c13 = sqlite3.connect(":memory:")
 c13.execute("CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, lien TEXT, journal TEXT, titre TEXT, type TEXT, decision TEXT, motif TEXT, actuel TEXT)")
 c13.executemany("INSERT INTO decisions (date, lien, journal, titre, type, decision, motif, actuel) VALUES (?,?,?,?,?,?,?,?)", [
-    ("2026-12-02T10:00:00", "u1", "AS", "Opinion faible", "opinion", "IGNORE", "opinion peu originale (originalité 1, intérêt 2)", "garde"),
-    ("2026-12-02T10:00:00", "u2", "Marca", "Reportée", "opinion", "IGNORE", "attend la fin du match", "garde"),
-    ("2026-12-02T12:00:00", "u2", "Marca", "Reportée", "opinion", "PUBLISH", "opinion originale", "garde"),  # retriée puis publiée
-    ("2026-12-02T10:00:00", "u3", "AS", "Info", "info", "IGNORE", "déjà publiée", "garde"),
+    ("2026-12-02T10:00:00", "u1", "AS", "Opinion faible", "opinion", "IGNORE", "opinion notée 3/10 (seuil 4)", "garde"),
+    ("2026-12-02T10:00:00", "u2", "Marca", "Reportée", "opinion", "IGNORE", "opinion pendant le match", "garde"),
+    ("2026-12-02T12:00:00", "u2", "Marca", "Reportée", "opinion", "PUBLISH", "opinion notée 7/10", "garde"),  # retriée puis publiée
+    ("2026-12-02T10:00:00", "u3", "AS", "Info d'avant le 2 janv.", "info", "IGNORE", "déjà publiée", "garde"),
     ("2026-12-02T10:00:00", "u4", "AS", "Écartée par le tri", "opinion", "IGNORE", "écarté par le tri", "ecarte"),
     ("2026-11-29T10:00:00", "u5", "AS", "Trop vieille", "opinion", "IGNORE", "x", "garde")])
 _oe = s.opinions_ecartees(c13, "2026-11-30T12:00:00")
 assert [o["lien"] for o in _oe] == ["u1"], _oe
 _h13 = s.ecartees_html(_oe)
-assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "originalité 1, intérêt 2" in _h13 and "Voir 1 opinion écartée" in _h13 and "refusées par la sélection 1" in _h13
+assert 'id="ecartees"' in _h13 and 'href="u1"' in _h13 and "opinion notée 3/10 (seuil 4)" in _h13 and "Voir 1 opinion écartée" in _h13 and "refusées par la sélection 1" in _h13
 assert "Aucune opinion écartée" in s.ecartees_html([])
 import sqlite3 as _sq
 _cp = _sq.connect(":memory:")

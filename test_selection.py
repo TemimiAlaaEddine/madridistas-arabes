@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as tmp:
     try:
         _i = lambda lien, publie="2026-12-28T10:00:00", bascule=True, **k: {
             "lien": lien, "cle": lien, "source": "Marca", "titre": lien, "type": "info", "publie": publie,
-            "_tri": {"importance": 3, "originalite": 3, "interet": 3, "urgence": 1, "confirme": True, "etape": 4, "bascule": bascule}, **k}
+            "_tri": {"confirme": True, "etape": 4, "bascule": bascule}, **k}
         _lot = [_i("bombe"), _i("sans date", None), _i("veille", "2026-12-27T20:00:00"), _i("petite", bascule=False), _i("club", officiel=True)]
         g.marquer_vus([], _db)  # crée la table, comme la collecte
         _c = g.connexion()
@@ -88,67 +88,33 @@ with tempfile.TemporaryDirectory() as tmp:
         g.connexion = _connexion
 print("OK jour des canulars")
 
-# fiabilité calculée par le code, jamais par le modèle
-assert s.fiabilite({"officiel": True, "source": "Real Madrid CF"}) == 1
-assert s.fiabilite({"source": "Marca - Opinion"}) == 2 and s.fiabilite({"source": "Defensa Central"}) == 3  # jugé comme les autres (1er déc.)
-assert s.fiabilite({"source": "Foot Mercato"}) == 3
-assert s.notes_valides({"importance": "2", "originalite": 9, "interet": -1, "urgence": 0}) == \
-    {"importance": 2, "originalite": 3, "interet": 0, "urgence": 0}
-assert s.notes_valides({"importance": 2}) is None
-print("OK fiabilité et notes")
-
-# décisions
-n = lambda imp=1, ori=1, inte=1, urg=0: {"importance": imp, "originalite": ori, "interet": inte, "urgence": urg}
-assert s.decider("info", None, 1, cal.SEMAINE)[0] == "PUBLISH", "site du club"
-assert s.decider("conference", None, 2, cal.SEMAINE)[0] == "PUBLISH", "chaque déclaration part"
-assert s.decider("info", None, 2, cal.SEMAINE)[0] == "REVIEW", "notes absentes : relecture"
-assert s.decider("info", n(imp=1, urg=1), 2, cal.LIVE)[0] == "IGNORE" and s.decider("info", n(urg=3), 2, cal.LIVE)[0] == "PUBLISH"
-assert s.decider("opinion", n(ori=2, inte=2), 2, cal.SEMAINE)[0] == "PUBLISH"
-# 3 déc. : plus d'opinions en semaine et après le match, moins avant, aucune pendant le match
-assert s.decider("opinion", n(ori=1, inte=2), 2, cal.SEMAINE)[0] == "PUBLISH" and s.decider("opinion", n(ori=1, inte=2), 2, cal.POST)[0] == "PUBLISH"
-assert s.decider("opinion", n(ori=1, inte=2), 2, cal.PRE)[0] == "IGNORE" and s.decider("opinion", n(ori=2, inte=2), 2, cal.PRE)[0] == "PUBLISH"
-assert s.decider("opinion", n(ori=1, inte=1), 2, cal.SEMAINE)[0] == "IGNORE", "opinion qui n'apporte rien"
-assert s.decider("opinion", n(ori=0, inte=3), 2, cal.SEMAINE)[0] == "IGNORE", "redite"
-assert s.decider("opinion", n(ori=3, inte=3, urg=3, imp=3), 2, cal.LIVE)[0] == "IGNORE", "aucune opinion pendant le match"
-assert s.decider("opinion", n(ori=2, inte=1), 2, cal.POST)[0] == "PUBLISH", "après un match, les analyses sont attendues"
-assert s.decider("opinion", n(ori=3, inte=3), 4, cal.SEMAINE)[0] == "IGNORE", "seconde main"
-assert s.decider("info", n(imp=2), 3, cal.SEMAINE, confirme=False)[0] == "REVIEW", "rumeur importante, source peu sûre"
-assert s.decider("info", n(imp=3, ori=0), 2, cal.SEMAINE)[0] == "IGNORE", "déjà publiée"
-assert s.decider("info", n(imp=1), 2, cal.SEMAINE)[0] == "IGNORE" and s.decider("info", n(imp=1), 2, cal.PRE)[0] == "PUBLISH"
-print("OK décisions")
-
-# trace : une ligne par article trié, notes, fiabilité, décision et ce que le tri actuel a fait
+# trace : une ligne par article trié. Opinion filtrée sur sa note (toutes ses règles : « barème des opinions ») ; info jamais écartée, même petite,
+# pendant un match ou sans réponse lisible du tri (2 janv. : 273 des 616 infos écrites en trois semaines étaient notées « IGNORE » par un filtre sans effet)
+s.CONFIG["seuil_opinion"] = 4
 con = sqlite3.connect(":memory:")
-gardes = [{"lien": "a", "source": "Marca", "titre": "T", "type": "opinion", "_tri": {**n(ori=2, inte=2), "confirme": True}},
-          {"lien": "b", "source": "AS", "titre": "U", "type": "info", "_tri": {"importance": "?"}}]
+gardes = [{"lien": "a", "source": "Marca", "titre": "T", "type": "opinion", "_tri": {"score": 7}},
+          {"lien": "b", "source": "AS", "titre": "U", "type": "info", "_tri": {"interet": "?"}},
+          {"lien": "e", "source": "AS", "titre": "Özil", "type": "info", "_tri": {"interet": 9, "confirme": False, "score": 2}}]
 ecartes = [{"lien": "c", "source": "Foot Mercato", "titre": "V"}]
-assert s.noter(con, gardes, ecartes, cal.SEMAINE) == {"a": "PUBLISH", "b": "REVIEW", "c": "IGNORE"}
-lignes = con.execute("SELECT lien, fiabilite, originalite, decision, actuel, motif FROM decisions ORDER BY lien").fetchall()
-assert lignes[0][:5] == ("a", 2, 2, "PUBLISH", "garde") and lignes[2][3:5] == ("IGNORE", "ecarte") and lignes[1][2] is None
+assert s.noter(con, gardes, ecartes, cal.SEMAINE) == {"a": "PUBLISH", "b": "PUBLISH", "e": "PUBLISH", "c": "IGNORE"}
+assert s.noter(con, gardes[1:], [], cal.LIVE) == {"b": "PUBLISH", "e": "PUBLISH"}
+assert con.execute("SELECT DISTINCT lien, interet, confirme, score, decision, actuel, motif FROM decisions ORDER BY lien").fetchall() == [
+    ("a", None, 1, 7, "PUBLISH", "garde", "opinion notée 7/10"), ("b", None, 1, None, "PUBLISH", "garde", "gardé par le tri"),
+    ("c", None, 1, None, "IGNORE", "ecarte", "écarté par le tri"), ("e", 3, 0, 2, "PUBLISH", "garde", "gardé par le tri")]
 print("OK trace des décisions")
 # déjà gardés (page refusée, Léo Lemaître 1er déc.) : repris sans nouveau tri ; écarté par le tri ou opinion IGNORE : retriés
-s.noter(con, [{"lien": "d", "source": "Marca", "titre": "W", "type": "opinion", "_tri": n(ori=1, inte=1)}], [], cal.LIVE)
+s.noter(con, [{"lien": "d", "source": "Marca", "titre": "W", "type": "opinion", "_tri": {"score": 9}}], [], cal.LIVE)
 assert s.deja_gardes(con, {"a", "b", "c", "d", "z"}) == {"a": "opinion", "b": "info"}
 print("OK déjà triés")
-# interview d'après-match d'un joueur (2 déc.) : part quelles que soient les notes ; adversaire : repère dans le motif
-assert s.noter(con, [{"lien": "j", "source": "AS", "titre": "X", "type": "info", "joueur": True, "_tri": n(imp=0, inte=0)},
-                     {"lien": "k", "source": "AS", "titre": "Y", "type": "info", "adversaire": "Athletic Club", "_tri": n(imp=2)}],
-               [], cal.POST) == {"j": "PUBLISH", "k": "PUBLISH"}
-assert "déclaration de l'adversaire (Athletic Club)" in con.execute("SELECT motif FROM decisions WHERE lien = 'k'").fetchone()[0]
-print("OK déclarations d'après-match")
-# 3 déc. : déclaration de l'adversaire et blessure d'un joueur du Real publiées quelles que soient les notes
-assert s.noter(con, [{"lien": "adv", "source": "AS", "titre": "Matarazzo", "type": "info", "adversaire": "Real Sociedad", "_tri": n(imp=1)},
-                     {"lien": "bl", "source": "Marca", "titre": "Konaté, baja", "type": "info", "_tri": {**n(imp=1), "blessure": True, "score": 6}},
-                     {"lien": "an", "source": "AS", "titre": "Özil", "type": "info", "_tri": {**n(imp=0), "blessure": False, "score": 2}}],
-               [], cal.SEMAINE) == {"adv": "PUBLISH", "bl": "PUBLISH", "an": "IGNORE"}
-assert con.execute("SELECT motif FROM decisions WHERE lien = 'adv'").fetchone()[0] == "toujours publiée · déclaration de l'adversaire (Real Sociedad)"
-assert con.execute("SELECT score FROM decisions WHERE lien = 'bl'").fetchone()[0] == 6, "note 0-10 des infos gardée"
-s.noter(con, [{"lien": "gr", "source": "AS", "titre": "Z", "type": "opinion",
-               "_tri": {**n(ori=2, inte=2), "grille": {"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "apport": 0}}}], [], cal.SEMAINE)
-assert con.execute("SELECT score, grille FROM decisions WHERE lien = 'gr'").fetchone() == (6, "21210"), "détail de la grille gardé"
-print("OK adversaire et blessures")
+# déclaration de l'adversaire : repère dans le motif, lu par la régie (statut.etape_adversaire)
+s.noter(con, [{"lien": "adv", "source": "AS", "titre": "Matarazzo", "type": "info", "adversaire": "Real Sociedad", "_tri": {}},
+              {"lien": "gr", "source": "AS", "titre": "Z", "type": "opinion",
+               "_tri": {"grille": {"these": 2, "matiere": 1, "angle": 2, "actualite": 1, "apport": 0}}}], [], cal.SEMAINE)
+assert con.execute("SELECT motif FROM decisions WHERE lien = 'adv'").fetchone()[0] == "gardé par le tri · déclaration de l'adversaire (Real Sociedad)"
+assert con.execute("SELECT score, grille, motif FROM decisions WHERE lien = 'gr'").fetchone() == (6, "21210", "opinion notée 6/10"), "détail de la grille gardé"
+print("OK adversaire et grille")
 # verdict de la rédaction (13 déc.) : raison du rejet gardée ; propos du Real pris pour l'adversaire : plus compté comme lui
-s.noter(con, [{"lien": x, "source": "AS", "titre": x, "type": "info", "adversaire": "Osasuna", "_tri": n(imp=1)} for x in ("r1", "r2", "r3")], [], cal.PRE)
+s.noter(con, [{"lien": x, "source": "AS", "titre": x, "type": "info", "adversaire": "Osasuna", "_tri": {}} for x in ("r1", "r2", "r3")], [], cal.PRE)
 s.noter_redaction(con, [{"lien": x, "adversaire": "Osasuna"} for x in ("r1", "r2", "r3")],
                   [{"id": 1, "ecarte": "ancien joueur"}, {"id": 2, "titre": "ع", "adversaire": False}, {"id": 3, "titre": "ع", "adversaire": True}, {"id": 9}])
 _mo = dict(con.execute("SELECT lien, motif FROM decisions WHERE lien IN ('r1', 'r2', 'r3')"))
@@ -168,11 +134,11 @@ try:
 except ValueError:
     assert len(appels) == 2
 # tri : notes rattachées aux articles gardés ; illisible après relance : None (le passage ne rédige rien)
-g.appeler_claude = lambda p, *a: '[{"id": 1, "type": "info", "importance": 2, "originalite": 1, "interet": 2, "urgence": 0, "confirme": false}]'
+g.appeler_claude = lambda p, *a: '[{"id": 1, "type": "info", "interet": 2, "confirme": false}]'
 gardes, ecartes = g.trier([{"titre": "Fichaje", "resume": "", "source": "AS", "lien": "x"}])
 # 19 déc. : bascule jugée par le tri, « 🚨 عاجل » posé par le code
 import threads as _t
-_b = lambda lien, **k: {"lien": lien, "source": "ge.globo", "titre": lien, "type": "info", "_tri": {**n(imp=2), **k}}
+_b = lambda lien, **k: {"lien": lien, "source": "ge.globo", "titre": lien, "type": "info", "_tri": k}
 _con = sqlite3.connect(":memory:")
 s.noter(_con, [_b("oui", bascule=True), _b("rumeur", bascule=True, confirme=False), _b("non", bascule=False), _b("tirage", tirage=True)], [], cal.SEMAINE)
 assert [s.jugement(_con, x)[0] for x in ("oui", "rumeur", "non", "tirage", "inconnu")] == [True, False, False, True, False]
@@ -188,7 +154,6 @@ assert [s.part_seule(_j("Matteo Moretto", e)) for e in ("intérêt", "accord", "
 assert [s.part_seule(_j("Florian Plettenberg", e)) for e in ("intérêt", "négociation", "pronostic")] == [0, 1, 0]
 assert s.part_seule(_j("Matteo Moretto", "fait", score=2)) is None, "anecdote : règle ordinaire"
 assert s.part_seule(_j("Florian Plettenberg", "accord", domaine=False)) is None and s.part_seule(_j(None, "intérêt")) is None and s.part_seule({}) is None
-assert s.fiabilite({"source": "Defensa Central", "_tri": _j("Matteo Moretto", "intérêt")}) == 2
 s.noter(_con, [_b("accord", bascule=True, confirme=False, **_j("Matteo Moretto", "accord")), _b("intérêt", bascule=True, **_j("Matteo Moretto", "intérêt")),
                _b("offre", bascule=True, confirme=False, **_j("Matteo Moretto", "négociation")), _b("offre niveau 2", bascule=True, **_j("Florian Plettenberg", "négociation")),
                _b("accord niveau 2", bascule=True, confirme=False, **_j("Florian Plettenberg", "accord")), _b("offre presse", bascule=True, **_j(None, "négociation")),
@@ -292,16 +257,13 @@ assert _ph(2, "https://ge/None") == _bonne, "image cassée en base : celle de la
 assert _th.medias_thread({"article_id": 1, "tweet": "📸 خارج الملعب | x", "journal": "AS", "lien": "https://as/x", "image": "https://ge/None", "galerie": "[]"}) == []
 commun.lire_page_secours, _th.telecharger_image = _vrais_ph
 print("OK hors du terrain")
-assert gardes[0]["_tri"]["importance"] == 2 and gardes[0]["_tri"]["confirme"] is False
+assert gardes[0]["_tri"]["interet"] == 2 and gardes[0]["_tri"]["confirme"] is False
 g.appeler_claude = lambda p, *a: "désolé"
 assert g.trier([{"titre": "Fichaje", "resume": "", "source": "AS", "lien": "x"}]) is None
 g.appeler_claude = commun.appeler_claude
 print("OK relance JSON")
-r = s.rapport(con)
-assert "observation" in r and "REVIEW  AS | U (notes du tri absentes ou invalides)" in r, r
-print("OK rapport")
 
-# plan des opinions (observation, 3 déc.) : heures fixes selon le mode, les mieux notées d'abord
+# plan des opinions (3 déc.) : heures fixes selon le mode, les mieux notées d'abord
 assert s.score_valide({"score": "12"}) == 10 and s.score_valide({}) is None
 assert s.pas_creneau(cal.SEMAINE, None) == 3 and s.pas_creneau(cal.PRE, None) == 2 and s.pas_creneau(cal.LIVE, None) is None
 assert s.pas_creneau(cal.POST, timedelta(hours=4)) == 1 and s.pas_creneau(cal.POST, timedelta(hours=8)) == 2
@@ -329,11 +291,10 @@ with tempfile.TemporaryDirectory() as tmp:
                          "CREATE TABLE articles (id INTEGER, section TEXT, mode TEXT); CREATE TABLE unes (jour TEXT, x TEXT);"
                          "CREATE TABLE resumes (jour TEXT, typefully TEXT)")
         reserve = commun.CONFIG.get("typefully_reserve", 0)
-        op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {**n(ori=2, inte=2), "score": score}}
+        op = lambda lien, score, titre="T": {"lien": lien, "source": "AS", "titre": titre, "type": "opinion", "_tri": {"score": score}}
         s.CONFIG["plafond_opinions"] = {"WEEK_MODE": 6, "POST_MATCH_24H": 8, "PRE_MATCH_24H": 3}  # plafonds du test, pas ceux de config.json
         # semaine, 11 h à Madrid : le quota en permettrait 3, le plafond (6 sur 6 h-minuit) en permet 2 à l'heure fixe de 9 h
         s.noter(cp, [op("a", 8), op("b", 3), op("c", None), op("d", 6)], [], cal.SEMAINE)
-        s.noter(cp, [{**op("z", 10), "_tri": {**n(ori=1, inte=1), "score": 10}}], [], cal.SEMAINE)  # écartée par la sélection : jamais choisie
         s.mettre_en_attente(cp, [op(l, 0) for l in "abcd"])
         assert s.planifier(cp, datetime(2026, 11, 30, 10), autres=10, quota=reserve + 15) == "2026-11-30 09h (3 h)"
         assert [l for (l,) in cp.execute("SELECT lien FROM plan_opinions WHERE etat = 'choisie' ORDER BY id")] == ["a", "d"]
@@ -429,13 +390,8 @@ assert s.score_valide({"grille": {"these": 5, "matiere": 2, "angle": 0, "actuali
 assert s.score_valide({"grille": {"these": 2}, "score": 6}) == 6, "grille incomplète : le score"
 assert s.grille_texte({"grille": {"these": 2, "matiere": 5, "angle": 1, "actualite": 0, "apport": 1}}) == "22101", "détail borné à 2"
 assert s.grille_texte({"grille": {"these": 2}}) is None and s.grille_texte({"score": 6}) is None
-_n = {"importance": 1, "originalite": 1, "interet": 2, "urgence": 0}
-s.CONFIG["seuil_opinion"] = 4
-assert s.decider("opinion", _n, 3, cal.SEMAINE, score=7)[0] == "PUBLISH", "un 7/10 passe même avec originalité 1"
-assert s.decider("opinion", _n, 3, cal.SEMAINE, score=3)[0] == "IGNORE"
-assert [s.decider("opinion", None, 3, cal.SEMAINE, score=x)[0] for x in (1, 5, None)] == ["IGNORE", "PUBLISH", "REVIEW"], "notes du tri absentes : la note sur le texte décide (La Galerna, 23 déc.)"
-assert s.decider("opinion", _n, 3, cal.SEMAINE)[0] == "PUBLISH", "sans grille : l'ancienne règle"
-assert s.decider("opinion", _n, 3, cal.LIVE, score=9)[0] == "IGNORE", "jamais pendant le match"
+assert [s.decider(x, m)[0] for m in (cal.SEMAINE, cal.PRE, cal.POST) for x in (3, 4, None)] == ["IGNORE", "PUBLISH", "PUBLISH"] * 3, "sans note : en dernier"
+assert [s.decider(x, cal.LIVE)[0] for x in (9, None)] == ["IGNORE"] * 2, "jamais pendant le match"
 _cd = sqlite3.connect(":memory:")
 s.connexion_plan(_cd)
 _cd.execute("INSERT INTO creneaux (cle, date, choisis) VALUES ('k', '2026-12-05T08:00:00', 1)")

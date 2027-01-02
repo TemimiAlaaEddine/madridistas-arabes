@@ -17,10 +17,10 @@ Toutes les 5 minutes le jour et 10 la nuit, un passage complet tourne sur GitHub
 1. **Collecte** — 34 flux et sites de presse (Marca, AS, ABC, L'Équipe,
    The Guardian, site officiel du club, et d'autres), lus par RSS, sitemaps
    et pages WordPress.
-2. **Tri et rédaction** — Claude note chaque article (importance,
-   originalité, intérêt, urgence, confirmation) ; une politique éditoriale
-   codée (`selection.py`) décide publier, relire ou ignorer selon le moment
-   du calendrier : semaine, avant-match, direct, après-match.
+2. **Tri et rédaction** — Claude garde ce qui mérite d'être publié, puis le
+   rédige ; une politique éditoriale codée (`selection.py`) regroupe les
+   petites infos et ne publie que les meilleures opinions, à des heures qui
+   dépendent du calendrier : semaine, avant-match, après-match.
 3. **Contrôle qualité** — chaque publication est vérifiée avant l'envoi :
    longueur, source citée, ton, doublons des dernières 48 h, étiquettes
    réservées (✅ seulement pour le site officiel du club).

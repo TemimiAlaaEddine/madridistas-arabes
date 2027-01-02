@@ -1091,11 +1091,11 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 <li>Cette page : régénérée après chaque passage. Si elle a plus de 30 min, elle passe d'elle-même en alerte « Données périmées ».</li></ol></section>"""
 
 GLOSSAIRE = [
-    ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à la fin vue par le suivi du match ; sans suivi, 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json). Elle décide des opinions (sélection, heures fixes, plafond : voir Plan des opinions) ; pour les infos, elle sert encore seulement à noter les décisions de selection.py."),
+    ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à la fin vue par le suivi du match ; sans suivi, 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json). Elle ne décide que des opinions (sélection, heures fixes, plafond : voir Plan des opinions)."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure). Ce qui part par Buffer n'y compte pas, sauf les relais (voir Buffer) ; en décembre, la projection reste haute quelques jours, car le rythme compte les jours d'avant Buffer (3 déc.)."),
     ("g-buffer", "Buffer", "Second outil de publication sur X, gratuit, en service depuis le 3 décembre : direct du match, conférences, déclarations, liste des convoqués, compositions, unes, résumé du jour et nouvelles publiées tout de suite (depuis le 4 décembre) partent par Buffer, hors quota Typefully. Si Buffer échoue, Typefully publie à sa place (« relais », compté sur son quota). Limites : 100 posts par jour sur le compte X, et 1 000 requêtes par 30 jours glissants pour l'API gratuite (compteur donné par Buffer). L'état est relu par le passage principal toutes les 12 h au plus, pour ménager ces requêtes. Un post parti par Buffer se retire à la main sur X."),
-    ("g-selection", "Sélection", "Politique éditoriale (selection.py) : pour chaque article gardé, le tri note importance, originalité, intérêt, urgence et confirmation ; le code ajoute la fiabilité de la source et décide Publier, À relire ou Ignorer selon la phase. Active pour les opinions depuis le 1er décembre : une opinion « Ignorer » n'est pas rédigée (liste « Opinions écartées ») ; une opinion retenue part en salle d'attente (voir Plan des opinions). Une opinion arrivée pendant le match est toujours écartée. Pour les infos, elle reste en observation : ces chiffres servent à calibrer les seuils (bilan prévu vers le 7 décembre, `python selection.py`)."),
+    ("g-selection", "Sélection", f"Ce que deviennent les opinions gardées par le tri (selection.py). Chacune est lue puis notée sur 10 : sous {CONFIG['seuil_opinion']}, elle n'est pas rédigée (liste « Opinions écartées ») ; sinon elle part en salle d'attente (voir Plan des opinions). Une opinion arrivée pendant le match est toujours écartée. Les infos gardées par le tri sont toutes publiées, les petites dans « على هامش اليوم »."),
     ("g-plan", "Plan des opinions", f"Actif depuis le 3 décembre (selection.py) : les opinions retenues attendent en salle d'attente ; à chaque heure fixe, de 6 h à minuit (heure de Madrid), les mieux notées sur 10 sont rédigées et publiées. Heures fixes toutes les 3 h en semaine, toutes les 2 h avant et après un match. Plafond par mode, réparti sur la journée : {CONFIG['plafond_opinions']['WEEK_MODE']} en semaine, {CONFIG['plafond_opinions']['POST_MATCH_24H']} après un match, {CONFIG['plafond_opinions']['PRE_MATCH_24H']} avant ; le quota Typefully (moins une réserve de {CONFIG['typefully_reserve']}) reste la limite dure. Rien pendant le match, dans les {CONFIG['fenetre_avant_match_heures']} h avant le coup d'envoi ni la nuit (minuit-6 h). Une opinion qui attend plus de 24 h, ou dont le mode a changé, expire. Les avis de plusieurs auteurs sur un même sujet font un seul post « 🗞️ الصحافة », les notes des joueurs sont à part : un tableau en image avec la note de chaque journal et la moyenne, le lendemain du match à partir de 6 h (notes.py)."),
     ("g-bright", "Quota Bright Data", "Requêtes du mois sur l'offre gratuite de Bright Data : 5 000 par mois, pot commun du compte (toutes les zones Web Unlocker et SERP ; compteur officiel, lu dans son API : il compte tous les workflows). Le direct du match (Sofascore), les directs de conférence et les pages refusées par un site (403) en consomment : une page d'article n'est relue qu'une fois, et plus du tout quand la projection du mois dépasse 80 % (commun.lire_page_secours). La projection prolonge le rythme du mois ; une issue GitHub est ouverte au-delà de 80 %. Rien n'est facturé : au-delà de 5 000, les requêtes de Bright Data échouent jusqu'au 1er du mois suivant : le direct du match s'arrêterait. Aucun produit payant de Bright Data n'est utilisé."),
     ("g-claude", "Appels à Claude", "Appels faits par le passage principal depuis minuit (heure de Madrid) : tri, rédaction, découpage en threads, contrôles. Compteur du projet (l'abonnement Claude n'a pas d'API d'usage) ; les directs de conférence et l'analyse d'après-match n'y figurent pas. Utile pour repérer un passage qui s'emballe."),
@@ -1187,7 +1187,7 @@ def plan_opinions(con, utc, madrid, perdues=()):
     return dict(tuile, plafond=compteur)  # repris dans la carte des opinions publiées et écartées
 
 
-# --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté, la sélection en observation
+# --- contenu publié par type (point 4, 29 nov.) : le mélange réel du compte, ce qui a été écarté
 TYPES = {"🗞️ مقال مترجم": "Opinion traduite", "🗞️ مقالات مترجمة": "Revue de presse (opinions)",
          "🗞️ رأي مترجم": "Opinion traduite", "🗞️ آراء مترجمة": "Revue de presse (opinions)",
          "🧠 قراءة": "Lecture (opinion)", "🔥 نقاش": "Débat (opinion)", "📰 خبر": "Nouvelle", "🔄 ميركاتو": "Mercato",
@@ -1226,8 +1226,7 @@ def motif_court(statut):
 
 def contenu(con, utc, direct=None, sessions=None):
     """Publications des 7 derniers jours par type (tweets des articles envoyés, plus ceux des directs de match et de conférence, les
-    unes de Marca et AS et le résumé du jour),
-    ce qui a été écarté ou bloqué (par motif), et les décisions de la sélection en observation (par phase)."""
+    unes de Marca et AS et le résumé du jour), et ce qui a été écarté ou bloqué (par motif)."""
     from calendrier import lire_direct
     depuis = utc - timedelta(days=7)
     types = Counter(type_tweet(tw) for (tw,) in lignes(
@@ -1253,12 +1252,9 @@ def contenu(con, utc, direct=None, sessions=None):
               ("يوم المباراة", jours[0][0] if jours else 0))
     rangs = types.most_common() + [(nom, n) for nom, n in autres if n]
     ecartes = Counter(motif_court(st) for (st,) in lignes(con, "SELECT statut FROM posts WHERE statut LIKE 'bloqu%' AND date >= ?", iso(depuis)))
-    decisions = {}
-    for phase, decision, n in lignes(con, "SELECT phase, decision, count(*) FROM decisions WHERE date >= ? GROUP BY 1, 2", iso(depuis)):
-        decisions.setdefault(phase, {})[decision] = n
     opinions = sum(n for nom, n in types.items() if nom in OPINIONS)
     return {"types": sorted(rangs, key=lambda r: -r[1]), "opinions": opinions, "total": sum(types.values()),
-            "ecartes": ecartes.most_common(), "decisions": decisions}
+            "ecartes": ecartes.most_common()}
 
 
 def contenu_html(c):
@@ -1266,16 +1262,11 @@ def contenu_html(c):
         return ""
     resume = (f"{c['total']} tweets publiés en 7 jours, dont {c['opinions']} opinions "
               f"({round(c['opinions'] / c['total'] * 100) if c['total'] else 0} %) ; en plus, les tweets des directs, les unes et le résumé du jour.")
-    phases = sorted(c["decisions"])
-    table = ("<div class=\"defile\"><table><thead><tr><th>Phase</th><th>Publier</th><th>À relire</th><th>Ignorer</th></tr></thead><tbody>"
-             + "".join(f"<tr><th>{e(p)}</th>" + "".join(f"<td>{c['decisions'][p].get(k, 0)}</td>" for k in ("PUBLISH", "REVIEW", "IGNORE"))
-                       + "</tr>" for p in phases) + "</tbody></table></div>") if phases else '<p class="vide">Aucune décision notée ces 7 jours.</p>'
     return ('<div class="graphes contenu">'
             f'<section class="carte" id="contenu"><h2>Contenu publié <small>par type, 7 jours</small></h2><p class="resume">{e(resume)}</p>'
             + barres(c["types"], "Rien de publié ces 7 derniers jours.") + "</section>"
             '<section class="carte"><h2>Écarté ou bloqué <small>par motif, 7 jours</small></h2>'
-            + barres(c["ecartes"], "Rien d'écarté ni de bloqué ces 7 derniers jours.")
-            + f'<h3>Sélection {q("g-selection", "sélection")} <small>active pour les opinions, en observation pour les infos</small></h3>{table}</section></div>')
+            + barres(c["ecartes"], "Rien d'écarté ni de bloqué ces 7 derniers jours.") + "</section></div>")
 
 
 # --- carte « Match » et agenda (demande du 29 nov. : le 28 nov., l'utilisateur a dû demander où était la conférence)
@@ -1824,7 +1815,7 @@ page mise à jour : <b>{e(d['genere_txt'])}</b> <span data-age="{d['genere']}"><
 « À surveiller » : moins de la moitié de l'habituel.</p>
 {bilan_html(d.get("bilan"))}
 {graphiques(d["graphes"])}
-<details class="replie" id="d-contenu" open><summary>Contenu publié <small>par type, écarté, sélection</small></summary>
+<details class="replie" id="d-contenu" open><summary>Contenu publié <small>par type, écarté</small></summary>
 {contenu_html(d.get("contenu"))}
 </details>
 <details class="replie" id="d-opinions" open><summary>Opinions, tweets bloqués et mémoire</summary>

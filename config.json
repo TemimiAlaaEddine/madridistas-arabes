@@ -544,23 +544,6 @@
   "plafond_jour_match": {"apres": 8},
   "fenetre_avant_match_heures": 2,
   "seuil_opinion": 4,
-  "niveaux_sources": {
-    "_": "fiabilité par journal : 1 = site du club (automatique), 2 = grande presse, 3 = par défaut, 4 = relais de seconde main",
-    "2": [
-      "Marca",
-      "AS",
-      "Mundo Deportivo",
-      "ABC",
-      "The Guardian",
-      "L'Equipe",
-      "El País",
-      "El Mundo",
-      "El Confidencial",
-      "Cadena SER",
-      "COPE",
-      "Relevo"
-    ]
-  },
   "journalistes": {
     "_": "fiabilité par journaliste (26 déc., bilans xScout et The False 9) : 1 = tweet seul dès l'intérêt, 🚨 dès les négociations ; 2 = tweet seul dès les négociations, 🚨 dès l'accord ; seulement dans son domaine",
     "1": {

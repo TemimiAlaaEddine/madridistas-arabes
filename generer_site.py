@@ -367,15 +367,10 @@ Doublons : DEFINITION_DOUBLON Entre doublons, garde seulement le plus complet ; 
 Les chroniques ont souvent un titre court, imagé ou ironique (ex. « Aguirre-Mourinho, viejos rockeros », « La paradoja de... ») : s'il peut s'agir d'un regard sur le Real Madrid, garde-le comme opinion, et juge sa qualité sur son chapeau et son sujet, jamais sur son titre.
 En cas de doute, garde.
 
-Pour chaque article gardé, note de 0 à 3, sans complaisance (la plupart des articles valent 1 ou 2) :
-- "importance" : poids de l'information ou du sujet pour le Real Madrid (0 anecdote, 3 blessure grave, transfert conclu, décision majeure) ;
-- "originalite" : ce que l'article apporte face à « DÉJÀ PUBLIÉ » et aux autres articles de la liste (0 redite, 3 exclusivité ou analyse que personne d'autre ne fait) ;
-- "interet" : envie d'un supporter arabe du Real de le lire (0 aucune, 3 sujet dont tout le monde parle) ;
-- "urgence" : perd-il sa valeur s'il attend quelques heures ? (0 non, 3 oui, ex. composition officielle, résultat) ;
-et "confirme" : false si l'information n'est qu'une rumeur ou au conditionnel, sinon true.
+Pour une info, note "interet" de 0 à 3 : envie d'un supporter arabe du Real de la lire, même si elle pèse peu (0 aucune, 1 un peu, 2 oui, 3 tout le monde en parle).
+Pour une info, ajoute "confirme" : false si elle n'est qu'une rumeur ou au conditionnel, sinon true.
 Pour une opinion, ajoute "sujet" : 2 à 4 mots en français, en minuscules, qui nomment le débat dont elle fait partie, pas son angle : deux chroniques sur le même débat ont le même sujet même si leurs thèses diffèrent (ex. « arbitrage athletic-real » pour la rouge de Tchouaméni, le VAR ou Mourinho contre les arbitres ; « course au titre » pour l'écart avec le Barça ou la profondeur d'effectif ; « bernardo ou camavinga » ; « güler titulaire »). Si elle se rattache à un sujet de « SUJETS EN COURS », même de loin, recopie exactement ce libellé.
 Pour une info, ajoute "score" de 0 à 10, en te servant de toute l'échelle : sa valeur pour un supporter du Real (0-2 anecdote sans lien avec l'équipe actuelle, 3-4 petite nouvelle ou coulisse, 5-6 nouvelle utile : groupe, calendrier, déclaration notable, record ou course à un trophée d'un joueur du Real (Zamora, Pichichi…), 7-8 nouvelle importante : blessure d'un titulaire, décision du club, tirage au sort ou adversaire désigné du Real (6 au moins), 9-10 nouvelle majeure : transfert conclu, blessure grave, changement d'entraîneur).
-Pour une info, ajoute "blessure" : true si elle annonce une blessure, une absence (blessure, suspension, maladie) ou un retour de blessure d'un joueur du Real Madrid, sinon false.
 Pour une info, ajoute "tirage" : true si elle donne le résultat d'un tirage au sort qui désigne l'adversaire du Real Madrid, même sans le mot « sorteo » (ex. « El Europa, rival del Real Madrid en octavos »), sinon false.
 Pour une info, ajoute "etape", un numéro : LISTE_STADES ou 4 fait (tout le reste).
 Pour une info, ajoute "journaliste" : le nom, copié de cette liste, de celui qui a révélé l'information, même si un autre média le cite ou ne donne que son nom de famille (« article de » l'un d'eux : c'est lui, sauf s'il relaie les propos publics d'un autre) ; null s'il n'est pas nommé, n'est pas dans la liste ou ne fait que commenter. Et "domaine" : true si l'information entre dans le domaine indiqué.
@@ -383,7 +378,7 @@ LISTE_JOURNALISTES
 Pour une info, ajoute "bascule" : true si elle fait bouger un dossier majeur du Real Madrid (avenir d'un joueur de l'équipe première ou de l'entraîneur, arrivée d'un joueur majeur, saison d'un joueur ou de l'équipe, direction du club) : après l'avoir lue, un supporter ne voit plus ce dossier comme ce matin. Une porte qui se ferme compte autant qu'une porte qui s'ouvre (départ annoncé ou abandonné, prolongation signée, blessure qui écarte un joueur plusieurs semaines, adversaire tiré au sort), une offre ou une négociation qui s'ouvre, avance ou échoue compte autant qu'un accord, et la décision que l'intéressé annonce lui-même en public compte aussi. False si le dossier n'a pas bougé : intérêt ou simple contact, position déjà connue, commentaire, réaction d'un tiers, coulisses, ce qui était attendu (composition, liste, résultat, retour prévu) et ce que « DÉJÀ PUBLIÉ » donne déjà. Juge l'enjeu, pas la fiabilité de la source ni le conditionnel : ils sont jugés à part. En cas de doute, false.
 Pour une info, ajoute "leger" : true si son sujet est la vie hors du terrain d'un joueur ou d'un membre du staff actuel du Real Madrid (couple, famille, amis, vacances, voyage, sortie, photo de paparazzi, mode, voiture, publicité, réseaux sociaux) ou une scène drôle ou touchante autour de l'équipe, même si c'est un proche ou un magazine qui la publie. False si l'article parle surtout de jeu, de contrat, de blessure ou d'une polémique sportive (ex. un joueur contesté qui part « huyendo de la polémica »), ou d'une affaire de justice.
 
-Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "importance": 1, "originalite": 2, "interet": 2, "urgence": 0, "confirme": true, "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "importance": 2, "originalite": 2, "interet": 2, "urgence": 1, "confirme": true, "score": 7, "blessure": true, "tirage": false, "bascule": false, "leger": false, "etape": 4, "journaliste": null, "domaine": false}}]""".replace("DEFINITION_DOUBLON", DOUBLON).replace(
+Réponds UNIQUEMENT avec le tableau JSON des articles gardés, sans texte autour : [{{"id": 3, "type": "opinion", "sujet": "güler titulaire"}}, {{"id": 5, "type": "info", "interet": 2, "confirme": true, "score": 7, "tirage": false, "bascule": false, "leger": false, "etape": 4, "journaliste": null, "domaine": false}}]""".replace("DEFINITION_DOUBLON", DOUBLON).replace(
     "LISTE_STADES", ", ".join(f"{i} {nom} ({sens})" for i, (nom, sens) in enumerate(STADES.items()))).replace(
     "LISTE_JOURNALISTES", "\n".join([f"- {nom} : {domaine}" for n, noms in CONFIG.get("journalistes", {}).items() if n.isdigit() for nom, domaine in noms.items()]
                                     + [f"- {nom} : aucun domaine" for nom in CONFIG.get("journalistes", {}).get("peu_fiables", [])]))
@@ -571,7 +566,7 @@ def trier(items, deja=(), sujets=(), veille=""):
                 del choix[i]
         if i in choix:
             it["type"] = choix[i] if choix[i] in ("opinion", "conference", "notes") else "info"
-            it["_tri"] = {**(notes.get(i) or {}), "canal": it["source"]}  # notes de la politique éditoriale (selection.py)
+            it["_tri"] = {**(notes.get(i) or {}), "canal": it["source"]}  # lu par selection.py
             gardes.append(it)
         else:
             ecartes.append(it)
@@ -580,8 +575,8 @@ def trier(items, deja=(), sujets=(), veille=""):
 
 def noter_opinions(items, deja=()):
     """Lit chaque opinion gardée par le tri et note sa grille sur le texte (it["_tri"]["grille"]). Le texte lu est gardé pour la
-    rédaction (texte_complet) : une page relue par Bright Data ne l'est qu'une fois par lien. Sans réponse lisible, pas de grille :
-    selection.decider retombe sur les notes du tri."""
+    rédaction (texte_complet) : une page relue par Bright Data ne l'est qu'une fois par lien. Sans réponse lisible, pas de note :
+    l'opinion est choisie en dernier (selection.decider)."""
     if not items:
         return
     with ThreadPoolExecutor(8) as ex:
@@ -594,7 +589,7 @@ def noter_opinions(items, deja=()):
         reponse, _ = appeler_json(DONNEES_OPINIONS.format(deja="\n".join(f"- {t}" for t in deja) or "(aucun)", articles="\n\n".join(blocs)),
                                   CONFIG.get("modele_tri", "sonnet"), "low", appel=appeler_claude, consigne=PROMPT_OPINIONS, nom="opinions")
     except (ErreurClaude, ValueError) as err:
-        print(f"  ! opinions non notées ({err}) : notes du tri")
+        print(f"  ! opinions non notées ({err}) : choisies en dernier")
         return
     for r in reponse:
         if isinstance(r, dict) and isinstance(r.get("id"), int) and 1 <= r["id"] <= len(items):
@@ -1233,7 +1228,7 @@ def main():
                 decisions, moment = {}, phase()
                 if moment != LIVE:  # pendant le match, aucune opinion n'est retenue (selection.decider)
                     noter_opinions([it for it in gardes if it.get("type") == "opinion" and it not in reprises], deja_publies(veille=False))
-                try:  # politique éditoriale (selection.py) : active pour les opinions (1er déc.), observée pour le reste
+                try:
                     con = connexion()
                     decisions = selection.noter(con, [it for it in gardes if it not in reprises], ecartes, moment)
                     con.close()
@@ -1254,7 +1249,7 @@ def main():
                     marquer_vus(cotes, DB)
                     gardes = [it for it in gardes if it not in cotes]
                 # opinion retenue : salle d'attente du plan (3 déc.) ; rédigée seulement si une heure fixe la choisit
-                attendues = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) in ("PUBLISH", "REVIEW")]
+                attendues = [it for it in gardes if it.get("type") == "opinion" and decisions.get(it["lien"]) == "PUBLISH"]
                 if attendues:
                     con = connexion()
                     selection.mettre_en_attente(con, attendues)

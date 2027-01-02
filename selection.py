@@ -1,13 +1,10 @@
-"""Politique éditoriale (P2 de l'audit du 28 nov.) : plusieurs dimensions notées séparément, puis une décision selon la phase.
+"""Politique éditoriale : ce que le code fait des réponses du tri (Claude, sur titre et chapeau), noté dans la table `decisions`.
 
-- notées par le tri (Claude, sur titre et chapeau), de 0 à 3 : importance, originalité (face à « déjà publié »), intérêt pour
-  un supporter du Real, urgence ; et si l'information est confirmée ;
-- calculée par le code : fiabilité de la source (1 = site du club, 2 = grande presse, 3 = par défaut, 4 = seconde main ;
-  "niveaux_sources" dans config.json) ;
-- décision : PUBLISH, IGNORE ou REVIEW (brouillon à relire), selon la phase de calendrier.phase().
+- opinions : les seules filtrées, sur leur note sur 10 (decider) ; retenues, elles attendent une heure fixe (plan des opinions) ;
+- infos : toutes celles que le tri garde sont publiées. Leur note sur 10 et le journaliste qui les révèle décident entre un tweet
+  seul et « على هامش اليوم » (part_seule, leger_seul, threads.a_regrouper) ; « 🚨 عاجل » : solide.
 
-Mode observation (28 nov.) : chaque décision est enregistrée dans la table `decisions` (motif
-compris), le tri actuel décide seul de ce qui est publié. Comparer les deux pendant une semaine (python selection.py), calibrer, puis coder l'activation avec l'utilisateur.
+python selection.py : bilan du plan des opinions.
 """
 import json
 import math
@@ -15,9 +12,6 @@ from datetime import datetime, timedelta
 
 from calendrier import DUREE, LIVE, POST, PRE
 from commun import CONFIG, JOURNALISTES, NOUVELLE_SQL, STADES, maintenant, heure_madrid, heure_montreal
-
-NOTES = ("importance", "originalite", "interet", "urgence")
-
 
 PEU_FIABLES = CONFIG.get("journalistes", {}).get("peu_fiables", [])
 ETAPES = (*STADES, "fait")  # de la moins à la plus solide ; le tri donne le numéro (en mots, il écrivait parfois « negociacion »)
@@ -62,63 +56,19 @@ def part_seule(r):
     return int(rang(r) >= niveau) if niveau and (score_valide(r) or 0) > 2 else None
 
 
-def fiabilite(it):
-    if it.get("officiel"):
-        return 1
-    if niveau_journaliste(it.get("_tri") or {}):
-        return 2
-    journal = it["source"].split(" - ")[0]
-    niveaux = CONFIG.get("niveaux_sources", {})
-    return next((int(n) for n, journaux in niveaux.items() if n.isdigit() and journal in journaux), 3)
-
-
-def notes_valides(r):
-    """Notes du tri bornées à 0..3 ; None si l'une manque ou n'est pas un nombre (décision impossible : REVIEW)."""
-    try:
-        return {k: max(0, min(3, int(r[k]))) for k in NOTES}
-    except (KeyError, TypeError, ValueError):
-        return None
-
-
-def decider(type_, notes, fiab, phase, confirme=True, score=None):
-    """(décision, motif). Règles volontairement lisibles, à calibrer sur la semaine d'observation. `score` : note 0-10."""
-    if fiab == 1:
-        return "PUBLISH", "site du club"
-    if type_ == "conference":  # chaque déclaration part (choix du 28 nov.), l'anti-doublon écarte les répétitions
-        return "PUBLISH", "conférence"
-    if type_ == "opinion" and phase == LIVE:  # aucune opinion pendant le match (3 déc.) : souvent sur la 1re mi-temps, écartée
+def decider(score, phase):
+    """(décision, motif) d'une opinion gardée par le tri, d'après sa note sur 10. Sans note (Claude en panne) : choisie en dernier."""
+    if phase == LIVE:  # aucune opinion pendant le match (3 déc.) : souvent sur la 1re mi-temps
         return "IGNORE", "opinion pendant le match"
-    if type_ == "opinion":
-        if fiab == 4:
-            return "IGNORE", "opinion de seconde main"
-        seuil = CONFIG.get("seuil_opinion")
-        if score is not None and seuil is not None:  # 5 déc. : la note de la grille décide (l'ancienne règle écartait des 7/10)
-            return ("PUBLISH", f"opinion notée {score}/10") if score >= seuil else ("IGNORE", f"opinion notée {score}/10 (seuil {seuil})")
-    if notes is None:
-        return "REVIEW", "notes du tri absentes ou invalides"
-    imp, ori, inte, urg = (notes[k] for k in NOTES)
-    if phase == LIVE:  # pendant le match : seulement ce qui ne peut pas attendre
-        return ("PUBLISH", "urgent pendant le match") if urg >= 2 or imp == 3 else ("IGNORE", "attend la fin du match")
-    if type_ == "opinion":
-        # 3 déc. : plus d'opinions en semaine et après le match (le plafond du mode limite), moins avant le match
-        if (ori >= 2 and inte >= 2) or (phase != PRE and min(ori, inte) >= 1 and ori + inte >= 3):
-            return "PUBLISH", f"opinion originale (originalité {ori}, intérêt {inte})"
-        return "IGNORE", f"opinion peu originale ou peu utile (originalité {ori}, intérêt {inte})"
-    # information
-    if not confirme and fiab >= 3 and imp >= 2:
-        return "REVIEW", "rumeur importante d'une source peu sûre"
-    if ori == 0:
-        return "IGNORE", "déjà publiée"
-    seuil = 1 if phase == PRE else 2  # avant un match, les petites nouvelles (blessés, groupe) comptent
-    if imp >= seuil or (inte >= 2 and ori >= 2):
-        return "PUBLISH", f"information (importance {imp}, intérêt {inte})"
-    return "IGNORE", f"information secondaire (importance {imp}, intérêt {inte})"
+    if score is None:
+        return "PUBLISH", "opinion sans note"
+    seuil = CONFIG["seuil_opinion"]
+    return ("PUBLISH", f"opinion notée {score}/10") if score >= seuil else ("IGNORE", f"opinion notée {score}/10 (seuil {seuil})")
 
 
 def connexion_decisions(con):
     con.execute("""CREATE TABLE IF NOT EXISTS decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
-        titre TEXT, type TEXT, importance INTEGER, originalite INTEGER, interet INTEGER, urgence INTEGER, confirme INTEGER,
-        fiabilite INTEGER, decision TEXT, motif TEXT, actuel TEXT)""")
+        titre TEXT, type TEXT, interet INTEGER, confirme INTEGER, decision TEXT, motif TEXT, actuel TEXT)""")
     colonnes = {c[1] for c in con.execute("PRAGMA table_info(decisions)")}
     if "score" not in colonnes:  # note 0-10 des opinions (3 déc.)
         con.execute("ALTER TABLE decisions ADD COLUMN score INTEGER")
@@ -137,6 +87,14 @@ def connexion_decisions(con):
 GRILLE = ("these", "matiere", "angle", "actualite", "apport")  # barème des opinions (generer_site.PROMPT_OPINIONS), 0-2 chacun ; 5e critère « débat » avant le 22 déc.
 
 
+def note_du_tri(r, cle, maxi):
+    """Note bornée à 0..maxi ; None si elle manque ou n'est pas un nombre."""
+    try:
+        return max(0, min(maxi, int(r[cle])))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def score_valide(r):
     """Note 0-10 : pour une opinion, somme de sa grille ; sinon (info, grille absente) le score donné par le tri."""
     grille = r.get("grille")
@@ -145,10 +103,7 @@ def score_valide(r):
             return sum(max(0, min(2, int(grille[k]))) for k in GRILLE)
         except (KeyError, TypeError, ValueError):
             pass
-    try:
-        return max(0, min(10, int(r["score"])))
-    except (KeyError, TypeError, ValueError):
-        return None
+    return note_du_tri(r, "score", 10)
 
 
 def grille_texte(r):
@@ -198,39 +153,30 @@ def jour_de_match(utc=None):
 
 
 def noter(con, gardes, ecartes, phase):
-    """Enregistre la décision de chaque article trié (notes du tri dans it["_tri"]) ; actuel : ce que le tri actuel a fait
-    (garde / ecarte), pour comparer pendant l'observation. Retourne {lien: décision}."""
+    """Enregistre la décision de chaque article trié (réponse du tri dans it["_tri"]) ; actuel : gardé ou écarté par le tri.
+    Retourne {lien: décision}."""
     connexion_decisions(con)
     now = maintenant().isoformat(timespec="seconds")
     sortie = {}
     for it, actuel in [(it, "garde") for it in gardes] + [(it, "ecarte") for it in ecartes]:
         r = it.get("_tri") or {}
-        notes, fiab = notes_valides(r), fiabilite(it)
-        confirme = r.get("confirme") is not False
         if actuel == "ecarte":
             decision, motif = "IGNORE", "écarté par le tri"
         elif it.get("type") == "notes":  # rattachées au match, pas à la phase (14 déc.) : ni score d'opinion ni expiration
             import notes as notes_joueurs
             decision, motif = ("PUBLISH", "notes des joueurs, post du lendemain") if notes_joueurs.retenu(it) else ("IGNORE", "notes sans chiffre sur 10")
-        elif it.get("joueur"):  # interview d'après-match d'un joueur du Real : chacune part, comme la conférence (2 déc.)
-            decision, motif = "PUBLISH", "déclaration d'un joueur après le match"
-        elif it.get("adversaire"):  # déclaration de l'adversaire : chacune part, quelles que soient les notes (choix du 3 déc.)
-            decision, motif = "PUBLISH", "toujours publiée"
-        elif it.get("type") == "info" and r.get("blessure") is True:  # Konaté noté importance 1 et écarté (1er déc.) : choix du 3 déc.
-            decision, motif = "PUBLISH", "blessure, absence ou retour d'un joueur du Real"
-        elif it.get("type") == "info" and r.get("leger") is True:
-            decision, motif = "PUBLISH", "hors du terrain (leger_seul)"
-        else:
-            decision, motif = decider(it.get("type"), notes, fiab, phase, confirme, score_valide(r) if it.get("type") == "opinion" else None)
+        elif it.get("type") == "opinion":
+            decision, motif = decider(score_valide(r), phase)
+        else:  # info, conférence : rien n'est jeté après le tri, une petite info va dans « على هامش اليوم » (5 déc.)
+            decision, motif = "PUBLISH", "gardé par le tri"
         if it.get("adversaire"):  # repère du tableau de bord (statut.envois) : un lien d'AS ne dit pas le club
             motif += f" · déclaration de l'adversaire ({it['adversaire']})"
         if it.get("type") == "info" and r.get("journaliste") in (*JOURNALISTES, *PEU_FIABLES):  # trace, pour juger la liste
             motif += f" · {r['journaliste']} ({ETAPES[rang(r)]}{'' if r.get('domaine') is True else ', hors domaine'})"
-        n = notes or {}
-        con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, importance, originalite, interet, urgence,"
-                    " confirme, fiabilite, decision, motif, actuel, score, sujet, grille, bascule, leger, seule) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        con.execute("INSERT INTO decisions (date, phase, lien, journal, titre, type, interet, confirme, decision, motif, actuel,"
+                    " score, sujet, grille, bascule, leger, seule) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (now, phase, it["lien"], it["source"].split(" - ")[0], it["titre"][:200], it.get("type"),
-                     *(n.get(k) for k in NOTES), int(confirme), fiab, decision, motif, actuel, score_valide(r),
+                     note_du_tri(r, "interet", 3), int(r.get("confirme") is not False), decision, motif, actuel, score_valide(r),
                      str(r.get("sujet") or "").strip().lower()[:60] or None, grille_texte(r),
                      int(it.get("type") == "info" and solide(r) and (r.get("bascule") is True or r.get("tirage") is True or annonce_de_transfert(r))),
                      int(it.get("type") == "info" and r.get("leger") is True),
@@ -569,7 +515,7 @@ def planifier(con, utc=None, autres=None, quota=None):
     attente, expirees, traites = [], [], []
     for lien, titre, ph, date, score, sujet, journal in con.execute(
             "SELECT lien, titre, phase, date, score, sujet, journal FROM decisions d WHERE id = (SELECT max(id) FROM decisions WHERE lien = d.lien)"
-            " AND type = 'opinion' AND actuel = 'garde' AND decision IN ('PUBLISH', 'REVIEW') AND date >= ?"
+            " AND type = 'opinion' AND actuel = 'garde' AND decision = 'PUBLISH' AND date >= ?"
             " AND lien IN (SELECT lien FROM attente_opinions) ORDER BY id", ((utc - 2 * EXPIRATION).isoformat(timespec="seconds"),)):
         if lien in vus:
             continue
@@ -614,12 +560,11 @@ def planifier(con, utc=None, autres=None, quota=None):
 
 
 def rapport_plan(con, jours=3):
-    """Bilan de l'observation du plan : par jour, opinions qui seraient parties (et notes groupées) contre opinions vraiment
-    publiées ; puis le détail des heures fixes."""
+    """Par jour, opinions choisies par le plan et opinions publiées ; puis le détail des heures fixes."""
     from threads import ENVOYES
     connexion_plan(con)
     depuis = (maintenant() - timedelta(days=jours)).isoformat(timespec="seconds")
-    lignes = [f"Plan des opinions (observation), {jours} derniers jours", "",
+    lignes = [f"Plan des opinions, {jours} derniers jours", "",
               "Jour        Mode(s)                      Plan  Réel  Autres", ]
     reels = dict(con.execute(f"SELECT substr(envoye, 1, 10), count(*) FROM posts WHERE {ENVOYES} AND envoye >= ? AND {OPINION} GROUP BY 1", (depuis,)).fetchall())
     for jour, modes, plan, autres in con.execute(
@@ -634,28 +579,10 @@ def rapport_plan(con, jours=3):
     return "\n".join(lignes)
 
 
-def rapport(con, jours=7):
-    """Bilan de l'observation : décisions par phase et par type, et désaccords avec le tri actuel (à calibrer)."""
-    connexion_decisions(con)
-    depuis = (maintenant() - timedelta(days=jours)).isoformat(timespec="seconds")
-    lignes = [f"Décisions des {jours} derniers jours (mode observation)", ""]
-    for phase_, type_, decision, nb in con.execute(
-            "SELECT phase, type, decision, count(*) FROM decisions WHERE date >= ? AND actuel = 'garde'"
-            " GROUP BY phase, type, decision ORDER BY phase, type, decision", (depuis,)):
-        lignes.append(f"  {phase_:15} {type_ or '?':11} {decision:8} {nb}")
-    lignes += ["", "Gardés par le tri actuel mais IGNORE ou REVIEW pour la sélection (les 40 derniers) :"]
-    for journal, titre, decision, motif in con.execute(
-            "SELECT journal, titre, decision, motif FROM decisions WHERE date >= ? AND actuel = 'garde' AND decision != 'PUBLISH'"
-            " ORDER BY id DESC LIMIT 40", (depuis,)):
-        lignes.append(f"  {decision:7} {journal} | {titre[:80]} ({motif})")
-    return "\n".join(lignes)
-
-
 if __name__ == "__main__":
     import sqlite3
     import sys
     from commun import DB_PATH, restaurer_base
     sys.stdout.reconfigure(encoding="utf-8")
     restaurer_base(DB_PATH)
-    con = sqlite3.connect(DB_PATH)
-    print(rapport_plan(con) if sys.argv[1:] == ["plan"] else rapport(con))  # python selection.py plan : bilan du plan des opinions
+    print(rapport_plan(sqlite3.connect(DB_PATH)))
