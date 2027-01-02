@@ -861,7 +861,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
-INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',8,146780,18699);
+INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',11,195942,20268);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -1013,11 +1013,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',15,30,163959,56841,3868,2.82499900000000081e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',12,24,168826,144516,47102,1.0660146);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',16,32,176470,59515,4063,2.96401000000000081e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',13,26,184114,157113,48467,1.13158539999999985e+00);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',8,32,68188,28630,5420,0.00912108);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',3,6,3285,13295,27,0.0537905);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',4,8,5254,17412,36,0.0705494);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -26837,6 +26837,7 @@ INSERT INTO "decisions" VALUES(3965,'2027-01-02T09:10:38','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3966,'2027-01-02T09:21:01','WEEK_MODE','https://www.bernabeudigital.com/noticias/romano-desvela-planes-madrid-mercado-fichajes-350190','Bernabéu Digital','Romano desvela los planes del Madrid para el mercado de fichajes',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3967,'2027-01-02T09:30:50','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/#rueda-de-prensa','AS','Rueda de prensa de Mourinho, en directo','conference',NULL,1,'PUBLISH','gardé par le tri','garde',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3968,'2027-01-02T09:30:50','WEEK_MODE','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','AS','“Endrick está tristísimo”','info',NULL,1,'PUBLISH','gardé par le tri · déclaration de l''adversaire (Getafe) · écarté à la rédaction : fusionné avec 1','garde',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3969,'2027-01-02T09:35:37','WEEK_MODE','https://as.com/futbol/primera/mourinho-lo-de-mano-negra-no-me-gusto-f202701-n/','AS','Mourinho: “Lo de ‘mano negra’ no me gustó”','conference',NULL,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر: مؤتمر مورينيو نفسه سبق نشره من البث المباشر','garde',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -29590,6 +29591,8 @@ INSERT INTO "liens_x" VALUES('13179532','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b38c40c6f411e80c7f7cf65','https://twitter.com/ElMadridistAlaa/status/2139293607357993165','2027-01-02T09:31:57');
 INSERT INTO "liens_x" VALUES('buffer:6b38c4126f411e80c7f7d251','https://twitter.com/ElMadridistAlaa/status/2139293634436489299','2027-01-02T09:32:03');
 INSERT INTO "liens_x" VALUES('buffer:6b38c41a5871fb99d5e7e2dc','https://twitter.com/ElMadridistAlaa/status/2139293668016025709','2027-01-02T09:32:12');
+INSERT INTO "liens_x" VALUES('13181099','https://x.com/ElMadridistAlaa/status/2139294382423732472','2027-01-02T09:35:01.929Z');
+INSERT INTO "liens_x" VALUES('13181101','https://x.com/ElMadridistAlaa/status/2139294382285258837','2027-01-02T09:35:01.911Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -69260,7 +69263,6 @@ INSERT INTO "posts" VALUES(2464,'🎙️ مؤتمر مورينيو | أبرز ا
 
 #ريال_مدريد_خيتافي #الليغا','immédiat','2027-01-02T09:31:52','buffer:6b38c41a5871fb99d5e7e2dc','2027-01-02T09:32:12');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T09:32:36',0.06,1797689400,0.87,1797688800,0.2002397);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:36:00',0.08,1797689400,0.87,1797688800,0.0495349);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:36:08',0.08,1797689400,0.87,1797688800,0.0569357);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:40:41',0.09,1797689400,0.87,1797688800,0.0466409);
@@ -71413,6 +71415,9 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:02',0.05,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:10',0.05,1798897800,0.75,1798898400,1.34989000000000029e-03);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:16',0.05,1798897800,0.75,1798898400,0.00094082);
 INSERT INTO "quota_claude" VALUES('2027-01-02T09:32:22',0.05,1798897800,0.75,1798898400,0.0167509);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:35:37',0.05,1798897800,0.75,1798898400,0.0139011);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:35:49',0.05,1798897800,0.75,1798898400,0.0655708);
+INSERT INTO "quota_claude" VALUES('2027-01-02T09:35:51',0.06,1798897800,0.75,1798898400,0.0167589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77793,4 +77798,5 @@ INSERT INTO "vus" VALUES('https://www.bernabeudigital.com/noticias/romano-desvel
 INSERT INTO "vus" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/mourinho-02-01-2027','Mourinho: “Ganar este partido nos daría un buen ''feeling'' para empezar el año"','2027-01-02T09:30:45');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','2027-01-02T09:31:52');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','“Endrick está tristísimo”','2027-01-02T09:31:52');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/mourinho-lo-de-mano-negra-no-me-gusto-f202701-n/','Mourinho: “Lo de ‘mano negra’ no me gustó”','2027-01-02T09:35:49');
 COMMIT;
