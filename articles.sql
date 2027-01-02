@@ -865,6 +865,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',18,287571,22768);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
 INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',22,252147,14740);
 INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',4,47542,1934);
+INSERT INTO "appels_claude" VALUES('2027-01-02T11','sonnet',3,47798,6830);
+INSERT INTO "appels_claude" VALUES('2027-01-02T11','haiku',2,22988,1239);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1015,11 +1017,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',25,50,289069,84897,7615,4.44744900000000054e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',17,34,245266,204089,61973,1.46068059999999966e+00);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',12,48,104071,40273,7354,0.01277711);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',26,52,301580,88016,8299,4.65316000000000062e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',18,36,260554,214878,68110,1.56673939999999967e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',14,56,121602,45722,8593,0.01466252);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',7,14,15056,24518,329,1.02895599999999989e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',19,38,34789,79169,171,3.21940900000000085e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',20,40,36758,83285,180,3.38695800000000102e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22638,6 +22640,14 @@ INSERT INTO "articles" VALUES(2468,'2027-01-02T10:10:00','actus','رغم إصا�
 ويملك الفريق في المقابل كارلوس إسبي، وهو رأس حربة تقليدي ترك انطباعًا جيدًا في الفرص التي نالها. أما ماستانتونو، البالغ 19 عامًا، فمواصفاته مختلفة كثيرًا عن مواصفات إندريك.
 
 ولا يعني ذلك أن الشاب سيكمل الموسم مع فيورنتينا، إذ اختلف مع مدربه هناك، ويدرس النادي الإيطالي إنهاء الإعارة مبكرًا، بينما يبدي نابولي اهتمامه بضمه.','','','Yahoo Sports',NULL,'https://sports.yahoo.com/soccer/articles/real-madrid-not-planning-recall-101000819.html','Real Madrid not planning to recall 19-year-old loanee despite Endrick injury – Romano','info','["endrick", "mourinho", "espi", "mbappe"]','','','','{"fr": "Pas de retour prévu pour Mastantuono malgré la blessure d''Endrick", "en": "No recall planned for Mastantuono despite Endrick''s injury", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid ne prévoit pas de rappeler Franco Mastantuono, prêté à la Fiorentina, pour remplacer Endrick, blessé au pied. Le club italien envisagerait de mettre fin au prêt plus tôt et Naples serait intéressé.", "resume_en": "According to Fabrizio Romano, Real Madrid do not plan to recall Franco Mastantuono from his loan at Fiorentina to replace the injured Endrick. The Italian club are said to be weighing an early end to the loan, with Napoli interested."}','https://s.yimg.com/lo/mysterio/api/9597677e8caadb4f5a885574124b1bcf8d5797d6f6699c9bc9677ae799e64b71/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fmadrid_universal_articles_561%2Fd334eed1e8e7eabc64d3e250c3eeee19.jpg','[]');
+INSERT INTO "articles" VALUES(2469,'2027-01-02T07:54:10','debats','13 انتصارًا تفصل مورينيو عن فليك في 2026','البرتغالي خرج فائزًا من مواجهتهما الوحيدة هذا العام، لكنّ حصيلة الأشهر الاثني عشر تروي قصة أخرى.','ثلاثة عشر انتصارًا تفصل بين هانسي فليك وجوزيه مورينيو في 2026، وهي حصيلة يتوقف عندها خافيير ميغيل في «آس». المدرب الألماني أنهى العام بـ48 فوزًا في 57 مباراة، مقابل 35 فوزًا في 49 مباراة للبرتغالي مع بنفيكا وريال مدريد.
+
+يقرّ ميغيل بأن مورينيو كسب المواجهة المباشرة الوحيدة بينهما، حين فاز ريال مدريد على برشلونة 2-1 في كامب نو يوم 25 أكتوبر. لكنّ الفارق في الأرقام يبدو له هائلًا، ففليك يتصدر مدربي العام في عدد الانتصارات بنسبة فوز تقارب 85%، ولم ينتزع منه الصدارة حتى لويس إنريكي مع باريس سان جيرمان المتوّج، إذ يأتي ثالثًا بـ39 فوزًا.
+
+أما مورينيو فعليه أن يكتفي بالمركز السابع، بل يسبقه البلجيكي دافيد هوبير الذي جمع مع أونيون سان جيلواز 36 فوزًا، أي بفوز واحد أكثر، وإن خاض 53 مباراة.','Javier Miguel','خافيير ميغيل','AS','es','https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','Flick, trece veces más ganador que Mourinho','resume','["mourinho"]','','','','{"fr": "13 victoires séparent Mourinho de Flick en 2026", "en": "13 wins separate Mourinho from Flick in 2026"}','https://img.asmedia.epimg.net/resizer/v2/VEILZOUOMJGQNPX2CQ5SHKBOWY.jpg?auth=f22a4c1041c778d7995330d730978b89409a2e54fc81d2e7bc7f03ea02ad1e6e&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2470,'2027-01-02T10:30:27','actus','مورينيو: موسم إندريك انتهى مبدئيًا','المدرب البرتغالي لا ينتظر عودة المهاجم البرازيلي إلى الملاعب هذا الموسم، من حيث المبدأ.','أكد جوزيه مورينيو، مدرب ريال مدريد، اليوم السبت أن موسم إندريك انتهى «مبدئيًا»، بحسب ما نقلت «ليكيب» الفرنسية.
+
+وكان المهاجم البرازيلي قد تلقى ضربة خلال التدريبات، وهو يعاني من كسر في القدم.','Syanie Dalmat','سياني دالما','L''Equipe','fr','https://www.lequipe.fr/Football/Actualites/-saison-terminee-pour-endrick-avec-le-real-madrid-selon-jose-mourinho/1754252#at_medium=RSS_feeds','« Saison terminée » pour Endrick avec le Real Madrid selon José Mourinho','info','["endrick", "mourinho"]','','','','{"fr": "Mourinho : la saison d''Endrick est en principe terminée", "en": "Mourinho: Endrick''s season is in principle over", "resume_fr": "José Mourinho a indiqué ce samedi que la saison d''Endrick était en principe terminée. L''attaquant brésilien du Real Madrid a reçu un coup à l''entraînement et souffre d''une fracture d''un pied.", "resume_en": "José Mourinho said on Saturday that Endrick''s season is in principle over. The Real Madrid forward from Brazil took a knock in training and has a fractured foot."}','https://medias.lequipe.fr/img-photo-jpg/endrick-a-l-entrainement-du-real-madrid-en-debut-de-saison-s-mantey-l-equipe/1500000002694077/0:0,1999:1332-828-552-75/da554.jpg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -22662,7 +22672,6 @@ CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
 CREATE TABLE attente_opinions (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
-INSERT INTO "attente_opinions" VALUES('https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','2027-01-02T08:05:36','{"cle": "https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/", "titre": "Flick, trece veces más ganador que Mourinho", "resume": "El técnico alemán se despidió del 2026 con un total de 48 victorias en 57 partidos, mientras que el luso cosechó 35 triunfos en 49 encuentros.", "source": "AS - Futbol", "lien": "https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/", "auteur": "Javier Miguel", "texte_flux": "11 December 2019, Bavaria, Munich: Soccer: Champions League, Bayern Munich - Tottenham Hotspur, Group stage, Group B, 6th matchday in the Allianz Arena. Coach Hansi Flick from FC Bayern Munich (l) and coach Jose Mourinho from Tottenham hug each other after the game. Photo: Matthias Balk/dpa (Photo by Matthias Balk/picture alliance via Getty Images)", "rubriques": ["Flick", "José Mourinho", "FC Barcelona", "Luis Enrique"], "image": "https://img.asmedia.epimg.net/resizer/v2/VEILZOUOMJGQNPX2CQ5SHKBOWY.jpg?auth=f22a4c1041c778d7995330d730978b89409a2e54fc81d2e7bc7f03ea02ad1e6e&width=1472&height=828&smart=true", "extrait": false, "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2027-01-02T07:54:10", "type": "opinion", "_tri": {"id": 2, "type": "opinion", "sujet": "mourinho contre flick", "canal": "AS - Futbol", "grille": {"id": 1, "these": 1, "matiere": 1, "angle": 1, "actualite": 1, "apport": 0}}, "modifie": "2027-01-02 07:54:10", "galerie": [], "texte_lu": "El técnico alemán se despidió del 2026 con un total de 48 victorias en 57 partidos, mientras que el luso cosechó 35 triunfos en 49 encuentros.\nSi bien es verdad que José Mourinho le ganó el pulso en el único enfrentamiento directo que tuvo con Hansi Flick en este 2026 -el Real Madrid ganó 1-2 en el Camp Nou en el Clásico del 25 de octubre-, lo cierto es que el técnico alemán supera con creces las estadísticas del portugués. De hecho, la diferencia es casi abismal si contabilizamos el número de victorias durante este año que acaba de finalizar: Flick ha conseguido un total de 48 triunfos en 57 partidos por las 35 victorias en 49 encuentros, repartidos entre Benfica y Real Madrid, de Mourinho.\nY es que el técnico alemán lidera con mano de hierro la tabla de entrenadores con más victorias en este 2026. Ni tan siquiera Luis Enrique con su PSG triunfal ha sido capaz de arrebatarle el cetro. El asturiano se ha de conformar con el tercer mejor balance del año, tras acumular 39 triunfos en 55 partidos, los mismos que acredita el italiano Francesco Farioli al frente del Oporto, pero en su caso con dos encuentros menos. En la cuarta posición se sitúa el belga Vincent Kompany, con 38 victorias en 54 partidos. Con el mismo número de triunfos se encuentra también Mikel Arteta, pero con un total de 61 encuentros con el Arsenal.\nEl actual entrenador del Real Madrid se ha de conformar en la séptima plaza, superado incluso por el belga David Hubert, que con el Union Saint Gilloise fue capaz de acumular en este 2026 un total de 36 victorias en 53 partidos, una más que Mourinho, aunque el luso con 49 encuentros disputados, entre Benfica y Real Madrid.\nNoticias relacionadas\nFlick ha conseguido situarse como el técnico más ganador del 2026 tras firmar un promedio extraordinario de casi el 85% de victorias. La mayor parte, un total de 39, en LaLiga, mientras que sumó cuatro en la Champions, tres en la Copa del Rey y dos en la Supercopa de España.\n¡Lleva el deporte contigo! Descarga la App de AS para recibir alertas al instante y configura en MiZona qué quieres leer, sigue a tus equipos y consulta sus partidos. Descárgala aquí. ¿Además buscas licenciar contenido? Haz clic aquí"}');
 CREATE TABLE cartes_notes (article_id INTEGER PRIMARY KEY, donnees TEXT);
 INSERT INTO "cartes_notes" VALUES(1771,'{"debut": "2026-12-17T20:00:00", "score": [1, 3], "medias": ["ماركا", "ديفينسا سنترال"], "lignes": [[["لونين", ["6", "7"], "6.5"]], [["دمفريز", ["6", "6.5"], "6.3"], ["ميليتاو", ["5", "6.5"], "5.8"], ["تشواميني", ["5", "6"], "5.5"], ["كاريراس", ["5", "6.5"], "5.8"], ["روديغر", ["5", "6"], "5.5"]], [["أرنولد", ["6", "6.5"], "6.3"], ["تياغو بيتارش", ["6", "7"], "6.5"], ["إندريك", ["7", "6.5"], "6.8"], ["إبراهيم دياز", ["6", "7"], "6.5"], ["فينيسيوس", ["6", "6.5"], "6.3"], ["برناردو سيلفا", ["6", "6"], "6"]], [["إسبي", ["7", "7"], "7"]]], "texte": "📊 تقييمات اللاعبين | ريال أفيلا سي إف 1-3 ريال مدريد\n\nإسبي الأعلى تقييمًا في الصحافة\n\nأكبر خلاف حول ميليتاو: 6.5 في ديفينسا سنترال و5 في ماركا\n\n#ريال_أفيلا_سي_إف_ريال_مدريد #كأس_الملك"}');
 INSERT INTO "cartes_notes" VALUES(1895,'{"debut": "2026-12-20T20:00:00", "score": [0, 3], "medias": ["ماركا", "ديفينسا سنترال"], "lignes": [[["كورتوا", ["7", "7.5"], "7.3"]], [["فالفيردي", ["5", "6"], "5.5"], ["كوناتي", ["6", "6.5"], "6.3"], ["روديغر", ["6", "6.5"], "6.3"], ["كوكوريا", ["6", "6.5"], "6.3"]], [["كامافينغا", ["4", "5"], "4.5"], ["تشواميني", ["5", "6"], "5.5"], ["أردا غولر", ["6", "7"], "6.5"], ["بيلينغهام", ["6", "7"], "6.5"], ["ديوماندي", ["7", "7.5"], "7.3"], ["برناردو سيلفا", ["6", "7"], "6.5"]], [["مبابي", ["8", "7.5"], "7.8"]]], "texte": "📊 تقييمات اللاعبين | ديبورتيفو لاكورونيا 0-3 ريال مدريد\n\nمبابي الأعلى تقييمًا في الصحافة\n\n#ديبورتيفو_لاكورونيا_ريال_مدريد #الليغا"}');
@@ -22895,6 +22904,7 @@ INSERT INTO "creneaux" VALUES('2027-01-01 18h (3 h)','2027-01-01T17:01:02','WEEK
 INSERT INTO "creneaux" VALUES('2027-01-01 21h (3 h)','2027-01-01T20:01:02','WEEK_MODE',942,0,4,3,3);
 INSERT INTO "creneaux" VALUES('2027-01-02 06h (3 h)','2027-01-02T05:00:48','WEEK_MODE',937,0,24,1,1);
 INSERT INTO "creneaux" VALUES('2027-01-02 09h (3 h)','2027-01-02T08:00:52','WEEK_MODE',936,0,20,5,4);
+INSERT INTO "creneaux" VALUES('2027-01-02 12h (3 h)','2027-01-02T11:00:54','WEEK_MODE',931,0,16,1,1);
 CREATE TABLE decisions (id INTEGER PRIMARY KEY, date TEXT, phase TEXT, lien TEXT, journal TEXT,
         titre TEXT, type TEXT, interet INTEGER, confirme INTEGER,
         decision TEXT, motif TEXT, actuel TEXT, score INTEGER, sujet TEXT, grille TEXT, bascule INTEGER, leger INTEGER, seule INTEGER);
@@ -26885,6 +26895,8 @@ INSERT INTO "decisions" VALUES(3984,'2027-01-02T10:30:47','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3985,'2027-01-02T10:30:47','WEEK_MODE','https://cadenaser.com/nacional/2027/01/02/mourinho-no-conozco-mucho-a-jj-gabriel-si-es-mejor-que-diomande-y-vinicius-jugara-sin-problema-cadena-ser/','Cadena SER','Mourinho: "No conozco mucho a JJ Gabriel. Si es mejor que Diomande y Vinicius, jugará sin problema"',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3986,'2027-01-02T10:35:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/02/fichaje-invierno-mourinho-buen-jugador-madurez.html','Marca','El fichaje de invierno de Mourinho: "Es un buen jugador y tiene mucha madurez"','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر: ترقية ثيستيرو وتصريحات مورينيو عنه منشورة','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3987,'2027-01-02T10:35:40','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-not-planning-recall-101000819.html','Yahoo Sports','Real Madrid not planning to recall 19-year-old loanee despite Endrick injury – Romano','info',2,1,'PUBLISH','gardé par le tri · Fabrizio Romano (accord)','garde',5,NULL,NULL,1,0,1);
+INSERT INTO "decisions" VALUES(3988,'2027-01-02T11:00:54','WEEK_MODE','https://www.lequipe.fr/Football/Actualites/-saison-terminee-pour-endrick-avec-le-real-madrid-selon-jose-mourinho/1754252#at_medium=RSS_feeds','L''Equipe','« Saison terminée » pour Endrick avec le Real Madrid selon José Mourinho','info',3,1,'PUBLISH','gardé par le tri','garde',9,NULL,NULL,1,0,NULL);
+INSERT INTO "decisions" VALUES(3989,'2027-01-02T11:00:54','WEEK_MODE','https://www.footmercato.net/a4468694421388884912-jose-mourinho-vinicius-ne-part-pas-jj-gabriel-sil-est-meilleur-que-diomande-et-vinicius-il-jouera','Foot Mercato','José Mourinho : « Vinicius ne part pas. JJ Gabriel ? S’il est meilleur que Diomandé et Vinicius, il jouera »',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27271,6 +27283,8 @@ INSERT INTO "faits" VALUES(287,2462,'2027-01-02T09:01:26','Endrick, opéré d''u
 INSERT INTO "faits" VALUES(288,2463,'2027-01-02T09:10:57','Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche, avec une absence estimée de 3 à 5 mois.');
 INSERT INTO "faits" VALUES(289,2465,'2027-01-02T10:21:21','Janvier 2027 : Trent Alexander-Arnold est absent environ trois semaines (surcharge à la jambe droite).');
 INSERT INTO "faits" VALUES(290,2465,'2027-01-02T10:21:21','Janvier 2027 : Jorge Cestero, milieu du Castilla, est promu en équipe première par Mourinho, tout en continuant à jouer avec la réserve.');
+INSERT INTO "faits" VALUES(291,2469,'2027-01-02T11:01:33','Le 25 octobre 2026, le Real Madrid a battu le Barça 2-1 au Camp Nou.');
+INSERT INTO "faits" VALUES(292,2470,'2027-01-02T11:01:33','Le 2 janvier 2027, Mourinho a indiqué que la saison d''Endrick, touché par une fracture d''un pied, était en principe terminée.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -27385,6 +27399,18 @@ INSERT INTO "graphies" VALUES('mastantuono','ماستانتونو','2027-01-02T1
 INSERT INTO "graphies" VALUES('carlos-espi','كارلوس إسبي','2027-01-02T10:35:59');
 INSERT INTO "graphies" VALUES('espi','إسبي','2027-01-02T10:35:59');
 INSERT INTO "graphies" VALUES('napoli','نابولي','2027-01-02T10:35:59');
+INSERT INTO "graphies" VALUES('hansi-flick','هانسي فليك','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('flick','فليك','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('luis-enrique','لويس إنريكي','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('enrique','إنريكي','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('francesco-farioli','فرانشيسكو فاريولي','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('farioli','فاريولي','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('vincent-kompany','فنسنت كومباني','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('kompany','كومباني','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('mikel-arteta','ميكيل أرتيتا','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('arteta','أرتيتا','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('david-hubert','دافيد هوبير','2027-01-02T11:01:33');
+INSERT INTO "graphies" VALUES('hubert','هوبير','2027-01-02T11:01:33');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -27821,6 +27847,7 @@ INSERT INTO "heures_opinions" VALUES('2027-01-02T05:01:02');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T08:01:57');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T09:32:12');
 INSERT INTO "heures_opinions" VALUES('2027-01-02T10:15:56');
+INSERT INTO "heures_opinions" VALUES('2027-01-02T11:01:42');
 CREATE TABLE jours_match (debut TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "jours_match" VALUES('2026-12-06T15:15:00','buffer:6b14ec37917a597feb8c9ce1');
 INSERT INTO "jours_match" VALUES('2026-12-09T20:00:00','buffer:6b18e0c06c8b830c75fde8c2');
@@ -29655,6 +29682,7 @@ INSERT INTO "liens_x" VALUES('13181834','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b38d1fc4ded4d9c91759e0e','https://twitter.com/ElMadridistAlaa/status/2139308572907331881','2027-01-02T10:31:25');
 INSERT INTO "liens_x" VALUES('buffer:6b38d3136f411e80c7fe8bf8','https://twitter.com/ElMadridistAlaa/status/2139309744267436533','2027-01-02T10:36:04');
 INSERT INTO "liens_x" VALUES('13182187','https://x.com/ElMadridistAlaa/status/2139310487401877846','2027-01-02T10:39:01.700Z');
+INSERT INTO "liens_x" VALUES('buffer:6b38d91357624d7ef7469ce6','https://twitter.com/ElMadridistAlaa/status/2139316187976659126','2027-01-02T11:01:40');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -31313,6 +31341,7 @@ INSERT INTO "page_facebook" VALUES(2465,'2027-01-02T10:21:35','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2466,'2027-01-02T10:31:26','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2467,'2027-01-02T10:31:29','1443899325477551_122129111499544862');
 INSERT INTO "page_facebook" VALUES(2468,'2027-01-02T10:36:13','1443899325477551_122129112687544862');
+INSERT INTO "page_facebook" VALUES(2470,'2027-01-02T11:01:57','1443899325477551_122129117535544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -32263,6 +32292,7 @@ INSERT INTO "plan_opinions" VALUES(945,'https://defensacentral.com/actualidad/vu
 INSERT INTO "plan_opinions" VALUES(946,'https://defensacentral.com/actualidad/getafe-llega-bernabeu-con-95-faltas-cometidas-mas-madrid-doble-expulsiones_348897_102.html','2027-01-02 09h (3 h)','groupe',7,'El Getafe llega al Bernabéu con 95 faltas cometidas más que el Madrid y el doble de expulsiones');
 INSERT INTO "plan_opinions" VALUES(947,'https://defensacentral.com/actualidad/real-madrid-ha-ganado-en-18-21-visitas-getafe-bernabeu-marcando-51-goles-encajando-14_348895_102.html','2027-01-02 09h (3 h)','groupe',6,'El Real Madrid ha ganado en 18 de las 21 visitas del Getafe al Bernabéu, marcando 51 goles y encajando 14');
 INSERT INTO "plan_opinions" VALUES(948,'https://defensacentral.com/actualidad/chema-andres-esta-lejos-numeros-tchouameni-madrid-no-se-arrepiente-su-traspaso_348892_102.html','2027-01-02 09h (3 h)','choisie',6,'Chema Andrés está lejos de los números de Tchouameni y el Madrid no se arrepiente de su traspaso');
+INSERT INTO "plan_opinions" VALUES(949,'https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','2027-01-02 12h (3 h)','choisie',4,'Flick, trece veces más ganador que Mourinho');
 CREATE TABLE posts (article_id INTEGER PRIMARY KEY, tweet TEXT, statut TEXT, date TEXT, typefully TEXT, envoye TEXT);
 INSERT INTO "posts" VALUES(143,'يرى الصحفي بابلو فيا في «ماركا» أن مباراة أثينا حسمت النقاش: «أصبح الأمر رسميًا: فينيسيوس مشكلة رياضية لريال مدريد». #ريال_مدريد
 
@@ -69247,7 +69277,7 @@ INSERT INTO "posts" VALUES(2457,'🗞️ مقال مترجم | أليكسيس ر
 
 باع ريال مدريد تشيما إلى شتوتغارت في يوليو 2025، بعد أشهر من ظهوره الأول مع الفريق الأول، ثم ضمه برايتون الصيف الماضي بعقد لخمسة مواسم، ووجد هناك الدقائق التي يحتاجها لينمو.
 
-ومتابعة الإدارة له مستمرة، لكن النادي مرتاح لقراره حتى الآن.','a_envoyer','2027-01-02T08:01:57',NULL,NULL);
+ومتابعة الإدارة له مستمرة، لكن النادي مرتاح لقراره حتى الآن.','file','2027-01-02T08:01:57','13182653','2027-01-02T11:01:51');
 INSERT INTO "posts" VALUES(2458,'📰 خبر | آس | مورينيو المدرّس: «كثيرون أحبوه، وكثيرون كرهوه»
 
 تلميذه السابق أرمينيو أنجوس يتذكر أستاذ التربية البدنية الذي عرفه وعمره 14 أو 15 عامًا في مدرسة برتغالية.
@@ -69360,8 +69390,33 @@ INSERT INTO "posts" VALUES(2468,'🚨 عاجل | فابريزيو رومانو |
 في المقابل، قد لا يكمل ماستانتونو موسمه مع النادي الإيطالي، الذي يدرس إنهاء الإعارة مبكرًا، بينما يبدي نابولي اهتمامه بضمه.
 
 #ماستانتونو #ريال_مدريد','immédiat','2027-01-02T10:35:59','buffer:6b38d3136f411e80c7fe8bf8','2027-01-02T10:36:04');
+INSERT INTO "posts" VALUES(2469,'🗞️ مقال مترجم | خافيير ميغيل - آس | مورينيو كسب الكلاسيكو، لكن من كسب عام 2026؟
+
+ثلاثة عشر انتصارًا تفصل بين البرتغالي وهانسي فليك في حصيلة العام.
+
+مورينيو تفوق في المواجهة المباشرة الوحيدة بينهما، حين فاز ريال مدريد 2-1 في كامب نو يوم 25 أكتوبر.
+
+لكن في نظر ميغيل، يتجاوز المدرب الألماني أرقام البرتغالي بكثير، والفارق يكاد يكون هائلًا: 48 فوزًا في 57 مباراة لفليك، مقابل 35 فوزًا في 49 مباراة لمورينيو مع بنفيكا وريال مدريد.
+
+فليك يحكم صدارة مدربي 2026 بقبضة من حديد، ولم يستطع حتى لويس إنريكي مع باريس سان جيرمان المتوّج انتزاعها منه.
+
+المدرب الأستوري يأتي ثالثًا بـ39 فوزًا في 55 مباراة، وهو رصيد فرانشيسكو فاريولي مع بورتو نفسه، لكن الإيطالي خاض مباراتين أقل.
+
+بعدهما يحل البلجيكي فنسنت كومباني رابعًا بـ38 فوزًا في 54 مباراة، وهو عدد انتصارات ميكيل أرتيتا مع أرسنال أيضًا، لكن في 61 مباراة.
+
+أما مورينيو فعليه أن يكتفي بالمركز السابع، ويتقدم عليه حتى البلجيكي دافيد هوبير، صاحب 36 فوزًا في 53 مباراة مع أونيون سان جيلواز.
+
+وحقق فليك نسبة فوز استثنائية تقارب 85%.
+
+أغلب انتصاراته جاءت في الليغا بـ39 فوزًا، إضافة إلى 4 في دوري الأبطال و3 في كأس الملك و2 في السوبر الإسباني.
+
+ما رأيكم؟ 👇','a_envoyer','2027-01-02T11:01:33',NULL,NULL);
+INSERT INTO "posts" VALUES(2470,'🚨 عاجل | ليكيب الفرنسية | مورينيو: موسم إندريك انتهى مبدئيًا
+
+المدرب البرتغالي أوضح ذلك اليوم السبت، بعد إصابة المهاجم البرازيلي بكسر في القدم إثر ضربة تلقاها في التدريبات.
+
+#إندريك #ريال_مدريد','immédiat','2027-01-02T11:01:33','buffer:6b38d91357624d7ef7469ce6','2027-01-02T11:01:40');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T11:01:03',0.14,1797689400,0.87,1797688800,0.0525629);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:03:43',0.14,1797689400,0.88,1797688800,0.3034217);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:03:51',0.17,1797689400,0.88,1797688800,0.0127598);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:05:42',0.17,1797689400,0.88,1797688800,1.01041999999999989e-02);
@@ -71533,6 +71588,11 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T10:40:42',0.08,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:45:44',0.08,1798897800,0.75,1798898400,0.0167669);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:50:39',0.08,1798897800,0.75,1798898400,0.0167589);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:55:42',0.09,1798897800,0.75,1798898400,0.0167589);
+INSERT INTO "quota_claude" VALUES('2027-01-02T11:00:54',0.09,1798897800,0.75,1798898400,2.05711000000000018e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-02T11:01:33',0.09,1798897800,0.75,1798898400,0.1060588);
+INSERT INTO "quota_claude" VALUES('2027-01-02T11:01:37',0.09,1798897800,0.75,1798898400,0.0008992);
+INSERT INTO "quota_claude" VALUES('2027-01-02T11:01:42',0.09,1798897800,0.75,1798898400,0.0167549);
+INSERT INTO "quota_claude" VALUES('2027-01-02T11:01:46',0.09,1798897800,0.75,1798898400,0.00098621);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71600,6 +71660,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/al-madrid-le-va
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','2027-01-02T08:50:40',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','2027-01-02T09:30:50',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','2027-01-02T10:30:48',1);
+INSERT INTO "relus_bright" VALUES('https://www.lequipe.fr/Football/Actualites/-saison-terminee-pour-endrick-avec-le-real-madrid-selon-jose-mourinho/1754252#at_medium=RSS_feeds','2027-01-02T11:00:55',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -71761,6 +71822,7 @@ INSERT INTO "visuels_tirage" VALUES('details-2387','13130885','2026-12-31T11:41:
 INSERT INTO "visuels_tirage" VALUES('details-2405','13138304','2026-12-31T17:36:21');
 INSERT INTO "visuels_tirage" VALUES('details-2463','13181101','2027-01-02T09:32:25');
 INSERT INTO "visuels_tirage" VALUES('details-2468','13182187','2027-01-02T10:36:10');
+INSERT INTO "visuels_tirage" VALUES('details-2470','13182655','2027-01-02T11:01:54');
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
@@ -77933,4 +77995,6 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-plan-con-jj-gabriel-f
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','2027-01-02T10:31:19');
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/02/fichaje-invierno-mourinho-buen-jugador-madurez.html','El fichaje de invierno de Mourinho: "Es un buen jugador y tiene mucha madurez"','2027-01-02T10:35:59');
 INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-not-planning-recall-101000819.html','Real Madrid not planning to recall 19-year-old loanee despite Endrick injury – Romano','2027-01-02T10:35:59');
+INSERT INTO "vus" VALUES('https://www.footmercato.net/a4468694421388884912-jose-mourinho-vinicius-ne-part-pas-jj-gabriel-sil-est-meilleur-que-diomande-et-vinicius-il-jouera','José Mourinho : « Vinicius ne part pas. JJ Gabriel ? S’il est meilleur que Diomandé et Vinicius, il jouera »','2027-01-02T11:00:54');
+INSERT INTO "vus" VALUES('https://www.lequipe.fr/Football/Actualites/-saison-terminee-pour-endrick-avec-le-real-madrid-selon-jose-mourinho/1754252#at_medium=RSS_feeds','« Saison terminée » pour Endrick avec le Real Madrid selon José Mourinho','2027-01-02T11:01:33');
 COMMIT;
