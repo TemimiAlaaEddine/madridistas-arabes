@@ -859,7 +859,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T06','sonnet',6,69453,2928);
 INSERT INTO "appels_claude" VALUES('2027-01-02T06','haiku',1,11922,495);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
-INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',9,142843,17462);
+INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',11,182407,18546);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -1011,8 +1011,8 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',8,16,76382,39444,1794,1.83386200000000026e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',6,12,77098,79074,23446,0.5584898);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',9,18,88893,41807,2017,1.96323300000000033e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',7,14,92386,88472,24307,0.6062246);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',2,4,1316,9180,18,0.0370396);
@@ -26758,6 +26758,7 @@ INSERT INTO "decisions" VALUES(3956,'2027-01-02T08:00:52','WEEK_MODE','https://d
 INSERT INTO "decisions" VALUES(3957,'2027-01-02T08:05:36','WEEK_MODE','https://as.com/futbol/primera/como-me-defraudes-te-suspendo-mou-manzano-funes-del-aula-al-banquillo-f202701-n/','AS','“Como me defraudes, te suspendo”: Mou, Manzano, Funes… del aula al banquillo','info',1,1,'PUBLISH','gardé par le tri','garde',2,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3958,'2027-01-02T08:05:36','WEEK_MODE','https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','AS','Flick, trece veces más ganador que Mourinho','opinion',NULL,1,'PUBLISH','opinion notée 4/10','garde',4,'mourinho contre flick','11110',0,0,NULL);
 INSERT INTO "decisions" VALUES(3959,'2027-01-02T08:10:40','WEEK_MODE','https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Defensa Central','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','info',2,0,'PUBLISH','gardé par le tri','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3960,'2027-01-02T08:21:02','WEEK_MODE','https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Managing Madrid','Courtois working to recover in time for the Spanish Supercup','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر : blessure de Courtois et absence d''environ trois semaines déjà publiées; l''objectif Supercoupe n''apporte pas de fa','garde',6,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -69098,7 +69099,6 @@ INSERT INTO "posts" VALUES(2459,'🔄 ميركاتو | ديفينسا سنترا
 
 #ديالو #ريال_مدريد','a_envoyer','2027-01-02T08:10:55',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T08:20:43',0.16,1797671400,0.86,1797688800,0.0453529);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:55:44',0.17,1797671400,0.86,1797688800,0.0416169);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:01:00',0.17,1797671400,0.86,1797688800,0.0473209);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:05:39',0.18,1797671400,0.86,1797688800,0.0427089);
@@ -71242,6 +71242,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T08:05:36',0.89,1798879800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:05:53',0.89,1798879800,0.74,1798898400,7.01527999999999873e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:10:40',0.89,1798879800,0.74,1798898400,0.0118251);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:10:55',0.89,1798879800,0.74,1798898400,0.0667868);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:21:02',0.89,1798879800,0.74,1798898400,0.0129371);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:21:09',0.89,1798879800,0.74,1798898400,0.0477348);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77610,4 +77612,5 @@ INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/getafe-llega-ber
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/flick-trece-veces-mas-ganador-que-mourinho-f202701-n/','Flick, trece veces más ganador que Mourinho','2027-01-02T08:05:36');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/como-me-defraudes-te-suspendo-mou-manzano-funes-del-aula-al-banquillo-f202701-n/','“Como me defraudes, te suspendo”: Mou, Manzano, Funes… del aula al banquillo','2027-01-02T08:05:53');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','2027-01-02T08:10:55');
+INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Courtois working to recover in time for the Spanish Supercup','2027-01-02T08:21:09');
 COMMIT;
