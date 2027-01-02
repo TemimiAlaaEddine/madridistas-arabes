@@ -2680,11 +2680,26 @@
   "phase": "avant",
   "journal": null,
   "debut": "2027-01-02T09:41:06",
-  "directs": [],
-  "vus": [],
+  "directs": [
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html",
+   "https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/"
+  ],
+  "vus": [
+   "https://as.com/futbol/primera/mourinho-lo-de-mano-negra-no-me-gusto-f202701-n/",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-18841~587628cd24",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-27385~56e6f61c81",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-4078~7cc54e5ec6",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-34379~ede2b2db64",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-10983~e107712ff3",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-28755~2aa301aa12",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-31851~8b88616832",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/6b382804b93452d84080bc9f-directo.html#link-25788~6c40f7d1fe",
+   "https://www.marca.com/futbol/real-madrid/2027/01/02/mourinho-mano-negra-me-gusto.html"
+  ],
   "tweets": [],
   "reponses": [],
   "origines": [],
-  "fini": false
+  "fini": true,
+  "fin": "2027-01-02T09:46:36"
  }
 ]
