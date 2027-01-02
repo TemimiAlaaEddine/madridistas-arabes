@@ -553,64 +553,6 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
     return tweets
 
 
-def suivre_match(con, utc=None):
-    """Pendant un match (fenêtre de match_courant), à chaque passage : l'état lu sur Sofascore est noté dans suivi_match quand
-    il change, et les tweets du direct partent tout de suite sur X, chacun une seule fois (table tweets_match) : coup
-    d'envoi, chaque but (célébré si c'est le Real), chaque carton rouge, chaque changement du Real, mi-temps, reprise, fin avec les buteurs."""
-    import subprocess
-    import threads
-    from match import sofascore
-    utc = utc or maintenant()
-    m = match_courant(utc)
-    if not m:
-        return 0
-    if direct_actif():  # le suivi dédié lit Sofascore chaque minute et tweete : pas de requête Bright Data en double ici
-        print("  Suivi du match : suivi dédié en cours (suivi_direct.yml)")
-        return 0
-    try:
-        e = evenement(m["debut"])
-        incidents = ([] if not e or e["status"].get("type") == "notstarted"
-                     else sofascore(f"event/{e['id']}/incidents").get("incidents", []))
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as err:  # Bright Data refuse parfois : passage suivant
-        print(f"  ! suivi du match : Sofascore illisible ({err})")
-        return 0
-    if not e:
-        print(f"  ! suivi du match : {m['match']} introuvable sur Sofascore")
-        return 0
-    statut = e["status"].get("description") or e["status"].get("type")
-    sd, se = e.get("homeScore", {}).get("current"), e.get("awayScore", {}).get("current")
-    score = f"{sd}-{se}" if sd is not None and se is not None else ""
-    con.execute("CREATE TABLE IF NOT EXISTS suivi_match (debut TEXT, vu TEXT, statut TEXT, score TEXT, typefully TEXT)")
-    con.execute("CREATE TABLE IF NOT EXISTS tweets_match (debut TEXT, cle TEXT, typefully TEXT, PRIMARY KEY (debut, cle))")
-    dernier = con.execute("SELECT statut, score FROM suivi_match WHERE debut = ? ORDER BY rowid DESC LIMIT 1", (m["debut"],)).fetchone()
-    if tuple(dernier or ()) != (statut, score):
-        con.execute("INSERT INTO suivi_match VALUES (?, ?, ?, ?, NULL)", (m["debut"], utc.isoformat(timespec="seconds"), statut, score))
-        con.commit()
-    print(f"  Suivi du match : {e['homeTeam']['name']} {score or '?'} {e['awayTeam']['name']}, statut « {statut} »")
-    if not threads.reglage("typefully_api_key"):
-        return 0
-    deja ={r[0] for r in con.execute("SELECT cle FROM tweets_match WHERE debut = ?", (m["debut"],))}
-    deja |= set(lire_direct().get(m["debut"], {}).get("cles", []))  # déjà partis par le suivi dédié
-    n = 0
-    ch = chiffres_match(e["id"], e["homeTeam"].get("id") == SOFA_EQUIPE) if chiffres_attendus(e, deja) else ""
-    for cle, texte in tweets_du_match(e, incidents, deja=deja, chiffres=ch):
-        if cle in deja:
-            continue
-        try:
-            ident = threads.publier_x("direct", texte, typefully=lambda: threads.typefully_api("drafts", {
-                "draft_title": f"{cle} {m['match']}", "publish_at": "now", "platforms": {"x": {"enabled": True, "posts": [{"text": texte}]}}}), con=con)
-        except (OSError, KeyError) as err:  # repris au passage suivant, dans l'ordre
-            print(f"  ! suivi du match : tweet « {cle} » impossible ({err}), repris au prochain passage")
-            threads.noter(con, "Suivi du match", str(err))
-            return n
-        con.execute("INSERT INTO tweets_match VALUES (?, ?, ?)", (m["debut"], cle, ident))
-        con.commit()
-        n += 1
-    if n:
-        threads.noter(con, "Suivi du match")
-    return n
-
-
 # ---------- suivi dédié (workflow suivi_direct.yml) : une lecture toutes les 30 s pendant tout le match ----------
 def lire_direct():
     try:
@@ -620,9 +562,9 @@ def lire_direct():
 
 
 def direct_actif(workflow="suivi_direct.yml", inconnu=False):
-    """Le workflow du suivi dédié tourne-t-il (ou attend-il) ? `inconnu` si gh est absent ou refuse (False par défaut : le
-    passage principal tweete ; None pour distinguer « arrêté » de « illisible »). Un run « à blanc » (dans son nom) ne compte
-    pas : il ne publie rien."""
+    """Le workflow du suivi dédié tourne-t-il (ou attend-il) ? `inconnu` si gh est absent ou refuse (False par défaut : relancé,
+    un suivi en double attend puis s'arrête ; None pour distinguer « arrêté » de « illisible »). Un run « à blanc » (dans son
+    nom) ne compte pas : il ne publie rien."""
     try:
         r = subprocess.run(["gh", "run", "list", "--workflow", workflow, "--limit", "5", "--json", "status,displayTitle"],
                            capture_output=True, text=True, timeout=30)
@@ -645,7 +587,7 @@ def direct_a_lancer(utc=None):
 
 
 def sauver_direct(message):
-    """Pousse direct.json dans le dépôt (sur GitHub) : le passage principal y voit les tweets déjà partis."""
+    """Pousse direct.json dans le dépôt (sur GitHub) : un suivi relancé y voit les tweets déjà partis, le passage principal la fin."""
     pousser(message, DIRECT)
 
 

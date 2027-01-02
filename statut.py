@@ -1378,7 +1378,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
 
     pendant = []
     d = direct.get(m["debut"]) or {}
-    cles = d.get("cles", []) or [r[0] for r in lignes(con, "SELECT cle FROM tweets_match WHERE debut = ?", m["debut"])]
+    cles = d.get("cles", [])
     if cles:
         # un tweet de changements groupés (« changement:a+b ») compte chaque joueur remplacé
         compte = Counter(c.split(":")[0] for c in cles for _ in c.split("+"))
@@ -1394,7 +1394,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     else:
         pendant.append(etape("rate", "Direct du match", "aucun tweet", "Trop tard pour le direct : rien à faire, l'analyse couvre le match."))
     fin_a = datetime.fromisoformat(d["fin_a"]) if d.get("fin_a") else None
-    pendant.append(etape("ok", "Fin du match", f"à {hmm(fin_a)}" if fin_a else "publiée par le direct") if fin_a or "fin" in cles
+    pendant.append(etape("ok", "Fin du match", f"à {hmm(fin_a)}") if fin_a
                    else etape("avenir", "Fin du match", "vue par le direct") if utc < k + timedelta(hours=3)
                    else etape("rate", "Fin du match", "pas vue par le direct",
                               "Rien à faire : la conférence d'après-match est cherchée quand même."))
@@ -1451,7 +1451,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     return {"match": m["match"], "quand": f"{JOURS[heure_madrid(k).weekday()]} {heure_madrid(k):%d/%m} à {hmm(k)}",
             "debut": iso(k) + "Z" if m.get("heure_fixee") else None,  # heure provisoire : pas de compte à rebours
             "montreal": (f"{mtl:%d/%m} à " if mtl.date() != heure_madrid(k).date() else "") + f"{mtl:%H:%M}",
-            "temps": "avant" if avenir else "apres" if fin_a or "fin" in cles or utc >= k + timedelta(hours=3) else "pendant",
+            "temps": "avant" if avenir else "apres" if fin_a or utc >= k + timedelta(hours=3) else "pendant",
             "avant": avant, "pendant": pendant, "apres": apres}
 
 

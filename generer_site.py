@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 import notes
 import threads
 from onze import JOUEURS_AR
-from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase, suivre_match
+from calendrier import LIVE, contexte_du_jour, jour_des_canulars, phase
 from commun import (BASE, CONFIG, DOUBLON, JOURNALISTES, NIVEAU_1, SECTIONS, STADES, ErreurClaude, appeler_claude, appeler_json, collecter, dedoublonner, deja_vu,
                     heure_madrid, lire_page, lire_page_secours, maintenant, marquer_vus, MUR_MARCA, nettoyer, normaliser_titre, plat, restaurer_base, TIRAGE)
 
@@ -1313,7 +1313,7 @@ def main():
           f"Page Facebook : {threads.vers_page(con)} publication(s). Résumé du jour : {threads.resume_du_jour(con)}. "
           f"Divers du jour : {threads.divers_du_jour(con)}. Jour de match : {threads.jour_de_match(con)}. "
           f"Suite du tirage : {threads.suite_tirage(con)}. "
-          f"Unes Marca/AS : {threads.unes_du_jour(con)} publication(s). Adresses X relevées : {threads.liens_x(con)}. Tweets du match : {suivre_match(con)}.")
+          f"Unes Marca/AS : {threads.unes_du_jour(con)} publication(s). Adresses X relevées : {threads.liens_x(con)}.")
     threads.noter(con, "Claude (rédaction)", "Claude n'a pas répondu (quota ou jeton)" if panne else None)
     alerte = threads.alertes(con)
     ALERTE.unlink(missing_ok=True)

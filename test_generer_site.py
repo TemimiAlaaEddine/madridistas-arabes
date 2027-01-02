@@ -2041,7 +2041,7 @@ with tempfile.TemporaryDirectory() as tmp:
     with mock.patch.object(sys, "argv", ["generer_site.py"]), mock.patch.multiple(
             g, DB=_bd, BASE=Path(tmp), ALERTE=Path(tmp) / "alerte", connexion=lambda *a: _connexion(_bd), restaurer_base=lambda *a: False, threads=_threads,
             notes=mock.MagicMock(), recaps_conference=lambda items: [], declarations_adversaire=list, declarations_joueurs=list, opinions_du_plan=list,
-            deja_publies=lambda *a, **k: [], suivre_match=lambda con: 0, trier=_trier, texte_complet=_lire,
+            deja_publies=lambda *a, **k: [], trier=_trier, texte_complet=_lire,
             appeler_claude=lambda *a: json.dumps([{"id": 1, "titre": "ع", "texte": "ن"}])):
         # 16 déc. : article d'AS présent dans deux flux, page refusée ; son propre exemplaire le marquait comme vu, il n'est jamais revenu.
         # 28 déc. : page refusée, puis absent du flux suivant (recherche par journaliste) : jamais revenu non plus
@@ -2314,7 +2314,6 @@ with tempfile.TemporaryDirectory() as d:
     assert "supporter du Real Madrid" in regle and "Pendant tout le match" in regle and "aucun jugement négatif" in regle and "résultat final" in regle and "critique du Real" in regle, regle
     assert calendrier.match_en_cours(datetime(2026, 11, 21, 19, 59)) == calendrier.match_en_cours(datetime(2026, 11, 21, 22, 30)) == ""
     assert calendrier.match_en_cours(datetime(2026, 12, 13, 1)) == ""  # heure pas encore fixée : date seule, pas de fenêtre
-    # suivi en direct (Sofascore) : état noté à chaque changement ; début, buts, rouges, mi-temps, fin, chacun une seule fois
     import match as mt
     import subprocess
     coup_envoi = datetime(2026, 11, 21, 20, tzinfo=timezone.utc).timestamp()
@@ -2328,86 +2327,16 @@ with tempfile.TemporaryDirectory() as d:
     def but(i, minute, nom, h, a, classe="regular", ar=None):
         p = {"name": nom, **({"fieldTranslations": {"nameTranslation": {"ar": ar}}} if ar else {})}
         return {"id": i, "incidentType": "goal", "incidentClass": classe, "time": minute, "player": p, "homeScore": h, "awayScore": a}
-    sofa, appels_sofa = {"next": [evt(0, "notstarted", "Not started")], "last": [], "incidents": []}, []
-    def faux_sofascore(chemin):
-        appels_sofa.append(chemin)
-        if sofa.get("panne"):
-            raise subprocess.CalledProcessError(22, "curl")
-        if chemin.endswith("/incidents"):
-            assert chemin == "event/77/incidents", chemin
-            return {"incidents": sofa["incidents"]}
-        if chemin.endswith(("/statistics", "/lineups")):  # chiffres de mi-temps et de fin : testés à part
-            return {}
-        return {"events": sofa[chemin.split("/")[3]]}
     textes = lambda: [c["platforms"]["x"]["posts"][0]["text"] for c in envois]  # noqa: E731
-    cs = sqlite3.connect(":memory:")
     envois = []
-    vrai = (mt.sofascore, calendrier.appeler_claude, t.typefully_api, t.reglage)
-    mt.sofascore = faux_sofascore
-    calendrier.appeler_claude = lambda *a: "سيلتا فيغو"
-    t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": len(envois)})[1]
-    t.reglage = lambda cle: "k"
+    vrai = (mt.sofascore, calendrier.appeler_claude, t.typefully_api)
     vrai_direct = (calendrier.direct_actif, calendrier.DIRECT)
-    calendrier.direct_actif, calendrier.DIRECT = (lambda: False), Path(d) / "direct.json"
+    calendrier.DIRECT = Path(d) / "direct.json"
     vrai_archive, calendrier.ARCHIVE = calendrier.ARCHIVE, Path(d) / "brut"
-    try:
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 19, 50)) == 0 and not appels_sofa  # avant le coup d'envoi : rien lu
-        assert not cs.execute("SELECT name FROM sqlite_master WHERE name = 'suivi_match'").fetchone()
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 1)) == 0 and appels_sofa == ["team/2829/events/next/0"]  # pas commencé
-        calendrier.direct_actif = lambda: True  # suivi dédié en cours : aucune lecture de Sofascore (Bright Data) en double
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 2)) == 0 and appels_sofa == ["team/2829/events/next/0"]
-        calendrier.direct_actif = lambda: False
-        sofa["next"] = [evt(0, "notstarted", "Not started", debut=coup_envoi + 7 * 86400), evt(6, "inprogress", "1st half", 0, 0)]
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 5)) == 1 and "انطلاق المباراة" in textes()[-1]
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 10)) == 0  # rien de neuf
-        sofa["next"] = [evt(6, "inprogress", "1st half", 0, 1)]
-        sofa["incidents"] = [but(1, 6, "Pablo Durán", 0, 1, ar="بابلو دوران"),
-                             {"id": 5, "incidentType": "card", "incidentClass": "yellow", "time": 20, "isHome": True, "player": {"name": "X"}}]
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 15)) == 1  # carton jaune : pas de tweet
-        assert textes()[-1].startswith("⚽ هدف لـسيلتا فيغو") and "بابلو دوران 6'" in textes()[-1] and "ريال مدريد 0 - 1 سيلتا فيغو" in textes()[-1]
-        assert "\n\nسيلتا فيغو يفتتح التسجيل\n\n#" in textes()[-1] and "💪" not in textes()[-1], textes()[-1]  # but encaissé : constat froid
-        assert "هلا مدريد! 🤍" in textes()[0]
-        assert calendrier.contexte_but(1, 0, 1, 1, False, "س", 0, False, False) == "س يعادل"
-        assert calendrier.contexte_but(1, 1, 1, 2, False, "س", 0, False, False) == "س يتقدم"
-        assert calendrier.contexte_but(2, 0, 2, 1, False, "س", 0, False, False) == "س يقلّص الفارق"
-        assert calendrier.contexte_but(0, 1, 0, 2, False, "س", 0, False, False) == "س يوسّع الفارق"
-        sofa["panne"] = True
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 40)) == 0  # Bright Data refuse : repris au passage suivant
-        del sofa["panne"]
-        sofa["next"] = [evt(31, "inprogress", "Halftime", 0, 1)]
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 50)) == 1 and textes()[-1].startswith("⏸️ نهاية الشوط الأول")
-        assert "ما زال أمامنا شوط كامل 💪" in textes()[-1]  # mené à la pause
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 20, 55)) == 0  # mi-temps une seule fois
-        # deux événements entre deux passages : partent dans l'ordre ; rouge et but de la tête vers le Real
-        sofa["next"] = [evt(7, "inprogress", "2nd half", 1, 1)]
-        sofa["incidents"] += [{"id": 8, "incidentType": "card", "incidentClass": "yellowRed", "time": 60, "isHome": False, "player": {"name": "Starfelt"}},
-                              but(2, 66, "Jude Bellingham", 1, 1)]
-        echec = [True]
-        def typefully_une_panne(chemin, corps=None):
-            if echec.pop() if echec else False:
-                raise OSError("Typefully indisponible")
-            envois.append(corps)
-            return {"id": len(envois)}
-        t.typefully_api = typefully_une_panne
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 21, 20)) == 0  # 1er envoi refusé : rien n'est marqué parti
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 21, 25)) == 2
-        assert textes()[-2].startswith("🟥 بطاقة حمراء") and "Starfelt (سيلتا فيغو) 60' (إنذار ثانٍ)" in textes()[-2]
-        assert "ريال مدريد في تفوق عددي 💪" in textes()[-2]  # rouge pour l'adversaire
-        assert textes()[-1].startswith("⚽🔥 G" + "o" * 15 + "l\nجود! جود! جود!\n\nJude Bellingham 66'"), textes()[-1]  # égalisation à la 66e, chant
-        assert "التعادل! ريال مدريد يعود في النتيجة" in textes()[-1], textes()[-1]  # contexte du but : égalisation
-        sofa["next"], sofa["last"] = [], [evt(100, "finished", "Ended", 2, 1)]  # fini : passé dans events/last
-        sofa["incidents"].append(but(3, 85, "Carlos Espí", 2, 1, "penalty", "كارلوس إسبي"))
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 21, 55)) == 2  # dernier but puis fin
-        assert textes()[-2].startswith("⚽🔥 G" + "O" * 108 + "L\nإسبيييي!\n\nكارلوس إسبي 85' (ركلة جزاء)"), textes()[-2]  # but de la victoire à la fin
-        assert "ريمونتادا!" in textes()[-2] and "في الوقت القاتل!" in textes()[-2], textes()[-2]  # mené puis devant, à la 85e
-        assert textes()[-1] == ("🏁 نهاية المباراة\n\nريال مدريد 2 - 1 سيلتا فيغو\n\nفوز ريال مدريد! هلا مدريد 🤍\n\n⚽ بابلو دوران 6' (سيلتا فيغو)"
-                                "\n⚽ Jude Bellingham 66'\n⚽ كارلوس إسبي 85' (ركلة جزاء)\n\n#ريال_مدريد_سيلتا_فيغو #الليغا"), textes()[-1]
-        assert calendrier.suivre_match(cs, datetime(2026, 11, 21, 22, 0)) == 0 and len(envois) == 7  # rien ne part deux fois
-        assert all(c["publish_at"] == "now" for c in envois)
-    finally:
-        mt.sofascore, calendrier.appeler_claude, t.typefully_api, t.reglage = vrai
-    suivi = cs.execute("SELECT statut, score FROM suivi_match ORDER BY rowid").fetchall()
-    assert suivi == [("Not started", ""), ("1st half", "0-0"), ("1st half", "0-1"), ("Halftime", "0-1"), ("2nd half", "1-1"), ("Ended", "2-1")], suivi
+    assert calendrier.contexte_but(1, 0, 1, 1, False, "س", 0, False, False) == "س يعادل"
+    assert calendrier.contexte_but(1, 1, 1, 2, False, "س", 0, False, False) == "س يتقدم"
+    assert calendrier.contexte_but(2, 0, 2, 1, False, "س", 0, False, False) == "س يقلّص الفارق"
+    assert calendrier.contexte_but(0, 1, 0, 2, False, "س", 0, False, False) == "س يوسّع الفارق"
     # match à l'extérieur, but contre son camp de l'adversaire : compté pour le Real d'après le score
     dehors = evt(7, "inprogress", "2nd half", 0, 1)
     dehors["homeTeam"], dehors["awayTeam"] = dehors["awayTeam"], dehors["homeTeam"]
@@ -2489,52 +2418,84 @@ with tempfile.TemporaryDirectory() as d:
     changement_real = {"id": 4, "incidentType": "substitution", "time": 79, "isHome": True, "injury": True,  # celui de l'adversaire (id 3) : pas de tweet
                        "playerIn": {"name": "Carlos Espí", "fieldTranslations": {"nameTranslation": {"ar": "كارلوس إسبي"}}},
                        "playerOut": {"name": "Eduardo Camavinga"}}
+    vus = [but(1, 6, "Pablo Durán", 0, 1, ar="بابلو دوران"),
+           {"id": 5, "incidentType": "card", "incidentClass": "yellow", "time": 20, "isHome": True, "player": {"name": "X"}}, ht,  # jaune : pas de tweet
+           {"id": 3, "incidentType": "substitution", "time": 46},  # changement de la pause : 46e
+           {"id": 8, "incidentType": "card", "incidentClass": "yellowRed", "time": 60, "isHome": False, "player": {"name": "Starfelt"}},
+           but(2, 66, "Jude Bellingham", 1, 1), changement_real, but(3, 85, "Carlos Espí", 2, 1, "penalty", "كارلوس إسبي"),
+           {"incidentType": "period", "text": "FT", "time": 90, "addedTime": 999, "homeScore": 2, "awayScore": 1}]
     etapes = [(evt(0, "notstarted", "Not started"), []), (evt(6, "inprogress", "1st half", 0, 0), []),
-              (evt(6, "inprogress", "1st half", 0, 0), []), (evt(6, "inprogress", "1st half", 0, 1), []),  # but au score, pas encore en incident
-              (evt(6, "inprogress", "1st half", 0, 1), [but(1, 6, "Durán", 0, 1)]),
-              (evt(6, "inprogress", "1st half", 0, 1), [but(1, 6, "Durán", 0, 1), ht]),  # mi-temps vue par l'incident « HT » seul
-              (evt(7, "inprogress", "2nd half", 0, 1), [but(1, 6, "Durán", 0, 1), ht, {"id": 3, "incidentType": "substitution", "time": 46}]),  # changement de la pause : 46e
-              (evt(100, "finished", "Ended", 1, 1), [but(1, 6, "Durán", 0, 1), ht, but(2, 66, "Bellingham", 1, 1), changement_real,
-                                                     {"incidentType": "period", "text": "FT", "time": 90, "addedTime": 999, "homeScore": 1, "awayScore": 1}])]
+              (evt(6, "inprogress", "1st half", 0, 0), None),  # Bright Data refuse : relu au tour suivant
+              (evt(6, "inprogress", "1st half", 0, 1), []),  # but au score, pas encore en incident
+              (evt(6, "inprogress", "1st half", 0, 1), vus[:2]),
+              (evt(6, "inprogress", "1st half", 0, 1), vus[:3]),  # mi-temps vue par l'incident « HT » seul
+              (evt(7, "inprogress", "2nd half", 0, 1), vus[:4]),
+              (evt(7, "inprogress", "2nd half", 1, 1), vus[:6]), (evt(7, "inprogress", "2nd half", 1, 1), vus[:6]),  # rouge refusé à l'envoi, puis repris
+              (evt(100, "finished", "Ended", 2, 1), vus)]
     pas, horloge, appels, sauves, attentes = [0], [datetime(2026, 11, 21, 19, 58)], [], [], []
     def sofa_minute(chemin):
         appels.append(chemin)
         e, inc = etapes[min(pas[0], len(etapes) - 1)]
+        if inc is None:
+            raise subprocess.CalledProcessError(22, "curl")
         return {"incidents": inc} if chemin.endswith("/incidents") else {"event": e} if chemin == "event/77" else {"events": [e]}
     def minute_suivante(secondes):
         attentes.append(secondes)
         horloge[0] += timedelta(seconds=secondes)
         pas[0] += 1
-    envois.clear()
+    refus = [True]
+    def envoyer(chemin, corps=None):  # 1er envoi du carton rouge refusé : ni lui ni le but suivant ne sont marqués partis
+        if "🟥" in corps["platforms"]["x"]["posts"][0]["text"] and refus and refus.pop():
+            raise OSError("Typefully indisponible")
+        envois.append(corps)
+        return {"id": len(envois)}
     vrai2 = (mt.sofascore, t.typefully_api, calendrier.sauver_direct)
-    mt.sofascore, calendrier.sauver_direct = sofa_minute, lambda msg: sauves.append(msg)
-    t.typefully_api = lambda chemin, corps=None: (envois.append(corps), {"id": len(envois)})[1]
+    mt.sofascore, t.typefully_api, calendrier.sauver_direct = sofa_minute, envoyer, lambda msg: sauves.append(msg)
     try:
         cles = calendrier.suivre_en_direct("2026-11-21T20:00:00", dormir=minute_suivante, horloge=lambda: horloge[0])
     finally:
         mt.sofascore, t.typefully_api, calendrier.sauver_direct = vrai2
-    assert cles == ["début", "but:1", "mi-temps", "reprise", "but:2", "changement:4", "fin"] and sauves == [f"Direct : {c}" for c in cles], (cles, sauves)
+    assert cles == ["début", "but:1", "mi-temps", "reprise", "rouge:8", "but:2", "changement:4", "but:3", "fin"] and sauves == [f"Direct : {c}" for c in cles], (cles, sauves)
+    assert len(envois) == len(cles) and not refus and all(c["publish_at"] == "now" for c in envois)  # rien ne part deux fois, arrêt à la fin
     assert attentes.count(calendrier.PAUSE_MI_TEMPS) == 1, attentes  # pas de lecture pendant la mi-temps, une seule pause
-    assert textes()[-4].startswith("▶️ انطلاق الشوط الثاني\n\nريال مدريد 0 - 1 سيلتا فيغو\n\nبإذن الله الشوط الثاني لنا 🤍\n\n#"), textes()[-4]  # mené, match 77
+    x = dict(zip(cles, textes()))
+    assert x["début"].startswith("▶️ انطلاق المباراة") and "هلا مدريد! 🤍" in x["début"]
+    assert x["but:1"].startswith("⚽ هدف لـسيلتا فيغو") and "بابلو دوران 6'" in x["but:1"] and "ريال مدريد 0 - 1 سيلتا فيغو" in x["but:1"]
+    assert "\n\nسيلتا فيغو يفتتح التسجيل\n\n#" in x["but:1"] and "💪" not in x["but:1"], x["but:1"]  # but encaissé : constat froid
+    assert x["mi-temps"].startswith("⏸️ نهاية الشوط الأول") and "ما زال أمامنا شوط كامل 💪" in x["mi-temps"]  # mené à la pause
+    assert x["reprise"].startswith("▶️ انطلاق الشوط الثاني\n\nريال مدريد 0 - 1 سيلتا فيغو\n\nبإذن الله الشوط الثاني لنا 🤍\n\n#"), x["reprise"]  # mené, match 77
+    assert x["rouge:8"].startswith("🟥 بطاقة حمراء") and "Starfelt (سيلتا فيغو) 60' (إنذار ثانٍ)" in x["rouge:8"] and "ريال مدريد في تفوق عددي 💪" in x["rouge:8"]
+    assert x["but:2"].startswith("⚽🔥 G" + "o" * 15 + "l\nجود! جود! جود!\n\nJude Bellingham 66'"), x["but:2"]  # égalisation à la 66e, chant
+    assert "التعادل! ريال مدريد يعود في النتيجة" in x["but:2"], x["but:2"]  # contexte du but : égalisation
+    assert x["but:3"].startswith("⚽🔥 G" + "O" * 108 + "L\nإسبيييي!\n\nكارلوس إسبي 85' (ركلة جزاء)"), x["but:3"]  # but de la victoire à la fin
+    assert "ريمونتادا!" in x["but:3"] and "في الوقت القاتل!" in x["but:3"], x["but:3"]  # mené puis devant, à la 85e
+    assert x["fin"] == ("🏁 نهاية المباراة\n\nريال مدريد 2 - 1 سيلتا فيغو\n\nفوز ريال مدريد! هلا مدريد 🤍\n\n⚽ بابلو دوران 6' (سيلتا فيغو)"
+                        "\n⚽ Jude Bellingham 66'\n⚽ كارلوس إسبي 85' (ركلة جزاء)\n\n#ريال_مدريد_سيلتا_فيغو #الليغا"), x["fin"]
     assert len({calendrier.souhait_reprise(m, 1, 0) for m in range(3)}) == 3 and calendrier.souhait_reprise(4, 1, 1) == "يا رب يكون الهدف لنا"
-    assert textes()[-2].startswith("🔄 تبديل لريال مدريد 79'") and "🟢⬆️ كارلوس إسبي" in textes()[-2] and "🔴⬇️ Eduardo Camavinga (إصابة)" in textes()[-2], textes()[-2]
-    assert textes()[-1].startswith("🏁 نهاية المباراة") and len(envois) == 7  # rien ne part deux fois, arrêt à la fin
+    assert x["changement:4"].startswith("🔄 تبديل لريال مدريد 79'") and "🟢⬆️ كارلوس إسبي" in x["changement:4"] and "🔴⬇️ Eduardo Camavinga (إصابة)" in x["changement:4"], x["changement:4"]
     assert appels[0] == "team/2829/events/next/0" and "team/2829/events/next/0" not in appels[1:]  # ensuite : event/77 seul
-    assert appels.count("event/77/incidents") == 7, appels  # chaque minute dès le coup d'envoi
+    assert appels.count("event/77/incidents") == 9, appels  # chaque minute dès le coup d'envoi
     assert appels.count("event/77") == 3, appels  # statut : coup d'envoi, reprise après la pause, fin confirmée après « FT »
     fin_direct = calendrier.lire_direct()["2026-11-21T20:00:00"]
     assert [r[1] for r in fin_direct["reperes"]] == cles and fin_direct["reperes"][1][2] == "0-1", fin_direct["reperes"]
     assert fin_direct["cles"] == cles and fin_direct["fini"] and fin_direct["fin_a"] == horloge[0].isoformat(timespec="seconds"), fin_direct
     assert not calendrier.ARCHIVE.exists(), "chaque changement de score a eu son tweet : rien gardé"
-    # score changé sans tweet (but déjà parti, suivi relancé) : la réponse brute de Sofascore est gardée, une fois
+    # suivi relancé après une panne : il rattrape le but manqué (le 2e) sans rien republier ; score changé sans tweet (1er but, déjà
+    # parti) : la réponse brute de Sofascore est gardée, une fois
     calendrier.DIRECT.write_text(json.dumps({"2026-11-21T20:00:00": {"cles": ["début", "but:1"], "fini": False}}), encoding="utf-8")
-    etapes[:] = [(evt(6, "inprogress", "1st half", 0, 0), []), (evt(6, "inprogress", "1st half", 0, 1), [but(1, 6, "Durán", 0, 1)])]
-    pas[0], horloge[0] = 0, datetime(2026, 11, 21, 19, 58)
-    mt.sofascore, calendrier.sauver_direct = sofa_minute, lambda msg: None
+    etapes[:] = [(evt(6, "inprogress", "1st half", 0, 0), []), (evt(6, "inprogress", "1st half", 0, 1), vus[:1]),
+                 (evt(6, "inprogress", "1st half", 1, 1), [vus[0], but(2, 30, "Jude Bellingham", 1, 1)])]
+    pas[0], horloge[0] = 0, datetime(2026, 11, 21, 20, 20)
+    envois.clear()
+    mt.sofascore, t.typefully_api, calendrier.sauver_direct = sofa_minute, envoyer, lambda msg: None
     try:
-        calendrier.suivre_en_direct("2026-11-21T20:00:00", dormir=minute_suivante, horloge=lambda: horloge[0])
+        assert calendrier.suivre_en_direct("2026-11-21T20:00:00", dormir=minute_suivante, horloge=lambda: horloge[0]) == ["début", "but:1", "but:2"]
+        # relancé après le coup de sifflet final : le match est passé de « next » (le prochain match) à « last »
+        mt.sofascore = lambda chemin: {"events": [evt(0, "notstarted", "Not started", debut=coup_envoi + 7 * 86400)] if "/next/" in chemin else [evt(100, "finished", "Ended", 2, 1)]}
+        assert calendrier.evenement("2026-11-21T20:00:00")["status"]["code"] == 100
     finally:
-        mt.sofascore, calendrier.sauver_direct = vrai2[0], vrai2[2]
+        mt.sofascore, t.typefully_api, calendrier.sauver_direct = vrai2
+    assert len(envois) == 1 and "Jude Bellingham 30'" in textes()[0], textes()
     gardes = list(calendrier.ARCHIVE.glob("*.json"))
     assert len(gardes) == 1 and json.loads(gardes[0].read_text(encoding="utf-8"))["incidents"][0]["id"] == 1, gardes
     calendrier.DIRECT.write_text(json.dumps({"2026-11-21T20:00:00": {"cles": ["début"], "fini": False}}), encoding="utf-8")
