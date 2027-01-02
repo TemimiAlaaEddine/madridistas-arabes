@@ -863,8 +863,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',18,287571,22768);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',12,130135,5357);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',2,23808,1052);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',15,179307,10714);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',3,35728,1616);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1015,11 +1015,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',23,46,264047,78936,6139,4.03630700000000064e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',15,30,214690,180174,54120,1.28342499999999981e+00);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',10,40,86148,34470,6472,0.01099548);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',24,48,276558,81929,6723,4.22697800000000067e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',16,32,229978,192462,58884,1.38174979999999969e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',11,44,95136,37398,7036,0.01195336);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',7,14,15056,24518,329,1.02895599999999989e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',13,26,22975,54465,117,2.21379499999999979e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',14,28,24944,58582,126,2.38138399999999972e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22617,6 +22617,20 @@ INSERT INTO "articles" VALUES(2465,'2027-01-02T10:18:02','actus','ثيستيرو
 وقال مورينيو إن استبدال تياغو بثيستيرو رسالة لأبناء الأكاديمية، مؤكدًا أن اللاعب ناضج وسيمنح الفريق دفعة مهمة. وكان أربيلوا قد وصفه بأنه أفضل لاعب ارتكاز في إسبانيا.
 
 أما أرنولد فيغيب نحو ثلاثة أسابيع بسبب إجهاد في ساقه اليمنى، ويتطلع إلى العودة أمام بيتيس في 24 يناير. وستفوته على الأقل مباريات خيتافي وأوروبا وليفانتي ومالقا ولاسك، إضافة إلى كأس السوبر الإسباني. وكان الظهير قد خاض 12 مباراة فقط مع الفريق هذا الموسم، وفق «ذي أثلتيك» الأمريكية.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/sin-trent-boost-para-cestero-f202701-n/','Sin Trent, ‘boost’ para Cestero','info','["trent", "mourinho", "pitarch"]','','','','{"fr": "Cestero monte en équipe première, Alexander-Arnold absent environ trois semaines", "en": "Cestero steps up to the first team as Alexander-Arnold faces three weeks out", "resume_fr": "Mourinho a fait monter le jeune milieu Cestero en équipe première après le départ de Thiago Pitarch et la blessure d''Alexander-Arnold. Ce dernier, touché à la jambe droite, devrait manquer environ trois semaines et vise le match contre le Betis le 24 janvier.", "resume_en": "Mourinho has promoted young midfielder Cestero to the first team after Thiago Pitarch''s exit and Alexander-Arnold''s injury. The latter, who has a right leg problem, is expected to miss around three weeks and is targeting the Betis match on 24 January."}','https://img.asmedia.epimg.net/resizer/v2/4CK7KCB7HVASTDQAYKANQMLQWI.JPG?auth=a6949aebbab2e8f957819ad3b6942d2c028811a61f5d479b973d094dc366ee1a&width=1472&height=828&focal=680%2C206','[]');
+INSERT INTO "articles" VALUES(2466,'2027-01-02T10:25:14','actus','خطة جي جي غابرييل: الكاستيا هدف والشباب جسر محتمل','توقيعه لثلاثة مواسم أُعلن، لكن ظهوره ينتظر إتمام القيد واستعادة إيقاع المباريات بعد أسابيع من التدريب منفردًا.','ينتظر جي جي غابرييل، البالغ 16 عامًا، إتمام قيده ووصول بطاقة انتقاله الدولية ليبدأ التدريبات مع ريال مدريد، الذي وقّع معه لثلاثة مواسم، بحسب «آس». ولن يشارك أمام أوروبا هذا السبت على ملعب دي ستيفانو.
+
+ومن المنتظر أن يخوض معظم دقائقه مع الكاستيا في النصف الثاني من الموسم، لكنه يحتاج أولًا إلى استعادة جاهزيته. فهو في مدريد منذ نوفمبر، ويتدرب منفردًا مع مُعدّه الخاص جاك هنتر، بعيدًا عن أجواء التدريب الجماعي.
+
+وتدرس إدارة فالديبيباس قيده ضمن فئة الشباب حتى يتمكن من اللعب مع فريق الشباب «أ» عند الحاجة، أو إشراكه مع ريال مدريد «ج»، ليتأقلم بعيدًا عن الأضواء المحيطة بالكاستيا. أما دوري أبطال أوروبا للشباب فلن يخوضه، لأنه شارك فيه هذا الموسم مع مانشستر يونايتد.
+
+ولا تستبعد الصحيفة أن يظهر مع الفريق الأول هذا الموسم، خاصة مع إمكانية تدربه تحت أنظار مورينيو، كما حدث مع أوديغارد سابقًا.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','El plan con JJ Gabriel','info','["mourinho"]','','','','{"fr": "Le plan du Real Madrid pour JJ Gabriel : la Castilla, avec une possible transition chez les jeunes", "en": "Real Madrid''s plan for JJ Gabriel: Castilla, with a possible transition through the youth sides", "resume_fr": "Selon AS, JJ Gabriel, 16 ans, doit d''abord être inscrit avant de s''entraîner avec le club. Il devrait surtout jouer avec la Castilla, le Juvenil A ou le Real Madrid C pouvant servir de transition. Des débuts avec l''équipe première cette saison ne sont pas exclus.", "resume_en": "According to AS, 16-year-old JJ Gabriel must first be registered before training with the club. He is expected to play mainly for Castilla, with Juvenil A or Real Madrid C as possible stepping stones. A first-team debut this season is not ruled out."}','https://img.asmedia.epimg.net/resizer/v2/3VK2B67SGJBG7OF37W5ZRQM4MY.jpg?auth=4408120b4153828ac23559ec9739bd838285df456a958dee91de4de099d1d517&width=1472&height=828&smart=true','[]');
+INSERT INTO "articles" VALUES(2467,'2027-01-02T10:22:22','actus','العشب الصناعي يُبعد روديغر عن مواجهة أوروبا في الكأس','مورينيو حسم موقف المدافع الألماني مبكرًا: يلعب أمام خيتافي، ويغيب عن زيارة ملعب نو ساردينيا.','يغيب أنطونيو روديغر عن مواجهة ريال مدريد ونادي أوروبا في كأس الملك يوم الأربعاء 6 يناير، بسبب العشب الصناعي في ملعب نو ساردينيا، وفق ما أوضحه مورينيو ونقلته «ديفينسا سنترال». وقال المدرب إن الألماني لا يستطيع اللعب على هذه الأرضية، وإنه سيشارك أمام خيتافي في البرنابيو.
+
+وسبق أن عانى المدافع من ركبته، إذ خضع في يناير الماضي لعلاج يخفف الألم والتورم اللذين كانا يلازمانه بعد المباريات، بحسب ما نشرته «آس»، وهو ما يفسر الحذر في التعامل معه.
+
+في المقابل، لا تحسم الدراسات خطورة العشب الصناعي على الركبة، فقد وجدت مراجعات علمية معدلات إصابة مماثلة أو أقل مقارنة بالعشب الطبيعي. لكنها تقارن مجموعات من اللاعبين، بينما يتعلق قرار ريال مدريد بلاعب له سوابق في الركبة وبملعب محدد.
+
+وفي ظل استمرار غياب هاوسن، يبقى ميليتاو وكوناتي خياري قلب الدفاع المطروحين لمباراة الكأس، وقد أكد مورينيو أن البرازيلي جاهز للعب.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','info','["rudiger", "mourinho", "militao", "konate", "huijsen"]','','','','{"fr": "Le synthétique prive Rüdiger du match de Coupe face à l''Europa", "en": "Artificial turf rules Rüdiger out of the cup tie at Europa", "resume_fr": "Antonio Rüdiger manquera le match de Coupe du Roi contre le CE Europa le 6 janvier, Mourinho ayant expliqué qu''il ne peut pas jouer sur synthétique. Il doit en revanche jouer contre Getafe. Militão et Konaté sont les options évoquées en défense centrale.", "resume_en": "Antonio Rüdiger will miss the Copa del Rey tie at CE Europa on January 6, with Mourinho explaining he cannot play on artificial turf. He is set to play against Getafe instead. Militão and Konaté are the centre-back options mentioned."}','https://defensacentral.com/uploads/s1/52/36/98/7/ruediger-real-madrid-rodilla-ce-europa.jpeg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -22636,6 +22650,7 @@ INSERT INTO "articles_resumes" VALUES(2445);
 INSERT INTO "articles_resumes" VALUES(2447);
 INSERT INTO "articles_resumes" VALUES(2448);
 CREATE TABLE attente_articles (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
+INSERT INTO "attente_articles" VALUES('https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-02-01-2027','2027-01-02T10:31:19','{"cle": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-02-01-2027", "titre": "El equipo se está entrenando", "resume": "El equipo se está ejercitando en la Ciudad Real Madrid y está preparando el partido frente al Getafe, correspondiente a la 18ª jornada de Liga, que...", "source": "Real Madrid CF (site officiel)", "lien": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-02-01-2027", "auteur": "", "texte_flux": "El equipo se está ejercitando en la Ciudad Real Madrid y está preparando el partido frente al Getafe, correspondiente a la 18ª jornada de Liga, que...", "rubriques": [], "image": "https://assets.realmadrid.com/is/image/realmadrid/ND_ENTRENAMIENTO_01_AV12254?wid=1200&hei=675", "extrait": false, "pays": null, "autorise": false, "opinion": false, "officiel": true, "publie": "2027-01-02T09:30:36"}');
 CREATE TABLE attente_notes (lien TEXT PRIMARY KEY, date TEXT, item TEXT);
 INSERT INTO "attente_notes" VALUES('https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html','2026-12-20T19:10:42','{"cle": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "titre": "Uno a uno del Real Madrid contra el Deportivo: valoración y comentarios", "resume": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "source": "Marca - Real Madrid", "lien": "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html", "auteur": "J. L. CALDERÓN", "texte_flux": "Analizamos la actuación de los jugadores y de Mourinho  Leer", "rubriques": ["Real Madrid", "Mbappé", "Jude Bellingham", "Arda Güler", "José Mourinho", "Yan Diomande"], "image": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/20/17977932767622.jpg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T19:01:28", "type": "notes", "_tri": {"id": 1, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 2, "confirme": true}}');
 INSERT INTO "attente_notes" VALUES('https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html','2026-12-20T22:01:04','{"cle": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "titre": "Uno por uno del Deportivo de la Coruña - Real Madrid: notas del partido", "resume": "El conjunto blanco golea en su último desplazamiento del año a Riazor y suma otro triunfo en la Liga", "source": "Defensa Central", "lien": "https://defensacentral.com/real-madrid-noticias/por-deportivo-coruna-real-madrid-notas-partido_348289_102.html", "auteur": "Carlos Higueras Carrasco", "texte_flux": "Mourinho: 7 El portugués volvió a su once de gala para despedir el año en Riazor, apostando por Yan Diomande sobre Vinicius Junior. Reajustó al equipo con Bernardo Silvia, el primer cambio tras el descanso. Luego movió el banquillo en los minutos finales con el resultado sentenciado. Courtois: 7,5 Descansó en Copa, pero no se podía perder el último encuentro de Liga del año. Y el belga volvió a ser decisivo, con grandes paradas y una actuación que corona siempre con su juego de pies. Valverde: 6 El capitán se ha asentado en el lateral derecho y volvió a firmar un encuentro serio, aunque sufriendo constantemente por la presión de un Deportivo peleón y valiente que no se achantó nunca. Contó con mucha ayuda por parte de Arda Güler, lo que le protegió sobremanera. Rüdiger: 6,5 El alemán volvió a tener minutos ante la lesión de Dean Huijsen y fue de mucha utilidad en el juego a balón parado, con mucha presencia a la hora del juego aéreo. Atrás cumplió gracias a su veteranía, formando una gran pareja con Ibrahima Konaté. Antonio continúa siendo un valor añadido en partidos no siempre sencillos por su jerarquía. Konaté: 6,5 Parece haber dejado atrás sus molestias y no tuvo problemas para afianzarse en el eje de la zaga madridista. Tuvo un desliz con Diego Villares, al perder la marca en una jugada durante el primer tiempo, pero se rehizo con soltura. También estuvo en modo ''on fire'' para las jugadas ensayadas. Cucurella: 6,5 Solvente el internacional español, con mucho recorrido y sin apenas desgaste físico, lo que habla muy bien de la forma en la que se encuentra. Tchouaméni: 6 El ''14'' fue el único que repitió de inicio en el once con respecto al encuentro de Copa con el Real Ávila. Se sacrificó como el que más para dar poso y equilibrio al Madrid, ayudando mucho en defensa (ya se desempeñó como central en el torneo del KO). Tuvo problemas para retener la posesión, eso sí. Camavinga: 5 El galo está adquiriendo cada vez más protagonismo y ha pasado a ser un fijo para Mourinho, pero en esta ocasión estuvo muy condicionado por la cartulina amarilla que vio en los primeros minutos del encueentro. Sufrió en demasía y, ante el riesgo evidente para la segunda parte, el técnico decidió sustituirlo al descanso. Arda Güler: 7 El otomano no brilló como acostumbra, pero realizó un importante esfuerzo en defensa que fue capital para neutralizar el juego del Deportivo por la banda derecha, ayudando muchísimo a Valverde. Con su pie de oro generó peligró a través del balón parado y creció mucho con la segunda mitad en ataque. Asistió a Mbappé en el 0-2. Fue sustituido al final del choque. Bellingham: 7 El ''5'' estuvo opacado por un partido muy abierto en el que el Dépor impidó en todo momento lucimientos por parte del Madrid. Aun así, le dio tiempo para crear varias ocasiones y asistir a Mbappé. Tuvo él otro gol a bocajarro, pero Leo Román apareció ''in extremis''. Sentenció en el tramo final con un gran latigazo para poner el 0-3. Fue sustituido al final del partido. Diomande: 7,5 Eléctrico, dominador en los duelos y siempre driblando al contrario. A los 20 segundos regaló un gol a Mbappé, pero éste remató centrado y Leo Román no tuvo problemas para atajar el disparo. Provocó el gol de penalti que originó el 0-1. Su verticalidad volvió loca a la zaga deportivista durante los 90 minutos. Mourinho le dio descanso en el tramo final. Mbappé: 7,5 Sigue fiel a su cita goleadora, esta noche con ''doblete'', y ya suma 25 tantos en 24 encuentros. Antes de su primera diana en La Coruña, que llegó por un penalti por una mano tan clara como tonta de David Mella, había tenido otro cantado y había marcado uno en fuera de juego. En la segunda mitad, fulminó el choque con una asistencia de Arda Güler tras una grave equivocación en la salida de balón del Dépor. Tuvo molestias que pusieron en duda su continuidad en el verde, pero se mantuvo al frente del equipo. Fue cambiado al final. Bernardo: 7 Entró en el 45'' por Camavinga. Gran trabajo del portugués, que oxigenó al Madrid con el balón en la segunda parte y dio el control del partido al equipo. Vinicius: 5 Entró en el 81'' por Arda Güler. Trent: SC Entró en el 87'' por Bellingham. Espí: SC Entró en el 87'' por Mbappé. Dumfries: SC Entró en el 87'' por Diomande.", "rubriques": ["Real Madrid", "Última hora"], "image": "https://defensacentral.com/uploads/s1/52/22/41/3/once-titular-real-madrid_91_319x180.jpeg", "pays": "es", "autorise": false, "opinion": false, "officiel": false, "publie": "2026-12-20T21:57:44", "type": "notes", "_tri": {"id": 6, "type": "notes", "importance": 1, "originalite": 1, "interet": 2, "urgence": 1, "confirme": true}}');
@@ -26857,6 +26872,10 @@ INSERT INTO "decisions" VALUES(3978,'2027-01-02T10:20:56','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3979,'2027-01-02T10:20:56','WEEK_MODE','https://elpais.com/deportes/futbol/2027-01-02/mourinho-los-partidos-que-hemos-perdido-los-hemos-perdido-por-errores-del-arbitro-o-del-var.html','El País','Mourinho: “Los partidos que hemos perdido los hemos perdido por errores del árbitro o del VAR”',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3980,'2027-01-02T10:25:35','WEEK_MODE','https://www.lagalerna.com/el-espicialista/','La Galerna','El Espicialista','opinion',NULL,1,'IGNORE','opinion notée 1/10 (seuil 4)','garde',1,'nouvel an madridista','00010',0,0,NULL);
 INSERT INTO "decisions" VALUES(3981,'2027-01-02T10:25:35','WEEK_MODE','https://www.elmundo.es/deportes/futbol/primera-division/2027/01/02/6b38cface9cf4a651c8b457b.html','El Mundo','Mourinho: "No me gustó lo que dije sobre la mano negra. Los partidos que hemos perdido han sido por fallos del árbitro o del VAR"',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3982,'2027-01-02T10:30:47','WEEK_MODE','https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-02-01-2027','Real Madrid CF (site officiel)','El equipo se está entrenando','info',NULL,1,'PUBLISH','gardé par le tri','garde',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3983,'2027-01-02T10:30:47','WEEK_MODE','https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','AS','El plan con JJ Gabriel','info',2,1,'PUBLISH','gardé par le tri','garde',4,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3984,'2027-01-02T10:30:47','WEEK_MODE','https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Defensa Central','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','info',2,1,'PUBLISH','gardé par le tri','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3985,'2027-01-02T10:30:47','WEEK_MODE','https://cadenaser.com/nacional/2027/01/02/mourinho-no-conozco-mucho-a-jj-gabriel-si-es-mejor-que-diomande-y-vinicius-jugara-sin-problema-cadena-ser/','Cadena SER','Mourinho: "No conozco mucho a JJ Gabriel. Si es mejor que Diomande y Vinicius, jugará sin problema"',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27350,6 +27369,9 @@ INSERT INTO "graphies" VALUES('fiorentina','فيورنتينا','2027-01-02T08:4
 INSERT INTO "graphies" VALUES('dani-carvajal','داني كارفاخال','2027-01-02T08:51:00');
 INSERT INTO "graphies" VALUES('carvajal','كارفاخال','2027-01-02T08:51:00');
 INSERT INTO "graphies" VALUES('arbeloa','أربيلوا','2027-01-02T09:31:52');
+INSERT INTO "graphies" VALUES('jack-hunter','جاك هنتر','2027-01-02T10:31:19');
+INSERT INTO "graphies" VALUES('hunter','هنتر','2027-01-02T10:31:19');
+INSERT INTO "graphies" VALUES('martin-odegaard','أوديغارد','2027-01-02T10:31:19');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -29617,6 +29639,7 @@ INSERT INTO "liens_x" VALUES('13181099','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('13181101','https://x.com/ElMadridistAlaa/status/2139294382285258837','2027-01-02T09:35:01.911Z');
 INSERT INTO "liens_x" VALUES('buffer:6b38cfa75871fb99d5ed459c','https://twitter.com/ElMadridistAlaa/status/2139306070409409022','2027-01-02T10:21:29');
 INSERT INTO "liens_x" VALUES('13181834','https://x.com/ElMadridistAlaa/status/2139305706507710676','2027-01-02T10:20:01.806Z');
+INSERT INTO "liens_x" VALUES('buffer:6b38d1fc4ded4d9c91759e0e','https://twitter.com/ElMadridistAlaa/status/2139308572907331881','2027-01-02T10:31:25');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -31272,6 +31295,8 @@ INSERT INTO "page_facebook" VALUES(2462,'2027-01-02T09:01:31','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2463,'2027-01-02T09:11:01','1443899325477551_122129099529544862');
 INSERT INTO "page_facebook" VALUES(2464,'2027-01-02T09:32:25','sans : conférence publiée depuis le site du club');
 INSERT INTO "page_facebook" VALUES(2465,'2027-01-02T10:21:35','1443899325477551_122129110281544862');
+INSERT INTO "page_facebook" VALUES(2466,'2027-01-02T10:31:26','sans : petite nouvelle');
+INSERT INTO "page_facebook" VALUES(2467,'2027-01-02T10:31:29','1443899325477551_122129111499544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69296,10 +69321,23 @@ INSERT INTO "posts" VALUES(2465,'📰 خبر | آس | مورينيو يصعّد 
 أما أرنولد فيغيب نحو ثلاثة أسابيع بسبب إجهاد في ساقه اليمنى، ويضع نصب عينيه مباراة بيتيس في 24 يناير.
 
 #ثيستيرو #ريال_مدريد','immédiat','2027-01-02T10:21:21','buffer:6b38cfa75871fb99d5ed459c','2027-01-02T10:21:29');
+INSERT INTO "posts" VALUES(2466,'📰 خبر | آس | هذه خطة ريال مدريد مع جي جي غابرييل
+
+الكاستيا هو وجهته الأساسية، لكنّ فريق الشباب «أ» أو ريال مدريد «ج» قد يكونان محطته الأولى للتأقلم.
+
+الخطوة الأولى إتمام قيده، ولن يشارك أمام أوروبا هذا السبت. كما يحتاج إلى استعادة إيقاعه، إذ يتدرب منفردًا منذ وصوله إلى مدريد في نوفمبر.
+
+ولا يُستبعد ظهوره الأول مع الفريق الأول هذا الموسم، لكنّ النادي يريد التعامل مع كل خطوة بعناية.
+
+#جي_جي_غابرييل #ريال_مدريد','regroupé','2027-01-02T10:31:19','regroupé','2027-01-02T10:31:19');
+INSERT INTO "posts" VALUES(2467,'📰 خبر | ديفينسا سنترال | روديغر خارج مواجهة أوروبا في الكأس
+
+السبب هو العشب الصناعي في ملعب نو ساردينيا، وقد أوضح مورينيو أن الألماني سيلعب أمام خيتافي لأنه لا يستطيع اللعب على هذه الأرضية.
+
+وللمدافع سوابق مع آلام الركبة، فيما يبقى ميليتاو وكوناتي خياري قلب الدفاع المطروحين لمباراة الأربعاء.
+
+#روديغر #ريال_مدريد','immédiat','2027-01-02T10:31:19','buffer:6b38d1fc4ded4d9c91759e0e','2027-01-02T10:31:25');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:45',0.12,1797689400,0.87,1797688800,4.84748999999999943e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:49',0.12,1797689400,0.87,1797688800,0.0525297);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:31:11',0.13,1797689400,0.87,1797688800,0.0463009);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:35:40',0.13,1797689400,0.87,1797688800,4.75188999999999958e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:35:45',0.13,1797689400,0.87,1797688800,0.0519717);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:01:03',0.14,1797689400,0.87,1797688800,0.0525629);
@@ -71462,6 +71500,10 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T10:21:30',0.07,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:25:33',0.07,1798897800,0.75,1798898400,0.0164631);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:25:35',0.07,1798897800,0.75,1798898400,0.0231758);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:25:37',0.07,1798897800,0.75,1798898400,0.0167589);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:30:47',0.07,1798897800,0.75,1798898400,0.0190671);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:31:19',0.07,1798897800,0.75,1798898400,9.83247999999999899e-02);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:31:23',0.08,1798897800,0.75,1798898400,0.00095788);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:31:26',0.08,1798897800,0.75,1798898400,0.0167589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71528,6 +71570,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-getafe-llega
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','2027-01-02T08:45:43',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','2027-01-02T08:50:40',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/','2027-01-02T09:30:50',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','2027-01-02T10:30:48',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77855,4 +77898,7 @@ INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7903304/2027/01/02/tr
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/sin-trent-boost-para-cestero-f202701-n/','Sin Trent, ‘boost’ para Cestero','2027-01-02T10:21:21');
 INSERT INTO "vus" VALUES('https://www.lagalerna.com/el-espicialista/','El Espicialista','2027-01-02T10:25:35');
 INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-division/2027/01/02/6b38cface9cf4a651c8b457b.html','Mourinho: "No me gustó lo que dije sobre la mano negra. Los partidos que hemos perdido han sido por fallos del árbitro o del VAR"','2027-01-02T10:25:35');
+INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/02/mourinho-no-conozco-mucho-a-jj-gabriel-si-es-mejor-que-diomande-y-vinicius-jugara-sin-problema-cadena-ser/','Mourinho: "No conozco mucho a JJ Gabriel. Si es mejor que Diomande y Vinicius, jugará sin problema"','2027-01-02T10:30:47');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','El plan con JJ Gabriel','2027-01-02T10:31:19');
+INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','2027-01-02T10:31:19');
 COMMIT;
