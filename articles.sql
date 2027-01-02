@@ -863,8 +863,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',18,287571,22768);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',15,179307,10714);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',3,35728,1616);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',18,227793,14704);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',4,47542,1934);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1015,11 +1015,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',24,48,276558,81929,6723,4.22697800000000067e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',16,32,229978,192462,58884,1.38174979999999969e+00);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',11,44,95136,37398,7036,0.01195336);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',25,50,289069,84897,7615,4.44744900000000054e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',17,34,245266,204089,61973,1.46068059999999966e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',12,48,104071,40273,7354,0.01277711);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',7,14,15056,24518,329,1.02895599999999989e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',14,28,24944,58582,126,2.38138399999999972e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',15,30,26913,62699,135,0.2548973);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22631,6 +22631,13 @@ INSERT INTO "articles" VALUES(2467,'2027-01-02T10:22:22','actus','العشب ا�
 في المقابل، لا تحسم الدراسات خطورة العشب الصناعي على الركبة، فقد وجدت مراجعات علمية معدلات إصابة مماثلة أو أقل مقارنة بالعشب الطبيعي. لكنها تقارن مجموعات من اللاعبين، بينما يتعلق قرار ريال مدريد بلاعب له سوابق في الركبة وبملعب محدد.
 
 وفي ظل استمرار غياب هاوسن، يبقى ميليتاو وكوناتي خياري قلب الدفاع المطروحين لمباراة الكأس، وقد أكد مورينيو أن البرازيلي جاهز للعب.','Alexis Rodríguez','أليكسيس رودريغيز','Defensa Central','es','https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','info','["rudiger", "mourinho", "militao", "konate", "huijsen"]','','','','{"fr": "Le synthétique prive Rüdiger du match de Coupe face à l''Europa", "en": "Artificial turf rules Rüdiger out of the cup tie at Europa", "resume_fr": "Antonio Rüdiger manquera le match de Coupe du Roi contre le CE Europa le 6 janvier, Mourinho ayant expliqué qu''il ne peut pas jouer sur synthétique. Il doit en revanche jouer contre Getafe. Militão et Konaté sont les options évoquées en défense centrale.", "resume_en": "Antonio Rüdiger will miss the Copa del Rey tie at CE Europa on January 6, with Mourinho explaining he cannot play on artificial turf. He is set to play against Getafe instead. Militão and Konaté are the centre-back options mentioned."}','https://defensacentral.com/uploads/s1/52/36/98/7/ruediger-real-madrid-rodilla-ce-europa.jpeg','[]');
+INSERT INTO "articles" VALUES(2468,'2027-01-02T10:10:00','actus','رغم إصابة إندريك.. لا خطة لإعادة ماستانتونو','غياب المهاجم البرازيلي الطويل لم يغيّر حسابات الملكي تجاه لاعبه المعار. وفي إيطاليا، قد لا تستمر التجربة حتى نهاية الموسم.','لا يخطط ريال مدريد لاستعادة فرانكو ماستانتونو من إعارته إلى فيورنتينا لتعويض إندريك المصاب، وفق ما كشفه الصحفي الإيطالي فابريزيو رومانو. وقال رومانو إن الأمور هادئة حتى اليوم بشأن هذا الملف.
+
+وكان إندريك قد تعرض في آخر أيام 2026 لكسر في القدم يستدعي الجراحة ويبعده عدة أشهر، ليفقد مورينيو اللاعب الذي يعدّه بديلًا مباشرًا لمبابي في الهجوم.
+
+ويملك الفريق في المقابل كارلوس إسبي، وهو رأس حربة تقليدي ترك انطباعًا جيدًا في الفرص التي نالها. أما ماستانتونو، البالغ 19 عامًا، فمواصفاته مختلفة كثيرًا عن مواصفات إندريك.
+
+ولا يعني ذلك أن الشاب سيكمل الموسم مع فيورنتينا، إذ اختلف مع مدربه هناك، ويدرس النادي الإيطالي إنهاء الإعارة مبكرًا، بينما يبدي نابولي اهتمامه بضمه.','','','Yahoo Sports',NULL,'https://sports.yahoo.com/soccer/articles/real-madrid-not-planning-recall-101000819.html','Real Madrid not planning to recall 19-year-old loanee despite Endrick injury – Romano','info','["endrick", "mourinho", "espi", "mbappe"]','','','','{"fr": "Pas de retour prévu pour Mastantuono malgré la blessure d''Endrick", "en": "No recall planned for Mastantuono despite Endrick''s injury", "source": "Fabrizio Romano", "resume_fr": "Selon Fabrizio Romano, le Real Madrid ne prévoit pas de rappeler Franco Mastantuono, prêté à la Fiorentina, pour remplacer Endrick, blessé au pied. Le club italien envisagerait de mettre fin au prêt plus tôt et Naples serait intéressé.", "resume_en": "According to Fabrizio Romano, Real Madrid do not plan to recall Franco Mastantuono from his loan at Fiorentina to replace the injured Endrick. The Italian club are said to be weighing an early end to the loan, with Napoli interested."}','https://s.yimg.com/lo/mysterio/api/9597677e8caadb4f5a885574124b1bcf8d5797d6f6699c9bc9677ae799e64b71/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fmadrid_universal_articles_561%2Fd334eed1e8e7eabc64d3e250c3eeee19.jpg','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26876,6 +26883,8 @@ INSERT INTO "decisions" VALUES(3982,'2027-01-02T10:30:47','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3983,'2027-01-02T10:30:47','WEEK_MODE','https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','AS','El plan con JJ Gabriel','info',2,1,'PUBLISH','gardé par le tri','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3984,'2027-01-02T10:30:47','WEEK_MODE','https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Defensa Central','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','info',2,1,'PUBLISH','gardé par le tri','garde',5,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3985,'2027-01-02T10:30:47','WEEK_MODE','https://cadenaser.com/nacional/2027/01/02/mourinho-no-conozco-mucho-a-jj-gabriel-si-es-mejor-que-diomande-y-vinicius-jugara-sin-problema-cadena-ser/','Cadena SER','Mourinho: "No conozco mucho a JJ Gabriel. Si es mejor que Diomande y Vinicius, jugará sin problema"',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3986,'2027-01-02T10:35:40','WEEK_MODE','https://www.marca.com/futbol/real-madrid/2027/01/02/fichaje-invierno-mourinho-buen-jugador-madurez.html','Marca','El fichaje de invierno de Mourinho: "Es un buen jugador y tiene mucha madurez"','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر: ترقية ثيستيرو وتصريحات مورينيو عنه منشورة','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3987,'2027-01-02T10:35:40','WEEK_MODE','https://sports.yahoo.com/soccer/articles/real-madrid-not-planning-recall-101000819.html','Yahoo Sports','Real Madrid not planning to recall 19-year-old loanee despite Endrick injury – Romano','info',2,1,'PUBLISH','gardé par le tri · Fabrizio Romano (accord)','garde',5,NULL,NULL,1,0,1);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27372,6 +27381,10 @@ INSERT INTO "graphies" VALUES('arbeloa','أربيلوا','2027-01-02T09:31:52');
 INSERT INTO "graphies" VALUES('jack-hunter','جاك هنتر','2027-01-02T10:31:19');
 INSERT INTO "graphies" VALUES('hunter','هنتر','2027-01-02T10:31:19');
 INSERT INTO "graphies" VALUES('martin-odegaard','أوديغارد','2027-01-02T10:31:19');
+INSERT INTO "graphies" VALUES('mastantuono','ماستانتونو','2027-01-02T10:35:59');
+INSERT INTO "graphies" VALUES('carlos-espi','كارلوس إسبي','2027-01-02T10:35:59');
+INSERT INTO "graphies" VALUES('espi','إسبي','2027-01-02T10:35:59');
+INSERT INTO "graphies" VALUES('napoli','نابولي','2027-01-02T10:35:59');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -29640,6 +29653,7 @@ INSERT INTO "liens_x" VALUES('13181101','https://x.com/ElMadridistAlaa/status/21
 INSERT INTO "liens_x" VALUES('buffer:6b38cfa75871fb99d5ed459c','https://twitter.com/ElMadridistAlaa/status/2139306070409409022','2027-01-02T10:21:29');
 INSERT INTO "liens_x" VALUES('13181834','https://x.com/ElMadridistAlaa/status/2139305706507710676','2027-01-02T10:20:01.806Z');
 INSERT INTO "liens_x" VALUES('buffer:6b38d1fc4ded4d9c91759e0e','https://twitter.com/ElMadridistAlaa/status/2139308572907331881','2027-01-02T10:31:25');
+INSERT INTO "liens_x" VALUES('buffer:6b38d3136f411e80c7fe8bf8','https://twitter.com/ElMadridistAlaa/status/2139309744267436533','2027-01-02T10:36:04');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -31297,6 +31311,7 @@ INSERT INTO "page_facebook" VALUES(2464,'2027-01-02T09:32:25','sans : conférenc
 INSERT INTO "page_facebook" VALUES(2465,'2027-01-02T10:21:35','1443899325477551_122129110281544862');
 INSERT INTO "page_facebook" VALUES(2466,'2027-01-02T10:31:26','sans : petite nouvelle');
 INSERT INTO "page_facebook" VALUES(2467,'2027-01-02T10:31:29','1443899325477551_122129111499544862');
+INSERT INTO "page_facebook" VALUES(2468,'2027-01-02T10:36:13','1443899325477551_122129112687544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69337,9 +69352,14 @@ INSERT INTO "posts" VALUES(2467,'📰 خبر | ديفينسا سنترال | ر�
 وللمدافع سوابق مع آلام الركبة، فيما يبقى ميليتاو وكوناتي خياري قلب الدفاع المطروحين لمباراة الأربعاء.
 
 #روديغر #ريال_مدريد','immédiat','2027-01-02T10:31:19','buffer:6b38d1fc4ded4d9c91759e0e','2027-01-02T10:31:25');
+INSERT INTO "posts" VALUES(2468,'🚨 عاجل | فابريزيو رومانو | لا عودة لماستانتونو رغم إصابة إندريك
+
+ريال مدريد لا يخطط لاستعادة لاعبه المعار إلى فيورنتينا لتعويض المهاجم البرازيلي، والملف هادئ حتى اليوم.
+
+في المقابل، قد لا يكمل ماستانتونو موسمه مع النادي الإيطالي، الذي يدرس إنهاء الإعارة مبكرًا، بينما يبدي نابولي اهتمامه بضمه.
+
+#ماستانتونو #ريال_مدريد','immédiat','2027-01-02T10:35:59','buffer:6b38d3136f411e80c7fe8bf8','2027-01-02T10:36:04');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:35:40',0.13,1797689400,0.87,1797688800,4.75188999999999958e-02);
-INSERT INTO "quota_claude" VALUES('2026-12-19T10:35:45',0.13,1797689400,0.87,1797688800,0.0519717);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:01:03',0.14,1797689400,0.87,1797688800,0.0525629);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:03:43',0.14,1797689400,0.88,1797688800,0.3034217);
 INSERT INTO "quota_claude" VALUES('2026-12-19T11:03:51',0.17,1797689400,0.88,1797688800,0.0127598);
@@ -71504,6 +71524,10 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T10:30:47',0.07,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:31:19',0.07,1798897800,0.75,1798898400,9.83247999999999899e-02);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:31:23',0.08,1798897800,0.75,1798898400,0.00095788);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:31:26',0.08,1798897800,0.75,1798898400,0.0167589);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:35:40',0.08,1798897800,0.75,1798898400,0.0220471);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:35:59',0.08,1798897800,0.75,1798898400,0.0789308);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:36:02',0.08,1798897800,0.75,1798898400,0.00082375);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:36:06',0.08,1798897800,0.75,1798898400,0.0167589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71731,6 +71755,7 @@ INSERT INTO "visuels_tirage" VALUES('details-2350','13113725','2026-12-30T19:31:
 INSERT INTO "visuels_tirage" VALUES('details-2387','13130885','2026-12-31T11:41:19');
 INSERT INTO "visuels_tirage" VALUES('details-2405','13138304','2026-12-31T17:36:21');
 INSERT INTO "visuels_tirage" VALUES('details-2463','13181101','2027-01-02T09:32:25');
+INSERT INTO "visuels_tirage" VALUES('details-2468','13182187','2027-01-02T10:36:10');
 CREATE TABLE vus (cle TEXT PRIMARY KEY, titre TEXT, date TEXT);
 INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/opinion/2026/10/31/tebas-vio-rapido-florentino-lento.html','Tebas lo vio rápido; Florentino fue lento','2026-11-01T00:26:46');
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/tres-monos-sabios-20261030011616-nt.html','Los tres monos sabios','2026-11-01T00:26:46');
@@ -77901,4 +77926,6 @@ INSERT INTO "vus" VALUES('https://www.elmundo.es/deportes/futbol/primera-divisio
 INSERT INTO "vus" VALUES('https://cadenaser.com/nacional/2027/01/02/mourinho-no-conozco-mucho-a-jj-gabriel-si-es-mejor-que-diomande-y-vinicius-jugara-sin-problema-cadena-ser/','Mourinho: "No conozco mucho a JJ Gabriel. Si es mejor que Diomande y Vinicius, jugará sin problema"','2027-01-02T10:30:47');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/','El plan con JJ Gabriel','2027-01-02T10:31:19');
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/rudiger-no-puede-jugar-en-campo-europa-rodillas-sufren-mas-en-cesped-artificial_348905_102.html','Rudiger no puede jugar en el campo del Europa: las rodillas sufren más en césped artificial','2027-01-02T10:31:19');
+INSERT INTO "vus" VALUES('https://www.marca.com/futbol/real-madrid/2027/01/02/fichaje-invierno-mourinho-buen-jugador-madurez.html','El fichaje de invierno de Mourinho: "Es un buen jugador y tiene mucha madurez"','2027-01-02T10:35:59');
+INSERT INTO "vus" VALUES('https://sports.yahoo.com/soccer/articles/real-madrid-not-planning-recall-101000819.html','Real Madrid not planning to recall 19-year-old loanee despite Endrick injury – Romano','2027-01-02T10:35:59');
 COMMIT;
