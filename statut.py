@@ -346,16 +346,14 @@ def conference_manquee(con, utc):
     """Match fini depuis 2 à 24 h (fin vue par le suivi du match, sinon coup d'envoi + 2 h) sans récapitulatif de la conférence
     d'après-match en base (direct du match de Marca ou page /ruedas-de-prensa/ du club, publié après le coup d'envoi) : nom du
     match, sinon None. 28 nov. : l'utilisateur a dû remarquer lui-même que la conférence n'était pas sortie."""
-    from calendrier import lire_direct, lire_matchs
+    from calendrier import FIN_NORMALE, fin_match, lire_matchs
     try:
-        matchs, direct = lire_matchs(), lire_direct()
+        matchs = lire_matchs()
     except (OSError, ValueError):
         return None
     for m in matchs:
         debut = datetime.fromisoformat(m["debut"])
-        suivi = direct.get(m["debut"]) or {}
-        fin = datetime.fromisoformat(suivi["fin_a"]) if suivi.get("fin_a") else debut + timedelta(hours=2)
-        if not m.get("heure_fixee") or not timedelta(hours=2) <= utc - fin < timedelta(hours=24):
+        if not m.get("heure_fixee") or not timedelta(hours=2) <= utc - fin_match(debut, FIN_NORMALE) < timedelta(hours=24):
             continue
         if not lignes(con, "SELECT 1 FROM articles WHERE (lien LIKE '%-directo.html#link-%' OR lien LIKE '%#rueda-de-prensa'"
                            " OR lien LIKE '%/ruedas-de-prensa/%')"
@@ -1093,7 +1091,7 @@ PROBLEME = """<section class="carte" id="probleme"><h2>En cas de problème</h2>
 <li>Cette page : régénérée après chaque passage. Si elle a plus de 30 min, elle passe d'elle-même en alerte « Données périmées ».</li></ol></section>"""
 
 GLOSSAIRE = [
-    ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à la fin vue par le suivi du match, sinon 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json). Elle décide des opinions (sélection, heures fixes, plafond : voir Plan des opinions) ; pour les infos, elle sert encore seulement à noter les décisions de selection.py."),
+    ("g-phase", "Phase", "Le moment du calendrier qui règle les priorités éditoriales, une seule à la fois : LIVE_MATCH (du coup d'envoi à la fin vue par le suivi du match ; sans suivi, 2 h 30 après), POST_MATCH_24H (les 24 h qui suivent), PRE_MATCH_24H (les 24 h avant un match), sinon WEEK_MODE. Les conférences et les compositions se superposent à la phase : quand le direct de conférence tourne, le badge ajoute « CONFÉRENCE DE PRESSE » (attendue, puis en direct dès la première déclaration tweetée). Calculée d'après le calendrier du club (matchs.json). Elle décide des opinions (sélection, heures fixes, plafond : voir Plan des opinions) ; pour les infos, elle sert encore seulement à noter les décisions de selection.py."),
     ("g-passage", "Passage", "Un tour complet du pipeline : lire les journaux, rédiger, contrôler, publier. Lancé automatiquement par cron-job.org sur GitHub Actions, toutes les quelques minutes (le rythme mesuré est affiché dans l'organigramme)."),
     ("g-quota", "Quota Typefully", "Nombre de publications que l'offre Typefully autorise par mois (lu dans l'API Typefully). La projection prolonge le rythme du mois jusqu'au dernier jour. Au-delà du quota, plus aucune publication n'est acceptée avant le 1er du mois suivant, à minuit heure de Montréal (le mois du quota suit cette heure). Ce qui part par Buffer n'y compte pas, sauf les relais (voir Buffer) ; en décembre, la projection reste haute quelques jours, car le rythme compte les jours d'avant Buffer (3 déc.)."),
     ("g-buffer", "Buffer", "Second outil de publication sur X, gratuit, en service depuis le 3 décembre : direct du match, conférences, déclarations, liste des convoqués, compositions, unes, résumé du jour et nouvelles publiées tout de suite (depuis le 4 décembre) partent par Buffer, hors quota Typefully. Si Buffer échoue, Typefully publie à sa place (« relais », compté sur son quota). Limites : 100 posts par jour sur le compte X, et 1 000 requêtes par 30 jours glissants pour l'API gratuite (compteur donné par Buffer). L'état est relu par le passage principal toutes les 12 h au plus, pour ménager ces requêtes. Un post parti par Buffer se retire à la main sur X."),
@@ -1347,7 +1345,7 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     Données déjà là : matchs.json, direct.json, conference.json, suivi_matchs.json et la base (aucune requête)."""
     from urllib.parse import quote
     import apres_match
-    from calendrier import lire_direct, lire_matchs
+    from calendrier import FIN_NORMALE, fin_match, lire_direct, lire_matchs, match_fini
     try:
         import conference
         matchs = matchs if matchs is not None else lire_matchs()
@@ -1408,13 +1406,14 @@ def carte_match(con, utc, sessions=None, direct=None, suivi=None, matchs=None):
     pendant.append(etape("ok", "Fin du match", f"à {hmm(fin_a)}" if fin_a else "publiée par le direct") if fin_a or "fin" in cles
                    else etape("avenir", "Fin du match", "vue par le direct") if utc < k + timedelta(hours=3)
                    else etape("rate", "Fin du match", "pas vue par le direct",
-                              "Rien à faire : la conférence d'après-match se cale alors sur le coup d'envoi + 2 h 30."))
+                              "Rien à faire : la conférence d'après-match est cherchée quand même."))
 
     apres = []
-    fin = fin_a or k + timedelta(hours=2)
+    fin = fin_match(k, FIN_NORMALE, direct)
     conf_ap = [s for s in sessions if k + timedelta(hours=1, minutes=30) <= datetime.fromisoformat(s["debut"]) < k + timedelta(hours=5)]
     # direct lancé à la fin du match : rien 30 min après la fin, c'est raté (et une alerte part, alertes_match.py)
-    etat_conf = conf_etape("Conférence d'après-match", conf_ap, "avenir" if utc < fin + timedelta(minutes=30) else "rate",
+    attendue = not match_fini(k, utc, FIN_NORMALE, direct) or utc < fin + timedelta(minutes=30)
+    etat_conf = conf_etape("Conférence d'après-match", conf_ap, "avenir" if attendue else "rate",
                            f"direct lancé vers {hmm(fin + timedelta(minutes=15))}")
     if etat_conf["etat"] == "rate" and not conf_ap and utc < fin + timedelta(hours=3):  # pas lancé (28 nov.) : encore temps
         etat_conf.update(action="Lancer le direct : il attend la conférence 1 h 30 et rattrape les réponses déjà publiées.",

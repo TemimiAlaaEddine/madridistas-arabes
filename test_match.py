@@ -22,18 +22,40 @@ print("OK")
 import subprocess as _sp
 _vrai = (m.subprocess.run, m.bright_data)
 m.subprocess.run = lambda *a, **k: _sp.CompletedProcess(a, 0, b'<pre>{"error":{"code":403,"reason":"Forbidden"}}</pre>')
-m.bright_data = lambda url: '{"events": [1]}'
-assert m.sofascore("team/2829/events/last/0") == {"events": [1]}
+m.bright_data = lambda url: '{"events": []}'
+assert m.sofascore("team/2829/events/last/0") == {"events": []}
 m.bright_data = lambda url: '{"error": {"code": 404}}'
 try:
     m.sofascore("x")
     raise AssertionError("ValueError attendue")
 except ValueError:
     pass
-m.subprocess.run, m.bright_data = _vrai
-# courses : absentes 5 h après le match, relues plus tard sur Sofascore et gardées dans le fichier
+# Atlético-Real du 12 mars 2025 (prolongation puis tirs au but), extrait des vraies réponses : score du jeu et non « 3-4 », série à part,
+# deux colonnes de plus, et la série ne compte ni dans les tirs ni dans l'xG
+import contextlib
+import io
 import pathlib
 import tempfile
+from datetime import date
+import graphiques
+_evt = {"id": 1, "startTimestamp": 1741809600, "homeTeam": {"id": 2836, "name": "Atlético Madrid"}, "awayTeam": {"id": 2829, "name": "Real Madrid"},
+        "homeScore": {"current": 3, "display": 1, "overtime": 0, "penalties": 2}, "awayScore": {"current": 4, "display": 0, "overtime": 0, "penalties": 4}}
+_reponses = {"team/2829/events/last/0": {"events": [_evt]}, "event/1": {"event": _evt}, "event/1/lineups": {"home": {"players": []}, "away": {"players": []}},
+             "event/1/statistics": {"statistics": [{"period": p, "groups": [{"statisticsItems": [{"name": "Total shots", "home": h, "away": a}]}]}
+                                                   for p, h, a in (("ALL", 17, 10), ("1ST", 7, 3), ("2ND", 5, 4), ("ET1", 4, 1), ("ET2", 1, 2))]},
+             "event/1/shotmap": {"shotmap": [{"time": 114, "situation": "corner", "xg": 0.02}, {"time": 121, "situation": "shootout", "xg": 0.79}]}}
+m.bright_data = lambda url: json.dumps(_reponses[url.removeprefix(m.SOFASCORE)])
+assert m.sofascore("event/1")["event"]["awayScore"]["current"] == 0, "même règle pour un match seul (suivi en direct)"
+_generer, graphiques.generer = graphiques.generer, lambda dossier: []
+with tempfile.TemporaryDirectory() as _t, contextlib.redirect_stdout(io.StringIO()) as _sortie:
+    _tirs, _ = m.partie_sofascore(pathlib.Path(_t), date(2025, 3, 12))
+    _garde = json.loads((pathlib.Path(_t) / "sofascore.json").read_text(encoding="utf-8"))
+graphiques.generer = _generer
+assert [t["time"] for t in _tirs] == [t["time"] for t in _garde["shotmap"]] == [114] and _garde["event"]["homeScore"]["current"] == 1, _garde
+assert "Après prolongation : Atlético Madrid 1-0 Real Madrid, tirs au but 2-4" in _sortie.getvalue(), _sortie.getvalue()
+assert "17 | 10   (7 | 3 / 5 | 4 / 4 | 1 / 1 | 2)" in _sortie.getvalue() and "2e mi-temps / 1re prolongation / 2e prolongation)" in _sortie.getvalue()
+m.subprocess.run, m.bright_data = _vrai
+# courses : absentes 5 h après le match, relues plus tard sur Sofascore et gardées dans le fichier
 _j = lambda **s: {"home": {"players": []}, "away": {"players": [{"shirtNumber": 10, "statistics": s}]}}
 with tempfile.TemporaryDirectory() as _t:
     _f = pathlib.Path(_t) / "sofascore.json"
@@ -85,6 +107,18 @@ for dom_ in (True, False):
         "score nul         30 min : buts 1 - 1, tirs 1 - 0, npxG 0.50 - 0.00",
         "mène de 1         10 min : buts 0 - 1, tirs 0 - 0, npxG 0.00 - 0.00"], _l
 assert "selon l'écart" not in texte, "0-0 : pas de tableau"
+# prolongation : une période et une colonne à elle ; la série de tirs au but (période 5) n'est pas du jeu
+_prol = {**_match, "events": evs + [_ev(mn, 62, x=60, endx=80, periode=3 if mn < 105 else 4) for mn in range(90, 120)]
+         + [_ev(120, 52, "Goal", periode=5, isShot=True, id=9)]}
+_mom_prol = _mom + [{"minute": mn, "value": -60} for mn in (*range(91, 106), 105.5, *range(106, 121), 120.5, 120.75)]
+_tp = "\n".join(bascules.analyser(_prol, None, {**_fm_match, "content": {**_fm_match["content"], "momentum": {"main": {"data": _mom_prol}}}}))
+assert "30'-45+'" in _tp and "46'-90+'" in _tp and "91'-120+'" in _tp and "91' (prolongation) : momentum +60 -> -60, score 0-0" in _tp, _tp
+assert "1re mi-temps || 2e mi-temps || prolongation ;" in _tp and {e["period"]["value"] for e in bascules.preparer(_prol)[0]} == {1, 2, 3, 4}, _tp
+assert "1re mi-temps || 2e mi-temps ;" in texte and "prolongation" not in texte + sans, "match normal : rien ne change"
+assert "découpage par mi-temps et prolongation" in "\n".join(bascules.analyser(_prol))
+# xG de secours (Sofascore) : un tir du temps ajouté garde le sien (vraies valeurs, Espanyol 22 août : `periodTimeSeconds` y repart de zéro)
+_tir_ajoute = {**_match, "events": [dict(_ev(46, 52, "MissedShots", isShot=True, id=7), second=6)]}
+assert bascules.preparer(_tir_ajoute, [{"time": 45, "addedTime": 2, "timeSeconds": 2766, "periodTimeSeconds": 66, "isHome": True, "xg": 0.019}])[2] == {7: 0.019}
 print("OK lecture du match")
 
 # Faits marquants : npxG de FotMob, but contre son camp compté au score mais pas à la finition, rouge qui coupe le match, penalty à part
@@ -176,6 +210,14 @@ _fm = {"general": {"homeTeam": {"name": "Real Madrid", "id": 1}, "awayTeam": {"n
 _t = "\n".join(fotmob.resumer(_fm))
 assert "3.76 | 1.51  /  1.69 | 1.33  /  2.07 | 0.17" in _t and "1re 45 / 21 / 34" in _t and "FastBreak 1 (xG 0.50)" in _t, _t
 assert "25'-30'" not in _t and "30'-35' (+60 -> -60)" in _t, _t
+_prol = {**_fm, "content": {**_fm["content"], "momentum": {"main": {"data": [{"minute": m, "value": 60 if m < 91 else -60} for m in range(0, 121)]}},
+                            "stats": {"Periods": {**_fm["content"]["stats"]["Periods"], "FirstExtraHalf": _st("0.31", "0.05"), "SecondExtraHalf": _st("0.02", "0.04")}}}}
+_t = "\n".join(fotmob.resumer(_prol))
+assert "2e mi-temps / 1re prolongation / 2e prolongation" in _t and "2.07 | 0.17  /  0.31 | 0.05  /  0.02 | 0.04" in _t, _t
+assert "75-90+: +60  90-105+: -60  105-120+: -60" in _t and "90'-95'" in _t, _t
+_page, fotmob.page = fotmob.page, lambda adresse: {"general": {}, "content": {"shotmap": {"shots": [{"id": 1, "period": "SecondExtraHalf"}, {"id": 2, "period": "PenaltyShootout"}]}}}
+assert [t["id"] for t in fotmob.lire("x")["content"]["shotmap"]["shots"]] == [1], "la série de tirs au but n'est pas du jeu"
+fotmob.page = _page
 print("OK fotmob")
 
 
@@ -254,9 +296,11 @@ _con.executemany("INSERT INTO articles VALUES (?, 'AS', '', ?, 'x', ?, ?, 'https
     ("2026-12-14T21:00:00", "trop tard", "actus", "info")])
 assert [[x[3] for x in p] for p in m.presse(_con, _dt(2026, 12, 13, 20))] == [["avant"], ["après"]]
 
-# temps continu : la 2e mi-temps commence après les arrêts de jeu de la 1re ; score juste avant une minute, but contre son camp compris
-_t, _extra = bascules.horloge({"events": [_ev(46, 52), _ev(90, 52, periode=2)]})
-assert _extra == 2 and _t(1, 46) == 46 and _t(2, 45) == 47, "2 min d'arrêts de jeu : la 45e de la 2e période est à 47"
+# temps continu : chaque période commence après les arrêts de jeu des précédentes ; score juste avant une minute, but contre son camp compris
+_d = {"events": [_ev(46, 52), _ev(92, 52, periode=2), _ev(105, 52, periode=3), _ev(119, 52, periode=4), _ev(125, 52, periode=5)]}
+_t = bascules.horloge(_d)
+assert [_t(1, 46), _t(2, 45), _t(3, 90), _t(4, 105)] == [46, 47, 95, 111], "2, 3 puis 1 min d'arrêts de jeu"
+assert bascules.parties_du_match(_d, bascules.preparer(_d)[0]) == [("1re mi-temps", 0, 47), ("2e mi-temps", 47, 95), ("prolongation", 95, 125.1)]
 _buts = [dict(_ev(10, 52, "Goal"), t=10), dict(_ev(20, 52, "Goal", qualifiers=_q("OwnGoal")), t=20)]
 assert [bascules.score(_match, _buts, t) for t in (10, 11, 21)] == ["0-0", "1-0", "1-1"]
 

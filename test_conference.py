@@ -195,9 +195,11 @@ try:
     c.ETAT.write_text(json.dumps([{"conference": "apres-2026-12-06-Athletic vs Real Madrid", "debut": "2026-12-06T17:16:00",
                                    "fini": True}]), encoding="utf-8")
     assert c.signaux(T_APRES, page=vide, lire=lecteur(listes((), ()), h)) == [], "relance seulement sur du nouveau"
-    calendrier.lire_direct = lambda: {"2026-12-06T15:15:00": {"fini": False}}  # prolongation en cours : pas encore
+    # prolongation, tirs au but : le suivi n'a pas encore vu la fin, rien 2 h 40 après le coup d'envoi ; à 3 h 15, le suivi est en panne
+    calendrier.lire_direct = lambda: {"2026-12-06T15:15:00": {"fini": False}}
     c.ETAT.write_text("[]", encoding="utf-8")
-    assert c.signaux(T_APRES - timedelta(minutes=10), page=vide, lire=lecteur(listes((), ()), h)) == []
+    for quand, attendu in ((datetime(2026, 12, 6, 17, 55), []), (datetime(2026, 12, 6, 18, 30), ["fin du match"])):
+        assert c.signaux(quand, page=vide, lire=lecteur(listes((), ()), h)) == attendu, quand
     calendrier.lire_direct = lambda: {}
     # calendrier du club : entraînement avec conférence dans moins de 1 h 30 (indice)
     # vrai format du club (7 déc.) : données dans le bloc JSON « ng-state », « dateTxt » avec des virgules

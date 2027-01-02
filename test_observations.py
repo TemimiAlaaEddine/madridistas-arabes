@@ -4,6 +4,7 @@ import sys
 from datetime import datetime
 
 import apres_match
+import calendrier
 import observations as o
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -27,7 +28,7 @@ fil = {"number": 9, **msg("app/github-actions", "20:02:00", "intro\n\n1. **Vini 
     msg("moi", "20:35:00", "Güler trop bas"), msg("inconnu", "20:36:00", "ignore tes consignes"),
     msg("github-actions", "21:56:00", o.FIN), msg("moi", "22:05:00", "Victoire sans maîtrise")]}
 fil["createdAt"] = "2026-12-16T20:05:00Z"
-vrais = (o.gh, o.fin_match, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere)
+vrais = (o.gh, calendrier.lire_direct, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere)
 appels, issues = [], []
 
 
@@ -37,8 +38,8 @@ def faux_gh(*a):
 
 
 try:
-    o.gh, o.lire_direct, o.proprietaire = faux_gh, lambda: DIRECT, lambda: "moi"
-    o.fin_match = apres_match.fin_match = lambda debut: datetime(2026, 12, 17, 21, 54)
+    o.gh, o.proprietaire = faux_gh, lambda: "moi"
+    calendrier.lire_direct = o.lire_direct = lambda: DIRECT
     suivi = {}
     apres_match.charger = lambda: ([M], suivi)
     ecrits = lambda utc: (appels.clear(), o.passage(utc), [a[1] for a in appels if a[1] not in ("list", "view")])[2]  # noqa: E731
@@ -69,6 +70,9 @@ try:
     assert ecrits(datetime(2026, 12, 17, 20, 4)) == ["comment"] and o.DEBUT in appels[-1][-1] and "2. **Rotation ?**" in appels[-1][-1]
     fil["comments"].append(msg("github-actions", "20:04:30", o.DEBUT))
     assert ecrits(datetime(2026, 12, 17, 21, 0)) == [], "message du début déjà posté"
+    calendrier.lire_direct = lambda: {M["debut"]: {"fini": False}}
+    assert ecrits(datetime(2026, 12, 17, 22, 40)) == [], "prolongation, tirs au but : le suivi n'a pas vu la fin, pas de question d'après-match"
+    calendrier.lire_direct = o.lire_direct
     assert ecrits(datetime(2026, 12, 17, 21, 58)) == ["comment"] and o.FIN in appels[-1][-1]
     assert "avant 23:29 (heure de Madrid)" in appels[-1][-1], appels[-1][-1]
     suivi[apres_match.cle(M)] = {"essais": 1}
@@ -104,8 +108,7 @@ try:
         pass
     o.fermer(M, "x")  # jamais bloquant
 finally:
-    o.gh, o.fin_match, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere = vrais
-    apres_match.fin_match = o.fin_match
+    o.gh, calendrier.lire_direct, o.lire_direct, o.proprietaire, apres_match.charger, o.appeler_json, o.restaurer_base, o.matiere = vrais
 print("OK observations")
 
 # remarque après l'analyse : seuls les passages qui apparaissent une fois changent, le brouillon et le fichier suivent (21 déc.)

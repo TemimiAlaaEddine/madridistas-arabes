@@ -47,7 +47,7 @@ def valeur(a, nom):
 
 def minute(a):
     """« 28 », ou « 90+2 » dans le temps ajouté (marque de sens : une page arabe l'écrirait 2+90)."""
-    fin = {1: 45, 2: 90, 3: 105, 4: 120}[a["period"]["value"]]
+    fin = bascules.FINS[a["period"]["value"]]
     return f"\u200e{fin}+{a['minute'] + 1 - fin}" if a["minute"] >= fin else str(a["minute"] + 1)
 
 

@@ -27,7 +27,7 @@ from datetime import datetime, timedelta
 
 import apres_match
 from alertes_match import gh
-from calendrier import fin_match, lire_direct
+from calendrier import fin_match, lire_direct, match_fini
 from commun import BASE, CONFIG, DB_PATH, ErreurClaude, appeler_json, maintenant, restaurer_base, heure_madrid
 
 OUVERTURE_AVANT = timedelta(hours=24)  # la conférence d'avant-match, la veille, est déjà passée
@@ -290,7 +290,7 @@ def passage(utc):
             print(f"Observations : fil ouvert ({m['match']})")
             continue
         poste = lambda marque: any(marque in c["body"] for c in fil["comments"])  # noqa: E731
-        if utc >= fin_match(debut):
+        if match_fini(debut, utc):
             message = None if poste(FIN) else FINAL.format(
                 proprietaire=proprietaire(), heure=f"{heure_madrid(apres_match.moment_joueurs(m)):%H:%M}")
         elif utc >= debut and fil["createdAt"].rstrip("Z") < m["debut"] and not poste(DEBUT):

@@ -36,8 +36,12 @@ with tempfile.TemporaryDirectory() as tmp:
         # 21 h 30 à Madrid : avec 2 h 30, la fin tombait à minuit pile (division par zéro dans le plafond du soir)
         cal.FICHIER.write_text(json.dumps([{"match": "Real Madrid vs X", "debut": "2026-12-17T20:30:00", "heure_fixee": True}]), encoding="utf-8")
         cal.lire_direct = lambda: {"2026-12-17T20:30:00": {"cles": ["début"], "fini": False}}
-        assert cal.phase(datetime(2026, 12, 17, 22, 30)) == cal.LIVE, "fin pas encore vue : repli sur 2 h 30"
-        assert cal.match_en_cours(datetime(2026, 12, 17, 22, 30))
+        assert cal.phase(datetime(2026, 12, 17, 22, 30)) == cal.LIVE and cal.match_en_cours(datetime(2026, 12, 17, 22, 30))
+        # prolongation et tirs au but : tant que le suivi n'a pas vu la fin, le match dure, jusqu'à 3 h 15 (au-delà, suivi en panne)
+        assert cal.phase(datetime(2026, 12, 17, 23, 10)) == cal.LIVE and cal.match_en_cours(datetime(2026, 12, 17, 23, 10))
+        assert cal.phase(datetime(2026, 12, 17, 23, 45)) == cal.POST and not cal.match_en_cours(datetime(2026, 12, 17, 23, 45))
+        cal.lire_direct = lambda: {}
+        assert [cal.phase(datetime(2026, 12, 17, 22, 59)), cal.phase(datetime(2026, 12, 17, 23))] == [cal.LIVE, cal.POST], "sans suivi : 2 h 30"
         cal.lire_direct = lambda: {"2026-12-17T20:30:00": {"fini": True, "fin_a": "2026-12-17T22:26:00"}}
         assert cal.phase(datetime(2026, 12, 17, 22, 25)) == cal.LIVE and cal.phase(datetime(2026, 12, 17, 22, 26)) == cal.POST
         assert not cal.match_en_cours(datetime(2026, 12, 17, 22, 30)), "la critique n'est plus écartée par le tri"

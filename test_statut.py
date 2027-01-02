@@ -313,6 +313,10 @@ assert 'class="bouton"' in s.match_html(s.carte_match(c10, datetime(2026, 11, 28
 assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 20, 5), [], {}, {}, _m))["Direct du match"]["etat"] == "avenir"
 assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 20), [], _direct, {}, _m))["Conférence d'après-match"]["etat"] == "avenir"
 assert _par_nom(s.carte_match(c10, datetime(2026, 11, 28, 22, 27), [], _direct, {}, _m))["Conférence d'après-match"]["etat"] == "rate"
+# prolongation, tirs au but : fin pas encore vue 2 h 40 après le coup d'envoi, la conférence n'est pas ratée ; à 3 h 15, le suivi est en panne
+_en_cours = {"2026-11-28T20:00:00": {"cles": ["début", "but:1", "mi-temps"], "fini": False}}
+assert [_par_nom(s.carte_match(c10, datetime(2026, 11, 28, *_h), [], _en_cours, {}, _m))["Conférence d'après-match"]["etat"]
+        for _h in ((22, 40), (23, 15))] == ["avenir", "rate"]
 
 # 13. alertes des ratés du jour de match (alertes_match.py) : une issue par raté rattrapable, une seule fois, fermée une fois rattrapé
 import alertes_match as am

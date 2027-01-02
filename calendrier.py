@@ -17,7 +17,9 @@ from commun import BASE, ErreurClaude, appeler_claude, lire_page, maintenant, pl
 URL = "https://www.realmadrid.com/es-ES/futbol/calendario"
 FICHIER = BASE / "matchs.json"
 ESPAGNE = {"La Liga", "Copa del Rey", "Supercopa de España"}  # compétitions où l'adversaire est forcément espagnol
-DUREE = timedelta(hours=2, minutes=30)  # fin supposée tant que le suivi ne l'a pas vue (fin_match)
+DUREE = timedelta(hours=2, minutes=30)  # fin supposée sans suivi (fin_match), avec de la marge
+FIN_NORMALE = timedelta(hours=2)  # la même sans marge, pour la conférence d'après-match, qui commence un quart d'heure après la fin
+SUIVI_MAX = timedelta(hours=3, minutes=15)  # arrêt du suivi dédié ; prolongation et tirs au but : fin vers 2 h 45
 SOFA_EQUIPE = 2829  # Real Madrid sur Sofascore
 MI_TEMPS = 31  # status.code Sofascore de la mi-temps (« Halftime ») ; « 1st half » est 6, « 2nd half » 7
 ARCHIVE = BASE / "sortie" / "direct"  # réponses de Sofascore où le score a changé sans tweet : artefact « reponses-direct » (14 jours)
@@ -153,15 +155,23 @@ def conferences(page, apres):
 PRE, LIVE, POST, SEMAINE = "PRE_MATCH_24H", "LIVE_MATCH", "POST_MATCH_24H", "WEEK_MODE"
 
 
-def fin_match(debut):
-    """Fin (UTC) du match commencé à `debut` : vue par le suivi dédié (direct.json), sinon coup d'envoi + DUREE. 14 déc. : avec
+def fin_match(debut, sans_suivi=DUREE, direct=None):
+    """Fin (UTC) du match commencé à `debut` : vue par le suivi dédié (direct.json), sinon coup d'envoi + `sans_suivi`. 14 déc. : avec
     DUREE seule, 18 opinions d'après-match et 7 articles de notes refusés « pendant le match » en trois matchs."""
-    fin_a = (lire_direct().get(debut.isoformat()) or {}).get("fin_a")
-    return datetime.fromisoformat(fin_a) if fin_a else debut + DUREE
+    fin_a = ((lire_direct() if direct is None else direct).get(debut.isoformat()) or {}).get("fin_a")
+    return datetime.fromisoformat(fin_a) if fin_a else debut + sans_suivi
+
+
+def match_fini(debut, utc, sans_suivi=DUREE, direct=None):
+    """Le match commencé à `debut` est-il fini à `utc` ? Un suivi qui n'a pas vu la fin l'emporte sur l'heure supposée (prolongation,
+    tirs au but), jusqu'à SUIVI_MAX : au-delà, il est en panne."""
+    direct = lire_direct() if direct is None else direct
+    suivi = direct.get(debut.isoformat())
+    return utc >= (debut + SUIVI_MAX if suivi and not suivi.get("fin_a") else fin_match(debut, sans_suivi, direct))
 
 
 def phase(utc=None):
-    """Phase éditoriale, une seule à la fois (P2 de l'audit du 28 nov.) : LIVE_MATCH du coup d'envoi à la fin (fin_match, heure
+    """Phase éditoriale, une seule à la fois (P2 de l'audit du 28 nov.) : LIVE_MATCH du coup d'envoi à la fin (match_fini, heure
     fixée seulement), puis POST_MATCH_24H pendant 24 h, PRE_MATCH_24H dans les 24 h avant un match, sinon WEEK_MODE. Les
     modules prioritaires (conférence, compositions, liste) se superposent à la phase, ils ne la remplacent pas."""
     return phase_et_match(utc)[0]
@@ -178,7 +188,7 @@ def phase_et_match(utc=None):
     for debut in lire_direct():
         matchs.setdefault(debut, (True, None))
     # fini : sans heure fixée, jamais LIVE
-    ecarts = sorted((utc - k, not fixee or utc >= fin_match(k), nom) for k, fixee, nom in
+    ecarts = sorted((utc - k, not fixee or match_fini(k, utc), nom) for k, fixee, nom in
                     ((datetime.fromisoformat(d), fixee, nom) for d, (fixee, nom) in matchs.items()))
     for phase_, dans in ((LIVE, lambda e, fini: timedelta(0) <= e and not fini),
                          (POST, lambda e, fini: timedelta(0) <= e < DUREE + timedelta(hours=24) and fini),
@@ -201,13 +211,13 @@ def dernier_coup_envoi(utc=None):
 
 
 def match_courant(utc):
-    """Le match de matchs.json en cours (du coup d'envoi à fin_match, heure fixée seulement), sinon None."""
+    """Le match de matchs.json en cours (du coup d'envoi à la fin : match_fini ; heure fixée seulement), sinon None."""
     try:
         matchs = lire_matchs()
     except (OSError, ValueError):
         return None
     return next((m for m in matchs if m["heure_fixee"] and datetime.fromisoformat(m["debut"]) <= utc
-                 < fin_match(datetime.fromisoformat(m["debut"]))), None)
+                 and not match_fini(datetime.fromisoformat(m["debut"]), utc)), None)
 
 
 def match_en_cours(utc=None):
@@ -425,6 +435,21 @@ def chiffres_attendus(e, deja):
             or (e["status"].get("type") == "finished" and "fin" not in deja))
 
 
+# ce qui décide du match, dans l'ordre (champs du score de Sofascore) -> phrase du tweet de fin (gagné, perdu). « aggregated » : cumul
+# aller-retour, donné au match retour seulement ; un nul peut qualifier, une défaite aussi
+ISSUES = {"penalties": ("ريال مدريد يحسمها بركلات الترجيح! هلا مدريد 🤍", "خسارة بركلات الترجيح، وسنعود أقوى 🤍"),
+          "aggregated": ("ريال مدريد يتأهل! هلا مدريد 🤍", "خروج مؤلم، وسنعود أقوى 🤍"),
+          "current": ("فوز ريال مدريد! هلا مدريد 🤍", "خسارة مؤلمة، وسنعود أقوى 🤍")}
+
+
+def issue(dom, ext, real_dom):
+    """Phrase du tweet de fin d'après les scores Sofascore (`homeScore`, `awayScore`)."""
+    for cle, (gagne, perdu) in ISSUES.items():
+        if dom.get(cle) != ext.get(cle):
+            return gagne if (dom[cle] > ext[cle]) == real_dom else perdu
+    return "تعادل، والموسم طويل 💪"
+
+
 def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
     """[(clé, texte)] des tweets que l'état du match appelle, dans l'ordre : début, buts, cartons rouges, décisions de la VAR,
     penaltys manqués et changements du Real (chronologiques), mi-temps, reprise, fin. L'appelant écarte les clés déjà
@@ -464,7 +489,8 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
             buts.append(f"⚽ {ligne}" + ("" if pour_real else f" ({adversaire})"))
             courant = f"{dom} {apres[0]} - {apres[1]} {ext}"
             sans_nom = joueur(i) == "?"  # Sofascore donne parfois le but avant le buteur : tweet tout de suite, buteur au tour suivant
-            tardif = (i.get("time") or 0) >= 85
+            temps = i.get("time") or 0
+            tardif = 85 <= temps <= 90 or temps >= 115  # fin du match, ou de la prolongation
             contexte = contexte_but(r0, a0, r1, a1, pour_real, adversaire,
                                     marqueurs[joueur(i)] if pour_real and i.get("incidentClass") != "ownGoal" and not sans_nom else 0,
                                     menee, tardif)
@@ -475,7 +501,7 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
                 continue
             if sans_nom:
                 ligne = ligne[2:]  # « ? 56' » : minute seule
-            cri = cri_but(r0, a0, r1, a1, tardif, i.get("time") or 0)
+            cri = cri_but(r0, a0, r1, a1, tardif, temps)
             if not sans_nom and i.get("incidentClass") != "ownGoal":
                 cri += f"\n{chant(i)}"
             texte = (f"⚽🔥 {cri}\n\n{ligne}\n\n{courant}\n\n{contexte}" if pour_real
@@ -512,8 +538,9 @@ def tweets_du_match(e, incidents, equipe=SOFA_EQUIPE, deja=(), chiffres=""):
     if statut.get("code") == 7 and not any(i.get("incidentType") in ("goal", "card") and (i.get("time") or 0) > 45 for i in incidents):
         tweets.append(("reprise", f"▶️ انطلاق الشوط الثاني\n\n{score}\n\n{souhait_reprise(e.get('id') or 0, real, adv)} 🤍{tag}"))
     if statut.get("type") == "finished":
-        suite = "فوز ريال مدريد! هلا مدريد 🤍" if real > adv else "تعادل، والموسم طويل 💪" if real == adv else "خسارة مؤلمة، وسنعود أقوى 🤍"
-        tweets.append(("fin", f"🏁 نهاية المباراة\n\n{score}\n\n{suite}" + ("\n\n" + "\n".join(buts) if buts else "")
+        h, a = e.get("homeScore", {}), e.get("awayScore", {})
+        serie = f"\nركلات الترجيح: {h['penalties']} - {a['penalties']}" if "penalties" in h else ""
+        tweets.append(("fin", f"🏁 نهاية المباراة\n\n{score}{serie}\n\n{issue(h, a, real_dom)}" + ("\n\n" + "\n".join(buts) if buts else "")
                        + (f"\n\n{chiffres}" if chiffres else "") + tag))
     return tweets
 
@@ -616,9 +643,10 @@ def sauver_direct(message):
 
 def avec_incidents(e, incidents):
     """L'événement mis à jour d'après les incidents (seuls lus chaque minute par le suivi dédié) : score du dernier but ou de
-    la dernière fin de période, et mi-temps dès l'incident « HT » tant que le statut lu date de la 1re mi-temps."""
+    la dernière fin de période (sauf « PEN » : score de la série de tirs au but), et mi-temps dès l'incident « HT » tant que le
+    statut lu date de la 1re mi-temps."""
     e = dict(e)
-    marques = [i for i in incidents if i.get("incidentType") in ("goal", "period") and i.get("homeScore") is not None]
+    marques = [i for i in incidents if i.get("incidentType") in ("goal", "period") and i.get("homeScore") is not None and i.get("text") != "PEN"]
     if marques:
         d = max(marques, key=lambda i: (i.get("time") or 0, i.get("addedTime") or 0))
         e["homeScore"], e["awayScore"] = {**e.get("homeScore", {}), "current": d["homeScore"]}, {**e.get("awayScore", {}), "current": d["awayScore"]}
@@ -649,7 +677,7 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
     suivi = etat.setdefault(debut, {"cles": [], "fini": False})
     e = id_match = None
     avant, incidents, pause_faite, lire_statut = None, [], False, True
-    while horloge() < t0 + timedelta(hours=3, minutes=15) and not suivi["fini"]:  # prolongation et tirs au but : ~2 h 50
+    while horloge() < t0 + SUIVI_MAX and not suivi["fini"]:
         tour = horloge()
         h = tour.strftime("%H:%M:%S")
         try:
@@ -666,7 +694,7 @@ def suivre_en_direct(debut, equipe=SOFA_EQUIPE, publier=True, intervalle=INTERVA
                     if fin_de_periode(incidents) and not lire_statut and e["status"].get("type") != "finished":
                         e = sofascore(f"event/{id_match}")["event"]  # fin vérifiée tout de suite, pas à la minute suivante
                     e = avec_incidents(e, incidents)
-                # shortcut: après « FT », statut relu chaque minute jusqu'à « terminé » (2 requêtes/min en prolongation, rare)
+                # shortcut: après « FT », statut relu chaque minute jusqu'à « terminé » (4 requêtes/min en prolongation, rare)
                 lire_statut = e["status"].get("type") == "notstarted" or e["status"].get("code") == MI_TEMPS or fin_de_periode(incidents)
                 cle_etat = (e["status"].get("code"), e.get("homeScore", {}).get("current"), e.get("awayScore", {}).get("current"))
                 if cle_etat != avant:

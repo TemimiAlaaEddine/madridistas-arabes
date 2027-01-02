@@ -2373,6 +2373,28 @@ with tempfile.TemporaryDirectory() as d:
     assert calendrier.hashtags_match({"homeTeam": {"id": 2817}, "awayTeam": {"id": 2829}}, "برشلونة", "ريال مدريد") == "#برشلونة_ريال_مدريد #الكلاسيكو"
     assert calendrier.hashtags_match({"homeTeam": {}, "awayTeam": {}}, "ريال مدريد", "ب.ج") == "#ريال_مدريد_ب_ج", "compétition inconnue, ponctuation"
     assert tw["but:9"].startswith("⚽🔥 G" + "o" * 19 + "l\n\n") and "Starfelt 30' (ضد مرماه)" in tw["but:9"] and "سيلتا فيغو 0 - 1 ريال مدريد" in tw["but:9"]
+    # fin de match : score du jeu, série de tirs au but à part, phrase selon ce qui a décidé du match (vrais scores Sofascore)
+    calendrier.appeler_claude = lambda *a: "سيلتا فيغو"
+    try:
+        fin = lambda h, a, **e: dict(calendrier.tweets_du_match({**evt(120, "finished", "AP"), "homeScore": h, "awayScore": a, **e}, []))["fin"]  # noqa: E731
+        ailleurs = {"homeTeam": dehors["homeTeam"], "awayTeam": dehors["awayTeam"]}
+        serie = {"current": 1, "penalties": 2, "aggregated": 2}, {"current": 0, "penalties": 4, "aggregated": 2}  # Atlético-Real, 12 mars 2025
+        assert "سيلتا فيغو 1 - 0 ريال مدريد\nركلات الترجيح: 2 - 4\n\nريال مدريد يحسمها بركلات الترجيح! هلا مدريد 🤍\n\n#" in fin(*serie, **ailleurs), fin(*serie, **ailleurs)
+        assert "\n\nخسارة بركلات الترجيح، وسنعود أقوى 🤍\n\n" in fin(*serie)
+        # cumul aller-retour : le nul 4-4 du 1er avril 2025 qualifie (5-4), une victoire peut éliminer ; sans cumul, c'est un nul
+        assert "ريال مدريد 4 - 4 سيلتا فيغو\n\nريال مدريد يتأهل! هلا مدريد 🤍" in fin({"current": 4, "aggregated": 5}, {"current": 4, "aggregated": 4})
+        assert "\n\nخروج مؤلم، وسنعود أقوى 🤍" in fin({"current": 1, "aggregated": 1}, {"current": 0, "aggregated": 3})
+        assert "\n\nتعادل، والموسم طويل 💪" in fin({"current": 1}, {"current": 1})
+        # but « sur le fil » : fin du match ou de la prolongation, pas à la 108e
+        tard = {m: "في الوقت القاتل!" in dict(calendrier.tweets_du_match(evt(41, "inprogress", "1st extra", 2, 1), [but(1, 10, "X", 0, 1), but(2, 20, "Y", 1, 1), but(3, m, "Y", 2, 1)]))["but:3"]
+                for m in (84, 85, 90, 108, 115)}
+        assert tard == {84: False, 85: True, 90: True, 108: False, 115: True}, tard
+    finally:
+        calendrier.appeler_claude = vrai[1]
+    # suivi en direct : le score de la série (incident « PEN ») ne devient pas celui du match
+    periode = lambda texte, minute, h, a: {"incidentType": "period", "text": texte, "time": minute, "addedTime": 999, "homeScore": h, "awayScore": a}  # noqa: E731
+    suivi_pen = calendrier.avec_incidents(evt(120, "finished", "AP", 1, 0), [but(1, 1, "Gallagher", 1, 0), periode("FT", 90, 1, 0), periode("ET", 120, 1, 0), periode("PEN", 999, 2, 4)])
+    assert (suivi_pen["homeScore"]["current"], suivi_pen["awayScore"]["current"]) == (1, 0), suivi_pen
     # 0-1, 1-1, 2-1 (remontada), 2-2, 3-2 : le 3-2 n'est pas une 2e remontada
     calendrier.appeler_claude = lambda *a: "سيلتا فيغو"
     try:
@@ -2472,6 +2494,7 @@ with tempfile.TemporaryDirectory() as d:
     calendrier.direct_actif = lambda: False
     assert calendrier.direct_a_lancer(datetime(2026, 11, 21, 19, 50)) == "2026-11-21T20:00:00"  # 15 min avant : lancé
     assert calendrier.direct_a_lancer(datetime(2026, 11, 21, 19, 40)) == ""  # trop tôt
+    assert calendrier.direct_a_lancer(datetime(2026, 11, 21, 22, 40)) == "2026-11-21T20:00:00"  # suivi planté en prolongation : relancé
     calendrier.direct_actif = lambda: True
     assert calendrier.direct_a_lancer(datetime(2026, 11, 21, 20, 30)) == ""  # tourne déjà
     calendrier.direct_actif, calendrier.DIRECT = vrai_direct

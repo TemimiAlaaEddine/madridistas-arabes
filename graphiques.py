@@ -163,15 +163,18 @@ def momentum(fm, noms):
     import bascules  # ici : graphiques.py reste utilisable sans FotMob
     rm_dom = fm["general"]["homeTeam"]["id"] == fotmob.EQUIPE
     pts = [(m["minute"], m["value"] if rm_dom else -m["value"]) for m in fm["content"]["momentum"]["main"]["data"]]
-    per = [p for p in bascules.periodes(fm, 0, 46, 999) if p["mom"] is not None]
+    prolongation = pts[-1][0] >= 91
+    # seuls le nom, le momentum et la minute de début (m0) servent ici : pas de temps continu, donc ni horloge ni bornes
+    per = [p for p in bascules.periodes(fm, lambda _, m: m, [("", 0, 0)] * (3 if prolongation else 2)) if p["mom"] is not None]
     lw, lh, gauche, droite, haut, bas = 1040, 590, 50, 80, 110, 50  # droite : place pour l'étiquette d'un but en fin de match
     fin = max(91, pts[-1][0] + 1)
     X = lambda m: gauche + (lw - gauche - droite) * m / fin
     mid = haut + (lh - haut - bas) / 2
     Y = lambda v: mid - (lh - haut - bas) / 2 * v / 100
     el = []
+    limites = [X(p["m0"]) for p in per] + [X(pts[-1][0] + 0.5)]
     for k, p in enumerate(per):  # bandes des périodes, une sur deux teintée, numéro et minutes en haut
-        x0, x1 = X(p["m0"]), X(p["m1"] if p["m1"] != pts[-1][0] and p["m1"] != 45.5 else p["m1"] + 0.5)
+        x0, x1 = limites[k:k + 2]
         if k % 2 == 0:
             el.append(f'<rect x="{x0:.1f}" y="{haut}" width="{x1 - x0:.1f}" height="{lh - haut - bas}" fill="{LIGNE}"/>')
         el.append(f'<text x="{(x0 + x1) / 2:.1f}" y="{haut - 80}" text-anchor="middle" fill="{TEXTE}" font-size="24" font-weight="700">{k + 1}</text>'
@@ -181,8 +184,9 @@ def momentum(fm, noms):
         y0, y1 = sorted((Y(0), Y(v)))
         el.append(f'<rect x="{X(m) - largeur / 2:.1f}" y="{y0:.1f}" width="{largeur:.1f}" height="{max(y1 - y0, 0.5):.1f}" fill="{RM if v > 0 else ADV}"/>')
     el.append(f'<line x1="{gauche}" x2="{lw - droite}" y1="{Y(0)}" y2="{Y(0)}" stroke="{DOUX}" stroke-width="1.5"/>')
-    el += [f'<text x="{X(m)}" y="{lh - bas + 30}" text-anchor="middle" fill="{DOUX}" font-size="20">{m}\'</text>' for m in range(0, 91, 15)]
-    el.append(f'<line x1="{X(45.75)}" x2="{X(45.75)}" y1="{haut}" y2="{lh - bas}" stroke="{DOUX}" stroke-width="2" stroke-dasharray="6 6"/>')
+    el += [f'<text x="{X(m)}" y="{lh - bas + 30}" text-anchor="middle" fill="{DOUX}" font-size="20">{m}\'</text>' for m in range(0, int(fin), 15)]
+    el += [f'<line x1="{X(m)}" x2="{X(m)}" y1="{haut}" y2="{lh - bas}" stroke="{DOUX}" stroke-width="2" stroke-dasharray="6 6"/>'
+           for m in ((45.75, 90.75) if prolongation else (45.75,))]
     buts = {True: [], False: []}  # minutes des buts, Real puis adversaire
     for t in (fm["content"].get("shotmap") or {}).get("shots") or []:
         if t.get("eventType") == "Goal":

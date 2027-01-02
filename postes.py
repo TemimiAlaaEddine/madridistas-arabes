@@ -223,7 +223,7 @@ def evaluer_equipe(d, actions, xg, xgot, cote, a, b, mini=20):
 
 
 def preparer(d, fm):
-    actions, _, xg, _ = bascules.preparer(d, None, fm)
+    actions, _, xg = bascules.preparer(d, None, fm)
     xgot = {s["id"]: s.get("expectedGoalsOnTarget") or 0 for s in (fm["content"].get("shotmap") or {}).get("shots") or []} if fm else None
     return actions, xg, xgot
 
@@ -363,9 +363,9 @@ def marquants(evals, remplacants, habit):
     return choix[:5]
 
 
-def rapport(d, actions, xg, xgot, fin, mi, reperes=None):
+def rapport(d, actions, xg, xgot, parties, reperes=None):
     """Lignes de l'étape 6 : sur le match, chaque joueur du Real par ligne et, pour l'adversaire, le plus haut et le plus bas de
-    chaque ligne ; par mi-temps, le plus haut et le plus bas de chaque ligne du Real."""
+    chaque ligne ; par partie du match (bascules.parties_du_match), le plus haut et le plus bas de chaque ligne du Real."""
     reperes = reperes or json.loads(REPERES.read_text(encoding="utf-8"))
     noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}
     real = "home" if d["home"]["teamId"] == REAL else "away"
@@ -381,8 +381,8 @@ def rapport(d, actions, xg, xgot, fin, mi, reperes=None):
     def evaluer(cote, a, b, mini):
         return noter_equipe(*evaluer_equipe(d, actions, xg, xgot, cote, a, b, mini), reperes)
 
-    for titre, a, b, cotes, mini in (("match", 0, fin, (real, "away" if real == "home" else "home"), 30),
-                                     ("1re mi-temps", 0, mi, (real,), 20), ("2e mi-temps", mi, fin, (real,), 20)):
+    for titre, a, b, cotes, mini in [("match", 0, parties[-1][2], (real, "away" if real == "home" else "home"), 30),
+                                     *((nom, debut, fin, (real,), 20) for nom, debut, fin in parties)]:
         lignes.append(f"  {titre}")
         for cote in cotes:
             evals = evaluer(cote, a, b, mini)
@@ -506,8 +506,7 @@ if __name__ == "__main__":
         n, roles = construire_reperes()
         print(f"{REPERES.name} : {n} matchs ; joueurs par rôle (matchs entiers, 45 min au moins) : {roles}")
     elif len(sys.argv) == 2:
-        d, actions, xg, xgot, fin = charger(sys.argv[1])
-        mi = 45 + bascules.horloge(d)[1]
-        print("\n".join(rapport(d, actions, xg, xgot, fin, mi)))
+        d, actions, xg, xgot, _ = charger(sys.argv[1])
+        print("\n".join(rapport(d, actions, xg, xgot, bascules.parties_du_match(d, actions))))
     else:
         sys.exit(__doc__)

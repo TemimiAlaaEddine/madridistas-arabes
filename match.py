@@ -64,16 +64,21 @@ def sofascore_gratuit(chemin):
 
 
 def sofascore(chemin):
+    """Réponse de Sofascore. Le score d'un match (`current`) y est toujours celui du jeu : après des tirs au but, Sofascore y ajoute la
+    série (1-0 puis 2-4 : « 3-4 ») ; il garde le score du jeu dans `display`, la série dans `penalties`."""
     d = sofascore_gratuit(chemin)
-    if d is not None:
-        return d
-    url = SOFASCORE + chemin  # repli sur Bright Data, qui échoue parfois au 1er essai
-    try:
-        d = json.loads(bright_data(url))
-    except (subprocess.SubprocessError, ValueError):
-        d = json.loads(bright_data(url))
+    if d is None:
+        url = SOFASCORE + chemin  # repli sur Bright Data, qui échoue parfois au 1er essai
+        try:
+            d = json.loads(bright_data(url))
+        except (subprocess.SubprocessError, ValueError):
+            d = json.loads(bright_data(url))
     if "error" in d:
         raise ValueError(f"Sofascore : {d['error']}")
+    for e in d.get("events") or [d.get("event") or {}]:
+        for score in (e.get("homeScore") or {}, e.get("awayScore") or {}):
+            if "display" in score:
+                score["current"] = score["display"]
     return d
 
 
@@ -106,10 +111,11 @@ def courses(dossier):
 
 
 def resume_sofascore(stats, compos):
-    print("\n== Sofascore : stats d'équipe (domicile | extérieur), puis (1re mi-temps / 2e mi-temps)")
     per = {p["period"]: {i["name"]: i for g in p["groups"] for i in g["statisticsItems"]} for p in stats["statistics"]}
+    print("\n== Sofascore : stats d'équipe (domicile | extérieur), puis (1re mi-temps / 2e mi-temps"
+          + (" / 1re prolongation / 2e prolongation)" if "ET1" in per else ")"))
     for nom, i in per["ALL"].items():
-        mt = " / ".join(f"{per[k][nom]['home']} | {per[k][nom]['away']}" for k in ("1ST", "2ND") if nom in per.get(k, {}))
+        mt = " / ".join(f"{per[k][nom]['home']} | {per[k][nom]['away']}" for k in ("1ST", "2ND", "ET1", "ET2") if nom in per.get(k, {}))
         print(f"   {nom:<28} {i['home']} | {i['away']}" + (f"   ({mt})" if mt else ""))
     for cote in ("home", "away"):
         e = compos[cote]
@@ -298,12 +304,16 @@ def partie_sofascore(dossier, date):
     except (subprocess.SubprocessError, OSError, AttributeError, ValueError, KeyError) as err:
         print(f"\n! Sofascore indisponible ({err!r}) : continue avec WhoScored seul")
         return None, None
-    try:
-        tirs = sofascore(f"event/{evt['id']}/shotmap")["shotmap"]
+    try:  # la série de tirs au but n'est pas du jeu : hors des tirs et de l'xG
+        tirs = [t for t in sofascore(f"event/{evt['id']}/shotmap")["shotmap"] if t.get("situation") != "shootout"]
     except (subprocess.SubprocessError, OSError, ValueError, KeyError):
         tirs = []  # sans carte des tirs : pas de graphiques xG et tirs
     (dossier / "sofascore.json").write_text(json.dumps({"event": evt, "statistics": stats, "lineups": compos, "shotmap": tirs}), encoding="utf-8")
     print("\n######## Sofascore")
+    dom, ext = evt["homeScore"], evt["awayScore"]
+    if "overtime" in dom:  # rien d'autre ne le dit quand WhoScored n'a pas le détail du match (Copa)
+        print(f"Après prolongation : {evt['homeTeam']['name']} {dom['current']}-{ext['current']} {evt['awayTeam']['name']}"
+              + (f", tirs au but {dom['penalties']}-{ext['penalties']}" if "penalties" in dom else ""))
     resume_sofascore(stats, compos)
     compos["_real_domicile"] = evt["homeTeam"]["id"] == SOFA_EQUIPE
     import graphiques  # ici : Edge et la police Cairo ne servent que si Sofascore a répondu

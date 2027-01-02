@@ -10,7 +10,10 @@ import sys
 
 def lire(html):
     i = html.index("{", html.index("matchCentreData"))
-    return json.JSONDecoder().raw_decode(html[i:])[0]
+    d = json.JSONDecoder().raw_decode(html[i:])[0]
+    if d.get("etScore"):  # « 1 : 0* » : l'étoile renvoie à une note de la page
+        d["score"] = d["score"].replace("*", "") + " après prolongation" + (f", tirs au but {d['pkScore']}" if d.get("pkScore") else "")
+    return d
 
 
 def finale(v):

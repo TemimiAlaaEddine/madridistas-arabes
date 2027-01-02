@@ -24,14 +24,19 @@ assert g.nom_court({"name": "Yan Diomande", "fieldTranslations": {"shortNameTran
 print("OK")
 
 # momentum : deux buts proches partagent une étiquette, un but en fin de match garde la sienne dans le cadre
-bascules_periodes = lambda *a: [{"mom": 10, "m0": 0, "m1": 90, "nom": "0'-90'"}]
 import bascules
-bascules.periodes = bascules_periodes
+vraies_periodes, bascules.periodes = bascules.periodes, lambda *a: [{"mom": 10, "m0": 0, "nom": "0'-90'"}]
 but = lambda m, equipe=g.fotmob.EQUIPE: {"eventType": "Goal", "teamId": equipe, "min": m}
 fm = {"general": {"homeTeam": {"id": g.fotmob.EQUIPE}}, "content": {"momentum": {"main": {"data": [{"minute": m, "value": 5} for m in range(1, 91)]}},
       "shotmap": {"shots": [but(87), but(51), but(69), but(77), but(89), but(52, 1)]}}}
 svg = g.momentum(fm, ("ريال مدريد", "أوساسونا"))
 assert all(x in svg for x in (">51'<", ">69'<", ">77'<", ">87' 89'<", ">52'<")), "étiquettes séparées, sauf les buts trop proches"
+assert svg.count("stroke-dasharray") == 1 and ">90'<" in svg and ">105'<" not in svg
+# prolongation : axe jusqu'à la 120e, trait de séparation à la 90e, et sa propre bande
+bascules.periodes = vraies_periodes
+fm["content"]["momentum"]["main"]["data"] = [{"minute": m, "value": 5} for m in (*range(1, 46), 45.5, *range(46, 91), 90.5, *range(91, 121), 120.5)]
+svg = g.momentum(fm, ("ريال مدريد", "أتلتيكو مدريد"))
+assert svg.count("stroke-dasharray") == 2 and all(x in svg for x in (">120'<", "46&#x27;-90+&#x27;", "91&#x27;-120+&#x27;")), svg
 print("OK momentum")
 
 # Sofascore sans xG ni xA par joueur (Real Ávila, Coupe) : pas de graphique des joueurs, au lieu de tout faire échouer

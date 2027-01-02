@@ -3,7 +3,7 @@
 Usage : python bascules.py matchs/AAAA-MM-JJ-adversaire   (lancé aussi par match.py)
 Sources : les actions Opta de WhoScored sont le squelette ; FotMob (Opta aussi) donne le momentum qui découpe le match en
 périodes et l'xG de chaque tir, rattaché par son identifiant (le même dans les deux sites) ; Sofascore sert de secours pour l'xG.
-Sans FotMob, les périodes sont les deux mi-temps.
+Sans FotMob, les périodes sont les mi-temps et la prolongation. La série de tirs au but n'est pas lue : ce n'est plus du jeu.
 Ce sont des indices chiffrés, pas des conclusions : le score, la fatigue et le contexte peuvent les expliquer.
 Coordonnées WhoScored : 0 à 100, chaque équipe attaque vers x = 100.
 """
@@ -52,25 +52,38 @@ GAGNE = lambda e: e["type"]["displayName"] == "Tackle" or e["outcomeType"]["valu
 
 
 # ---------- préparation ----------
+FINS = {1: 45, 2: 90, 3: 105, 4: 120}  # périodes de jeu (1re et 2e mi-temps, prolongation) -> minute de fin sans les arrêts de jeu
+
+
 def horloge(d):
-    """Temps continu en minutes : la 2e mi-temps commence après les arrêts de jeu de la 1re."""
-    fin1 = max((e["minute"] + 1 for e in d["events"] if e["period"]["value"] == 1), default=45)
-    extra = max(fin1 - 45, 0)
-    return lambda periode, m: m + (extra if periode == 2 else 0), extra
+    """Temps continu en minutes, t(période, minute) : chaque période commence après les arrêts de jeu des précédentes."""
+    decalage, arrets = {}, 0
+    for p, fin in FINS.items():
+        decalage[p] = arrets
+        arrets += max((e["minute"] + 1 - fin for e in d["events"] if e["period"]["value"] == p and e["minute"] >= fin), default=0)
+    return lambda periode, m: m + decalage[periode]
+
+
+def parties_du_match(d, actions):
+    """[(nom, début, fin)] en temps continu. La prolongation en un seul bloc : sur 15 minutes, les chiffres seraient trop fragiles."""
+    t, fin = horloge(d), max(e["t"] for e in actions) + 0.1
+    if all(e["period"]["value"] <= 2 for e in actions):
+        return [("1re mi-temps", 0, t(2, 45)), ("2e mi-temps", t(2, 45), fin)]
+    return [("1re mi-temps", 0, t(2, 45)), ("2e mi-temps", t(2, 45), t(3, 90)), ("prolongation", t(3, 90), fin)]
 
 
 def preparer(d, sofa_tirs=None, fm=None):
     """Actions en temps continu, xG par identifiant de tir (FotMob, sinon Sofascore rapproché par la minute), tirs avec xG."""
-    t, extra = horloge(d)
-    actions = [dict(e, t=t(e["period"]["value"], e["minute"] + e.get("second", 0) / 60)) for e in d["events"] if e["period"]["value"] in (1, 2)]
+    t = horloge(d)
+    actions = [dict(e, t=t(e["period"]["value"], e["minute"] + e.get("second", 0) / 60)) for e in d["events"] if e["period"]["value"] in FINS]
     coups = [e for e in actions if e.get("isShot")]
     if fm:
         xg = {s["id"]: s.get("expectedGoals") or 0 for s in (fm["content"].get("shotmap") or {}).get("shots") or []}
     else:
         xg, libres = {}, []
         for s in sofa_tirs or []:  # Sofascore : autre modèle d'xG, rapproché par la minute et le côté
-            p = 1 if s["time"] <= 45 else 2
-            libres.append({"dom": s["isHome"], "xg": s.get("xg") or 0, "t": (45 + extra if p == 2 else 0) + s.get("periodTimeSeconds", 0) / 60})
+            p = next(p for p, fin in FINS.items() if s["time"] <= fin)
+            libres.append({"dom": s["isHome"], "xg": s.get("xg") or 0, "t": t(p, s.get("timeSeconds", 60 * s["time"]) / 60)})
         for e in coups:
             dom = e["teamId"] == d["home"]["teamId"]
             proche = min((s for s in libres if s["dom"] == dom), key=lambda s: abs(s["t"] - e["t"]), default=None)
@@ -78,7 +91,7 @@ def preparer(d, sofa_tirs=None, fm=None):
                 libres.remove(proche)
                 xg[int(e["id"])] = proche["xg"]
     tirs = [{"dom": e["teamId"] == d["home"]["teamId"], "xg": xg[int(e["id"])], "t": e["t"]} for e in coups if int(e["id"]) in xg]
-    return actions, tirs, xg, extra
+    return actions, tirs, xg
 
 
 def quals(e):
@@ -445,6 +458,8 @@ def bloc_faits(d, actions, seqs, xg, fm, equipe):
     faits = faits_marquants(d, actions, seqs, coups, bool(xg), fm, equipe)
     if coupe and faits:
         lignes.append("  ! les faits suivants mêlent 11 contre 11 et supériorité numérique : n'en garde un que si les périodes d'avant et d'après le rouge le confirment")
+    if faits and any(e["period"]["value"] > 2 for e in actions):
+        lignes.append("  ! prolongation jouée : les seuils sont réglés pour 90 minutes, un total (tirs, ballons, xG) les passe plus facilement en 120")
     lignes += [f"  - [{phase}] {texte}" for phase, texte in faits] or ["  aucun seuil passé : rien d'exceptionnel, pars des étapes 1 à 6"]
     if not fm or "xG non-penalty" not in fotmob.stats_equipes(fm).get("All", {}):
         lignes.append("  ! stats FotMob absentes : domination, finition, gardien, duels, possession, surface et CPA non jugés")
@@ -479,26 +494,30 @@ def ruptures(v, lmin=PERIODE_MIN, seuil=SEUIL_COUPURE):
     return sorted(segs)
 
 
-def periodes(fm, extra, mi, fin):
-    """Périodes du match : ruptures du momentum FotMob lissé, la mi-temps coupe toujours. Sans FotMob : les deux mi-temps."""
+def periodes(fm, t, parties):
+    """Périodes du match : ruptures du momentum FotMob lissé, la mi-temps et la prolongation coupent toujours. Sans FotMob : les
+    parties du match. t : horloge(d) ; parties : parties_du_match."""
     pts = [(m["minute"], m["value"]) for m in (((fm or {}).get("content") or {}).get("momentum") or {}).get("main", {}).get("data") or []]
-    if not pts or not any(p[0] >= 46 for p in pts):
-        return [{"a": 0, "b": mi, "nom": "1re mi-temps", "mom": None}, {"a": mi, "b": fin, "nom": "2e mi-temps", "mom": None}]
-    # minute FotMob (affichée) -> temps continu : arrêts de jeu de la 1re mi-temps à 45.x, 2e mi-temps dès 46
-    vers_t = lambda m: m if m <= 45 else 45 + extra if m < 46 else m - 1 + extra
-    k2 = next(i for i, p in enumerate(pts) if p[0] >= 46)
+    bornes = [0, 46, 91][:len(parties)] + [999]  # minutes FotMob : arrêts de jeu à 45.x et 90.x, la partie suivante repart à 46 et 91
+    moities = [[p for p in pts if x <= p[0] < y] for x, y in zip(bornes, bornes[1:])]
+    if not all(moities):
+        return [{"a": a, "b": b, "nom": nom, "mom": None} for nom, a, b in parties]
+
+    def vers_t(m):  # minute FotMob (affichée : la 46e commence à 45:00) -> temps continu
+        p = next(p for p, fin in FINS.items() if m <= fin)
+        return m if p == 1 else t(p, max(m - 1, FINS[p - 1]))
     out = []
-    for moitie, fin_moitie in ((pts[:k2], mi), (pts[k2:], fin)):
+    for moitie, (_, debut, fin), finale in zip(moities, parties, ("45+", "90+", "120+")):
         lisse = [sum(p[1] for p in moitie[max(0, i - LISSAGE // 2):i + LISSAGE // 2 + 1]) / len(moitie[max(0, i - LISSAGE // 2):i + LISSAGE // 2 + 1])
                  for i in range(len(moitie))]
         coupes = ruptures(lisse)
         for n, (x, y) in enumerate(coupes):
             dernier = n == len(coupes) - 1
-            a_m, b_m = moitie[x][0], moitie[y - 1][0]
-            out.append({"a": vers_t(a_m) if x else (0 if fin_moitie == mi else mi), "b": fin_moitie if dernier else vers_t(moitie[y][0]),
-                        "nom": f"{int(a_m)}'-{('45+' if fin_moitie == mi else '90+') if dernier else str(int(moitie[y][0]) - 1)}'",
+            a_m = moitie[x][0]
+            out.append({"a": vers_t(a_m) if x else debut, "b": fin if dernier else vers_t(moitie[y][0]),
+                        "nom": f"{int(a_m)}'-{finale if dernier else int(moitie[y][0]) - 1}'",
                         "mom": sum(p[1] for p in moitie[x:y]) / (y - x),
-                        "m0": a_m, "m1": moitie[-1][0] if dernier else moitie[y][0]})  # minutes FotMob, pour le graphique
+                        "m0": a_m})  # minute FotMob du début, pour le graphique
     return out
 
 
@@ -597,8 +616,10 @@ def variations(equipe_ws, a, b, seuil=0.4):
 
 # ---------- le rapport ----------
 def analyser(d, sofa_tirs=None, fm=None):
-    actions, tirs, xg, extra = preparer(d, sofa_tirs, fm)
-    fin, mi = max(e["t"] for e in actions) + 0.1, 45 + extra
+    actions, tirs, xg = preparer(d, sofa_tirs, fm)
+    parties = parties_du_match(d, actions)
+    fin = parties[-1][2]
+    pauses = dict(zip([debut for _, debut, _ in parties[1:]], ("mi-temps", "prolongation")))  # début d'une partie -> ce qui la précède
     eq = [(d["home"]["teamId"], True, d["home"]["name"]), (d["away"]["teamId"], False, d["away"]["name"])]
     seqs, mo = sequences(actions, xg), moments(d, actions)
     source_xg = "xG Opta (FotMob)" if fm else "xG Sofascore" if tirs else "sans xG"
@@ -613,10 +634,10 @@ def analyser(d, sofa_tirs=None, fm=None):
     else:
         lignes.append(f"  (FotMob absent) score {d.get('score')} (mi-temps {d.get('htScore')}) ; {source_xg}")
 
-    per = periodes(fm, extra, mi, fin)
+    per = periodes(fm, horloge(d), parties)
     lignes.append(f"\nÉTAPE 2 - Les périodes : quand le match a-t-il basculé ? (momentum Opta ; positif = {eq[0][2]}, négatif = {eq[1][2]})")
     if per[0]["mom"] is None:
-        lignes.append("  (pas de momentum FotMob : découpage par mi-temps)")
+        lignes.append("  (pas de momentum FotMob : découpage par mi-temps" + (" et prolongation)" if len(parties) > 2 else ")"))
     for p in per:
         sens = "" if p["mom"] is None else f"momentum {p['mom']:+.0f} ({eq[0][2] if p['mom'] > 15 else eq[1][2] if p['mom'] < -15 else 'équilibré'}) ; "
         lignes.append(f"  {p['nom']:<10} {sens}score au début {score(d, actions, p['a'])}")
@@ -645,37 +666,37 @@ def analyser(d, sofa_tirs=None, fm=None):
     lignes.append("\nÉTAPE 4 - Chaque bascule : pourquoi à ce moment-là ? (événements à 4 min près ; ce qui change d'une période à l'autre)")
     for i in range(1, len(per)):
         p0, p1 = per[i - 1], per[i]
-        mi_temps = abs(p1["a"] - mi) < 0.5
-        if p0["mom"] is not None and abs(p1["mom"] - p0["mom"]) < 25 and mi_temps:
-            lignes.append(f"  mi-temps : pas de bascule (momentum {p0['mom']:+.0f} -> {p1['mom']:+.0f})")
+        pause = pauses.get(p1["a"])
+        if p0["mom"] is not None and abs(p1["mom"] - p0["mom"]) < 25 and pause:
+            lignes.append(f"  {pause} : pas de bascule (momentum {p0['mom']:+.0f} -> {p1['mom']:+.0f})")
             continue
         # 4 min avant ou après : le lissage du momentum avance un peu les coupures, et un changement suit parfois une baisse
         ev = [f"{x['minute']}' {x['equipe']} : {', '.join(x['quoi'])} ({quand(x['t'] - p1['a'])})" for x in mo if abs(x["t"] - p1["a"]) <= 4]
-        titre = f"  {p1['nom'].split('-')[0]}" + (" (mi-temps)" if mi_temps else "")
+        titre = f"  {p1['nom'].split('-')[0]}" + (f" ({pause})" if pause else "")
         if p0["mom"] is not None:
             titre += f" : momentum {p0['mom']:+.0f} -> {p1['mom']:+.0f}"
         lignes.append(titre + f", score {score(d, actions, p1['a'])}")
         lignes.append("    déclencheur : " + ("; ".join(ev) if ev else "aucun événement (intensité, fatigue, consigne ou effet du score : à vérifier)")
-                      + (" ; pause : consignes de l'entraîneur possibles" if mi_temps else ""))
+                      + (" ; pause : consignes de l'entraîneur possibles" if pause else ""))
         for _, _, nom in eq:
             chg = ecarts(mesures[i - 1][nom], mesures[i][nom])
             if chg:
                 lignes.append(f"    {nom} : " + " ; ".join(f"{MESURES[k][0]} {fmt(k, v1)} -> {fmt(k, v2)}" for k, v1, v2 in chg))
 
     lignes.append("\nÉTAPE 5 - Les 5 duels de phases : qui a gagné chacun, et lesquels ont décidé le match ? "
-                  "(avec le ballon / sans le ballon ; 1re mi-temps || 2e mi-temps ; repère : 8 mi-temps sur 10 ; les seuils des faits marquants portent, eux, sur tout le match)")
+                  f"(avec le ballon / sans le ballon ; {' || '.join(p[0] for p in parties)} ; repère : 8 mi-temps sur 10 ; les seuils des faits marquants portent, eux, sur tout le match)")
     for (equipe, _, nom), (autre, _, nom2) in (eq, eq[::-1]):
         lignes.append(f"  {nom} avec le ballon / {nom2} sans le ballon")
-        for (ph, v1), (_, v2) in zip(*(duels_de_phases(seqs, actions, equipe, autre, a, b, bool(xg)) for a, b in ((0, mi), (mi, fin)))):
-            lignes.append(f"    {ph:<36} {v1}  ||  {v2}")
-        zones = [", ".join(f"{t} {c} {g}/{n}" for t, c, g, n in duels_zones(actions, equipe, a, b)) or "-" for a, b in ((0, mi), (mi, fin))]
-        lignes.append(f"    {'duels par zone':<36} gagnés/joués, zones d'au moins 4 duels, vues par {nom} : {zones[0]}  ||  {zones[1]}")
+        for duel in zip(*(duels_de_phases(seqs, actions, equipe, autre, a, b, bool(xg)) for _, a, b in parties)):
+            lignes.append(f"    {duel[0][0]:<36} " + "  ||  ".join(texte for _, texte in duel))
+        zones = [", ".join(f"{t} {c} {g}/{n}" for t, c, g, n in duels_zones(actions, equipe, a, b)) or "-" for _, a, b in parties]
+        lignes.append(f"    {'duels par zone':<36} gagnés/joués, zones d'au moins 4 duels, vues par {nom} : " + "  ||  ".join(zones))
 
     lignes.append("\nÉTAPE 6 - Les joueurs : chacun jugé selon son rôle (postes.py), puis par période les positions moyennes (mètres depuis "
                   "son but, d'après les ballons touchés), les duos (passes réussies du 1er vers le 2e) et les notes WhoScored qui bougent")
     try:
         xgot = {s["id"]: s.get("expectedGoalsOnTarget") or 0 for s in (fm["content"].get("shotmap") or {}).get("shots") or []} if fm else None
-        lignes += postes.rapport(d, actions, xg, xgot, fin, mi)
+        lignes += postes.rapport(d, actions, xg, xgot, parties)
     except (OSError, ValueError, KeyError) as err:  # repères absents ou page inattendue : le reste de l'étape continue
         lignes.append(f"  ! évaluation par rôle impossible ({err!r})")
     noms = {int(k): v for k, v in d["playerIdNameDictionary"].items()}

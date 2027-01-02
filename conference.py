@@ -44,7 +44,6 @@ FRAIS = timedelta(minutes=30)  # un article ou une entrée plus vieux que le lan
 RECENTE = timedelta(hours=3)  # signal : entrée d'un direct de conférence publiée depuis moins de 3 h et pas encore vue
 VIEUX_DIRECT = timedelta(hours=12)  # un direct sans entrée depuis 12 h est celui d'une autre conférence
 FENETRE_APRES = timedelta(hours=2)  # après la fin réelle du match : conférence d'après-match attendue
-MATCH_LONG = timedelta(hours=3, minutes=30)  # suivi du match pas fini au-delà : planté, on n'attend plus sa fin
 AVANCE = timedelta(hours=1, minutes=30)  # calendrier du club : entraînement avec conférence dans moins de 1 h 30 (indice)
 RECAP_MIN = 4  # réponses au registre pour un récapitulatif tiré du direct (décision 4) ; sinon la page du club
 RECAP_COMPLET = 1000  # caractères : au-delà, une entrée du direct du match de Marca est une conférence entière, pas un lien
@@ -275,18 +274,11 @@ def conference_du_jour(utc):
     return (f"avant-{prochain['debut'][:10]}-{prochain['match']}" if prochain else f"avant-{utc:%Y-%m-%d}"), "avant", prochain
 
 
-def fin_du_match(match):
-    """Fin du match (UTC) : vue par le suivi du match (direct.json), sinon coup d'envoi + 2 h ; None s'il est encore en cours."""
-    from calendrier import lire_direct
-    if not match:
-        return None
-    ko = datetime.fromisoformat(match["debut"])
-    suivi = lire_direct().get(match["debut"]) or {}
-    if suivi.get("fin_a"):
-        return datetime.fromisoformat(suivi["fin_a"])
-    if suivi and not suivi.get("fini") and maintenant() < ko + MATCH_LONG:
-        return None  # prolongation en cours
-    return ko + timedelta(hours=2)
+def fin_du_match(match, utc):
+    """Fin (UTC) du match dont la conférence est attendue, ou None s'il est encore en cours à `utc`."""
+    from calendrier import FIN_NORMALE, fin_match, match_fini
+    debut = datetime.fromisoformat(match["debut"])
+    return fin_match(debut, FIN_NORMALE) if match_fini(debut, utc, FIN_NORMALE) else None
 
 
 def registre_de(etat, ident):
@@ -334,8 +326,8 @@ def signaux(utc=None, page=None, lire=None):
     except (OSError, ValueError) as err:
         print(f"  ! flux illisibles ({err!r})")
     if not any(s.get("conference") == ident for s in etat):
-        fin = fin_du_match(match) if phase == "apres" else None
-        if fin and fin <= utc < fin + FENETRE_APRES:
+        fin = fin_du_match(match, utc) if phase == "apres" else None
+        if fin and utc < fin + FENETRE_APRES:
             raisons.append("fin du match")
     if not registre_de(etat, ident):  # une session vide ne couvre pas la conférence (23 déc. : message de Noël pris pour elle)
         try:
@@ -591,7 +583,7 @@ def suivre(publier=True, dormir=time.sleep, horloge=None, sauvegarder=None, lire
     etat.append(session)
     enregistrer(f"Conférence en direct : lancée ({ident})")
     quand = f"{'après' if phase == 'apres' else 'avant'} le match {match['match'] if match else '?'}, {debut:%d/%m}"
-    fin_match = fin_du_match(match) if phase == "apres" else None
+    fin_match = fin_du_match(match, debut) if phase == "apres" else None
     directs, articles, essais, contexte, file = {}, {}, {}, [], []
     listes_lues = direct_match = None
     nouveau = debut  # dernier morceau neuf
