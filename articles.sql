@@ -863,8 +863,8 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','sonnet',18,287571,22768);
 INSERT INTO "appels_claude" VALUES('2027-01-02T09','haiku',4,48354,2839);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',6,54921,496);
-INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',1,11962,575);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','sonnet',9,102328,4935);
+INSERT INTO "appels_claude" VALUES('2027-01-02T10','haiku',2,23808,1052);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
 INSERT INTO "appels_prompts" VALUES('2026-12-10','redaction',12,24,113760,127925,42509,9.48213999999999779e-01);
@@ -1015,11 +1015,11 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',21,42,239025,73194,5157,3.68332500000000062e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',14,28,199402,169513,50306,1.20110819999999973e+00);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',9,36,77197,31579,5995,0.01008887);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',22,44,251536,76049,5773,3.87167600000000056e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',15,30,214690,180174,54120,1.28342499999999981e+00);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',10,40,86148,34470,6472,0.01099548);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',11,22,19037,46231,99,0.1878617);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',12,24,21006,50348,108,2.04620599999999985e-01);
 CREATE TABLE articles (id INTEGER PRIMARY KEY, date TEXT, section TEXT,
         titre TEXT, chapeau TEXT, texte TEXT, auteur TEXT, auteur_ar TEXT, journal TEXT, pays TEXT,
         lien TEXT UNIQUE, titre_original TEXT, mode TEXT, personnes TEXT, via TEXT, rapporteur TEXT, sujet TEXT, titres_fb TEXT, image TEXT, galerie TEXT);
@@ -22612,6 +22612,11 @@ INSERT INTO "articles" VALUES(2464,'2027-01-02T09:24:40','actus','مورينيو
 
 كيف يرى ميليتاو؟
 «يتحسن أكثر فأكثر. هو جاهز للعب، أستطيع قول ذلك. روديغر لا يستطيع اللعب في أوروبا، ولا يستطيع اللعب على العشب الصناعي، وسيلعب غدًا. وما دام هاوسن غائبًا، فهما وكوناتي قلوب الدفاع المتوفرون لدينا. لدينا الليغا ودوري الأبطال... وبالنسبة إلي، العمل في دوري الأبطال لم ينته بعد. مباريات كثيرة تنتظر كوناتي وميليتاو وأنطونيو. ميليتاو سيلعب كثيرًا وهو مستعد للعب».','','','AS','es','https://as.com/futbol/primera/rueda-de-prensa-de-mourinho-previa-al-real-madrid-getafe-en-directo-f202701-d/#rueda-de-prensa','Rueda de prensa de Mourinho, en directo','conference','["mourinho", "endrick", "vinicius", "lunin", "courtois", "mbappe", "rodrygo", "trent", "militao", "rudiger", "pitarch"]','','','','{"fr": "Mourinho : « Cet effectif me suffit » et la porte est fermée pour Vinicius", "conf_fr": "▪️ Mercato : « Cet effectif me suffit. Je ne vais rien demander au club. »\n▪️ Vinicius et Arsenal : « Oui, oui, je ferme la porte. »\n▪️ Gardien : « Courtois est le meilleur du monde. Mais si on me demande de choisir un gardien pour jouer, je prends Lunin. »\n▪️ Arbitrage : « Les matches que nous avons perdus, nous les avons perdus à cause d''erreurs de l''arbitre ou de la VAR. »\n▪️ Endrick : « Le garçon est très triste. Moi aussi, car c''est un joueur important. »\n▪️ Mbappé : « Quatre jaunes en 18 matches pour un joueur émotif, qui veut gagner, cela ne me paraît pas exagéré. »\n▪️ JJ Gabriel : « S''il est meilleur que Diomande et Vinicius, il jouera, sans problème. »", "conf_en": "▪️ Transfer window: “This squad is enough for me. I am not going to ask the club for anything.”\n▪️ Vinicius and Arsenal: “Yes, yes, I’m closing the door.”\n▪️ Goalkeeper: “Courtois is the best in the world. But if someone tells me to pick a goalkeeper to play, I’ll take Lunin.”\n▪️ Refereeing: “The games we have lost, we lost because of errors by the referee or VAR.”\n▪️ Endrick: “The boy is very sad. So am I, because he is an important player.”\n▪️ Mbappé: “Four yellows in 18 games for an emotional player who wants to win doesn’t seem excessive to me.”\n▪️ JJ Gabriel: “If he is better than Diomande and Vinicius, he will play, no problem.”", "resume_fr": "Avant la réception de Getafe, Mourinho assure que son effectif lui suffit et qu''il ne demandera rien au club cet hiver. Il ferme la porte à un départ de Vinicius, fait confiance à Lunin après la blessure de Courtois et revient sur les erreurs d''arbitrage.", "resume_en": "Ahead of the Getafe game, Mourinho says his squad is enough and he will ask the club for nothing this winter. He shuts the door on a Vinicius exit, backs Lunin after Courtois’ injury and returns to the subject of refereeing errors."}','https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b37f14f3fe1e.jpeg','[]');
+INSERT INTO "articles" VALUES(2465,'2027-01-02T10:18:02','actus','ثيستيرو إلى الفريق الأول.. وأرنولد يغيب ثلاثة أسابيع','ميركاتو يناير مغلق في ريال مدريد، لكن مورينيو وجد وجهًا جديدًا داخل البيت، في توقيت يخسر فيه أحد خيارات خط الوسط.','صعّد مورينيو لاعب الوسط الشاب ثيستيرو إلى الفريق الأول، ليصبح عمليًا لاعبًا في صفوفه بعد رحيل تياغو بيتارش وإصابة أرنولد، بحسب «آس». وسيكون ضمن قائمة مباراة خيتافي وما بعدها، مع استمراره في اللعب مع الكاستيا، على ألا يتجاوز 60 دقيقة في لقاء أوروبا حتى يبقى جاهزًا.
+
+وقال مورينيو إن استبدال تياغو بثيستيرو رسالة لأبناء الأكاديمية، مؤكدًا أن اللاعب ناضج وسيمنح الفريق دفعة مهمة. وكان أربيلوا قد وصفه بأنه أفضل لاعب ارتكاز في إسبانيا.
+
+أما أرنولد فيغيب نحو ثلاثة أسابيع بسبب إجهاد في ساقه اليمنى، ويتطلع إلى العودة أمام بيتيس في 24 يناير. وستفوته على الأقل مباريات خيتافي وأوروبا وليفانتي ومالقا ولاسك، إضافة إلى كأس السوبر الإسباني. وكان الظهير قد خاض 12 مباراة فقط مع الفريق هذا الموسم، وفق «ذي أثلتيك» الأمريكية.','Fernando S. Tavero','فرناندو س. تافيرو','AS','es','https://as.com/futbol/primera/sin-trent-boost-para-cestero-f202701-n/','Sin Trent, ‘boost’ para Cestero','info','["trent", "mourinho", "pitarch"]','','','','{"fr": "Cestero monte en équipe première, Alexander-Arnold absent environ trois semaines", "en": "Cestero steps up to the first team as Alexander-Arnold faces three weeks out", "resume_fr": "Mourinho a fait monter le jeune milieu Cestero en équipe première après le départ de Thiago Pitarch et la blessure d''Alexander-Arnold. Ce dernier, touché à la jambe droite, devrait manquer environ trois semaines et vise le match contre le Betis le 24 janvier.", "resume_en": "Mourinho has promoted young midfielder Cestero to the first team after Thiago Pitarch''s exit and Alexander-Arnold''s injury. The latter, who has a right leg problem, is expected to miss around three weeks and is targeting the Betis match on 24 January."}','https://img.asmedia.epimg.net/resizer/v2/4CK7KCB7HVASTDQAYKANQMLQWI.JPG?auth=a6949aebbab2e8f957819ad3b6942d2c028811a61f5d479b973d094dc366ee1a&width=1472&height=828&focal=680%2C206','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26847,6 +26852,9 @@ INSERT INTO "decisions" VALUES(3973,'2027-01-02T09:55:35','WEEK_MODE','https://w
 INSERT INTO "decisions" VALUES(3974,'2027-01-02T10:01:15','WEEK_MODE','https://www.abc.es/deportes/real-madrid/mourinho-pide-fichajes-pese-lesiones-vale-plantilla-20270102105505-nt.html','ABC','Mourinho no pide fichajes, pese a las lesiones: «Me vale esta plantilla»',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3975,'2027-01-02T10:01:15','WEEK_MODE','https://www.managingmadrid.com/coach/117216/mourinho-this-squad-is-enough-for-me-im-not-going-to-ask-for-signings','Managing Madrid','Mourinho: “This squad is enough for me, I’m not going to ask for signings”',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3976,'2027-01-02T10:15:56','WEEK_MODE','https://www.footmercato.net/a7294290675550600249-real-madrid-rodrygo-est-enfin-de-retour-au-real-madrid','Foot Mercato','Real Madrid : Rodrygo est enfin de retour',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3977,'2027-01-02T10:20:56','WEEK_MODE','https://www.nytimes.com/athletic/7903304/2027/01/02/trent-alexander-arnold-real-madrid-injury-mourinho/','The Athletic','Real Madrid''s Trent Alexander-Arnold out for three weeks with injury - Jose Mourinho','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : fusionné avec 2','garde',7,NULL,NULL,1,0,NULL);
+INSERT INTO "decisions" VALUES(3978,'2027-01-02T10:20:56','WEEK_MODE','https://as.com/futbol/primera/sin-trent-boost-para-cestero-f202701-n/','AS','Sin Trent, ‘boost’ para Cestero','info',2,1,'PUBLISH','gardé par le tri','garde',5,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3979,'2027-01-02T10:20:56','WEEK_MODE','https://elpais.com/deportes/futbol/2027-01-02/mourinho-los-partidos-que-hemos-perdido-los-hemos-perdido-por-errores-del-arbitro-o-del-var.html','El País','Mourinho: “Los partidos que hemos perdido los hemos perdido por errores del árbitro o del VAR”',NULL,NULL,1,'IGNORE','écarté par le tri','ecarte',NULL,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27231,6 +27239,8 @@ INSERT INTO "faits" VALUES(285,2460,'2027-01-02T08:46:02','Le 31 décembre 2026,
 INSERT INTO "faits" VALUES(286,2461,'2027-01-02T08:51:00','Dani Carvajal a quitté le Real Madrid en mai 2026 après 451 matchs et 27 titres ; il joue désormais à Getafe.');
 INSERT INTO "faits" VALUES(287,2462,'2027-01-02T09:01:26','Endrick, opéré d''une fracture à la base du premier métatarsien du pied gauche, est absent 3 à 5 mois (à partir de janvier 2027).');
 INSERT INTO "faits" VALUES(288,2463,'2027-01-02T09:10:57','Endrick souffre d''une fracture à la base du premier métatarsien du pied gauche, avec une absence estimée de 3 à 5 mois.');
+INSERT INTO "faits" VALUES(289,2465,'2027-01-02T10:21:21','Janvier 2027 : Trent Alexander-Arnold est absent environ trois semaines (surcharge à la jambe droite).');
+INSERT INTO "faits" VALUES(290,2465,'2027-01-02T10:21:21','Janvier 2027 : Jorge Cestero, milieu du Castilla, est promu en équipe première par Mourinho, tout en continuant à jouer avec la réserve.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -29603,6 +29613,8 @@ INSERT INTO "liens_x" VALUES('buffer:6b38c4126f411e80c7f7d251','https://twitter.
 INSERT INTO "liens_x" VALUES('buffer:6b38c41a5871fb99d5e7e2dc','https://twitter.com/ElMadridistAlaa/status/2139293668016025709','2027-01-02T09:32:12');
 INSERT INTO "liens_x" VALUES('13181099','https://x.com/ElMadridistAlaa/status/2139294382423732472','2027-01-02T09:35:01.929Z');
 INSERT INTO "liens_x" VALUES('13181101','https://x.com/ElMadridistAlaa/status/2139294382285258837','2027-01-02T09:35:01.911Z');
+INSERT INTO "liens_x" VALUES('buffer:6b38cfa75871fb99d5ed459c','https://twitter.com/ElMadridistAlaa/status/2139306070409409022','2027-01-02T10:21:29');
+INSERT INTO "liens_x" VALUES('13181834','https://x.com/ElMadridistAlaa/status/2139305706507710676','2027-01-02T10:20:01.806Z');
 CREATE TABLE notes_match (debut TEXT PRIMARY KEY, essais INTEGER, fini INTEGER);
 INSERT INTO "notes_match" VALUES('2026-12-17T20:00:00',1,1);
 INSERT INTO "notes_match" VALUES('2026-12-20T20:00:00',1,1);
@@ -31257,6 +31269,7 @@ INSERT INTO "page_facebook" VALUES(2461,'2027-01-02T08:51:04','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2462,'2027-01-02T09:01:31','1443899325477551_122129097663544862');
 INSERT INTO "page_facebook" VALUES(2463,'2027-01-02T09:11:01','1443899325477551_122129099529544862');
 INSERT INTO "page_facebook" VALUES(2464,'2027-01-02T09:32:25','sans : conférence publiée depuis le site du club');
+INSERT INTO "page_facebook" VALUES(2465,'2027-01-02T10:21:35','1443899325477551_122129110281544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69272,6 +69285,15 @@ INSERT INTO "posts" VALUES(2464,'🎙️ مؤتمر مورينيو | أبرز ا
 «لا أعرف الكثير عن هذا الشاب. سيكون موهبة كبيرة، سيكون كذلك. إذا كانت إدارة ريال مدريد قد أرادته، رغم المنافسة التي كانت عليه، فلأنه يملك إمكانات كبيرة. أقول دائمًا إن اللاعبين ليست لهم أعمار. ما يهم هو إمكاناتهم وسلوكهم في الملعب. هو صانع لعب وجناح، وخصوصًا جناح أيسر... إذا كان أفضل من ديوماندي وفينيسيوس فسيلعب، بلا مشكلة. وإن لم يكن كذلك بعد، فعليه أن ينمو، ونحن هنا لمساعدته. لكن الباب سيبقى مفتوحًا دائمًا لمساعدته على التطور. إذا آمن بنفسه وأظهر إمكاناته فسنساعده على النمو، كما فعلت مع شبان آخرين، وكما فعل ريال مدريد مع آخرين مثل فينيسيوس وأردا ورودريغو. هذه أيضًا ثقافة ريال مدريد: أن يحاول إيصال الشبان إلى مستوى ريال مدريد، إلى الفريق الأول».
 
 #ريال_مدريد_خيتافي #الليغا','immédiat','2027-01-02T09:31:52','buffer:6b38c41a5871fb99d5e7e2dc','2027-01-02T09:32:12');
+INSERT INTO "posts" VALUES(2465,'📰 خبر | آس | مورينيو يصعّد ثيستيرو إلى الفريق الأول
+
+لا صفقات في يناير، لكن لاعب الوسط الشاب سيحضر في القائمة من مباراة خيتافي فصاعدًا، بعد رحيل تياغو بيتارش وإصابة أرنولد.
+
+وقال مورينيو عنه: «لديه نضج كبير. سيمنح دفعة مهمة»، وسيواصل ثيستيرو اللعب مع الكاستيا في الوقت الحالي.
+
+أما أرنولد فيغيب نحو ثلاثة أسابيع بسبب إجهاد في ساقه اليمنى، ويضع نصب عينيه مباراة بيتيس في 24 يناير.
+
+#ثيستيرو #ريال_مدريد','immédiat','2027-01-02T10:21:21','buffer:6b38cfa75871fb99d5ed459c','2027-01-02T10:21:29');
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:45',0.12,1797689400,0.87,1797688800,4.84748999999999943e-02);
 INSERT INTO "quota_claude" VALUES('2026-12-19T10:25:49',0.12,1797689400,0.87,1797688800,0.0525297);
@@ -71431,6 +71453,10 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T10:10:44',0.07,1798897800,0.75,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:15:56',0.07,1798897800,0.75,1798898400,0.0141371);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:16:00',0.07,1798897800,0.75,1798898400,9.67790000000000056e-04);
 INSERT INTO "quota_claude" VALUES('2027-01-02T10:16:05',0.07,1798897800,0.75,1798898400,0.0167589);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:20:56',0.07,1798897800,0.75,1798898400,0.0188351);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:21:21',0.07,1798897800,0.75,1798898400,0.0823168);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:21:26',0.07,1798897800,0.75,1798898400,0.00090661);
+INSERT INTO "quota_claude" VALUES('2027-01-02T10:21:30',0.07,1798897800,0.75,1798898400,0.0167589);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -77819,4 +77845,7 @@ INSERT INTO "vus" VALUES('https://www.vi.nl/nieuws/mourinho-schrapt-zwarte-hand-
 INSERT INTO "vus" VALUES('https://www.abc.es/deportes/real-madrid/mourinho-pide-fichajes-pese-lesiones-vale-plantilla-20270102105505-nt.html','Mourinho no pide fichajes, pese a las lesiones: «Me vale esta plantilla»','2027-01-02T10:01:15');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/coach/117216/mourinho-this-squad-is-enough-for-me-im-not-going-to-ask-for-signings','Mourinho: “This squad is enough for me, I’m not going to ask for signings”','2027-01-02T10:01:15');
 INSERT INTO "vus" VALUES('https://www.footmercato.net/a7294290675550600249-real-madrid-rodrygo-est-enfin-de-retour-au-real-madrid','Real Madrid : Rodrygo est enfin de retour','2027-01-02T10:15:56');
+INSERT INTO "vus" VALUES('https://elpais.com/deportes/futbol/2027-01-02/mourinho-los-partidos-que-hemos-perdido-los-hemos-perdido-por-errores-del-arbitro-o-del-var.html','Mourinho: “Los partidos que hemos perdido los hemos perdido por errores del árbitro o del VAR”','2027-01-02T10:20:56');
+INSERT INTO "vus" VALUES('https://www.nytimes.com/athletic/7903304/2027/01/02/trent-alexander-arnold-real-madrid-injury-mourinho/','Real Madrid''s Trent Alexander-Arnold out for three weeks with injury - Jose Mourinho','2027-01-02T10:21:21');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/sin-trent-boost-para-cestero-f202701-n/','Sin Trent, ‘boost’ para Cestero','2027-01-02T10:21:21');
 COMMIT;
