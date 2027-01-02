@@ -859,7 +859,7 @@ INSERT INTO "appels_claude" VALUES('2027-01-02T06','sonnet',6,69453,2928);
 INSERT INTO "appels_claude" VALUES('2027-01-02T06','haiku',1,11922,495);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','sonnet',3,44800,2665);
 INSERT INTO "appels_claude" VALUES('2027-01-02T07','haiku',1,11784,787);
-INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',13,223238,21625);
+INSERT INTO "appels_claude" VALUES('2027-01-02T08','sonnet',15,264319,24502);
 INSERT INTO "appels_claude" VALUES('2027-01-02T08','haiku',1,12862,851);
 CREATE TABLE appels_prompts (jour TEXT, prompt TEXT, appels INTEGER, entree INTEGER, cache_lu INTEGER, cache_ecrit INTEGER, sortie INTEGER, cout_usd REAL, PRIMARY KEY (jour, prompt));
 INSERT INTO "appels_prompts" VALUES('2026-12-10','tri',14,28,50308,108107,2815,0.4656648);
@@ -1011,8 +1011,8 @@ INSERT INTO "appels_prompts" VALUES('2027-01-01','opinions',11,22,13508,62396,78
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.unes_du_jour',1,4,7144,6234,787,0.0335284);
 INSERT INTO "appels_prompts" VALUES('2027-01-01','threads.regroupement',2,4,2627,13567,3484,0.0893787);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.unes_du_jour',1,4,7143,6447,1004,0.0365503);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',10,20,101404,44111,2388,2.10504400000000035e-01);
-INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',8,16,107674,99196,27015,0.6777334);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','tri',11,22,113915,46435,2467,2.21845500000000028e-01);
+INSERT INTO "appels_prompts" VALUES('2027-01-02','redaction',9,18,122962,110150,29813,0.7510622);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.photo_convient',4,16,33386,15094,2581,0.00464476);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','opinions',6,12,14398,18859,282,0.0797198);
 INSERT INTO "appels_prompts" VALUES('2027-01-02','threads.meme_nouvelle',2,4,1316,9180,18,0.0370396);
@@ -22547,6 +22547,13 @@ INSERT INTO "articles" VALUES(2460,'2027-01-02T08:40:07','actus','إصابة إ�
 ويرى النادي أن خياراته الهجومية وفيرة، خصوصًا مع عودة رودريغو القادر على اللعب على الجناحين، إلى جانب وجود إبراهيم دياز. وإذا دعت الحاجة، فهناك ثيريا ويانييز من أبناء الأكاديمية. كما لا يفكر الملكي حاليًا في استعادة ماستانتونو من فيورنتينا.
 
 وتأتي إصابة إندريك مع ضربة أخرى، فالحارس كورتوا سيغيب نحو ثلاثة أو أربعة أسابيع بعد التواء في كاحله الأيمن، مع ثقة كاملة في لونين خلال هذه الفترة.','Manu de Juan','مانو دي خوان','AS','es','https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','Al Madrid le vale con lo que hay','info','["endrick", "mourinho", "rodrygo", "courtois", "brahim", "lunin"]','','','','{"fr": "Malgré la blessure d''Endrick, le Real Madrid ne recrutera pas en janvier", "en": "Real Madrid won''t sign in January despite Endrick''s injury", "resume_fr": "Selon AS, le Real Madrid ne compte pas recruter en janvier pour remplacer Endrick, absent de trois à cinq mois. Le club estime avoir assez d''options avec le retour de Rodrygo, Brahim Diaz et, au besoin, des jeunes comme Ciria et Yáñez.", "resume_en": "According to AS, Real Madrid do not plan to sign a replacement in January for Endrick, who is out for three to five months. The club believes it has enough options with Rodrygo back, Brahim Diaz and, if needed, youngsters such as Ciria and Yáñez."}','https://img.asmedia.epimg.net/resizer/v2/QJLKLIVDIBLXREEQ3PIDN2LWQI.jpg?auth=d74ab87b0e8de6a381ce16de4a65cafe0dbc1000730fea275afe81510cc3fa36&width=1472&height=828&focal=2232%2C984','[]');
+INSERT INTO "articles" VALUES(2461,'2027-01-02T08:46:30','actus','بعد 225 يومًا من الدموع.. كارفاخال يعود إلى البرنابيو خصمًا','القائد الذي ودّعه الملعب واقفًا يدخله هذه المرة من باب الضيوف. ولا يطلب من جماهيره القديمة سوى شيء واحد.','يعود داني كارفاخال إلى ملعب سانتياغو برنابيو يوم الأحد بقميص خيتافي وعلى ظهره الرقم 14، في مواجهة ناديه السابق ريال مدريد ضمن الليغا، بحسب «آس». وتأتي العودة بعد 225 يومًا من وداعه الملعب باكيًا في 23 مايو، حين اصطف له لاعبو الملكي وأتلتيك بلباو في ممر شرفي.
+
+وخاض المدافع مع الفريق الأول 451 مباراة خلال 13 موسمًا، وتُوّج بـ27 لقبًا، بينها ستة ألقاب في دوري أبطال أوروبا. وكان قد قال في أكتوبر إن تصفيق الملعب له يكفيه ليكون أكثر من سعيد.
+
+ويقترب كارفاخال من التشكيلة الأساسية للمدرب خوسيه بوردالاس، وإن لم يؤكد الأخير ذلك. وإذا شارك، سيدافع عن رواق يعرفه عن ظهر قلب لكن من الجهة المقابلة.
+
+ويدخل خيتافي اللقاء في المركز السادس عشر برصيد 16 نقطة، بفارق ثلاث نقاط فقط عن منطقة الهبوط، بينما يحتل ريال مدريد المركز الثاني ويطارد الصدارة.','Álvaro Ramos','ألفارو راموس','AS','es','https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','Carvajal vuelve a casa','info','["florentino"]','','','','{"fr": "225 jours après ses adieux en larmes, Carvajal revient au Bernabéu avec Getafe", "en": "225 days after his tearful farewell, Carvajal returns to the Bernabéu with Getafe", "resume_fr": "Dani Carvajal retrouve le Bernabéu dimanche, cette fois sous le maillot de Getafe, après 451 matchs et 27 titres avec le Real Madrid. Il devrait être titulaire, même si son entraîneur José Bordalás ne l''a pas confirmé.", "resume_en": "Dani Carvajal returns to the Bernabéu on Sunday, this time in a Getafe shirt, after 451 games and 27 titles with Real Madrid. He is in line to start, although coach José Bordalás has not confirmed it."}','https://img.asmedia.epimg.net/resizer/v2/UDY7A7GU2BGPPK7QG42CTABFJA.jpg?auth=dddf4370bf8a80b04c58fe691d2d5b6d183ce0116029a8364170d93c5408664b&width=1472&height=828&focal=1597%2C900','[]');
 CREATE TABLE articles_resumes (article_id INTEGER PRIMARY KEY);
 INSERT INTO "articles_resumes" VALUES(2416);
 INSERT INTO "articles_resumes" VALUES(2419);
@@ -26767,6 +26774,7 @@ INSERT INTO "decisions" VALUES(3958,'2027-01-02T08:05:36','WEEK_MODE','https://a
 INSERT INTO "decisions" VALUES(3959,'2027-01-02T08:10:40','WEEK_MODE','https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Defensa Central','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','info',2,0,'PUBLISH','gardé par le tri','garde',4,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3960,'2027-01-02T08:21:02','WEEK_MODE','https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Managing Madrid','Courtois working to recover in time for the Spanish Supercup','info',2,1,'PUBLISH','gardé par le tri · écarté à la rédaction : مكرر : blessure de Courtois et absence d''environ trois semaines déjà publiées; l''objectif Supercoupe n''apporte pas de fa','garde',6,NULL,NULL,0,0,NULL);
 INSERT INTO "decisions" VALUES(3961,'2027-01-02T08:45:42','WEEK_MODE','https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','AS','Al Madrid le vale con lo que hay','info',2,1,'PUBLISH','gardé par le tri','garde',7,NULL,NULL,0,0,NULL);
+INSERT INTO "decisions" VALUES(3962,'2027-01-02T08:50:39','WEEK_MODE','https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','AS','Carvajal vuelve a casa','info',2,1,'PUBLISH','gardé par le tri','garde',3,NULL,NULL,0,0,NULL);
 CREATE TABLE divers (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "divers" VALUES('2026-12-05','buffer:6b1497e91c202fc1dc308b29');
 INSERT INTO "divers" VALUES('2026-12-06','buffer:6b15e94fe73672f5f7ca963d');
@@ -27148,6 +27156,7 @@ INSERT INTO "faits" VALUES(282,2454,'2027-01-02T08:01:57','Le 2 mars 2026, Getaf
 INSERT INTO "faits" VALUES(283,2457,'2027-01-02T08:01:57','Le Real Madrid a transféré Chema Andrés à Stuttgart en juillet 2025.');
 INSERT INTO "faits" VALUES(284,2460,'2027-01-02T08:46:02','Le 31 décembre 2026, Endrick s''est fracturé le premier métatarse du pied gauche : opération et absence de trois à cinq mois.');
 INSERT INTO "faits" VALUES(285,2460,'2027-01-02T08:46:02','Le 31 décembre 2026, Courtois s''est fait une entorse à la cheville droite à l''entraînement : absence d''environ trois à quatre semaines.');
+INSERT INTO "faits" VALUES(286,2461,'2027-01-02T08:51:00','Dani Carvajal a quitté le Real Madrid en mai 2026 après 451 matchs et 27 titres ; il joue désormais à Getafe.');
 CREATE TABLE graphies (nom TEXT PRIMARY KEY, ar TEXT, date TEXT);
 INSERT INTO "graphies" VALUES('frimpong','فريمبونغ','2027-01-01T06:01:33');
 INSERT INTO "graphies" VALUES('teddie-lamb','تيدي لامب','2027-01-01T08:02:00');
@@ -27252,6 +27261,8 @@ INSERT INTO "graphies" VALUES('franco-mastantuono','ماستانتونو','2027-
 INSERT INTO "graphies" VALUES('racing','راسينغ','2027-01-02T08:46:02');
 INSERT INTO "graphies" VALUES('milan','ميلان','2027-01-02T08:46:02');
 INSERT INTO "graphies" VALUES('fiorentina','فيورنتينا','2027-01-02T08:46:02');
+INSERT INTO "graphies" VALUES('dani-carvajal','داني كارفاخال','2027-01-02T08:51:00');
+INSERT INTO "graphies" VALUES('carvajal','كارفاخال','2027-01-02T08:51:00');
 CREATE TABLE heures_opinions (quand TEXT);
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:02:31');
 INSERT INTO "heures_opinions" VALUES('2026-12-06T07:42:31');
@@ -31160,6 +31171,7 @@ INSERT INTO "page_facebook" VALUES(2457,'2027-01-02T08:02:11','1443899325477551_
 INSERT INTO "page_facebook" VALUES(2458,'2027-01-02T08:05:56','1443899325477551_122129087613544862');
 INSERT INTO "page_facebook" VALUES(2459,'2027-01-02T08:11:00','1443899325477551_122129088351544862');
 INSERT INTO "page_facebook" VALUES(2460,'2027-01-02T08:46:07','1443899325477551_122129094063544862');
+INSERT INTO "page_facebook" VALUES(2461,'2027-01-02T08:51:04','1443899325477551_122129095149544862');
 CREATE TABLE pena_signature (jour TEXT PRIMARY KEY, post TEXT);
 CREATE TABLE plan_opinions (id INTEGER PRIMARY KEY, lien TEXT, creneau TEXT, etat TEXT, score INTEGER, titre TEXT);
 INSERT INTO "plan_opinions" VALUES(1,'https://www.lagalerna.com/las-notas-del-real-sociedad-real-madrid-5/','2026-12-03 06h (2 h)','groupe',NULL,'Las notas del Real Sociedad - Real Madrid');
@@ -69120,6 +69132,15 @@ INSERT INTO "posts" VALUES(2460,'🔄 ميركاتو | آس | لا بديل لإ
 عودة رودريغو تمنح الفريق حلًا على الجناحين، وهناك أيضًا إبراهيم دياز، ومن الأكاديمية ثيريا ويانييز عند الحاجة. أما استعادة ماستانتونو من فيورنتينا فليست مطروحة حاليًا.
 
 #إندريك #ريال_مدريد','a_envoyer','2027-01-02T08:46:02',NULL,NULL);
+INSERT INTO "posts" VALUES(2461,'📰 خبر | آس | كارفاخال يعود إلى البرنابيو.. بقميص خيتافي
+
+بعد 225 يومًا من وداعه الملعب باكيًا، يدخله قائد ريال مدريد السابق يوم الأحد خصمًا، وعلى ظهره الرقم 14.
+
+ترك خلفه 451 مباراة في 13 موسمًا و27 لقبًا، بينها ستة في دوري الأبطال. وكان قد قال في أكتوبر: «يكفيني تصفيق من الملعب لأكون أكثر من سعيد».
+
+ويقترب من التشكيلة الأساسية لخيتافي، وإن لم يؤكد المدرب بوردالاس ذلك، وقد يجد نفسه مدافعًا عن رواق يعرفه جيدًا لكن من الجهة المقابلة.
+
+#ريال_مدريد_خيتافي #الليغا','a_envoyer','2027-01-02T08:51:00',NULL,NULL);
 CREATE TABLE quota_claude (heure TEXT, cinq REAL, cinq_fin INTEGER, sept REAL, sept_fin INTEGER, cout REAL);
 INSERT INTO "quota_claude" VALUES('2026-12-19T08:55:44',0.17,1797671400,0.86,1797688800,0.0416169);
 INSERT INTO "quota_claude" VALUES('2026-12-19T09:01:00',0.17,1797671400,0.86,1797688800,0.0473209);
@@ -71268,6 +71289,8 @@ INSERT INTO "quota_claude" VALUES('2027-01-02T08:21:02',0.89,1798879800,0.74,179
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:21:09',0.89,1798879800,0.74,1798898400,0.0477348);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:45:42',0.89,1798879800,0.74,1798898400,0.0141811);
 INSERT INTO "quota_claude" VALUES('2027-01-02T08:46:02',0.9,1798879800,0.74,1798898400,0.0715088);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:50:39',0.0,1798897800,0.74,1798898400,0.0113411);
+INSERT INTO "quota_claude" VALUES('2027-01-02T08:51:00',0.0,1798897800,0.74,1798898400,0.0733288);
 CREATE TABLE relais_buffer (date TEXT, categorie TEXT, erreur TEXT);
 INSERT INTO "relais_buffer" VALUES('2026-12-07T09:16:44','nouvelle','Invalid post: Image could not be read from its URL.');
 INSERT INTO "relais_buffer" VALUES('2026-12-13T10:21:28','compo','Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart.');
@@ -71332,6 +71355,7 @@ INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-bernabeu-inf
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/','2027-01-01T17:15:45',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/el-getafe-llega-al-bernabeu-sin-refuerzos-f202701-n/','2027-01-01T17:51:08',1);
 INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','2027-01-02T08:45:43',1);
+INSERT INTO "relus_bright" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','2027-01-02T08:50:40',1);
 CREATE TABLE resumes (jour TEXT PRIMARY KEY, typefully TEXT);
 INSERT INTO "resumes" VALUES('2026-11-17','12003066');
 INSERT INTO "resumes" VALUES('2026-11-18','12028389');
@@ -77637,4 +77661,5 @@ INSERT INTO "vus" VALUES('https://as.com/futbol/primera/como-me-defraudes-te-sus
 INSERT INTO "vus" VALUES('https://defensacentral.com/actualidad/amad-diallo-habria-sido-ofrecido-madrid-lesion-endrick_348898_102.html','Amad Diallo habría sido ofrecido al Madrid tras la lesión de Endrick','2027-01-02T08:10:55');
 INSERT INTO "vus" VALUES('https://www.managingmadrid.com/117212/courtois-recovery-ankle-news-2027','Courtois working to recover in time for the Spanish Supercup','2027-01-02T08:21:09');
 INSERT INTO "vus" VALUES('https://as.com/futbol/primera/al-madrid-le-vale-con-lo-que-hay-f202701-n/','Al Madrid le vale con lo que hay','2027-01-02T08:46:02');
+INSERT INTO "vus" VALUES('https://as.com/futbol/primera/carvajal-vuelve-a-casa-f202701-n/','Carvajal vuelve a casa','2027-01-02T08:51:00');
 COMMIT;
