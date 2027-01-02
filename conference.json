@@ -2674,5 +2674,17 @@
   "relais": [],
   "tweet_fin": true,
   "fin": "2027-01-02T09:30:17"
+ },
+ {
+  "conference": "avant-2027-01-03-Real Madrid vs Getafe",
+  "phase": "avant",
+  "journal": null,
+  "debut": "2027-01-02T09:41:06",
+  "directs": [],
+  "vus": [],
+  "tweets": [],
+  "reponses": [],
+  "origines": [],
+  "fini": false
  }
 ]
